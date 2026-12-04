@@ -1,0 +1,235 @@
+Artifact intake evidence. Candidates were inspected outside Gradle dependency resolution.
+SHA-256 is computed from the archive bytes. A published checksum, where available, is from the same authorized repository.
+
+=== com.squareup.okhttp3:okhttp:5.1.0 [jar] ===
+repository: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/5.1.0/okhttp-5.1.0.jar
+archive origin: fresh HTTPS download
+SHA-256: e720a383fdc3eb1df4aac77a085e61b7730837364151de867093fdbcafcb44aa
+published SHA-256 match: True
+POM license: The Apache Software License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/square/okhttp
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.2.0 [runtime]
+POM dependency: com.squareup.okio:okio:3.15.0 [runtime]
+embedded license entries: none
+
+=== com.squareup.okhttp3:okhttp-android:5.1.0 [aar] ===
+repository: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-android/5.1.0/okhttp-android-5.1.0.aar
+archive origin: fresh HTTPS download
+SHA-256: acb328a30b8609b34d9bcaf9a147d72e2279b55f6b22540aa45e0f1441e1fff3
+published SHA-256 match: True
+POM license: The Apache Software License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/square/okhttp
+POM dependency: com.squareup.okio:okio-jvm:3.15.0 [compile]
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.2.0 [compile]
+POM dependency: androidx.annotation:annotation-jvm:1.9.1 [runtime]
+POM dependency: androidx.startup:startup-runtime:1.2.0 [runtime]
+embedded license entries: none
+AndroidManifest.xml:
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="okhttp.okhttp3" >
+
+    <uses-sdk android:minSdkVersion="21" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge" >
+            <meta-data
+                android:name="okhttp3.internal.platform.PlatformInitializer"
+                android:value="androidx.startup" />
+        </provider>
+    </application>
+
+</manifest>
+META-INF/com/android/build/gradle/aar-metadata.properties:
+aarFormatVersion=1.0
+aarMetadataVersion=1.0
+minCompileSdk=1
+minCompileSdkExtension=0
+minAndroidGradlePluginVersion=1.0.0
+coreLibraryDesugaringEnabled=false
+embedded license entries-classes: none
+
+=== com.squareup.okhttp3:okhttp-jvm:5.1.0 [jar] ===
+repository: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-jvm/5.1.0/okhttp-jvm-5.1.0.jar
+archive origin: fresh HTTPS download
+SHA-256: a6aac7f15d3c2c3cbd2af7ecf56f97407164a604b2db879529950e31cea699b2
+published SHA-256 match: True
+POM license: The Apache Software License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/square/okhttp
+POM dependency: com.squareup.okio:okio-jvm:3.15.0 [compile]
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.2.0 [compile]
+embedded license entries: none
+
+=== com.squareup.okio:okio-jvm:3.15.0 [jar] ===
+repository: https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.15.0/okio-jvm-3.15.0.jar
+archive origin: fresh HTTPS download
+SHA-256: 483dc383b1049d220892322a0d6a4308425f09bb05b48c43d4eaa9ff82b1cd16
+published SHA-256 match: True
+POM license: The Apache Software License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/square/okio/
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.1.21 [compile]
+embedded license entries: none
+
+=== org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3 [jar] ===
+repository: https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.7.3/kotlinx-serialization-json-jvm-1.7.3.jar
+archive origin: fresh HTTPS download
+SHA-256: b1e9138499ed8d20375edda3f2b1c95f3103a258eff6af9edc5ea07100f2b29c
+published SHA-256 match: True
+POM license: The Apache Software License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/Kotlin/kotlinx.serialization
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.0.20 [compile]
+POM dependency: org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3 [compile]
+embedded license entries: none
+
+=== org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3 [jar] ===
+repository: https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar
+archive origin: fresh HTTPS download
+SHA-256: f0adde45864144475385cf4aa7e0b7feb27f61fcf9472665ed98cc971b06b1eb
+published SHA-256 match: True
+POM license: The Apache Software License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/Kotlin/kotlinx.serialization
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.0.20 [compile]
+embedded license entries: none
+
+=== org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 [jar] ===
+repository: https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.9.0/kotlinx-coroutines-android-1.9.0.jar
+archive origin: fresh HTTPS download
+SHA-256: bd783acd2f9738845d58380f46f45b5cde95d0cb03027d56725338b26bfc4d72
+published SHA-256 match: True
+POM license: The Apache Software License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/Kotlin/kotlinx.coroutines
+POM dependency: org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0 [compile]
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.0.0 [compile]
+embedded license entries: none
+
+=== org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0 [jar] ===
+repository: https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.9.0/kotlinx-coroutines-core-jvm-1.9.0.jar
+archive origin: fresh HTTPS download
+SHA-256: ad89c2892235e670f222d819cb3d81188143cb19a05b59df9889ae4269f5c70a
+published SHA-256 match: True
+POM license: The Apache Software License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/Kotlin/kotlinx.coroutines
+POM dependency: org.jetbrains:annotations:23.0.0 [compile]
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.0.0 [compile]
+embedded license entries: none
+
+=== org.jetbrains.kotlin:kotlin-stdlib:2.2.10 [jar] ===
+repository: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.10/kotlin-stdlib-2.2.10.jar
+archive origin: fresh HTTPS download
+SHA-256: 9c67cc79efd6b9215b49d2a4308f5f3433537376c7c88e89bdd6729bd096e61a
+published SHA-256 unavailable: Response status code does not indicate success: 404 (Not Found).
+POM license: The Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0.txt)
+POM SCM: https://github.com/JetBrains/kotlin
+POM dependency: org.jetbrains:annotations:13.0 [compile]
+embedded license entries: none
+
+=== androidx.annotation:annotation-jvm:1.9.1 [jar] ===
+repository: https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar
+archive origin: fresh HTTPS download
+SHA-256: 1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0
+published SHA-256 unavailable: Method invocation failed because [System.Byte] does not contain a method named 'Trim'.
+published POM unavailable: Cannot convert value "System.Byte[]" to type "System.Xml.XmlDocument". Error: "The specified node cannot be inserted as the valid child of this node, because the specified node is the wrong type."
+embedded license: META-INF/androidx/annotation/annotation/LICENSE.txt
+
+=== androidx.startup:startup-runtime:1.1.1 [aar] ===
+repository: https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1.aar
+archive origin: fresh HTTPS download
+SHA-256: e0a6329a371262fe4c450372b70fdaf33b769ef6917094723787cfce896b1dd3
+published SHA-256 unavailable: Method invocation failed because [System.Byte] does not contain a method named 'Trim'.
+published POM unavailable: Cannot convert value "System.Byte[]" to type "System.Xml.XmlDocument". Error: "The specified node cannot be inserted as the valid child of this node, because the specified node is the wrong type."
+embedded license entries: none
+AndroidManifest.xml:
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2020 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="androidx.startup" >
+
+    <uses-sdk
+        android:minSdkVersion="14"
+        android:targetSdkVersion="31" />
+
+    <application>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge" />
+    </application>
+
+</manifest>
+META-INF/com/android/build/gradle/aar-metadata.properties:
+aarFormatVersion=1.0
+aarMetadataVersion=1.0
+minCompileSdk=31
+minAndroidGradlePluginVersion=1.0.0
+embedded license entries-classes: none
+
+=== androidx.startup:startup-runtime:1.2.0 [aar] ===
+repository: https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0.aar
+archive origin: fresh HTTPS download
+SHA-256: f51d361d17b30b09cfb9e2aebf301d113f99437cbf462a066092795fb60eddd2
+published SHA-256 unavailable: Method invocation failed because [System.Byte] does not contain a method named 'Trim'.
+published POM unavailable: Cannot convert value "System.Byte[]" to type "System.Xml.XmlDocument". Error: "The specified node cannot be inserted as the valid child of this node, because the specified node is the wrong type."
+embedded license: META-INF/androidx/startup/startup-runtime/LICENSE.txt
+AndroidManifest.xml:
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2020 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="androidx.startup" >
+
+    <uses-sdk android:minSdkVersion="21" />
+
+    <application>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge" />
+    </application>
+
+</manifest>
+META-INF/com/android/build/gradle/aar-metadata.properties:
+aarFormatVersion=1.0
+aarMetadataVersion=1.0
+minCompileSdk=34
+minCompileSdkExtension=0
+minAndroidGradlePluginVersion=1.0.0
+coreLibraryDesugaringEnabled=false
+embedded license entries-classes: none

@@ -114,3 +114,16 @@ Dependency report: \[dependencies-release.txt](docs/dependencies-release.txt).
 
 Artifact-level license verification, complete third-party notices, build toolchain review, and F-Droid compliance verification remain pending.
 
+### Stage 1B.2A audit update (2026-12-04)
+
+No new dependency entered the application graph. The audit verified the following existing artifacts using published Maven metadata, downloaded archive contents and SHA-256 comparison with the existing Gradle cache.
+
+| Existing artifacts | License and provenance |
+|---|---|
+| `org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0`, `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0` | Apache-2.0. [Upstream tagged license](https://github.com/Kotlin/kotlinx.coroutines/blob/1.9.0/LICENSE.txt). Both Maven Central SHA-256 values matched the audited archives. |
+| `org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3` | Apache-2.0. [Upstream tagged license](https://github.com/Kotlin/kotlinx.serialization/blob/v1.7.3/LICENSE.txt). The Maven Central SHA-256 matched the audited archive. |
+| `androidx.annotation:annotation-jvm:1.9.1`, `androidx.startup:startup-runtime:1.1.1` | Apache-2.0. [AndroidX source and license](https://android.googlesource.com/platform/frameworks/support/+/androidx-main/LICENSE.txt). The Google Maven SHA-256 values matched. Annotation includes an embedded license. Startup 1.1.1 license provenance is its Google Maven POM and upstream source. |
+| `org.jetbrains.kotlin:kotlin-stdlib:2.2.10` | Apache-2.0 in the publisher's POM. [Upstream tagged license](https://github.com/JetBrains/kotlin/blob/v2.2.10/license/LICENSE.txt). Maven Central did not provide a SHA-256 sidecar. The independently downloaded archive matched the local cache. |
+
+OkHttp 5.1.0, Kotlin Serialization JSON 1.7.3 and AndroidX Startup 1.2.0 were reviewed as candidates or candidate transitives without accepting them into the app. Preserve the applicable upstream license texts, copyright and attribution and any relevant NOTICE content before distributing selected artifacts. No standalone NOTICE files were found in the archives reviewed for this stage. A complete inventory of the existing application's artifact notices and F-Droid build compliance remains pending. [Stage 1B.2A findings](docs/stages/STAGE-1B.2A.md) · [License copies](docs/licenses/stage-1b2a/README.md)
+

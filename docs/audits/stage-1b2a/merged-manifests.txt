@@ -1,0 +1,29 @@
+Merged application manifest inventory from the unchanged baseline and final Gradle configuration.
+
+=== debug ===
+Merged XML SHA-256: 33e3472789e1a2e08846094c5033dfcd8cd8bb02c67c6c5e15d7245250743369
+permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION; exported=; permission=; authorities=
+uses-permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION; exported=; permission=; authorities=
+activity: io.github.grzesiekkedzior.tunescape.MainActivity; exported=true; permission=; authorities=
+activity: androidx.compose.ui.tooling.PreviewActivity; exported=true; permission=; authorities=
+activity: androidx.activity.ComponentActivity; exported=true; permission=; authorities=
+provider: androidx.startup.InitializationProvider; exported=false; permission=; authorities=io.github.grzesiekkedzior.tunescape.androidx-startup
+  metadata: androidx.emoji2.text.EmojiCompatInitializer=androidx.startup
+  metadata: androidx.lifecycle.ProcessLifecycleInitializer=androidx.startup
+  metadata: androidx.profileinstaller.ProfileInstallerInitializer=androidx.startup
+receiver: androidx.profileinstaller.ProfileInstallReceiver; exported=true; permission=android.permission.DUMP; authorities=
+networkSecurityConfig: absent
+usesCleartextTraffic: absent
+
+=== release ===
+Merged XML SHA-256: f613c51861d72b59b42970240d852e64c813af5c076ba6e5a1f53d549b019aaa
+permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION; exported=; permission=; authorities=
+uses-permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION; exported=; permission=; authorities=
+activity: io.github.grzesiekkedzior.tunescape.MainActivity; exported=true; permission=; authorities=
+provider: androidx.startup.InitializationProvider; exported=false; permission=; authorities=io.github.grzesiekkedzior.tunescape.androidx-startup
+  metadata: androidx.emoji2.text.EmojiCompatInitializer=androidx.startup
+  metadata: androidx.lifecycle.ProcessLifecycleInitializer=androidx.startup
+  metadata: androidx.profileinstaller.ProfileInstallerInitializer=androidx.startup
+receiver: androidx.profileinstaller.ProfileInstallReceiver; exported=true; permission=android.permission.DUMP; authorities=
+networkSecurityConfig: absent
+usesCleartextTraffic: absent
