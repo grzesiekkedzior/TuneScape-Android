@@ -127,3 +127,23 @@ No new dependency entered the application graph. The audit verified the followin
 
 OkHttp 5.1.0, Kotlin Serialization JSON 1.7.3 and AndroidX Startup 1.2.0 were reviewed as candidates or candidate transitives without accepting them into the app. Preserve the applicable upstream license texts, copyright and attribution and any relevant NOTICE content before distributing selected artifacts. No standalone NOTICE files were found in the archives reviewed for this stage. A complete inventory of the existing application's artifact notices and F-Droid build compliance remains pending. [Stage 1B.2A findings](docs/stages/STAGE-1B.2A.md) · [License copies](docs/licenses/stage-1b2a/README.md)
 
+### Stage 1B.2A.2 toolchain and runtime update (2026-12-05)
+
+TuneScape remains GPL-3.0-only. The sole change to the selected application and test runtime components is `org.jetbrains.kotlin:kotlin-stdlib` from 2.2.10 to **2.4.21**. Its JAR matched an independent Maven Central download. The POM declares Apache-2.0. The tagged source also identifies the following contributions to common and JVM code. Retain their attribution and applicable license terms with redistributions. [Artifact hashes and sources](docs/audits/stage-1b2a2/kotlin-artifacts.txt) · [Upstream component attributions](https://github.com/JetBrains/kotlin/blob/v2.4.21/license/README.md)
+
+| Runtime code | Attribution | License evidence |
+|---|---|---|
+| Kotlin standard library | JetBrains and the Kotlin Programming Language contributors | [Apache-2.0](docs/audits/stage-1b2a2/notices/kotlin-LICENSE.txt) · [Copyright](docs/audits/stage-1b2a2/notices/kotlin-COPYRIGHT.txt) |
+| Collections derived from GWT | Google Inc., 2007–08 | [Apache-2.0](docs/audits/stage-1b2a2/notices/kotlin-gwt_license.txt) |
+| JVM unsigned arithmetic derived from Guava | The Guava Authors, 2011 | [Apache-2.0](docs/audits/stage-1b2a2/notices/kotlin-guava_license.txt) |
+| Time code derived from ThreeTen Backport | Stephen Colebourne and Michael Nascimento Santos, 2007–present | [BSD-3-Clause and copyright](docs/audits/stage-1b2a2/notices/kotlin-threetenbp_license.txt) |
+| JVM math derived from Boost | Eric Ford and Hubert Holin, 2001 | [Boost Software License 1.0](docs/audits/stage-1b2a2/notices/kotlin-boost_LICENSE.txt) |
+
+| Build tool | License and redistribution evidence |
+|---|---|
+| Kotlin compiler, KGP and Compose compiler 2.4.21 | JetBrains code is Apache-2.0. The compiler distribution has its own NOTICE. KGP includes third-party notices for Apache Commons Compress and Playwright, including package-level notices for dependencies in the JavaScript bundles. Preserve the legal files embedded in the exact artifacts if redistributing the tools. [Compiler NOTICE](docs/audits/stage-1b2a2/notices/kotlin-NOTICE.txt) · [Embedded components and notice paths](docs/audits/stage-1b2a2/kotlin-bundles.txt) |
+| Gradle Wrapper and distribution 9.9.3 | The checked-in Wrapper JAR contains its Apache-2.0 license. Both generated scripts carry their upstream license headers. The distribution includes separately licensed components, with terms identified in its LICENSE and NOTICE. Preserve these files when redistributing Gradle. [Distribution LICENSE](docs/audits/stage-1b2a2/notices/gradle-LICENSE.txt) · [Distribution NOTICE](docs/audits/stage-1b2a2/notices/gradle-NOTICE.txt) · [Changed components and sources](docs/audits/stage-1b2a2/gradle-license-sources.txt) |
+| Eclipse Temurin 25.0.5.1+2 | The build uses a user-local OpenJDK distribution under GPL-2.0 with the Classpath Exception where designated. Its `legal/` tree includes the assembly exception and per-module third-party notices. Keep these with any redistributed JDK. [Official release](https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2) · [Verified archive and license digest](docs/audits/stage-1b2a2/integrity.txt) |
+
+These build tools are outside the application's release runtime graph. Distribution-wide attribution for the pre-existing app dependencies and independent F-Droid verification remain open. [Migration and validation report](docs/stages/STAGE-1B.2A.2.md)
+

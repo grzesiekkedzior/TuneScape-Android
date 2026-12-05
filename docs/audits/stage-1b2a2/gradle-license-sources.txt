@@ -1,0 +1,65 @@
+Changed external component	Version	Gradle distribution license declaration	Source evidence
+com.fasterxml.jackson.core:jackson-annotations	2.22	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22-sources.jar
+com.fasterxml.jackson.core:jackson-core	2.22.4	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.4/jackson-core-2.22.4-sources.jar
+com.fasterxml.jackson.core:jackson-databind	2.22.4	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4-sources.jar
+com.fasterxml.jackson.datatype:jackson-datatype-jdk8	2.22.4	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.22.4/jackson-datatype-jdk8-2.22.4-sources.jar
+com.fasterxml.jackson.datatype:jackson-datatype-jsr310	2.22.4	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.4/jackson-datatype-jsr310-2.22.4-sources.jar
+com.fasterxml.jackson:jackson-bom	2.22.4	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.22.4/jackson-bom-2.22.4.pom
+com.google.code.gson:gson	2.14.0	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0-sources.jar
+com.google.errorprone:error_prone_annotations	2.50.0	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0-sources.jar
+com.google.guava:guava	33.7.2-jre	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre-sources.jar
+commons-io:commons-io	2.20.0	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/commons-io/commons-io/2.20.0/commons-io-2.20.0-sources.jar
+net.rubygrapefruit:native-platform	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-freebsd-amd64-libcpp	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-linux-aarch64	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-linux-aarch64-ncurses5	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-linux-aarch64-ncurses6	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-linux-amd64	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-linux-amd64-ncurses5	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-linux-amd64-ncurses6	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-osx-aarch64	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-osx-amd64	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-windows-aarch64	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-windows-aarch64-min	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-windows-amd64	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-windows-amd64-min	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-windows-i386	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+net.rubygrapefruit:native-platform-windows-i386-min	0.22-milestone-30	Apache License, Version 2.0	https://github.com/gradle/native-platform/tree/0.22-milestone-30
+org.apache.commons:commons-compress	1.28.0	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0-sources.jar
+org.apache.groovy:groovy	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/4.0.33/groovy-4.0.33-sources.jar
+org.apache.groovy:groovy-ant	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-ant/4.0.33/groovy-ant-4.0.33-sources.jar
+org.apache.groovy:groovy-astbuilder	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-astbuilder/4.0.33/groovy-astbuilder-4.0.33-sources.jar
+org.apache.groovy:groovy-bom	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.33/groovy-bom-4.0.33.pom
+org.apache.groovy:groovy-datetime	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-datetime/4.0.33/groovy-datetime-4.0.33-sources.jar
+org.apache.groovy:groovy-dateutil	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-dateutil/4.0.33/groovy-dateutil-4.0.33-sources.jar
+org.apache.groovy:groovy-docgenerator	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-docgenerator/4.0.33/groovy-docgenerator-4.0.33-sources.jar
+org.apache.groovy:groovy-groovydoc	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-groovydoc/4.0.33/groovy-groovydoc-4.0.33-sources.jar
+org.apache.groovy:groovy-json	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-json/4.0.33/groovy-json-4.0.33-sources.jar
+org.apache.groovy:groovy-nio	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-nio/4.0.33/groovy-nio-4.0.33-sources.jar
+org.apache.groovy:groovy-templates	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-templates/4.0.33/groovy-templates-4.0.33-sources.jar
+org.apache.groovy:groovy-xml	4.0.33	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-xml/4.0.33/groovy-xml-4.0.33-sources.jar
+org.apache.httpcomponents:httpcore	4.4.16	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16-sources.jar
+org.bouncycastle:bcpg-jdk18on	1.86	Bouncy Castle Licence	https://repo.maven.apache.org/maven2/org/bouncycastle/bcpg-jdk18on/1.86/bcpg-jdk18on-1.86-sources.jar
+org.bouncycastle:bcprov-jdk18on	1.86	Bouncy Castle Licence	https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86-sources.jar
+org.bouncycastle:bcutil-jdk18on	1.86	Bouncy Castle Licence	https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.86/bcutil-jdk18on-1.86-sources.jar
+org.gradle.buildtool.internal:configuration-cache-report	1.36	Apache License, Version 2.0	https://repo.gradle.org/gradle/libs-releases/org/gradle/buildtool/internal/configuration-cache-report/1.36/configuration-cache-report-1.36-sources.jar
+org.gradle.buildtool.internal:configuration-cache-report-jvm	1.36	Apache License, Version 2.0	https://repo.gradle.org/gradle/libs-releases/org/gradle/buildtool/internal/configuration-cache-report-jvm/1.36/configuration-cache-report-jvm-1.36-sources.jar
+org.jetbrains.kotlin:kotlin-assignment-compiler-plugin-embeddable	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-assignment-compiler-plugin-embeddable/2.4.21/kotlin-assignment-compiler-plugin-embeddable-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-build-tools-api	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.4.21/kotlin-build-tools-api-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-build-tools-impl	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-impl/2.4.21/kotlin-build-tools-impl-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-compiler-embeddable	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.21/kotlin-compiler-embeddable-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-compiler-runner	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.4.21/kotlin-compiler-runner-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-daemon-embeddable	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.4.21/kotlin-daemon-embeddable-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-reflect	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.4.21/kotlin-reflect-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-sam-with-receiver-compiler-plugin	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-sam-with-receiver-compiler-plugin/2.4.21/kotlin-sam-with-receiver-compiler-plugin-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-script-runtime	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.4.21/kotlin-script-runtime-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-scripting-common	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-common/2.4.21/kotlin-scripting-common-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-scripting-compiler-embeddable	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.4.21/kotlin-scripting-compiler-embeddable-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-scripting-compiler-impl-embeddable	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-impl-embeddable/2.4.21/kotlin-scripting-compiler-impl-embeddable-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-scripting-jvm	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-jvm/2.4.21/kotlin-scripting-jvm-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-stdlib	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21-sources.jar
+org.jetbrains.kotlin:kotlin-tooling-core	2.4.21	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.4.21/kotlin-tooling-core-2.4.21-sources.jar
+org.ow2.asm:asm	9.10.1	3-Clause BSD License	https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1-sources.jar
+org.ow2.asm:asm-commons	9.10.1	3-Clause BSD License	https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1-sources.jar
+org.ow2.asm:asm-tree	9.10.1	3-Clause BSD License	https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1-sources.jar
+org.yaml:snakeyaml	2.6	Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.6/snakeyaml-2.6-sources.jar

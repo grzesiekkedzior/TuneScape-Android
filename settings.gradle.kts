@@ -1,4 +1,10 @@
 pluginManagement {
+    // Daemon JVM criteria select a vendor and Java major version only.
+    check(System.getProperty("java.vendor") == "Eclipse Adoptium" &&
+        System.getProperty("java.runtime.version") == "25.0.5.1+2-LTS"
+    ) {
+        "TuneScape requires Eclipse Temurin 25.0.5.1+2. Select it as the Gradle JDK."
+    }
     repositories {
         google {
             content {
