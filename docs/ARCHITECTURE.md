@@ -456,3 +456,9 @@ The radio discovery transport will use OkHttp 5.5.1, Kotlin Serialization JSON 1
 
 The app disables automatic EmojiCompat font retrieval by removing its individual Startup metadata entry. It retains EmojiCompat and uses platform text rendering and system emoji fallback. The Startup provider, its existing authority and its remaining initializers stay in place. [Dependency and privacy validation](stages/STAGE-1B.2A.5.md)
 
+## Radio Browser transport
+
+The internal client discovers Radio Browser mirrors with platform DNS on demand. A shared client instance owns the in-memory mirror cache and the OkHttp connection pool. Each catalog GET has one operation deadline and can try up to three distinct mirrors. Requests use validated mirror hostnames, HTTPS and the platform trust and hostname checks.
+
+The client returns bounded response bytes to the remote data source. Strict UTF-8 decoding, JSON validation and model mapping belong to the next data-layer stage. The transport is constructed and used only when a catalog request needs it. [Implementation and validation](stages/STAGE-1B.2B.md)
+
