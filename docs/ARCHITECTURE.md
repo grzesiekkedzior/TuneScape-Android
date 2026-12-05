@@ -450,3 +450,9 @@ Significant architectural changes require project owner approval and correspondi
 
 This document describes the approved initial architecture, not the current implementation.
 
+## Accepted decisions from Stage 1B.2A.5
+
+The radio discovery transport will use OkHttp 5.5.1, Kotlin Serialization JSON 1.13.0 for tree decoding and Kotlin Coroutines Android 1.9.0. The approved declarations use the version catalog. AndroidX Startup 1.2.0 is a direct dependency so the manifest provider is visible on the compile classpath. OkHttp keeps its platform initializer and uses Android's default network security policy.
+
+The app disables automatic EmojiCompat font retrieval by removing its individual Startup metadata entry. It retains EmojiCompat and uses platform text rendering and system emoji fallback. The Startup provider, its existing authority and its remaining initializers stay in place. [Dependency and privacy validation](stages/STAGE-1B.2A.5.md)
+

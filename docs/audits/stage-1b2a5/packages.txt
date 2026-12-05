@@ -1,0 +1,32 @@
+Package	Baseline bytes	Previous candidate bytes	Final bytes	Delta vs baseline	Delta vs candidate	Online SHA-256	Offline SHA-256	Matching
+Debug APK	11790292	12625894	12625858	835566	-36	72f9be9130a0f5b40c98be6f87dcc6b1250e09130b48eb507e2438e26bd7701d	72f9be9130a0f5b40c98be6f87dcc6b1250e09130b48eb507e2438e26bd7701d	True
+Release APK	856117	1424167	1424119	568002	-48	9f568361ce1329d587a8ab3b446486f4170f8722c8457625d1f8038adbc8299c	9f568361ce1329d587a8ab3b446486f4170f8722c8457625d1f8038adbc8299c	True
+Release AAB	1931631	2507646	2507613	575982	-33	5d94052df5183c19ed9420042cfba1a1c4785b7dc3939a97d06390bfe9b40ca2	5d94052df5183c19ed9420042cfba1a1c4785b7dc3939a97d06390bfe9b40ca2	True
+
+[Debug APK] 7 DEX files, original class names:
+okhttp3/ 446, okio/ 128, kotlinx/serialization/json/ 155, kotlinx/coroutines/ 876, androidx/startup/ 7, androidx/emoji2/ 120
+OkHttpClient present: True
+OkHttp PlatformInitializer present: True
+Public Suffix List asset SHA-256 c75ab827afd7ffff59a51b14729c25dbfc3b45237eb40ccf02bec7b7d44304a4
+AndroidX embedded license paths: META-INF/androidx/annotation/annotation/LICENSE.txt, META-INF/androidx/collection/collection-ktx/LICENSE.txt, META-INF/androidx/collection/collection/LICENSE.txt, META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt, META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
+
+[Release APK] 1 DEX files, original class names:
+okhttp3/ 451, okio/ 129, kotlinx/serialization/json/ 0, kotlinx/coroutines/ 0, androidx/startup/ 2, androidx/emoji2/ 1
+OkHttpClient present: True
+OkHttp PlatformInitializer present: True
+Public Suffix List asset SHA-256 c75ab827afd7ffff59a51b14729c25dbfc3b45237eb40ccf02bec7b7d44304a4
+AndroidX embedded license paths: META-INF/androidx/annotation/annotation/LICENSE.txt, META-INF/androidx/collection/collection-ktx/LICENSE.txt, META-INF/androidx/collection/collection/LICENSE.txt, META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt, META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
+
+[Release AAB] 1 DEX files, original class names:
+okhttp3/ 451, okio/ 129, kotlinx/serialization/json/ 0, kotlinx/coroutines/ 0, androidx/startup/ 2, androidx/emoji2/ 1
+OkHttpClient present: True
+OkHttp PlatformInitializer present: True
+Public Suffix List asset SHA-256 c75ab827afd7ffff59a51b14729c25dbfc3b45237eb40ccf02bec7b7d44304a4
+AndroidX embedded license paths: base/root/META-INF/androidx/annotation/annotation/LICENSE.txt, base/root/META-INF/androidx/collection/collection-ktx/LICENSE.txt, base/root/META-INF/androidx/collection/collection/LICENSE.txt, base/root/META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt, base/root/META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
+
+R8 mapping original class entries: okhttp3/ 0, okio/ 0, kotlinx/serialization/json/ 0, kotlinx/coroutines/ 207, androidx/startup/ 4, androidx/emoji2/ 46
+
+R8 usage original class entries: okhttp3/ 0, okio/ 0, kotlinx/serialization/json/ 139, kotlinx/coroutines/ 609, androidx/startup/ 3, androidx/emoji2/ 70
+
+The final release APK and D-visibility have identical packaged entry contents except
+META-INF/version-control-info.textproto, which records their different source commits.

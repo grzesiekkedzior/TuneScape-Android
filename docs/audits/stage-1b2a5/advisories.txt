@@ -1,0 +1,26 @@
+2026-12-05 | OSV Maven exact-version query results
+Endpoint: https://api.osv.dev/v1/querybatch
+Index coverage does not replace publisher advisory review.
+
+com.squareup.okhttp3:okhttp:5.5.1 => no indexed match
+com.squareup.okhttp3:okhttp-android:5.5.1 => no indexed match
+com.squareup.okhttp3:okhttp-jvm:5.5.1 => no indexed match
+com.squareup.okio:okio:3.18.1 => no indexed match
+com.squareup.okio:okio-jvm:3.18.1 => no indexed match
+org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0 => no indexed match
+androidx.startup:startup-runtime:1.2.0 => no indexed match
+androidx.annotation:annotation:1.10.0 => no indexed match
+androidx.annotation:annotation-jvm:1.10.0 => no indexed match
+androidx.tracing:tracing:1.0.0 => no indexed match
+org.jetbrains.kotlin:kotlin-stdlib:2.4.21 => no indexed match
+androidx.tracing:tracing:1.2.0 => no indexed match
+androidx.profileinstaller:profileinstaller:1.4.0 => no indexed match
+androidx.emoji2:emoji2:1.4.0 => no indexed match

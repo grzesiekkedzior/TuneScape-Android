@@ -1,0 +1,55 @@
+Production Gradle validation. All task runs used --no-build-cache.
+The offline run starts from clean and uses the same verified local dependency cache.
+
+[online]
+Gradle 9.9.3
+Launcher JVM:  25.0.5.1 (Eclipse Adoptium 25.0.5.1+2-LTS)
+OS:            Windows 11 10.0 amd64
+clean: BUILD SUCCESSFUL in 16s
+assembleDebug: BUILD SUCCESSFUL in 16s
+testDebugUnitTest: BUILD SUCCESSFUL in 7s
+lintDebug: BUILD SUCCESSFUL in 28s
+assembleRelease: BUILD SUCCESSFUL in 1m 18s
+  minifyReleaseWithR8 executed.
+bundleRelease: BUILD SUCCESSFUL in 8s
+connectedDebugAndroidTest: BUILD SUCCESSFUL in 18s
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest tests=1, failures=0, errors=0, skipped=0
+io.github.grzesiekkedzior.tunescape.model.CountryTest tests=2, failures=0, errors=0, skipped=0
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest tests=5, failures=0, errors=0, skipped=0
+io.github.grzesiekkedzior.tunescape.ExampleInstrumentedTest.useAppContext {'tests': 1, 'failures': 0, 'errors': 0, 'skipped': 0}
+Lint: 0 fatal, 0 errors, 17 warnings.
+Warning categories: GradleDependency (6), NewerVersionAvailable (2), ObsoleteLintCustomCheck (1), RedundantLabel (1), UnusedResources (7).
+
+[offline]
+Gradle 9.9.3
+Launcher JVM:  25.0.5.1 (Eclipse Adoptium 25.0.5.1+2-LTS)
+OS:            Windows 11 10.0 amd64
+clean: BUILD SUCCESSFUL in 5s
+assembleDebug: BUILD SUCCESSFUL in 30s
+testDebugUnitTest: BUILD SUCCESSFUL in 13s
+lintDebug: BUILD SUCCESSFUL in 25s
+assembleRelease: BUILD SUCCESSFUL in 44s
+  minifyReleaseWithR8 executed.
+bundleRelease: BUILD SUCCESSFUL in 8s
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest tests=1, failures=0, errors=0, skipped=0
+io.github.grzesiekkedzior.tunescape.model.CountryTest tests=2, failures=0, errors=0, skipped=0
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest tests=5, failures=0, errors=0, skipped=0
+Lint: 0 fatal, 0 errors, 12 warnings.
+Warning categories: GradleDependency (3), ObsoleteLintCustomCheck (1), RedundantLabel (1), UnusedResources (7).
+
+Effective daemon, compiler plugins and JVM targets verified during graph resolution:
+OBS daemon=25.0.5.1+2-LTS vendor=Eclipse Adoptium gradle=9.9.3 remote=null task-cache=false
+OBS compileDebugKotlin jvmTarget=JVM_11
+OBS compileDebugKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.4.21.jar]
+OBS compileReleaseKotlin jvmTarget=JVM_11
+OBS compileReleaseKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.4.21.jar]
+OBS compileDebugJavaWithJavac javaTarget=11
+OBS compileReleaseJavaWithJavac javaTarget=11
+AGP 9.5.3 builder JAR reports D8 and R8 9.5.29.
+Kotlin compiler and KGP 2.4.21 verified in resolved build tool classpaths.
+SDK 24/37/37 and application ID verified against the baseline.
+
+[Supplemental system emoji probe on API 37]
+Performed after F10's privacy observation window with Play Services disabled.
+The temporary instrumentation APK asserts Typeface.DEFAULT has U+1F600 and Canvas renders color pixels.
+AndroidJUnitRunner: OK (1 test). The production APK and tracked tests were unchanged.
