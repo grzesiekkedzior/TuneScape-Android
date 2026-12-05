@@ -1,0 +1,76 @@
+APK and merged manifest checksums from isolated diagnostic builds
+All SHA-256 digests are computed over the bytes of the named artifact.
+
+[A]
+Debug APK 11790292 bytes, SHA-256 e9aa668a76fc37eea703309c5a78f178b8c50aef8ff3dc61d9f1b623cc7d345e
+debug merged XML SHA-256 33e3472789e1a2e08846094c5033dfcd8cd8bb02c67c6c5e15d7245250743369
+  Permission entries: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.emoji2.text.EmojiCompatInitializer, androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer
+  Global cleartext opt-in absent
+release merged XML SHA-256 f613c51861d72b59b42970240d852e64c813af5c076ba6e5a1f53d549b019aaa
+  Permission entries: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.emoji2.text.EmojiCompatInitializer, androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer
+  Global cleartext opt-in absent
+
+[B]
+Debug APK 11792185 bytes, SHA-256 98b7a209c302b1df40f9aaa86bffae985ef3e927b8366a6b31c17a7f71fe833d
+debug merged XML SHA-256 92336e0eab900c707f8e058c347ffdfba705db60f6ab6e8ddf367bc5e3e787c4
+  Permission entries: android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.emoji2.text.EmojiCompatInitializer, androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer
+  Global cleartext opt-in absent
+release merged XML SHA-256 8ea2fec53d95db78bcbc09fec34b8df5ac265d25c65ff0b5bf38702a4420a4f6
+  Permission entries: android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.emoji2.text.EmojiCompatInitializer, androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer
+  Global cleartext opt-in absent
+
+[C]
+Debug APK 12625894 bytes, SHA-256 42d4492f87c1acb278fb0a34896c042f66f66a450419808e6df4c2701a9cab1c
+debug merged XML SHA-256 7be4d8b9589b6a9d4a94cd4a47472b785c28a860a52b2f45627c851d05ed38b6
+  Permission entries: android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.emoji2.text.EmojiCompatInitializer, androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer, okhttp3.internal.platform.PlatformInitializer
+  Global cleartext opt-in absent
+release merged XML SHA-256 86a62b9bad8b447b93ea0ee67b41c2ed9f8c838dd972ffd523d93a5feb22ceb2
+  Permission entries: android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.emoji2.text.EmojiCompatInitializer, androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer, okhttp3.internal.platform.PlatformInitializer
+  Global cleartext opt-in absent
+
+[D]
+Debug APK 12625894 bytes, SHA-256 259e5452f09354e4f615925c5ee67583b8b26d9dcc8eb53b4ba6fd9a181cfa9a
+debug merged XML SHA-256 eee2bc996873dae8557fbaf581230acd13f8c9a5577fb3b40efad9584b412201
+  Permission entries: android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer, okhttp3.internal.platform.PlatformInitializer
+  Global cleartext opt-in absent
+release merged XML SHA-256 e84cb9a183e3d1e522151c54bff67941e6719c21dada5be2e6d7175861892792
+  Permission entries: android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer, okhttp3.internal.platform.PlatformInitializer
+  Global cleartext opt-in absent
+
+[E]
+Debug APK 12625894 bytes, SHA-256 b3ffc2db784095d3513d630d1426866eb6f7f99e7195f5c082ec9d75e5035c01
+debug merged XML SHA-256 590e37996989a5413847d7a05c2fa326151fdbbd98d79c88a6eeea7331f15e99
+  Permission entries: android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.emoji2.text.EmojiCompatInitializer, androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer
+  Global cleartext opt-in absent
+release merged XML SHA-256 a4f4140bede53e5bf4a0a189d0339026e19e64803385d1552bb87e6fd5eb4ab3
+  Permission entries: android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Provider: androidx.startup.InitializationProvider; exported=false; authority=io.github.grzesiekkedzior.tunescape.androidx-startup
+  Metadata: androidx.emoji2.text.EmojiCompatInitializer, androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer
+  Global cleartext opt-in absent
+
+[F]
+Same APK, graph and manifests as C; Play Services package state is recorded per run.
+
+[D-visibility]
+D plus a direct declaration for the already resolved androidx.startup:startup-runtime:1.2.0.
+Debug APK 12625858 bytes, SHA-256 72f9be9130a0f5b40c98be6f87dcc6b1250e09130b48eb507e2438e26bd7701d
+debug merged XML byte-identical to D; SHA-256 eee2bc996873dae8557fbaf581230acd13f8c9a5577fb3b40efad9584b412201
+release merged XML byte-identical to D; SHA-256 e84cb9a183e3d1e522151c54bff67941e6719c21dada5be2e6d7175861892792

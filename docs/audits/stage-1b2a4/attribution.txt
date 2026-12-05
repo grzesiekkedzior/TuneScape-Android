@@ -1,0 +1,122 @@
+Sanitized attribution observations from the controlled startup traces.
+A trace marker identifies app-side work. A socket UID or Android accounting tag has a distinct meaning.
+
+[B001] TuneScape UID 10236. Play Services process present at end: True.
+  Android boot clock 52.862s: EmojiCompatInitializer
+  Android boot clock 54.592s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 54.635s: FontProvider.getFontFamilyResult
+  Android boot clock 54.636s: FontProvider.getProvider
+  Android boot clock 54.650s: FontProvider.query
+  Android boot clock 54.786s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 54.925s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms during the query and font load.
+
+[B2] TuneScape UID 10236. Play Services process present at end: True.
+  Android boot clock 103.018s: EmojiCompatInitializer
+  Android boot clock 108.900s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 108.966s: FontProvider.getFontFamilyResult
+  Android boot clock 108.966s: FontProvider.getProvider
+  Android boot clock 108.979s: FontProvider.query
+  Android boot clock 109.543s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 109.643s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms during the query and font load.
+
+[C1] TuneScape UID 10236. Play Services process present at end: True.
+  Android boot clock 52.709s: EmojiCompatInitializer
+  Android boot clock 53.804s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 53.811s: FontProvider.getFontFamilyResult
+  Android boot clock 53.811s: FontProvider.getProvider
+  Android boot clock 53.812s: FontProvider.query
+  Android boot clock 53.992s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 54.051s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms during the query and font load.
+
+[C2] TuneScape UID 10236. Play Services process present at end: True.
+  Android boot clock 52.613s: EmojiCompatInitializer
+  Android boot clock 53.596s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 53.607s: FontProvider.getFontFamilyResult
+  Android boot clock 53.607s: FontProvider.getProvider
+  Android boot clock 53.610s: FontProvider.query
+  Android boot clock 53.656s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 53.700s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms during the query and font load.
+
+[C4] TuneScape UID 10235. Play Services process present at end: True.
+  Android boot clock 84.076s: EmojiCompatInitializer
+  Android boot clock 90.435s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 90.505s: FontProvider.getFontFamilyResult
+  Android boot clock 90.505s: FontProvider.getProvider
+  Android boot clock 90.518s: FontProvider.query
+  Android boot clock 91.222s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 91.308s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms during the query and font load.
+
+[C5] TuneScape UID 10235. Play Services process present at end: True.
+  Android boot clock 177.450s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 177.495s: FontProvider.getFontFamilyResult
+  Android boot clock 177.495s: FontProvider.getProvider
+  Android boot clock 177.497s: FontProvider.query
+  Android boot clock 187.314s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 187.495s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms.persistent during the query and font load.
+
+[D1] TuneScape UID 10236. Play Services process present at end: True.
+  No app EmojiCompat or font marker in the captured trace.
+
+[D2] TuneScape UID 10236. Play Services process present at end: True.
+  No app EmojiCompat or font marker in the captured trace.
+
+[D6] TuneScape UID 10235. Play Services process present at end: True.
+  No app EmojiCompat or font marker in the captured trace.
+
+[E1] TuneScape UID 10236. Play Services process present at end: True.
+  Android boot clock 58.860s: EmojiCompatInitializer
+  Android boot clock 62.095s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 62.257s: FontProvider.getFontFamilyResult
+  Android boot clock 62.257s: FontProvider.getProvider
+  Android boot clock 62.265s: FontProvider.query
+  Android boot clock 62.489s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 62.541s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms during the query and font load.
+
+[E2] TuneScape UID 10236. Play Services process present at end: True.
+  Android boot clock 137.254s: EmojiCompatInitializer
+  Android boot clock 138.967s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 138.988s: FontProvider.getFontFamilyResult
+  Android boot clock 138.988s: FontProvider.getProvider
+  Android boot clock 138.999s: FontProvider.query
+  Android boot clock 139.272s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 139.321s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms during the query and font load.
+
+[F1] TuneScape UID 10236. Play Services process present at end: True.
+  Android boot clock 52.703s: EmojiCompatInitializer
+  Android boot clock 53.456s: EmojiCompat.EmojiCompatInitializer.run
+  Android boot clock 53.501s: FontProvider.getFontFamilyResult
+  Android boot clock 53.501s: FontProvider.getProvider
+  Android boot clock 53.502s: FontProvider.query
+  Android boot clock 53.559s: EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface
+  Android boot clock 53.611s: EmojiCompat.MetadataRepo.create
+  5 Binder call(s) from the font-loading thread to com.google.android.gms during the query and font load.
+
+[F2] TuneScape UID 10236. Play Services process present at end: False.
+  Android boot clock 58.924s: EmojiCompatInitializer
+  Android boot clock 62.086s: EmojiCompat.EmojiCompatInitializer.run
+
+[F4] TuneScape UID 10235. Play Services process present at end: False.
+  Android boot clock 128.526s: EmojiCompatInitializer
+  Android boot clock 130.530s: EmojiCompat.EmojiCompatInitializer.run
+
+[F7] TuneScape UID 10235. Play Services process present at end: False.
+  Android boot clock 81.242s: EmojiCompatInitializer
+  Android boot clock 89.934s: EmojiCompat.EmojiCompatInitializer.run
+
+[F8] TuneScape UID 10235. Play Services process present at end: False.
+  Android boot clock 70.347s: EmojiCompatInitializer
+  Android boot clock 73.600s: EmojiCompat.EmojiCompatInitializer.run
+
+[V1] TuneScape UID 10236. Play Services process present at end: True.
+  No app EmojiCompat or font marker in the captured trace.
+
+Host addresses and emulator identifiers are omitted.
+Trials with an increase in the Android app UID byte counters: A1, C5.

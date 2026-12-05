@@ -1,0 +1,22 @@
+Exact source archive SHA-256 and source anchors. These files are publisher source artifacts, separate from runtime observations.
+
+emoji2-1.4.0-sources.jar SHA-256 5db44eec9cee653ba403f0e88a02ce41ab6301a0b7dd7cb35fc32f9747f2228b
+androidx/emoji2/text/DefaultEmojiCompatConfig.java — lines 66, 110, 111, 179, 194, 199, 200, 221, 274, 301, 303
+androidx/emoji2/text/EmojiCompatInitializer.java — lines 74, 88, 105, 109, 119, 128, 137, 151, 180
+androidx/emoji2/text/FontRequestEmojiCompatConfig.java — lines 284, 379, 380, 415
+
+core-1.16.0-sources.jar SHA-256 ed8ec0b5d74352b852c5eda44a6f21cdb726fd2a94293dc2609219330136b207
+androidx/core/provider/FontProvider.java — lines 169, 200, 224, 348, 358, 378, 388
+androidx/core/provider/FontsContractCompat.java — lines 106, 111
+
+ui-text-android-1.10.4-sources.jar SHA-256 9440b0cae0c4d7f811d840bde40c3eeeb466d53a78a266932fe5f4b3ce6503a5
+androidMain/androidx/compose/ui/text/platform/AndroidParagraphHelper.android.kt — lines 61, 70
+androidMain/androidx/compose/ui/text/platform/EmojiCompatStatus.android.kt — lines 55, 57, 65, 79, 92, 99
+
+startup-runtime-1.2.0-sources.jar SHA-256 4b0fbeeb2255823f16a70315c64159d41ed6a752d823ff68e0132fd749c36f82
+androidx/startup/AppInitializer.java — lines 127, 180, 199, 207, 216, 226
+androidx/startup/InitializationProvider.java — lines 31, 49
+
+okhttp-android-5.5.1-sources.jar SHA-256 8d811457934e2f1aeeecae77d124abdd3aed9ca31829fc5d15cc70b1abd13c10
+androidMain/okhttp3/internal/platform/PlatformInitializer.kt — lines 25, 26, 28, 31
+androidMain/okhttp3/internal/platform/PlatformRegistry.kt — lines 25, 28, 29, 45, 47
