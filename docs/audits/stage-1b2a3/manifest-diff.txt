@@ -1,0 +1,47 @@
+Merged application manifests, baseline and candidate from commit 51e4168 plus the three declared dependencies.
+
+[debug]
+Baseline SHA-256 33e3472789e1a2e08846094c5033dfcd8cd8bb02c67c6c5e15d7245250743369
+Candidate SHA-256 7be4d8b9589b6a9d4a94cd4a47472b785c28a860a52b2f45627c851d05ed38b6
+@@ -13,6 +13,7 @@
+         android:protectionLevel="signature" />
+
+     <uses-permission android:name="io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
++    <uses-permission android:name="android.permission.INTERNET" />
+
+     <application
+         android:allowBackup="true"
+@@ -56,6 +57,9 @@
+             <meta-data
+                 android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                 android:value="androidx.startup" />
++            <meta-data
++                android:name="okhttp3.internal.platform.PlatformInitializer"
++                android:value="androidx.startup" />
+             <meta-data
+                 android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                 android:value="androidx.startup" />
+
+[release]
+Baseline SHA-256 f613c51861d72b59b42970240d852e64c813af5c076ba6e5a1f53d549b019aaa
+Candidate SHA-256 86a62b9bad8b447b93ea0ee67b41c2ed9f8c838dd972ffd523d93a5feb22ceb2
+@@ -13,6 +13,7 @@
+         android:protectionLevel="signature" />
+
+     <uses-permission android:name="io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
++    <uses-permission android:name="android.permission.INTERNET" />
+
+     <application
+         android:allowBackup="true"
+@@ -48,6 +49,9 @@
+             <meta-data
+                 android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                 android:value="androidx.startup" />
++            <meta-data
++                android:name="okhttp3.internal.platform.PlatformInitializer"
++                android:value="androidx.startup" />
+             <meta-data
+                 android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                 android:value="androidx.startup" />
+
+The two XML additions are identical for debug and release. Existing provider authority: io.github.grzesiekkedzior.tunescape.androidx-startup; exported=false. Existing initializers: EmojiCompatInitializer, ProcessLifecycleInitializer and ProfileInstallerInitializer. Neither XML opts into global cleartext traffic.

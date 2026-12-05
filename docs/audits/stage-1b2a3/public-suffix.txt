@@ -1,0 +1,5 @@
+source rules: 9764 exceptions: 8
+generated: c75ab827afd7ffff59a51b14729c25dbfc3b45237eb40ccf02bec7b7d44304a4 132737 tagged: c75ab827afd7ffff59a51b14729c25dbfc3b45237eb40ccf02bec7b7d44304a4 132737 equal: True
+app/build/outputs/apk/debug/app-debug.apk assets/PublicSuffixDatabase.list c75ab827afd7ffff59a51b14729c25dbfc3b45237eb40ccf02bec7b7d44304a4
+app/build/outputs/apk/release/app-release-unsigned.apk assets/PublicSuffixDatabase.list c75ab827afd7ffff59a51b14729c25dbfc3b45237eb40ccf02bec7b7d44304a4
+app/build/outputs/bundle/release/app-release.aab base/assets/PublicSuffixDatabase.list c75ab827afd7ffff59a51b14729c25dbfc3b45237eb40ccf02bec7b7d44304a4

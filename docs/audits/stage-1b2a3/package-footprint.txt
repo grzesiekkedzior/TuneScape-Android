@@ -1,0 +1,14 @@
+Scope	Package	Bytes	SHA-256	DEX files	DEX unrenamed class definitions by package
+baseline	debug	11790292	e9aa668a76fc37eea703309c5a78f178b8c50aef8ff3dc61d9f1b623cc7d345e	7	okhttp3/0; okio/0; kotlinx/serialization/json/0; kotlinx/serialization/257; kotlinx/coroutines/876; androidx/startup/7; androidx/annotation/82; OkHttp initializer present=False; OkHttpClient present=False
+candidate	debug	12625894	42d4492f87c1acb278fb0a34896c042f66f66a450419808e6df4c2701a9cab1c	7	okhttp3/446; okio/128; kotlinx/serialization/json/155; kotlinx/serialization/261; kotlinx/coroutines/876; androidx/startup/7; androidx/annotation/84; OkHttp initializer present=True; OkHttpClient present=True
+baseline	release	856117	5397d0fd92180b6392ef1695639334cd029f28ff0d2a3b54463f2f3a21e6f0a2	1	okhttp3/0; okio/0; kotlinx/serialization/json/0; kotlinx/serialization/0; kotlinx/coroutines/0; androidx/startup/1; androidx/annotation/2; OkHttp initializer present=False; OkHttpClient present=False
+candidate	release	1424167	4da3430b4bb847e6a0d3bdbd9d061d8c8329db0f85474a60e0adbe0c3cb55984	1	okhttp3/451; okio/129; kotlinx/serialization/json/0; kotlinx/serialization/0; kotlinx/coroutines/0; androidx/startup/2; androidx/annotation/4; OkHttp initializer present=True; OkHttpClient present=True
+baseline	aab	1931631	a482cbdda6b5b062de380ad59ea8376ad0f9c64a5ade7deb87a28e7829a9bfab	1	okhttp3/0; okio/0; kotlinx/serialization/json/0; kotlinx/serialization/0; kotlinx/coroutines/0; androidx/startup/1; androidx/annotation/2; OkHttp initializer present=False; OkHttpClient present=False
+candidate	aab	2507646	c87b3c2a1073fb980499183d58044bb0c89cbab30af036b3207b3c8db0fdedde	1	okhttp3/451; okio/129; kotlinx/serialization/json/0; kotlinx/serialization/0; kotlinx/coroutines/0; androidx/startup/2; androidx/annotation/4; OkHttp initializer present=True; OkHttpClient present=True
+
+Original class names in R8 mappings and full class removals in usage.txt
+Mapping counts identify original package names even when the class was renamed. Usage counts include class entries only.
+baseline mapping: okhttp3/0; okio/0; kotlinx/serialization/json/0; kotlinx/serialization/0; kotlinx/coroutines/196; androidx/startup/4; androidx/annotation/3
+baseline usage: okhttp3/0; okio/0; kotlinx/serialization/json/0; kotlinx/serialization/225; kotlinx/coroutines/613; androidx/startup/3; androidx/annotation/79
+candidate mapping: okhttp3/0; okio/0; kotlinx/serialization/json/0; kotlinx/serialization/0; kotlinx/coroutines/207; androidx/startup/4; androidx/annotation/5
+candidate usage: okhttp3/0; okio/0; kotlinx/serialization/json/139; kotlinx/serialization/229; kotlinx/coroutines/609; androidx/startup/3; androidx/annotation/79

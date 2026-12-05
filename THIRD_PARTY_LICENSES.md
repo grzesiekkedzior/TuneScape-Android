@@ -147,3 +147,9 @@ TuneScape remains GPL-3.0-only. The sole change to the selected application and 
 
 These build tools are outside the application's release runtime graph. Distribution-wide attribution for the pre-existing app dependencies and independent F-Droid verification remain open. [Migration and validation report](docs/stages/STAGE-1B.2A.2.md)
 
+### Stage 1B.2A.3 candidate license audit (2026-12-05)
+
+The evaluated OkHttp 5.5.1, Okio 3.18.1, Kotlin Serialization JSON and Core 1.13.0, Coroutines Android and Core JVM 1.9.0, AndroidX Startup 1.2.0 and AndroidX Annotation JVM 1.10.0 published POMs declare Apache-2.0. Their selected AAR and JAR archives and matching sources were verified. OkHttp also bundles the Public Suffix List under MPL-2.0. The packaged database matches the tagged list and its upstream NOTICE is preserved. These terms allow use alongside the GPL-3.0-only project, with attribution and source availability for redistribution. [Artifact audit](docs/audits/stage-1b2a3/artifacts.tsv) · [License and notice evidence](docs/licenses/stage-1b2a3/README.md)
+
+The candidate dependency declarations were rolled back following the startup traffic finding. The current effective runtime inventory is listed below. [Current release dependencies](docs/dependencies-release.txt) · [Stage 1B.2A.3 results](docs/stages/STAGE-1B.2A.3.md)
+
