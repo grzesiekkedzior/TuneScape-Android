@@ -1,0 +1,9 @@
+2026-12-05 | OSV Maven exact-version query results
+Endpoint: https://api.osv.dev/v1/querybatch
+Index coverage does not replace publisher advisory review.
+
+com.google.code.gson:gson:2.15.0 => no indexed match
+com.google.errorprone:error_prone_annotations:2.50.0 => no indexed match
+org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 => no indexed match
+org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3 => no indexed match
+org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3 => no indexed match

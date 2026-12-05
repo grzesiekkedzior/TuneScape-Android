@@ -1,0 +1,4 @@
+Trial	Window seconds	App UID	App RX delta	App TX delta	GMS tag RX delta	GMS tag TX delta	Wi-Fi IPv4 TCP/UDP packets	App trace session markers	FontProvider query	App-to-GMS Binder transactions	Cold launch	Greeting	App crash	APK SHA-256	Radio Browser DNS or SNI observations	Font-related DNS or SNI observations
+A1	30.001	10236	0	0	0	0	18563	43	False	0	True	verified	False	428abe4428a2c2ed809cd83239345ad61f84b9d705df058a8ae8fd0a5d407909	none observed	none observed
+A2	30.020	10236	0	0	0	0	368	43	False	0	True	verified	False	428abe4428a2c2ed809cd83239345ad61f84b9d705df058a8ae8fd0a5d407909	none observed	none observed
+I1	30.001	n/a	n/a	n/a	303059	8195	63637	n/a	n/a	n/a	n/a	n/a	n/a	n/a	none observed	observed

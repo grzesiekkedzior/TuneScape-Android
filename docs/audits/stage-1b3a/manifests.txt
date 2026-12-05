@@ -1,0 +1,6 @@
+Merged main manifest comparison. No changed XML bytes.
+debug: SHA-256 eee2bc996873dae8557fbaf581230acd13f8c9a5577fb3b40efad9584b412201 (baseline and candidate)
+release: SHA-256 e84cb9a183e3d1e522151c54bff67941e6719c21dada5be2e6d7175861892792 (baseline and candidate)
+Startup provider and OkHttp initializer remain. EmojiCompat automatic initializer is absent.
+Provider declarations, component exposure and permissions match the baseline.
+Cleartext and network security overrides remain absent.

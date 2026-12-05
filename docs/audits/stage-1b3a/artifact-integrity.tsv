@@ -1,0 +1,5 @@
+File	Bytes	SHA-256	Maven Central URL	Archive license and NOTICE paths
+error_prone_annotations-2.50.0-sources.jar	40014	f7f5b870d5f18bcdcd9d8dc44d6ae3593cc299d32f888aeb29fefe87661473d7	https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0-sources.jar	none
+error_prone_annotations-2.50.0.jar	20252	4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a	https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar	none
+gson-2.15.0-sources.jar	216991	e689856e33f12904741d481825ee582fa160f751c741836601bc16666dbc7249	https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.15.0/gson-2.15.0-sources.jar	none
+gson-2.15.0.jar	316396	96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d	https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar	none
