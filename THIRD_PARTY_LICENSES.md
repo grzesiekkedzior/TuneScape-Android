@@ -179,3 +179,9 @@ The release selects AndroidX Media3 1.11.1. ExoPlayer and the OkHttp data source
 
 Retain the upstream copyright, notices and Apache-2.0 license when redistributing these components. Attribution evidence covers the Android Open Source Project, the Sonic Library, Guava authors and JSpecify authors. The player uses Android platform codecs and the audited modules supply no native codec binary. The original, generated MP3 and AAC-LC tones are test assets under the project's GPL-3.0-only terms. Existing OkHttp Public Suffix List obligations still apply. The licensing of the selected software and any separate distribution or codec considerations are tracked independently. [License text and attribution](docs/licenses/stage-1d1/README.md)
 
+### Stage 1D.2B Lifecycle and build-tool remediation
+
+The app's AndroidX Lifecycle `2.10.0` and SavedState `1.4.0` selections are Apache-2.0. Retain the AndroidX license and copyright notices. Existing runtime attribution, including Media3, Android Guava, Gson, OkHttp and Okio, and the MPL-2.0 Public Suffix List obligations continue to apply. The project license remains GPL-3.0-only. [Current release inventory](docs/dependencies-release.txt) · [AndroidX and tooling license evidence](docs/licenses/stage-1d2b/README.md)
+
+The root buildscript and independent Android Lint worker select the external Guava `33.7.2-jre` artifact (Apache-2.0). FailureAccess `1.0.3`, Error Prone Annotations `2.50.0`, J2ObjC Annotations `3.1` and JSpecify `1.0.1` are Apache-2.0. The root buildscript retains Checker Qual `3.43.0` (MIT). These are tooling selections outside the app package. [Tooling artifact and license evidence](docs/licenses/stage-1d2b/README.md)
+

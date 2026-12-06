@@ -1,0 +1,5 @@
+Case	Issue ID	Expected	Observed	Line	Finding
+Negative	RepeatOnLifecycleWrongUsage	1	1	15	Wrong usage of repeatOnLifecycle from NegativeLifecycleFixture.onStart.
+Positive	RepeatOnLifecycleWrongUsage	0	0	n/a	No target issue
+Negative	UnsafeLifecycleWhenUsage	1	1	23	Unsafe View access from finally/catch block inside of `Lifecycle.whenStarted` scope
+Positive	UnsafeLifecycleWhenUsage	0	0	n/a	No target issue

@@ -43,6 +43,10 @@ android {
 
 dependencies {
     constraints {
+        // AGP 9.5.3 resolves its Lint worker separately. An AGP upgrade must reverify this configuration.
+        add("androidLintTool", "com.google.guava:guava:${providers.gradleProperty("buildToolGuavaVersion").get()}") {
+            because("CVE-2026-102554 in the independent Lint worker")
+        }
         implementation(libs.guava) { because("CVE-2026-102554") }
     }
 

@@ -1,0 +1,17 @@
+Publisher runtime artifact	Manifest component type and name	Startup metadata	External I/O reference classes
+lifecycle-common-java8-2.10.0.jar	none	none	none
+lifecycle-common-jvm-2.10.0.jar	none	none	none
+lifecycle-livedata-2.10.0.aar	none	none	none
+lifecycle-livedata-core-2.10.0.aar	none	none	none
+lifecycle-livedata-core-ktx-2.10.0.aar	none	none	none
+lifecycle-process-2.10.0.aar	provider:androidx.startup.InitializationProvider	androidx.lifecycle.ProcessLifecycleInitializer	none
+lifecycle-runtime-android-2.10.0.aar	none	none	none
+lifecycle-runtime-compose-android-2.10.0.aar	none	none	none
+lifecycle-runtime-ktx-android-2.10.0.aar	none	none	none
+lifecycle-viewmodel-2.10.0.aar	none	none	none
+lifecycle-viewmodel-android-2.10.0.aar	none	none	none
+lifecycle-viewmodel-ktx-2.10.0.aar	none	none	none
+lifecycle-viewmodel-savedstate-android-2.10.0.aar	none	none	none
+savedstate-android-1.4.0.aar	none	none	none
+savedstate-compose-android-1.4.0.aar	none	none	none
+savedstate-ktx-1.4.0.aar	none	none	none

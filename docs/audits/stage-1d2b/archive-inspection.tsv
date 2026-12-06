@@ -1,0 +1,42 @@
+Coordinate	Archive	Android requirements	Classfile major versions	Embedded lint SHA-256	Notices	Native entries
+androidx.lifecycle:lifecycle-common-java8:2.10.0	lifecycle-common-java8-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt	none
+androidx.lifecycle:lifecycle-common-java8:2.10.0	lifecycle-common-java8-2.10.0.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt	none
+androidx.lifecycle:lifecycle-common-jvm:2.10.0	lifecycle-common-jvm-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt	none
+androidx.lifecycle:lifecycle-common-jvm:2.10.0	lifecycle-common-jvm-2.10.0.jar	n/a	52	none	META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt	none
+androidx.lifecycle:lifecycle-common:2.10.0	lifecycle-common-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt	none
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0	lifecycle-livedata-core-ktx-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt	none
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0	lifecycle-livedata-core-ktx-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	no class files	none	META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt	none
+androidx.lifecycle:lifecycle-livedata-core:2.10.0	lifecycle-livedata-core-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt	none
+androidx.lifecycle:lifecycle-livedata-core:2.10.0	lifecycle-livedata-core-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	52	833321f90eb9f746094d5b5cbad858cfb4b03531b78d694990b5297abd560e20	META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt	none
+androidx.lifecycle:lifecycle-livedata:2.10.0	lifecycle-livedata-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt	none
+androidx.lifecycle:lifecycle-livedata:2.10.0	lifecycle-livedata-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	52	none	META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt	none
+androidx.lifecycle:lifecycle-process:2.10.0	lifecycle-process-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt	none
+androidx.lifecycle:lifecycle-process:2.10.0	lifecycle-process-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	52	none	META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime-android:2.10.0	lifecycle-runtime-android-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime-android:2.10.0	lifecycle-runtime-android-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	52	c62e8a2ad3444a8af705977a0856fef0b26b857e501f505c21c870dfae8f9639	META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0	lifecycle-runtime-compose-android-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0	lifecycle-runtime-compose-android-2.10.0.aar	minSdk=23 | minCompileSdk=35 | minCompileSdkExtension=0	52	de98c91678381a766a74777ec2ed82e204554e3a6807a82e760c7e0fa40970e6	META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime-compose:2.10.0	lifecycle-runtime-compose-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0	lifecycle-runtime-ktx-android-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0	lifecycle-runtime-ktx-android-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	no class files	none	META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime-ktx:2.10.0	lifecycle-runtime-ktx-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt	none
+androidx.lifecycle:lifecycle-runtime:2.10.0	lifecycle-runtime-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel-android:2.10.0	lifecycle-viewmodel-android-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel-android:2.10.0	lifecycle-viewmodel-android-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	52	none	META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0	lifecycle-viewmodel-ktx-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0	lifecycle-viewmodel-ktx-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	no class files	none	META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0	lifecycle-viewmodel-savedstate-android-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0	lifecycle-viewmodel-savedstate-android-2.10.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	52	none	META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0	lifecycle-viewmodel-savedstate-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel:2.10.0	lifecycle-viewmodel-2.10.0-sources.jar	n/a	no class files	none	META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt	none
+androidx.lifecycle:lifecycle-viewmodel:2.10.0	lifecycle-viewmodel-2.10.0.aar	minSdk=23	no class files	none	META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt	none
+androidx.savedstate:savedstate-android:1.4.0	savedstate-android-1.4.0-sources.jar	n/a	no class files	none	META-INF/androidx/savedstate/savedstate/LICENSE.txt	none
+androidx.savedstate:savedstate-android:1.4.0	savedstate-android-1.4.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	52	none	META-INF/androidx/savedstate/savedstate/LICENSE.txt	none
+androidx.savedstate:savedstate-compose-android:1.4.0	savedstate-compose-android-1.4.0-sources.jar	n/a	no class files	none	META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt	none
+androidx.savedstate:savedstate-compose-android:1.4.0	savedstate-compose-android-1.4.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	52	none	META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt	none
+androidx.savedstate:savedstate-compose:1.4.0	savedstate-compose-1.4.0-sources.jar	n/a	no class files	none	META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt	none
+androidx.savedstate:savedstate-ktx:1.4.0	savedstate-ktx-1.4.0-sources.jar	n/a	no class files	none	META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt	none
+androidx.savedstate:savedstate-ktx:1.4.0	savedstate-ktx-1.4.0.aar	minSdk=23 | minCompileSdk=34 | minCompileSdkExtension=0	no class files	none	META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt	none
+androidx.savedstate:savedstate:1.4.0	savedstate-1.4.0-sources.jar	n/a	no class files	none	META-INF/androidx/savedstate/savedstate/LICENSE.txt	none
+org.checkerframework:checker-qual:3.43.0	checker-qual-3.43.0-sources.jar	n/a	no class files	none	META-INF/LICENSE.txt	none
+org.checkerframework:checker-qual:3.43.0	checker-qual-3.43.0.jar	n/a	52,53	none	META-INF/LICENSE.txt	none

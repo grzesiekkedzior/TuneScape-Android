@@ -1,0 +1,4 @@
+Collection path	Kotlin 2.4.21 binary	Guava 33.3.1-jre reference	Guava 33.7.2-jre reference	Finding
+CompactHashMap	Class absent	Deserialization implementation present	Capacity bound present	Affected class absent in inspected compiler JAR
+CompactHashSet	Deserialization implementation present without capacity bound	Same relevant behavior	Capacity bound present	Affected implementation present in inspected compiler JAR
+MapMakerInternalMap serialization proxy	Deserialization implementation present without capacity bound	Same relevant behavior	Capacity bound present	Affected implementation present in inspected compiler JAR

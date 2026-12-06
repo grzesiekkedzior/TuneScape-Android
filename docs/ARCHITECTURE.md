@@ -498,3 +498,5 @@ The Stage 1D.2 owner decision permits arbitrary valid public HTTP and HTTPS stat
 
 Progressive MP3 and ADTS AAC use explicit extractors and platform codecs. ICY uses the Media3 decoder with renderer-period attribution and bounded text sanitization. The engine's user Pause disconnects and Resume opens a fresh live operation. Stop and release invalidate ownership before canceling calls and timers. Reconnect waits 1, 2 and 4 seconds for transient failures within one retry budget. Audio focus and becoming-noisy handling use standard Media3 behavior. A short foreground buffer and `WAKE_MODE_NONE` are used. [Stage 1D.2 implementation and evidence](stages/STAGE-1D.2.md)
 
+Lifecycle Runtime 2.10.0 restores `UnsafeLifecycleWhenUsage` and `RepeatOnLifecycleWrongUsage` under Lint 32.5.3. The selected Lifecycle graph uses the approved SavedState 1.4.0 family. The root buildscript and independent Lint worker each constrain Guava to the patched JRE variant. Application playback keeps the Android variant. Reverify the Lint worker configuration and both detectors when updating AGP. [Stage 1D.2B decisions and validation](stages/STAGE-1D.2B.md)
+
