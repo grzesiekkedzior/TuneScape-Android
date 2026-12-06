@@ -452,7 +452,7 @@ This document includes the approved initial architecture and subsequent implemen
 
 ## Accepted decisions from Stage 1B.2A.5
 
-The radio discovery transport uses OkHttp 5.5.1 and Kotlin Coroutines Android 1.9.0. The approved declarations use the version catalog. AndroidX Startup 1.2.0 is a direct dependency so the manifest provider is visible on the compile classpath. OkHttp keeps its platform initializer and uses Android's default network security policy. Stage 1B.3B superseded the original Kotlin Serialization JSON selection for catalog decoding.
+The radio discovery transport uses OkHttp 5.5.1 and Kotlin Coroutines Android 1.9.0. The approved declarations use the version catalog. AndroidX Startup 1.2.0 is a direct dependency so the manifest provider is visible on the compile classpath. OkHttp keeps its platform initializer. The catalog always builds HTTPS requests to validated Radio Browser mirrors and disables redirects. Stage 1B.3B superseded the original Kotlin Serialization JSON selection for catalog decoding.
 
 The app disables automatic EmojiCompat font retrieval by removing its individual Startup metadata entry. It retains EmojiCompat and uses platform text rendering and system emoji fallback. The Startup provider, its existing authority and its remaining initializers stay in place. [Dependency and privacy validation](stages/STAGE-1B.2A.5.md)
 
@@ -472,7 +472,7 @@ The resulting internal DTOs carry nullable raw catalog fields. Integer fields ac
 
 ## Radio Browser mapping
 
-The internal station and country mappers convert decoded batches to the existing domain models on `Dispatchers.Default`. Stations require a canonical non-nil UUID, a nonblank validated name and a syntactically valid HTTP(S) stream address. The mapper prefers the resolved address and keeps accepted URL text as supplied, including signed query parameters. This check is offline. Future stream and artwork fetching must define destination, redirect and cleartext policies at their own network boundary.
+The internal station and country mappers convert decoded batches to the existing domain models on `Dispatchers.Default`. Stations require a canonical non-nil UUID, a nonblank validated name and a syntactically valid HTTP(S) stream address. The mapper prefers the resolved address and keeps accepted URL text as supplied, including signed query parameters. This check is offline. Playback validates connectivity and routing at its own network boundary. A future artwork client will need its own destination, redirect and cleartext policy.
 
 Country identity comes from ISO alpha-2 codes and both mappers use platform English display names. Optional station metadata is normalized independently. Tags are ordered, locale-independent lowercase labels with exact deduplication. They support local filtering of already loaded stations. Full-catalog genre discovery must use Radio Browser server-side tag queries and pagination.
 
@@ -489,4 +489,12 @@ The repository forwards the requested page window and preserves source ranking. 
 ## Catalog network integration tests
 
 JVM and Android tests use MockWebServer3 and OkHttp TLS at the approved transport version. Ephemeral servers bind to loopback. A test DNS map and socket factory route the validated logical mirrors to local ports while preserving the original HTTPS hostname, SNI and standard hostname verification. A per-test trust manager accepts the generated CA. The libraries and routing exist only in test source sets. The deterministic suite uses the production request, decoding, mapping and repository path without public network access. The manual Android live probe is separate from tests and startup observation. [Integration and verification limits](stages/STAGE-1C.md)
+
+## Foreground playback
+
+`PlaybackController` exposes commands and one immutable `StateFlow<PlaybackState>`. The foreground `ExoPlayerPlaybackEngine` owns one Media3 1.11.1 ExoPlayer. It is constructed explicitly and serializes commands and events on its application looper. `PlaybackOperations` associates source loads, timeouts, retries and late events with an attempt generation. Stage 1D.3 can move this owner into the proposed service. The current greeting does not create an engine.
+
+The Stage 1D.2 owner decision permits arbitrary valid public HTTP and HTTPS station endpoints on TCP ports 1–65535. Android's network security configuration permits base cleartext, keeps system trust anchors and rejects cleartext for `radio-browser.info` and its subdomains. The catalog independently enforces HTTPS, mirror validation and disabled redirects. Streaming uses a separate OkHttp pool and request lifetime. It validates original URLs, checks every DNS answer and rechecks the resolved address at the socket. The redirect layer allows up to three validated hops and rejects HTTPS-to-HTTP transitions. HTTP can expose listening activity and allow on-path changes to audio and metadata.
+
+Progressive MP3 and ADTS AAC use explicit extractors and platform codecs. ICY uses the Media3 decoder with renderer-period attribution and bounded text sanitization. The engine's user Pause disconnects and Resume opens a fresh live operation. Stop and release invalidate ownership before canceling calls and timers. Reconnect waits 1, 2 and 4 seconds for transient failures within one retry budget. Audio focus and becoming-noisy handling use standard Media3 behavior. A short foreground buffer and `WAKE_MODE_NONE` are used. [Stage 1D.2 implementation and evidence](stages/STAGE-1D.2.md)
 

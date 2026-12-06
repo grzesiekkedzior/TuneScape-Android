@@ -1,0 +1,16 @@
+Coordinate	OSV matches
+androidx.exifinterface:exifinterface:1.3.6	none
+androidx.media3:media3-common:1.11.1	none
+androidx.media3:media3-container:1.11.1	none
+androidx.media3:media3-database:1.11.1	none
+androidx.media3:media3-datasource-okhttp:1.11.1	none
+androidx.media3:media3-datasource:1.11.1	none
+androidx.media3:media3-decoder:1.11.1	none
+androidx.media3:media3-exoplayer:1.11.1	none
+androidx.media3:media3-extractor:1.11.1	none
+com.google.guava:failureaccess:1.0.3	none
+com.google.guava:guava:33.7.2-android	none
+com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava	none
+org.jspecify:jspecify:1.0.1	none
+com.google.guava:guava:33.3.1-android	GHSA-xxph-c9ww-hj94
+com.google.guava:guava:33.4.0-jre	GHSA-xxph-c9ww-hj94

@@ -1,0 +1,258 @@
+package io.github.grzesiekkedzior.tunescape.playback
+
+import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure.Kind
+import io.github.grzesiekkedzior.tunescape.playback.stream.StreamException
+import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
+import io.github.grzesiekkedzior.tunescape.playback.stream.StreamUrlPolicy
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import okhttp3.HttpUrl
+
+internal fun interface ScheduledPlaybackTask {
+    fun cancel()
+}
+
+internal interface PlaybackOutput {
+    fun start(generation: Long, url: HttpUrl)
+    fun stop()
+    fun watchNetworkChanges(enabled: Boolean)
+    fun release()
+}
+
+/** Command and event transitions run on the same thread as the output. */
+internal class PlaybackOperations(
+    private val output: PlaybackOutput,
+    private val schedule: (Long, () -> Unit) -> ScheduledPlaybackTask,
+    private val policy: StreamNetworkPolicy,
+) : PlaybackController {
+    private val snapshot = MutableStateFlow(PlaybackState())
+    override val state = snapshot.asStateFlow()
+
+    private var selected: RadioStation? = null
+    private var active: Attempt? = null
+    private var retry: ScheduledPlaybackTask? = null
+    private var retries = 0
+    private var sequence = 0L
+    private var released = false
+
+    override fun play(station: RadioStation) {
+        if (released) return
+        if (selected?.id == station.id && selected?.streamUrl == station.streamUrl &&
+            snapshot.value.playRequested
+        ) return
+        discardAttempt()
+        selected = station
+        retries = 0
+        snapshot.value = PlaybackState(
+            station = PlaybackStation(station.id, station.name),
+            phase = PlaybackPhase.Connecting,
+            playRequested = true,
+        )
+        startAttempt(station)
+    }
+
+    override fun pause() {
+        if (released || !snapshot.value.playRequested) return
+        discardAttempt()
+        output.watchNetworkChanges(false)
+        snapshot.value = snapshot.value.copy(
+            phase = PlaybackPhase.Paused, playRequested = false, suppression = null, metadata = null,
+        )
+    }
+
+    override fun resume() {
+        if (snapshot.value.phase == PlaybackPhase.Paused && !snapshot.value.playRequested) {
+            selected?.let(::play)
+        }
+    }
+
+    override fun stop() {
+        if (released || snapshot.value.phase == PlaybackPhase.Idle) return
+        snapshot.value = PlaybackState(phase = PlaybackPhase.Stopping)
+        discardAttempt()
+        output.watchNetworkChanges(false)
+        selected = null
+        snapshot.value = PlaybackState()
+    }
+
+    fun release() {
+        if (released) return
+        released = true
+        discardAttempt()
+        output.watchNetworkChanges(false)
+        selected = null
+        output.release()
+        snapshot.value = PlaybackState(phase = PlaybackPhase.Error, failure = PlaybackFailure(Kind.Released))
+    }
+
+    fun opened(generation: Long, transport: StreamTransport) {
+        val attempt = attempt(generation) ?: return
+        attempt.opened = true
+        snapshot.value = snapshot.value.copy(transport = transport)
+        if (!attempt.advancing && snapshot.value.suppression == null) phase(PlaybackPhase.Buffering)
+    }
+
+    fun buffering(generation: Long) {
+        val attempt = attempt(generation) ?: return
+        endStableRun(attempt)
+        if (snapshot.value.suppression == null) {
+            phase(if (attempt.opened || attempt.advancing) PlaybackPhase.Buffering else PlaybackPhase.Connecting)
+        }
+    }
+
+    fun playingChanged(generation: Long, playing: Boolean) {
+        val attempt = attempt(generation) ?: return
+        attempt.isPlaying = playing
+        if (playing) publishPlaying(attempt) else buffering(generation)
+    }
+
+    fun advancing(generation: Long) {
+        val attempt = attempt(generation) ?: return
+        attempt.advancing = true
+        publishPlaying(attempt)
+    }
+
+    fun metadata(generation: Long, rawTitle: String) {
+        if (attempt(generation) == null) return
+        val title = sanitizeIcyTitle(rawTitle) ?: return
+        snapshot.value = snapshot.value.copy(metadata = PlaybackMetadata(title))
+    }
+
+    fun suppressed(generation: Long, reason: PlaybackSuppression?) {
+        val attempt = attempt(generation) ?: return
+        attempt.focusTimeout?.cancel()
+        attempt.focusTimeout = null
+        snapshot.value = snapshot.value.copy(suppression = reason)
+        if (reason == null) {
+            buffering(generation)
+            publishPlaying(attempt)
+        } else {
+            endStableRun(attempt)
+            phase(PlaybackPhase.Paused)
+            attempt.focusTimeout = schedule(policy.transientFocusMillis) {
+                if (attempt(generation) === attempt && snapshot.value.suppression != null) pause()
+            }
+        }
+    }
+
+    fun interrupted(generation: Long) {
+        if (attempt(generation) != null) pause()
+    }
+
+    fun networkChanged() {
+        // An existing reconnect will use the new default network and a new connection pool.
+        val attempt = active ?: return
+        if (snapshot.value.suppression != null) pause()
+        else failed(attempt.generation, PlaybackFailure(Kind.ConnectionFailure))
+    }
+
+    fun failed(generation: Long, failure: PlaybackFailure) {
+        if (attempt(generation) == null) return
+        discardAttempt()
+        val retryDelay = retryDelay(failure)
+        if (retryDelay == null) {
+            terminal(failure)
+        } else if (retries == retryDelays.size) {
+            terminal(failure.copy(kind = Kind.RetryExhausted, lastFailure = failure.kind))
+        } else {
+            val delay = maxOf(retryDelays[retries++], retryDelay)
+            val formerGeneration = sequence
+            snapshot.value = snapshot.value.copy(
+                phase = PlaybackPhase.Connecting, metadata = null, suppression = null, failure = failure,
+            )
+            retry = schedule(delay) {
+                if (!released && sequence == formerGeneration && retry != null && snapshot.value.playRequested) {
+                    retry = null
+                    selected?.let(::startAttempt)
+                }
+            }
+        }
+    }
+
+    private fun startAttempt(station: RadioStation) {
+        val url = try {
+            StreamUrlPolicy.parse(station.streamUrl)
+        } catch (failure: StreamException) {
+            terminal(failure.failure)
+            return
+        }
+        val attempt = Attempt(++sequence)
+        active = attempt
+        snapshot.value = snapshot.value.copy(
+            transport = if (url.isHttps) StreamTransport.Https else StreamTransport.Http,
+            failure = null,
+        )
+        attempt.watchdog = schedule(policy.preparationMillis) {
+            failed(attempt.generation, PlaybackFailure(Kind.PreparationTimeout))
+        }
+        output.watchNetworkChanges(true)
+        output.start(attempt.generation, url)
+    }
+
+    private fun publishPlaying(attempt: Attempt) {
+        if (!attempt.advancing || !attempt.isPlaying || snapshot.value.suppression != null) return
+        attempt.watchdog?.cancel()
+        attempt.watchdog = null
+        phase(PlaybackPhase.Playing)
+        if (attempt.stable == null) {
+            attempt.stable = schedule(policy.stableMillis) {
+                if (active === attempt && snapshot.value.phase == PlaybackPhase.Playing) retries = 0
+            }
+        }
+    }
+
+    private fun endStableRun(attempt: Attempt) {
+        attempt.stable?.cancel()
+        attempt.stable = null
+    }
+
+    private fun terminal(failure: PlaybackFailure) {
+        output.watchNetworkChanges(false)
+        snapshot.value = snapshot.value.copy(
+            phase = PlaybackPhase.Error, playRequested = false, suppression = null, metadata = null, failure = failure,
+        )
+    }
+
+    private fun discardAttempt() {
+        retry?.cancel()
+        retry = null
+        val old = active
+        active = null
+        // Advance the epoch even when only a retry is pending. A canceled callback can be queued.
+        sequence++
+        old?.watchdog?.cancel()
+        old?.focusTimeout?.cancel()
+        old?.stable?.cancel()
+        if (old != null) output.stop()
+    }
+
+    private fun attempt(generation: Long): Attempt? = active?.takeIf { it.generation == generation }
+
+    private fun phase(value: PlaybackPhase) {
+        snapshot.value = snapshot.value.copy(phase = value)
+    }
+
+    private fun retryDelay(failure: PlaybackFailure): Long? = when (failure.kind) {
+        Kind.DnsFailure, Kind.ConnectionFailure, Kind.ReadInactivity, Kind.StreamEnded, Kind.PreparationTimeout -> 0
+        Kind.HttpFailure -> when (failure.httpStatus) {
+            500, 502, 504 -> 0
+            503 -> (failure.retryAfterMillis ?: 0).takeIf { it <= retryDelays.last() }
+            else -> null
+        }
+        else -> null
+    }
+
+    private class Attempt(val generation: Long) {
+        var opened = false
+        var advancing = false
+        var isPlaying = false
+        var watchdog: ScheduledPlaybackTask? = null
+        var stable: ScheduledPlaybackTask? = null
+        var focusTimeout: ScheduledPlaybackTask? = null
+    }
+
+    private companion object {
+        val retryDelays = listOf(1_000L, 2_000L, 4_000L)
+    }
+}

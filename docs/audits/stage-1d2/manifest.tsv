@@ -1,0 +1,7 @@
+Variant	Change	Node	Value
+debug	added attribute	application	android:networkSecurityConfig
+debug	added	uses-permission	android.permission.ACCESS_NETWORK_STATE
+debug	verified absent	uses-permission	android.permission.WAKE_LOCK
+release	added attribute	application	android:networkSecurityConfig
+release	added	uses-permission	android.permission.ACCESS_NETWORK_STATE
+release	verified absent	uses-permission	android.permission.WAKE_LOCK

@@ -33,6 +33,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     sourceSets {
         getByName("test").kotlin.directories.add("src/sharedTest/kotlin")
@@ -41,6 +42,10 @@ android {
 }
 
 dependencies {
+    constraints {
+        implementation(libs.guava) { because("CVE-2026-102554") }
+    }
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -53,6 +58,8 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.startup.runtime)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.datasource.okhttp)
     testImplementation(libs.junit)
     testImplementation(libs.mockwebserver)
     testImplementation(libs.okhttp.tls)

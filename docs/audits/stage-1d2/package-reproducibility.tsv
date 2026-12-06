@@ -1,0 +1,4 @@
+Package	Byte-identical online and offline	Online ZIP files	Offline ZIP files	Entries with different uncompressed bytes	Entries
+Debug APK	True	154	154	0	none
+Unsigned release APK	False	109	109	1	META-INF/version-control-info.textproto
+Release AAB	False	116	116	1	base/root/META-INF/version-control-info.textproto

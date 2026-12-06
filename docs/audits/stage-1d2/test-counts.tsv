@@ -1,0 +1,7 @@
+Runtime	Run	Scope	Result	Cases
+JVM	online	Stage 1C baseline	pass	151
+JVM	online	Stage 1D.2	pass	19
+JVM	offline	Stage 1C baseline	pass	151
+JVM	offline	Stage 1D.2	pass	19
+Android API 37	online	Stage 1C baseline	pass	39
+Android API 37	online	Stage 1D.2	pass	17
