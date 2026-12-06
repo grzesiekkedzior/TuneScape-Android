@@ -486,3 +486,7 @@ The source validates pagination and handles blank search. Each call maps the sou
 
 The repository forwards the requested page window and preserves source ranking. The public list omits the raw page and rejection counts that remain available inside the decoding and mapping boundary. A short mapped result alone does not establish catalog exhaustion. A page metadata extension would require a separate contract decision. Station tags remain on the returned records for local filtering or future server-side catalog discovery. [Repository implementation and validation](stages/STAGE-1B.5.md)
 
+## Catalog network integration tests
+
+JVM and Android tests use MockWebServer3 and OkHttp TLS at the approved transport version. Ephemeral servers bind to loopback. A test DNS map and socket factory route the validated logical mirrors to local ports while preserving the original HTTPS hostname, SNI and standard hostname verification. A per-test trust manager accepts the generated CA. The libraries and routing exist only in test source sets. The deterministic suite uses the production request, decoding, mapping and repository path without public network access. The manual Android live probe is separate from tests and startup observation. [Integration and verification limits](stages/STAGE-1C.md)
+

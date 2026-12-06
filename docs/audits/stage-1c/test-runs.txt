@@ -1,0 +1,20 @@
+Run	Baseline JUnit tests	New JUnit tests	Total	Integration case time sum (s)
+JVM online	122	29	151	12.381
+  Queued OkHttp call, cancellation before dispatch: 1003 ms
+  Stalled body, per-call timeout and failover: 770 ms
+  Two-attempt operation, clamped total deadline: 1601 ms
+  Stalled headers, production read timeout and failover: 4031 ms
+  HTTP 503 with Retry-After=1: 1020 ms
+API 37	31	8	39	4.024
+JVM offline	122	29	151	13.727
+  Queued OkHttp call, cancellation before dispatch: 1004 ms
+  Stalled body, per-call timeout and failover: 843 ms
+  Two-attempt operation, clamped total deadline: 1602 ms
+  Stalled headers, production read timeout and failover: 4070 ms
+  HTTP 503 with Retry-After=1: 1044 ms
+JVM targeted repeat offline	0	29	29	11.790
+  Queued OkHttp call, cancellation before dispatch: 1003 ms
+  Stalled body, per-call timeout and failover: 766 ms
+  Two-attempt operation, clamped total deadline: 1601 ms
+  Stalled headers, production read timeout and failover: 4022 ms
+  HTTP 503 with Retry-After=1: 1021 ms

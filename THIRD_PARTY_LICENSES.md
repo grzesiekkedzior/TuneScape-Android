@@ -169,3 +169,7 @@ The current runtime resolves Gson 2.15.0 and Error Prone Annotations 2.50.0 unde
 
 AndroidX SavedState and Lifecycle ViewModel SavedState select Kotlin Serialization Core and Core JVM 1.7.3 with their BOM. The direct Kotlin Serialization JSON library was removed. The GPL-3.0-only project license and the OkHttp Public Suffix List's MPL-2.0 redistribution obligations still apply. The selected application runtime graph contains free and open-source components and adds no advertising, analytics, tracking, paid-service dependency or mandatory Google Play Services. [Current release inventory](docs/dependencies-release.txt) · [Production acceptance and security refresh](docs/stages/STAGE-1B.3B.md)
 
+### Stage 1C test dependencies
+
+The JVM test and Android instrumentation classpaths use MockWebServer3 5.5.1 and OkHttp TLS 5.5.1 under Apache-2.0. Preserve the upstream copyright headers and license when redistributing test artifacts. These libraries and their test certificates are outside the production packages. Existing runtime components and their license obligations remain unchanged. [Test license and attribution](docs/licenses/stage-1c/README.md) · [Artifact integrity](docs/audits/stage-1c/artifacts.tsv)
+
