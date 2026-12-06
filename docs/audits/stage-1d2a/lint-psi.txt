@@ -1,0 +1,18 @@
+Accepted analyzer: Android Lint 32.5.3 from AGP 9.5.3.
+Selected affected registry: androidx.lifecycle:lifecycle-runtime-android:2.9.4 (Android variant, embedded lint.jar).
+Registry SHA-256: 34bf6ea82a33bb863aaf29dc9e7969c3424e02f1497466a4e18f63a9aaa899ec
+Registry: androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry
+Reported warning ID: ObsoleteLintCustomCheck
+Invalid method reference in LifecycleWhenChecksKt.class:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+Skipped IDs: UnsafeLifecycleWhenUsage, RepeatOnLifecycleWrongUsage
+
+The original task passed and did not publish an uncaught exception stack. The registry verifier rejected the reference before analysis. The trace below is from a separate class lookup with the reconstructed 66-JAR tool classpath. The lookup also found the LintJarVerifier class on that classpath.
+
+java.lang.ClassNotFoundException: org.jetbrains.kotlin.asJava.elements.KtLightModifierList
+  at java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:377)
+  at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:557)
+  at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+  at java.base/java.lang.Class.forName0(Native Method)
+  at java.base/java.lang.Class.forName(Class.java:547)
+  at PsiEvidence.main(PsiEvidence.java:12)

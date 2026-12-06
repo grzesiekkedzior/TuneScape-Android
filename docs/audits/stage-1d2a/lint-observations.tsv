@@ -1,0 +1,26 @@
+Run	Issue ID	Occurrence	Severity	Location basename
+2.10.0 runtime fixtures	ObsoleteLintCustomCheck	0	n/a	n/a
+2.10.0 runtime fixtures	RepeatOnLifecycleWrongUsage	1	Error	NegativeLifecycleFixture.kt
+2.10.0 runtime fixtures	UnsafeLifecycleWhenUsage	1	Error	NegativeLifecycleFixture.kt
+Accepted offline	ObsoleteLintCustomCheck	1	Warning	lint.jar
+Accepted offline	RepeatOnLifecycleWrongUsage	0	n/a	n/a
+Accepted offline	UnsafeLifecycleWhenUsage	0	n/a	n/a
+Accepted online	ObsoleteLintCustomCheck	1	Warning	lint.jar
+Accepted online	RepeatOnLifecycleWrongUsage	0	n/a	n/a
+Accepted online	UnsafeLifecycleWhenUsage	0	n/a	n/a
+First 2.10.0 runtime fixture shape	ObsoleteLintCustomCheck	0	n/a	n/a
+First 2.10.0 runtime fixture shape	RepeatOnLifecycleWrongUsage	1	Error	NegativeLifecycleFixture.kt
+First 2.10.0 runtime fixture shape	UnsafeLifecycleWhenUsage	1	Error	NegativeLifecycleFixture.kt
+First 2.10.0 runtime fixture shape	UnsafeLifecycleWhenUsage	1	Error	PositiveLifecycleFixture.kt
+Instrumented baseline	ObsoleteLintCustomCheck	1	Warning	lint.jar
+Instrumented baseline	RepeatOnLifecycleWrongUsage	0	n/a	n/a
+Instrumented baseline	UnsafeLifecycleWhenUsage	0	n/a	n/a
+Lint-only 2.10.0 fixtures	ObsoleteLintCustomCheck	1	Warning	lint.jar
+Lint-only 2.10.0 fixtures	RepeatOnLifecycleWrongUsage	0	n/a	n/a
+Lint-only 2.10.0 fixtures	UnsafeLifecycleWhenUsage	0	n/a	n/a
+Stage 1D.2 online	ObsoleteLintCustomCheck	1	Warning	lint.jar
+Stage 1D.2 online	RepeatOnLifecycleWrongUsage	0	n/a	n/a
+Stage 1D.2 online	UnsafeLifecycleWhenUsage	0	n/a	n/a
+Two-constraint trial offline	ObsoleteLintCustomCheck	1	Warning	lint.jar
+Two-constraint trial offline	RepeatOnLifecycleWrongUsage	0	n/a	n/a
+Two-constraint trial offline	UnsafeLifecycleWhenUsage	0	n/a	n/a
