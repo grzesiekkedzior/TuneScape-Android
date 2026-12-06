@@ -342,7 +342,7 @@ Network failures and invalid external data must be handled explicitly.
 
 | Networking | OkHttp |
 
-| Serialization | Kotlin Serialization |
+| Radio Browser JSON decoding | Gson streaming reader |
 
 | Database | Room |
 
@@ -448,11 +448,11 @@ Significant architectural changes require project owner approval and correspondi
 
 
 
-This document describes the approved initial architecture, not the current implementation.
+This document includes the approved initial architecture and subsequent implementation decisions.
 
 ## Accepted decisions from Stage 1B.2A.5
 
-The radio discovery transport will use OkHttp 5.5.1, Kotlin Serialization JSON 1.13.0 for tree decoding and Kotlin Coroutines Android 1.9.0. The approved declarations use the version catalog. AndroidX Startup 1.2.0 is a direct dependency so the manifest provider is visible on the compile classpath. OkHttp keeps its platform initializer and uses Android's default network security policy.
+The radio discovery transport uses OkHttp 5.5.1 and Kotlin Coroutines Android 1.9.0. The approved declarations use the version catalog. AndroidX Startup 1.2.0 is a direct dependency so the manifest provider is visible on the compile classpath. OkHttp keeps its platform initializer and uses Android's default network security policy. Stage 1B.3B superseded the original Kotlin Serialization JSON selection for catalog decoding.
 
 The app disables automatic EmojiCompat font retrieval by removing its individual Startup metadata entry. It retains EmojiCompat and uses platform text rendering and system emoji fallback. The Startup provider, its existing authority and its remaining initializers stay in place. [Dependency and privacy validation](stages/STAGE-1B.2A.5.md)
 
@@ -460,5 +460,13 @@ The app disables automatic EmojiCompat font retrieval by removing its individual
 
 The internal client discovers Radio Browser mirrors with platform DNS on demand. A shared client instance owns the in-memory mirror cache and the OkHttp connection pool. Each catalog GET has one operation deadline and can try up to three distinct mirrors. Requests use validated mirror hostnames, HTTPS and the platform trust and hostname checks.
 
-The client returns bounded response bytes to the remote data source. Strict UTF-8 decoding, JSON validation and model mapping belong to the next data-layer stage. The transport is constructed and used only when a catalog request needs it. [Implementation and validation](stages/STAGE-1B.2B.md)
+The client returns bounded response bytes to the remote data source. Network activity begins on demand when a catalog request reaches the client. [Implementation and validation](stages/STAGE-1B.2B.md)
+
+## Radio Browser decoding
+
+`RadioBrowserRemoteDataSource` validates arguments, builds the catalog query and calls the shared transport. It passes the resulting bytes to `RadioBrowserJsonDecoder`. The 15-second deadline covers DNS and HTTP. Decoding runs on `Dispatchers.Default` after the transport operation. Network errors and coroutine cancellation propagate. A decoding failure does not retry the request. The source and decoder have no startup wiring.
+
+The decoder checks the endpoint's byte cap and streams through a UTF-8 reader configured to report encoding errors. Gson 2.15.0 reads in `Strictness.STRICT` with at most 32 open containers, including the root. The root must be an array, followed by the end of the document. Use typed reading for every token. **Never use `JsonReader.skipValue()` on untrusted input.** It bypasses strict quoted-content checks. Consume all names through `nextName()` and all discarded strings through `nextString()`, including in unknown fields and rejected records. Keep reflection-based binding and JSON trees outside this path.
+
+The resulting internal DTOs carry nullable raw catalog fields. Integer fields accept JSON integer tokens within the signed `Int` range. A repeated known property rejects its record after validation. The batch tracks structural and duplicate-property rejections separately. A syntactically valid empty array succeeds, and an entirely rejected nonempty array raises a decoding failure. DTO-to-domain mapping and repository implementation remain future stages. Kotlin Serialization Core 1.7.3 stays in the graph for AndroidX SavedState. [Decoder decisions and validation](stages/STAGE-1B.3B.md)
 

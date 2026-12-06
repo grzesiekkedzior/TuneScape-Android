@@ -28,7 +28,9 @@ Third-party components retain their respective licenses and copyright notices.
 
 | Kotlin Coroutines | Apache-2.0 |
 
-| Kotlin Serialization | Apache-2.0 |
+| Kotlin Serialization Core (AndroidX transitive dependency) | Apache-2.0 |
+| Gson | Apache-2.0 |
+| Error Prone Annotations | Apache-2.0 |
 
 | JetBrains Annotations | Apache-2.0 |
 
@@ -155,9 +157,15 @@ The candidate dependency declarations were rolled back at that stage following t
 
 ### Stage 1B.2A.5 production integration (2026-12-05)
 
-The production version catalog declares OkHttp 5.5.1, Kotlin Serialization JSON 1.13.0, Kotlin Coroutines Android 1.9.0 and AndroidX Startup 1.2.0. The Startup declaration makes the existing provider class visible during compilation. The resolved runtime components and the audited archive hashes match the evaluated candidate. OkHttp Android and Okio JVM, the JSON and Core JVM artifacts, Coroutines Android and Core JVM, AndroidX Startup and the selected AndroidX Annotation runtime artifact are Apache-2.0. The release inventory lists the runtime selections. The variant and integrity reports identify compile and test variants separately. [Release inventory](docs/dependencies-release.txt) · [Selected variants](docs/audits/stage-1b2a5/selected-variants.tsv) · [Artifact integrity](docs/audits/stage-1b2a5/artifact-integrity.tsv)
+Stage 1B.2A.5 declared OkHttp 5.5.1, Kotlin Serialization JSON 1.13.0, Kotlin Coroutines Android 1.9.0 and AndroidX Startup 1.2.0. The Startup declaration makes the existing provider class visible during compilation. At that stage the resolved components and archive hashes matched the evaluated candidate. OkHttp Android and Okio JVM, the JSON and Core JVM artifacts, Coroutines Android and Core JVM, AndroidX Startup and the selected AndroidX Annotation runtime artifact are Apache-2.0. The variant and integrity reports identify compile and test variants separately. [Historical selected variants](docs/audits/stage-1b2a5/selected-variants.tsv) · [Historical artifact integrity](docs/audits/stage-1b2a5/artifact-integrity.tsv)
 
 Retain the upstream copyright, attribution, Apache-2.0 texts and applicable notices with distributions. The published OkHttp Android AAR and the app packages contain the same MPL-2.0 Public Suffix List database identified in Stage 1B.2A.3. Keep the corresponding list source available and include its MPL-2.0 terms and NOTICE when redistributing the database. The project's own code remains GPL-3.0-only. [License texts, notices and matching source](docs/licenses/stage-1b2a3/README.md) · [Packaged asset integrity](docs/audits/stage-1b2a5/packages.txt)
 
 The existing Compose and EmojiCompat licenses remain applicable. The manifest disables automatic EmojiCompat font lookup. The release graph remains free of a mandatory Google Play Services SDK or proprietary runtime service. The Gradle, JDK and Kotlin build-tool inventories remain separate, as do the unit-test and instrumentation dependencies. Distribution-wide attribution for pre-existing artifacts and independent F-Droid build verification remain open. [Toolchain notices](docs/stages/STAGE-1B.2A.2.md) · [Final integration audit](docs/stages/STAGE-1B.2A.5.md)
+
+### Stage 1B.3B streaming parser integration (2026-12-06)
+
+The current runtime resolves Gson 2.15.0 and Error Prone Annotations 2.50.0 under Apache-2.0. Gson credits Google Inc., the Android Open Source Project and the Gson authors. The annotations credit the Error Prone Authors. Retain the original copyright notices and Apache-2.0 text in distributions that include these components. The exact upstream sources and license evidence from Stage 1B.3A apply to the production selections. [License and source evidence](docs/licenses/stage-1b3a/README.md) · [Maven Central source and binary provenance](docs/audits/stage-1b3a/artifact-integrity.tsv)
+
+AndroidX SavedState and Lifecycle ViewModel SavedState select Kotlin Serialization Core and Core JVM 1.7.3 with their BOM. The direct Kotlin Serialization JSON library was removed. The GPL-3.0-only project license and the OkHttp Public Suffix List's MPL-2.0 redistribution obligations still apply. The selected application runtime graph contains free and open-source components and adds no advertising, analytics, tracking, paid-service dependency or mandatory Google Play Services. [Current release inventory](docs/dependencies-release.txt) · [Production acceptance and security refresh](docs/stages/STAGE-1B.3B.md)
 
