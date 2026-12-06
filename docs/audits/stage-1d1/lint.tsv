@@ -1,0 +1,7 @@
+Severity	Category	Count
+Warning	CheckResult	3
+Warning	GradleDependency	6
+Warning	NewerVersionAvailable	3
+Warning	ObsoleteLintCustomCheck	1
+Warning	RedundantLabel	1
+Warning	UnusedResources	7

@@ -1,0 +1,7 @@
+Gradle task with --no-build-cache	Result	Time	D8 executed	R8 executed
+assembleDebug	PASS	14s	yes	n/a
+testDebugUnitTest	PASS	30s	n/a	n/a
+lintDebug	PASS	33s	n/a	n/a
+assembleRelease	PASS	1m	n/a	yes
+bundleRelease	PASS	4s	n/a	n/a
+connectedDebugAndroidTest	PASS	27s	n/a	n/a

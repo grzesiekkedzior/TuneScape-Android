@@ -1,0 +1,7 @@
+Original R8 class	Mapped class	Release APK DEX	Release AAB DEX
+androidx.media3.datasource.okhttp.OkHttpDataSource	androidx.media3.datasource.okhttp.a	present	present
+androidx.media3.exoplayer.ExoPlayerImpl	androidx.media3.exoplayer.b	present	present
+androidx.media3.exoplayer.audio.MediaCodecAudioRenderer	r90	present	present
+androidx.media3.exoplayer.source.ProgressiveMediaPeriod	vn0	present	present
+androidx.media3.extractor.mp3.Mp3Extractor	androidx.media3.extractor.mp3.a	present	present
+androidx.media3.extractor.ts.AdtsExtractor	androidx.media3.extractor.ts.a	present	present
