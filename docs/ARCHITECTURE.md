@@ -476,5 +476,13 @@ The internal station and country mappers convert decoded batches to the existing
 
 Country identity comes from ISO alpha-2 codes and both mappers use platform English display names. Optional station metadata is normalized independently. Tags are ordered, locale-independent lowercase labels with exact deduplication. They support local filtering of already loaded stations. Full-catalog genre discovery must use Radio Browser server-side tag queries and pagination.
 
-Within each batch the first valid UUID or country code wins. Mapping preserves source order and decoder counts, adds semantic and duplicate-record counts, and raises a mapping failure when a nonempty batch has no usable record. Repository integration is a later stage. [Mapping policy and validation](stages/STAGE-1B.4.md)
+Within each batch the first valid UUID or country code wins. Mapping preserves source order and decoder counts, adds semantic and duplicate-record counts, and raises a mapping failure when a nonempty batch has no usable record. [Mapping policy and validation](stages/STAGE-1B.4.md)
+
+## Radio Browser station repository
+
+`RadioBrowserStationRepository` implements the four existing `StationRepository` operations. The future application composition root supplies the application version and retains one repository with a reusable remote data source, API client and decoder. Catalog calls reuse the transport's discovery cache and connection pool. Construction is local and the repository is independent of the startup path.
+
+The source validates pagination and handles blank search. Each call maps the source's decoded batch and returns its immutable domain list. Failures and cancellation propagate, and independent callers can overlap. The existing transport deadline covers DNS and HTTP, with decoding and mapping following on their CPU dispatcher.
+
+The repository forwards the requested page window and preserves source ranking. The public list omits the raw page and rejection counts that remain available inside the decoding and mapping boundary. A short mapped result alone does not establish catalog exhaustion. A page metadata extension would require a separate contract decision. Station tags remain on the returned records for local filtering or future server-side catalog discovery. [Repository implementation and validation](stages/STAGE-1B.5.md)
 
