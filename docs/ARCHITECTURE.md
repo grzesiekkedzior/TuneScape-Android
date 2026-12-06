@@ -500,3 +500,7 @@ Progressive MP3 and ADTS AAC use explicit extractors and platform codecs. ICY us
 
 Lifecycle Runtime 2.10.0 restores `UnsafeLifecycleWhenUsage` and `RepeatOnLifecycleWrongUsage` under Lint 32.5.3. The selected Lifecycle graph uses the approved SavedState 1.4.0 family. The root buildscript and independent Lint worker each constrain Guava to the patched JRE variant. Application playback keeps the Android variant. Reverify the Lint worker configuration and both detectors when updating AGP. [Stage 1D.2B decisions and validation](stages/STAGE-1D.2B.md)
 
+## Stage 1D.3 playback ownership
+
+`PlaybackSessionService` owns one `MediaSession`, a controlled `SessionPlayer` and one `ExoPlayerPlaybackEngine` on the main looper. The adapter exposes display metadata and only Play/Pause and Stop. A verified same-app `SessionPlaybackController` may select a station using the private Media3 session command. The service publishes the engine snapshot through per-controller session extras. Playback resources survive an Activity controller disconnect while playback is active. The existing greeting starts no controller or service. [Stage 1D.3 design and verification](stages/STAGE-1D.3.md)
+

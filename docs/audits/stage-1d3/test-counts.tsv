@@ -1,0 +1,4 @@
+Mode	Suite	Tests	Failures	Errors	Skipped
+online	JVM	170	0	0	0
+online	Android API 37	60	0	0	0
+offline	JVM	170	0	0	0

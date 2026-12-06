@@ -185,3 +185,7 @@ The app's AndroidX Lifecycle `2.10.0` and SavedState `1.4.0` selections are Apac
 
 The root buildscript and independent Android Lint worker select the external Guava `33.7.2-jre` artifact (Apache-2.0). FailureAccess `1.0.3`, Error Prone Annotations `2.50.0`, J2ObjC Annotations `3.1` and JSpecify `1.0.1` are Apache-2.0. The root buildscript retains Checker Qual `3.43.0` (MIT). These are tooling selections outside the app package. [Tooling artifact and license evidence](docs/licenses/stage-1d2b/README.md)
 
+### Stage 1D.3 media session service
+
+The release selects Media3 Session `1.11.1`, AndroidX Lifecycle Service `2.10.0`, AndroidX Media `1.7.0` and AndroidX Concurrent Futures `1.2.0`. All four Google Maven publications declare Apache-2.0. Preserve the Android Open Source Project attribution and the applicable license text. GPL-3.0-only project licensing and existing third-party obligations continue to apply. [Stage 1D.3 licenses](docs/licenses/stage-1d3/README.md) · [Publisher hashes](docs/audits/stage-1d3/artifact-integrity.tsv)
+

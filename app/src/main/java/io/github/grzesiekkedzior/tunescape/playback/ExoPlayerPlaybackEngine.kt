@@ -36,7 +36,7 @@ import javax.net.ssl.SSLException
 import javax.net.ssl.SSLPeerUnverifiedException
 import okhttp3.HttpUrl
 
-/** The foreground owner constructs, commands and releases this engine on the main looper. */
+/** The playback owner constructs, commands and releases this engine on the main looper. */
 @OptIn(markerClass = [UnstableApi::class])
 internal class ExoPlayerPlaybackEngine(
     context: Context,
@@ -78,6 +78,7 @@ internal class ExoPlayerPlaybackEngine(
         .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
             .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
         .setHandleAudioBecomingNoisy(true)
+        .setUsePlatformDiagnostics(false)
         .setWakeMode(C.WAKE_MODE_NONE)
         .build().apply { addAnalyticsListener(events) }
 
@@ -86,6 +87,11 @@ internal class ExoPlayerPlaybackEngine(
     override fun resume() = command(operations::resume)
     override fun stop() = command(operations::stop)
     fun release() = command(operations::release)
+
+    fun releaseImmediately() {
+        requireMainThread()
+        operations.release()
+    }
 
     private fun command(action: () -> Unit) {
         requireMainThread()

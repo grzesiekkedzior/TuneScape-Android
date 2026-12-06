@@ -1,0 +1,2 @@
+API 37. The Android shell attempted to start the explicit playback service component.
+Android rejected the request because the service is not exported.

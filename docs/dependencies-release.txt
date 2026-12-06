@@ -1,5 +1,5 @@
 TuneScape Android release runtime dependency inventory
-Gradle 9.9.3 | Stage 1D.2B | :app:dependencies --configuration releaseRuntimeClasspath
+Gradle 9.9.3 | Stage 1D.3 | :app:dependencies --configuration releaseRuntimeClasspath
 
 releaseRuntimeClasspath - Runtime classpath of '/release'.
 +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21
@@ -56,7 +56,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |    |    +--- androidx.annotation:annotation-experimental:1.4.1
 |    |    |    |    |    \--- org.jetbrains.kotlin:kotlin-stdlib:1.7.10 -> 2.4.21 (*)
 |    |    |    |    +--- androidx.collection:collection:1.4.2 -> 1.5.0 (*)
-|    |    |    |    +--- androidx.concurrent:concurrent-futures:1.0.0 -> 1.1.0
+|    |    |    |    +--- androidx.concurrent:concurrent-futures:1.0.0 -> 1.2.0
 |    |    |    |    |    +--- androidx.annotation:annotation:1.1.0 -> 1.10.0 (*)
 |    |    |    |    |    \--- com.google.guava:listenablefuture:1.0 -> 9999.0-empty-to-avoid-conflict-with-guava
 |    |    |    |    +--- androidx.core:core-viewtree:1.0.0
@@ -90,6 +90,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |    |    |         |         +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |    |    |    |         |         +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |    |    |    |         |         +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |    |    |    |         |         +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |    |    |    |         |         +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |    |    |    |         |         +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |    |    |    |         |         +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -99,7 +100,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |    |    |         |         \--- androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0 (c)
 |    |    |    |    |         +--- androidx.profileinstaller:profileinstaller:1.4.0
 |    |    |    |    |         |    +--- androidx.annotation:annotation:1.8.1 -> 1.10.0 (*)
-|    |    |    |    |         |    +--- androidx.concurrent:concurrent-futures:1.1.0 (*)
+|    |    |    |    |         |    +--- androidx.concurrent:concurrent-futures:1.1.0 -> 1.2.0 (*)
 |    |    |    |    |         |    +--- androidx.startup:startup-runtime:1.1.1 -> 1.2.0
 |    |    |    |    |         |    |    +--- androidx.annotation:annotation:1.8.1 -> 1.10.0 (*)
 |    |    |    |    |         |    |    \--- androidx.tracing:tracing:1.0.0 -> 1.2.0
@@ -115,6 +116,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |    |    |         +--- androidx.lifecycle:lifecycle-common-java8:2.10.0 (c)
 |    |    |    |    |         +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |    |    |    |         +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |    |    |    |         +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |    |    |    |         +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |    |    |    |         +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |    |    |    |         +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -143,6 +145,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |    |         +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |    |    |         +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-process:2.10.0 (c)
@@ -173,6 +176,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |    |         |    +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |    |    |         |    +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |    |    |         |    +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |    |    |         |    +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |    |    |         |    +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |    |    |         |    +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |    |    |         |    \--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -207,6 +211,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |    |         +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |    |    |         +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |    |    |         +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |    |    |         \--- androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0 (c)
@@ -224,6 +229,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.0.21 -> 2.4.21 (*)
 |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 (*)
 |    |    |         +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
+|    |    |         +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |    |         +--- androidx.lifecycle:lifecycle-common-java8:2.10.0 (c)
 |    |    |         +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |    |         +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
@@ -242,6 +248,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    |    +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |    |    +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |    |    +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |    |    +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |    |    +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |    |    +--- androidx.lifecycle:lifecycle-common:2.10.0 (c)
 |    |    |    +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -290,6 +297,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |         |         +--- androidx.lifecycle:lifecycle-common-java8:2.10.0 (c)
 |    |         |         +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |         |         +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |         |         +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |         |         +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |         |         +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |         |         +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -413,6 +421,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |         |         |    |    +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |         |         |    |    +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |         |         |    |    +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |         |         |    |    +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |         |         |    |    +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |         |         |    |    +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |         |         |    |    +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -471,6 +480,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |         |    |         |    |    |    +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |         |    |         |    |    |    +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |         |    |         |    |    |    +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |         |    |         |    |    |    +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |         |    |         |    |    |    +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |         |    |         |    |    |    +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |         |    |         |    |    |    \--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -485,6 +495,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |         |    |         |    |    +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |    |         |    |         |    |    +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |    |         |    |         |    |    +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |         |    |         |    |    +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |    |         |    |         |    |    +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |    |         |    |         |    |    +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |    |         |    |         |    |    \--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -602,6 +613,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |         |    +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
 |         |    +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
 |         |    +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|         |    +--- androidx.lifecycle:lifecycle-service:2.10.0 (c)
 |         |    +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
 |         |    +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
 |         |    +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
@@ -657,7 +669,8 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    +--- androidx.media3:media3-datasource-okhttp:1.11.1 (c)
 |    |    +--- androidx.media3:media3-decoder:1.11.1 (c)
 |    |    +--- androidx.media3:media3-exoplayer:1.11.1 (c)
-|    |    \--- androidx.media3:media3-extractor:1.11.1 (c)
+|    |    +--- androidx.media3:media3-extractor:1.11.1 (c)
+|    |    \--- androidx.media3:media3-session:1.11.1 (c)
 |    +--- androidx.media3:media3-container:1.11.1
 |    |    +--- androidx.annotation:annotation:1.6.0 -> 1.10.0 (*)
 |    |    \--- androidx.media3:media3-common:1.11.1 (*)
@@ -682,6 +695,33 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    +--- androidx.media3:media3-common:1.11.1 (*)
 |    +--- androidx.media3:media3-datasource:1.11.1 (*)
 |    +--- com.squareup.okhttp3:okhttp:4.12.0 -> 5.5.1 (*)
+|    \--- org.jetbrains.kotlin:kotlin-stdlib:2.2.10 -> 2.4.21 (*)
++--- androidx.media3:media3-session:1.11.1
+|    +--- androidx.media3:media3-datasource:1.11.1 (*)
+|    +--- androidx.collection:collection:1.2.0 -> 1.5.0 (*)
+|    +--- androidx.concurrent:concurrent-futures:1.2.0 (*)
+|    +--- androidx.media:media:1.7.0
+|    |    +--- androidx.annotation:annotation:1.2.0 -> 1.10.0 (*)
+|    |    +--- androidx.collection:collection:1.1.0 -> 1.5.0 (*)
+|    |    +--- androidx.core:core:1.6.0 -> 1.16.0 (*)
+|    |    \--- androidx.core:core:1.9.0 -> 1.16.0 (*)
+|    +--- androidx.core:core:1.9.0 -> 1.16.0 (*)
+|    +--- androidx.media3:media3-common:1.11.1 (*)
+|    +--- androidx.lifecycle:lifecycle-service:2.8.0 -> 2.10.0
+|    |    +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (*)
+|    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.0.21 -> 2.4.21 (*)
+|    |    +--- androidx.lifecycle:lifecycle-common-java8:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-runtime:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-runtime-compose:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-viewmodel:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-common:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-process:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-livedata:2.10.0 (c)
+|    |    +--- androidx.lifecycle:lifecycle-livedata-core:2.10.0 (c)
+|    |    \--- androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0 (c)
 |    \--- org.jetbrains.kotlin:kotlin-stdlib:2.2.10 -> 2.4.21 (*)
 \--- com.google.guava:guava:33.7.2-android (c)
 

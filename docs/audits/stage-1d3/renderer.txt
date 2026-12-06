@@ -1,0 +1,8 @@
+API 37. Muted synthetic original tone; no public network probe.
+http_to_https rendered=true
+pause_closed=true resume_new_generation=true stop_body_closed=true
+preparation_watchdog_ms=907
+scheme=http port=nonstandard decoder=c2.android.aac.decoder startup_ms=767 position_ms=137 output_buffers=31 icy=false
+scheme=http port=nonstandard decoder=c2.android.mp3.decoder startup_ms=346 position_ms=132 output_buffers=27 icy=true
+scheme=https port=nonstandard decoder=c2.android.aac.decoder startup_ms=623 position_ms=139 output_buffers=31 icy=false
+scheme=https port=nonstandard decoder=c2.android.mp3.decoder startup_ms=568 position_ms=125 output_buffers=28 icy=true

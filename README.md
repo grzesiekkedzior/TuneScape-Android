@@ -12,7 +12,7 @@ TuneScape is a free and open-source internet radio application for Android.
 
 Early development.
 
-The foreground playback engine supports progressive MP3 and ADTS AAC radio over HTTP and HTTPS. The app still opens on the existing greeting. The playback UI and background controls are planned for later stages. [Playback architecture and validation](docs/stages/STAGE-1D.2.md)
+The playback engine supports progressive MP3 and ADTS AAC radio over HTTP and HTTPS. An on-demand Media3 session owns background playback and offers standard media controls. The app still opens on the existing greeting, and station discovery and playback UI are planned for later stages. [Playback service and validation](docs/stages/STAGE-1D.3.md)
 
 
 

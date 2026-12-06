@@ -3,7 +3,7 @@ package io.github.grzesiekkedzior.tunescape.playback
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import kotlinx.coroutines.flow.StateFlow
 
-/** The foreground owner serializes commands on its application thread. */
+/** Commands target the playback owner and state contains its latest snapshot. */
 interface PlaybackController {
     val state: StateFlow<PlaybackState>
 

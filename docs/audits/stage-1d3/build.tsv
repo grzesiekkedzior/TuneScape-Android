@@ -1,0 +1,21 @@
+Mode	Task	Gradle result	Duration
+audit	audit-build	SUCCESSFUL	1m 24s
+audit	compile	FAILED	26s
+audit	connected-first-attempt	FAILED	16s
+audit	connected-lifecycle-attempt	FAILED	9m 1s
+audit	final-graphs	SUCCESSFUL	7s
+audit	targeted-build	SUCCESSFUL	1m 43s
+audit	test-compile	SUCCESSFUL	1m 13s
+online	assembleDebug	SUCCESSFUL	21s
+online	assembleRelease	SUCCESSFUL	2m 28s
+online	bundleRelease	SUCCESSFUL	12s
+online	clean	SUCCESSFUL	6s
+online	connectedDebugAndroidTest	SUCCESSFUL	2m 43s
+online	lintDebug	SUCCESSFUL	1m 25s
+online	testDebugUnitTest	SUCCESSFUL	39s
+offline	assembleDebug	SUCCESSFUL	27s
+offline	assembleRelease	SUCCESSFUL	2m 40s
+offline	bundleRelease	SUCCESSFUL	16s
+offline	clean	SUCCESSFUL	19s
+offline	lintDebug	SUCCESSFUL	1m 11s
+offline	testDebugUnitTest	SUCCESSFUL	45s

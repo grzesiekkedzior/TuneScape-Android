@@ -1,0 +1,36 @@
+Mode	Severity	ID	Message	Occurrences
+online	Warning	CheckResult	The result of `nextBoolean` is not used	1
+online	Warning	CheckResult	The result of `nextName` is not used	1
+online	Warning	CheckResult	The result of `nextString` is not used	1
+online	Warning	GradleDependency	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.13.0	1
+online	Warning	GradleDependency	A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.12.00	1
+online	Warning	GradleDependency	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.19.1	1
+online	Warning	GradleDependency	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.10.0 is available: 2.11.1	1
+online	Warning	GradleDependency	A newer version of androidx.test.espresso:espresso-core than 3.5.1 is available: 3.7.0	1
+online	Warning	GradleDependency	A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.3.0	1
+online	Warning	InsecureBaseConfiguration	Insecure Base Configuration	1
+online	Warning	NewerVersionAvailable	A newer version of com.google.guava:guava than 33.7.2-android is available: 33.8.0-android	1
+online	Warning	NewerVersionAvailable	A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.21 is available: 2.5.0	1
+online	Warning	NewerVersionAvailable	A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0	1
+online	Warning	RedundantLabel	Redundant label can be removed	1
+online	Warning	UnusedResources	The resource `R.color.black` appears to be unused	1
+online	Warning	UnusedResources	The resource `R.color.purple_200` appears to be unused	1
+online	Warning	UnusedResources	The resource `R.color.purple_500` appears to be unused	1
+online	Warning	UnusedResources	The resource `R.color.purple_700` appears to be unused	1
+online	Warning	UnusedResources	The resource `R.color.teal_200` appears to be unused	1
+online	Warning	UnusedResources	The resource `R.color.teal_700` appears to be unused	1
+online	Warning	UnusedResources	The resource `R.color.white` appears to be unused	1
+offline	Warning	CheckResult	The result of `nextBoolean` is not used	1
+offline	Warning	CheckResult	The result of `nextName` is not used	1
+offline	Warning	CheckResult	The result of `nextString` is not used	1
+offline	Warning	GradleDependency	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.8.2	1
+offline	Warning	GradleDependency	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.16.0	1
+offline	Warning	InsecureBaseConfiguration	Insecure Base Configuration	1
+offline	Warning	RedundantLabel	Redundant label can be removed	1
+offline	Warning	UnusedResources	The resource `R.color.black` appears to be unused	1
+offline	Warning	UnusedResources	The resource `R.color.purple_200` appears to be unused	1
+offline	Warning	UnusedResources	The resource `R.color.purple_500` appears to be unused	1
+offline	Warning	UnusedResources	The resource `R.color.purple_700` appears to be unused	1
+offline	Warning	UnusedResources	The resource `R.color.teal_200` appears to be unused	1
+offline	Warning	UnusedResources	The resource `R.color.teal_700` appears to be unused	1
+offline	Warning	UnusedResources	The resource `R.color.white` appears to be unused	1

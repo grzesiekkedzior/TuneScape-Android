@@ -1,0 +1,3 @@
+API 37. The app was force-stopped from an idle state and relaunched.
+The Activity launched successfully in a new app process.
+The playback service was absent from the Android service dump after relaunch.
