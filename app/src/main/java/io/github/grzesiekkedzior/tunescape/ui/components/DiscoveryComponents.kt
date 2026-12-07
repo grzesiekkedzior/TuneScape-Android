@@ -1,0 +1,229 @@
+package io.github.grzesiekkedzior.tunescape.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import io.github.grzesiekkedzior.tunescape.R
+import io.github.grzesiekkedzior.tunescape.model.Country
+import io.github.grzesiekkedzior.tunescape.ui.navigation.Category
+import io.github.grzesiekkedzior.tunescape.ui.navigation.Genre
+import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+
+@Composable
+internal fun StationSearchField(
+    value: String,
+    placeholder: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val focus = LocalFocusManager.current
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(Metrics.fieldRadius)
+    BasicTextField(
+        value, onValueChange, singleLine = true,
+        modifier = modifier.fillMaxWidth().heightIn(min = Metrics.touch)
+            .onFocusChanged { focused = it.isFocused }
+            .semantics { contentDescription = placeholder },
+        textStyle = UiType.body.copy(color = if (focused) UiColors.text else UiColors.secondary),
+        cursorBrush = SolidColor(UiColors.accent),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+        decorationBox = { input ->
+            Box(contentAlignment = Alignment.Center) {
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = Metrics.search)
+                        .clip(shape).background(UiColors.elevated)
+                        .then(if (focused) Modifier.border(Metrics.focus, UiColors.accent, shape) else Modifier)
+                        .padding(horizontal = 13.dp, vertical = Metrics.compact),
+                    horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    UiIcon(Glyph.Search, UiColors.secondary, size = Metrics.smallIcon)
+                    Box(Modifier.weight(1f)) {
+                        if (value.isEmpty()) Text(placeholder, style = UiType.body, color = UiColors.secondary, maxLines = 1)
+                        input()
+                    }
+                }
+            }
+        },
+    )
+}
+
+@Composable
+internal fun DiscoverCategorySelector(selected: Category, onSelect: (Category) -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Metrics.compact)) {
+        for (category in Category.entries) {
+            Pill(stringResource(category.title), selected == category, { onSelect(category) }, Modifier.weight(1f), tab = true)
+        }
+    }
+}
+
+@Composable
+internal fun Pill(label: String, selected: Boolean?, action: () -> Unit, modifier: Modifier = Modifier, tab: Boolean = false) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        modifier.heightIn(min = Metrics.touch).clip(CircleShape).onFocusChanged { focused = it.isFocused }
+            .then(if (selected == null) Modifier.clickable(role = Role.Button, onClick = action)
+                else Modifier.selectable(selected, role = if (tab) Role.Tab else Role.RadioButton, onClick = action)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            (if (tab) Modifier.fillMaxWidth() else Modifier).clip(CircleShape)
+                .background(if (selected == true) UiColors.activeChip else UiColors.chip)
+                .then(if (focused) Modifier.border(Metrics.focus, UiColors.accent, CircleShape) else Modifier)
+                .padding(horizontal = if (tab) Metrics.compact else 13.dp, vertical = Metrics.gap),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(label, style = UiType.chip, color = if (selected == true) UiColors.chipText else UiColors.text,
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+internal fun ScreenSectionHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    trailing: String? = null,
+    bottomPadding: Dp = 12.dp,
+    trailingColor: Color = UiColors.accent,
+) {
+    Row(
+        modifier.fillMaxWidth().padding(top = 12.dp, bottom = bottomPadding),
+        horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(title, Modifier.weight(1f).semantics { heading() }, color = UiColors.text, style = UiType.heading)
+        if (trailing != null) Text(trailing, color = trailingColor, style = UiType.technical)
+    }
+}
+
+@Composable
+internal fun DetailHeader(title: String, onBack: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        IconAction(Glyph.Back, stringResource(R.string.back), UiColors.text, onBack, iconSize = Metrics.smallIcon)
+        Text(title, Modifier.weight(1f).semantics { heading() }, style = UiType.detail, color = UiColors.text,
+            maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+internal fun GenreTile(genre: Genre, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(Metrics.cardRadius)
+    Column(
+        modifier.heightIn(min = Metrics.tile).clip(shape).background(Color(genre.color))
+            .drawBehind {
+                drawCircle(Metrics.tileDecoration, 52.dp.toPx(), Offset(size.width - 11.dp.toPx(), 14.dp.toPx()),
+                    style = Stroke(Metrics.rule.toPx()))
+            }
+            .then(if (focused) Modifier.border(Metrics.focus, UiColors.text, shape) else Modifier)
+            .onFocusChanged { focused = it.isFocused }.clickable(role = Role.Button, onClick = onClick)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Metrics.gap, Alignment.Bottom),
+    ) {
+        val icon = when (genre) {
+            Genre.Electronic, Genre.Ambient, Genre.Metal -> Glyph.Wave
+            Genre.AllTags -> Glyph.Tag
+            else -> Glyph.Music
+        }
+        UiIcon(icon, UiColors.text, size = 25.dp)
+        Text(stringResource(genre.title), style = UiType.tile, color = UiColors.text,
+            maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+internal fun CountryListItem(country: Country, onClick: () -> Unit) {
+    val flag = buildString { country.code.forEach { appendCodePoint(0x1F1E6 + (it - 'A')) } }
+    ListLine(country.name, onClick, Metrics.countryRow, flag)
+}
+
+@Composable
+internal fun TagListItem(tag: String, onClick: () -> Unit) = ListLine(tag, onClick, Metrics.lineRow)
+
+@Composable
+private fun ListLine(label: String, onClick: () -> Unit, height: Dp, badge: String? = null) {
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = height - Metrics.rule)
+                .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (badge != null) Text(badge, style = UiType.heading,
+                modifier = Modifier.clearAndSetSemantics { })
+            Text(label, Modifier.weight(1f), style = UiType.body, color = UiColors.text,
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
+            UiIcon(Glyph.Forward, UiColors.text, size = 14.dp)
+        }
+        HorizontalDivider(color = UiColors.divider)
+    }
+}
+
+@Composable
+internal fun EmptyState(message: String) {
+    Text(message, Modifier.fillMaxWidth().padding(vertical = Metrics.sectionGap).testTag("empty-state"),
+        color = UiColors.secondary, style = UiType.body)
+}
+
+@Composable
+internal fun LoadingState() {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Metrics.gap)) {
+        CircularProgressIndicator()
+        Text(stringResource(R.string.loading), color = UiColors.secondary)
+    }
+}
+
+@Composable
+internal fun ErrorState(message: String, onRetry: () -> Unit) {
+    Column {
+        Text(message, color = UiColors.text, style = UiType.body)
+        TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+    }
+}

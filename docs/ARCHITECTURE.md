@@ -450,6 +450,12 @@ Significant architectural changes require project owner approval and correspondi
 
 This document includes the approved initial architecture and subsequent implementation decisions.
 
+## Native UI foundation
+
+The Activity owns an `AppViewModel` and collects its immutable navigation StateFlow through the lifecycle-aware Compose collector. The state models the primary tab, discovery category, search fields and a nested destination stack. Compose sends navigation intents back to the ViewModel and draws a native edge-to-edge shell. The shell takes passive station and player UI data and emits callbacks. Opening the production Activity supplies empty catalog and favorites lists and no player selection. Debug previews and instrumentation tests supply illustrative content through the same shell.
+
+The visual roles and dimensions follow the [approved design specification](design/UI-DESIGN-SPECIFICATION.md). Screen composables share local station art, outline controls, search fields, list components and playback controls. Future catalog and playback entry points consume their respective domain owners through UI state adapters. The navigation owner does not instantiate a repository or playback controller. [Stage 1F.1](stages/STAGE-1F.1.md)
+
 ## Accepted decisions from Stage 1B.2A.5
 
 The radio discovery transport uses OkHttp 5.5.1 and Kotlin Coroutines Android 1.9.0. The approved declarations use the version catalog. AndroidX Startup 1.2.0 is a direct dependency so the manifest provider is visible on the compile classpath. OkHttp keeps its platform initializer. The catalog always builds HTTPS requests to validated Radio Browser mirrors and disables redirects. Stage 1B.3B superseded the original Kotlin Serialization JSON selection for catalog decoding.

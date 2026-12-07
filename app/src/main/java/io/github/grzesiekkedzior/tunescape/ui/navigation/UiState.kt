@@ -1,0 +1,111 @@
+package io.github.grzesiekkedzior.tunescape.ui.navigation
+
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Immutable
+import androidx.lifecycle.ViewModel
+import io.github.grzesiekkedzior.tunescape.R
+import io.github.grzesiekkedzior.tunescape.model.Country
+import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.ui.components.Artwork
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+internal enum class Primary(@StringRes val title: Int) {
+    Discover(R.string.discover), Favorites(R.string.favorites), Settings(R.string.settings)
+}
+
+internal enum class Category(@StringRes val title: Int) {
+    Popular(R.string.popular), Countries(R.string.countries), Genres(R.string.genres)
+}
+
+internal enum class Genre(@StringRes val title: Int, val color: Long, val filters: List<Int> = emptyList()) {
+    Rock(R.string.rock, 0xFF753E45, listOf(R.string.classic_rock, R.string.alternative, R.string.hard_rock, R.string.indie)),
+    Pop(R.string.pop, 0xFF454F7D),
+    Jazz(R.string.jazz, 0xFF806040, listOf(R.string.smooth_jazz, R.string.bebop, R.string.swing, R.string.jazz_fusion)),
+    Classical(R.string.classical, 0xFF475F70),
+    Electronic(R.string.electronic, 0xFF644B82),
+    Ambient(R.string.ambient, 0xFF32656B),
+    HipHop(R.string.hip_hop, 0xFF6B6044),
+    Blues(R.string.blues, 0xFF3A567E),
+    Metal(R.string.metal, 0xFF57414B),
+    Country(R.string.country, 0xFF6B624B),
+    Reggae(R.string.reggae, 0xFF456B51),
+    AllTags(R.string.all_tags, 0xFF373E4C),
+}
+
+internal sealed interface Detail {
+    data class CountryStations(val country: Country) : Detail
+    data class GenreStations(val genre: Genre, @StringRes val filter: Int? = null) : Detail
+    data class TagStations(val tag: String) : Detail
+    data object Tags : Detail
+    data object NowPlaying : Detail
+}
+
+internal data class NavigationState(
+    val primary: Primary = Primary.Discover,
+    val category: Category = Category.Popular,
+    val details: List<Detail> = emptyList(),
+    val query: String = "",
+    val tagQuery: String = "",
+) {
+    val detail get() = details.lastOrNull()
+    val canGoBack get() = details.isNotEmpty() || query.isNotEmpty() ||
+        category != Category.Popular || primary != Primary.Discover
+}
+
+internal class AppViewModel : ViewModel() {
+    private val navigation = MutableStateFlow(NavigationState())
+    val state = navigation.asStateFlow()
+
+    fun primary(primary: Primary) = navigation.update { it.copy(primary = primary, details = emptyList()) }
+
+    fun category(category: Category) = navigation.update {
+        it.copy(primary = Primary.Discover, category = category, details = emptyList(), query = "")
+    }
+
+    fun query(query: String) = navigation.update {
+        it.copy(primary = Primary.Discover, query = query, details = emptyList())
+    }
+    fun tagQuery(query: String) = navigation.update { it.copy(tagQuery = query) }
+
+    fun open(detail: Detail) = navigation.update {
+        it.copy(details = it.details + detail, tagQuery = if (detail is Detail.Tags) "" else it.tagQuery)
+    }
+
+    fun filter(@StringRes filter: Int?) = navigation.update {
+        val detail = it.detail as? Detail.GenreStations ?: return@update it
+        it.copy(details = it.details.dropLast(1) + detail.copy(filter = filter))
+    }
+
+    fun back() = navigation.update {
+        when {
+            it.details.isNotEmpty() -> it.copy(details = it.details.dropLast(1))
+            it.primary != Primary.Discover -> it.copy(primary = Primary.Discover)
+            it.query.isNotEmpty() -> it.copy(query = "")
+            else -> it.copy(category = Category.Popular)
+        }
+    }
+}
+
+internal enum class PlayerStatus(@StringRes val title: Int) {
+    Playing(R.string.playing_live), Connecting(R.string.connecting), Buffering(R.string.buffering),
+    Paused(R.string.paused), Disconnected(R.string.disconnected)
+}
+
+@Immutable
+internal data class PlayerUi(
+    val station: RadioStation,
+    val status: PlayerStatus,
+    val liveTitle: String? = null,
+    val countryName: String? = null,
+)
+
+internal data class AppContent(
+    val stations: List<RadioStation> = emptyList(),
+    val countries: List<Country> = emptyList(),
+    val tags: List<String> = emptyList(),
+    val favorites: List<RadioStation> = emptyList(),
+    val player: PlayerUi? = null,
+    val artwork: Map<String, Artwork> = emptyMap(),
+)

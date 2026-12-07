@@ -1,0 +1,89 @@
+package io.github.grzesiekkedzior.tunescape.ui.components
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+
+// Local outline drawings on a 24-unit grid.
+internal enum class Glyph(outline: String, val solid: Boolean = false) {
+    Search("M16.5 10 A6.5 6.5 0 1 1 3.5 10 A6.5 6.5 0 0 1 16.5 10 M15 15 L21 21"),
+    Heart("M12 21 L3.7 12.9 C-2.8 6.7 6.6 0.4 12 6.6 C17.4 0.4 26.8 6.7 20.3 12.9 Z"),
+    HeartOn("M12 21 L3.7 12.9 C-2.8 6.7 6.6 0.4 12 6.6 C17.4 0.4 26.8 6.7 20.3 12.9 Z", true),
+    Play("M7 4 L21 12 L7 20 Z", true),
+    Pause("M8 5 V19 M16 5 V19"),
+    Stop("M6 6 H18 V18 H6 Z", true),
+    Discover("M22 12 A10 10 0 1 1 2 12 A10 10 0 0 1 22 12 M16.5 7.5 L14 14 L7.5 16.5 L10 10 Z"),
+    Gear("M9 2 H14 L15 5 L20 7 L22 11 L20 15 L18 16 L17 21 L12 23 L8 20 L4 19 L2 15 L4 10 L7 8 Z M15.5 12 A3.5 3.5 0 1 1 8.5 12 A3.5 3.5 0 0 1 15.5 12"),
+    Back("M15 4 L7 12 L15 20"),
+    Forward("M9 5 L16 12 L9 19"),
+    Music("M8 17 V5 L21 2 V15 M8 17 C8 21 2 22 2 18 C2 14 8 13 8 17 Z M21 15 C21 19 15 20 15 16 C15 12 21 11 21 15 Z"),
+    Wave("M1 12 H5 L8 3 L12 21 L16 7 L19 12 H23"),
+    Tag("M2 3 H11 L22 13 L13 22 L2 11 Z M7.5 7.5 L7.6 7.5"),
+    Close("M5 5 L19 19 M19 5 L5 19");
+
+    val path = PathParser().parsePathString(outline).toPath()
+}
+
+@Composable
+internal fun UiIcon(glyph: Glyph, color: Color, modifier: Modifier = Modifier, size: Dp = Metrics.icon) {
+    Canvas(modifier.size(size)) {
+        scale(this.size.width / 24f, this.size.height / 24f, Offset.Zero) {
+            if (glyph.solid) drawPath(glyph.path, color)
+            else drawPath(glyph.path, color, style = Stroke(
+                width = if (glyph == Glyph.Pause) 3.8f else 1.65f,
+                cap = StrokeCap.Round,
+                join = StrokeJoin.Round,
+            ))
+        }
+    }
+}
+
+@Composable
+internal fun IconAction(
+    glyph: Glyph,
+    description: String,
+    color: Color,
+    action: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    target: Dp = Metrics.touch,
+    iconSize: Dp = Metrics.icon,
+    background: Color = Color.Transparent,
+) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        modifier.size(target).clip(CircleShape).background(background)
+            .then(if (focused) Modifier.border(Metrics.focus, UiColors.text, CircleShape) else Modifier)
+            .onFocusChanged { focused = it.isFocused }
+            .semantics { contentDescription = description }
+            .clickable(enabled = action != null, role = Role.Button) { action?.invoke() },
+        contentAlignment = Alignment.Center,
+    ) {
+        UiIcon(glyph, if (action == null) color.copy(alpha = .55f) else color, size = iconSize)
+    }
+}

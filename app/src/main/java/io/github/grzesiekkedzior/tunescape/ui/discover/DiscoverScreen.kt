@@ -1,0 +1,169 @@
+package io.github.grzesiekkedzior.tunescape.ui.discover
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import io.github.grzesiekkedzior.tunescape.R
+import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.ui.components.CountryListItem
+import io.github.grzesiekkedzior.tunescape.ui.components.DetailHeader
+import io.github.grzesiekkedzior.tunescape.ui.components.DiscoverCategorySelector
+import io.github.grzesiekkedzior.tunescape.ui.components.EmptyState
+import io.github.grzesiekkedzior.tunescape.ui.components.GenreTile
+import io.github.grzesiekkedzior.tunescape.ui.components.Pill
+import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
+import io.github.grzesiekkedzior.tunescape.ui.components.StationSearchField
+import io.github.grzesiekkedzior.tunescape.ui.components.TagListItem
+import io.github.grzesiekkedzior.tunescape.ui.navigation.AppContent
+import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
+import io.github.grzesiekkedzior.tunescape.ui.navigation.Category
+import io.github.grzesiekkedzior.tunescape.ui.navigation.Detail
+import io.github.grzesiekkedzior.tunescape.ui.navigation.Genre
+import io.github.grzesiekkedzior.tunescape.ui.navigation.NavigationState
+import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
+
+@Composable
+internal fun DiscoverScreen(
+    state: NavigationState,
+    navigation: AppViewModel,
+    content: AppContent,
+    stationRow: @Composable (RadioStation) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = Metrics.margin).testTag("discover-screen")) {
+        Spacer(Modifier.height(Metrics.gap))
+        StationSearchField(state.query, stringResource(R.string.search_stations), navigation::query,
+            Modifier.testTag("station-search"))
+        val focus = LocalFocusManager.current
+        DiscoverCategorySelector(state.category) { focus.clearFocus(); navigation.category(it) }
+        val detail = state.detail
+        key(state.category, detail?.javaClass) {
+            when {
+                detail == Detail.Tags -> Tags(content.tags, state.tagQuery, navigation)
+                detail is Detail.GenreStations -> GenreStations(detail, content, navigation, stationRow)
+                detail is Detail.CountryStations -> StationResults(detail.country.name, content,
+                    content.stations.filter { it.country?.code == detail.country.code }, navigation::back, stationRow)
+                detail is Detail.TagStations -> StationResults(detail.tag, content,
+                    content.stations.filter { station -> station.tags.any { it.equals(detail.tag, ignoreCase = true) } },
+                    navigation::back, stationRow)
+                state.query.isNotBlank() -> StationResults(stringResource(R.string.search_results), content,
+                    content.stations.filter { it.name.contains(state.query.trim(), ignoreCase = true) ||
+                        it.tags.any { tag -> tag.contains(state.query.trim(), ignoreCase = true) } },
+                    stationRow = stationRow)
+                state.category == Category.Genres -> Genres { genre ->
+                    navigation.open(if (genre == Genre.AllTags) Detail.Tags else Detail.GenreStations(genre))
+                }
+                state.category == Category.Countries -> LazyColumn {
+                    item { ScreenSectionHeader(stringResource(R.string.countries)) }
+                    if (content.countries.isEmpty()) item { EmptyState(stringResource(R.string.catalog_unavailable)) }
+                    items(content.countries, key = { it.code }) { country ->
+                        CountryListItem(country) { navigation.open(Detail.CountryStations(country)) }
+                    }
+                }
+                else -> StationResults(
+                    stringResource(R.string.popular_stations), content, content.stations, stationRow = stationRow,
+                    trailing = if (content.stations.isNotEmpty()) stringResource(R.string.top_stations) else null,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Genres(open: (Genre) -> Unit) {
+    LazyColumn(
+        Modifier.testTag("genre-grid"),
+        verticalArrangement = Arrangement.spacedBy(Metrics.gridGap),
+    ) {
+        item { ScreenSectionHeader(stringResource(R.string.browse_genres), bottomPadding = 4.dp) }
+        items(Genre.entries.chunked(2), key = { it.first().name }) { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Metrics.gridGap)) {
+                for (genre in row) GenreTile(genre, { open(genre) }, Modifier.weight(1f))
+            }
+        }
+        item { Spacer(Modifier.height(Metrics.compact)) }
+    }
+}
+
+@Composable
+private fun GenreStations(
+    route: Detail.GenreStations,
+    content: AppContent,
+    navigation: AppViewModel,
+    stationRow: @Composable (RadioStation) -> Unit,
+) {
+    val genreLabel = stringResource(route.genre.title)
+    val filter = route.filter?.let { stringResource(it) } ?: genreLabel
+    LazyColumn {
+        item { DetailHeader(genreLabel, navigation::back) }
+        if (route.genre.filters.isNotEmpty()) {
+            item {
+                FlowRow(Modifier.fillMaxWidth().selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(Metrics.compact)) {
+                    Pill(stringResource(R.string.all), route.filter == null, { navigation.filter(null) })
+                    for (id in route.genre.filters) {
+                        Pill(stringResource(id), route.filter == id, { navigation.filter(id) })
+                    }
+                }
+            }
+        }
+        val matches = content.stations.filter { station -> station.tags.any { it.equals(filter, ignoreCase = true) } }
+        if (matches.isEmpty()) item { EmptyState(emptyMessage(content)) }
+        items(matches, key = { it.id }) { stationRow(it) }
+    }
+}
+
+@Composable
+private fun Tags(tags: List<String>, query: String, navigation: AppViewModel) {
+    val focus = LocalFocusManager.current
+    Column(Modifier.fillMaxWidth().testTag("all-tags-screen")) {
+        DetailHeader(stringResource(R.string.all_tags), navigation::back)
+        StationSearchField(query, stringResource(R.string.find_tag), navigation::tagQuery, Modifier.testTag("tag-search"))
+        Spacer(Modifier.height(Metrics.gap))
+        val matches = tags.filter { it.contains(query.trim(), ignoreCase = true) }
+        LazyColumn {
+            if (matches.isEmpty()) item { EmptyState(stringResource(R.string.no_tags)) }
+            items(matches, key = { it }) { tag ->
+                TagListItem(tag) { focus.clearFocus(); navigation.open(Detail.TagStations(tag)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StationResults(
+    title: String,
+    content: AppContent,
+    stations: List<RadioStation>,
+    onBack: (() -> Unit)? = null,
+    stationRow: @Composable (RadioStation) -> Unit,
+    trailing: String? = null,
+) {
+    LazyColumn {
+        item {
+            if (onBack == null) ScreenSectionHeader(title, trailing = trailing)
+            else DetailHeader(title, onBack)
+        }
+        if (stations.isEmpty()) item { EmptyState(emptyMessage(content)) }
+        items(stations, key = { it.id }) { stationRow(it) }
+    }
+}
+
+@Composable
+private fun emptyMessage(content: AppContent) = stringResource(
+    if (content.stations.isEmpty()) R.string.catalog_unavailable else R.string.no_search_results,
+)

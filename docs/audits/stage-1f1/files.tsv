@@ -1,0 +1,61 @@
+Change	Path
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt
+Removed	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/Color.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/Theme.kt
+Removed	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/Type.kt
+Modified	docs/ARCHITECTURE.md
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/UiFoundationTest.kt
+Added	app/src/debug/java/io/github/grzesiekkedzior/tunescape/ui/UiPreviews.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/DiscoveryComponents.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationComponents.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/UiIcon.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverScreen.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/favorites/FavoritesScreen.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/UiState.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/nowplaying/PlayerScreens.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/settings/SettingsScreen.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/Design.kt
+Added	app/src/main/res/values/ui_strings.xml
+Added	docs/audits/stage-1f1/README.md
+Added	docs/audits/stage-1f1/android-tests.tsv
+Added	docs/audits/stage-1f1/build.tsv
+Added	docs/audits/stage-1f1/dependency-graphs.tsv
+Added	docs/audits/stage-1f1/files.tsv
+Added	docs/audits/stage-1f1/lint.tsv
+Added	docs/audits/stage-1f1/merged-manifests.tsv
+Added	docs/audits/stage-1f1/package-inspection.tsv
+Added	docs/audits/stage-1f1/package-sizes.tsv
+Added	docs/audits/stage-1f1/reference-hashes.tsv
+Added	docs/audits/stage-1f1/screenshots.tsv
+Added	docs/audits/stage-1f1/screenshots/01-popular-fixture.png
+Added	docs/audits/stage-1f1/screenshots/02-countries-fixture.png
+Added	docs/audits/stage-1f1/screenshots/03-genres-fixture.png
+Added	docs/audits/stage-1f1/screenshots/03b-genres-scrolled-fixture.png
+Added	docs/audits/stage-1f1/screenshots/04-genre-filters-fixture.png
+Added	docs/audits/stage-1f1/screenshots/05-all-tags-fixture.png
+Added	docs/audits/stage-1f1/screenshots/06-search-fixture.png
+Added	docs/audits/stage-1f1/screenshots/07-favorites-fixture.png
+Added	docs/audits/stage-1f1/screenshots/08-active-mini-fixture.png
+Added	docs/audits/stage-1f1/screenshots/09-now-playing-fixture.png
+Added	docs/audits/stage-1f1/screenshots/10-settings-fixture.png
+Added	docs/audits/stage-1f1/screenshots/11-empty-production.png
+Added	docs/audits/stage-1f1/screenshots/12-large-font-fixture.png
+Added	docs/audits/stage-1f1/screenshots/13-keyboard-production.png
+Added	docs/audits/stage-1f1/screenshots/14-three-button-production.png
+Added	docs/audits/stage-1f1/screenshots/15-landscape-production.png
+Added	docs/audits/stage-1f1/startup.tsv
+Added	docs/audits/stage-1f1/test-counts.tsv
+Added	docs/design/UI-DESIGN-SPECIFICATION.md
+Owner reference, preserved	docs/design/references/01-Discover-Popular.png
+Owner reference, preserved	docs/design/references/02-Genres.png
+Owner reference, preserved	docs/design/references/02b-Genres-Scrolled.png
+Owner reference, preserved	docs/design/references/03-Jazz-Subgenres.png
+Owner reference, preserved	docs/design/references/04-Now-Playing.png
+Owner reference, preserved	docs/design/references/05-Countries.png
+Owner reference, preserved	docs/design/references/06-All-Tags.png
+Owner reference, preserved	docs/design/references/07-Favorites.png
+Owner reference, preserved	docs/design/references/08-Settings.png
+Owner reference, preserved	docs/design/references/09-Search-Results.png
+Owner reference, preserved	docs/design/references/README.txt
+Added	docs/stages/STAGE-1F.1.md
