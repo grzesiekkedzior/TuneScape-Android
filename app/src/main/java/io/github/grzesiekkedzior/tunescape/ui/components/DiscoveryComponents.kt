@@ -213,10 +213,10 @@ internal fun EmptyState(message: String) {
 }
 
 @Composable
-internal fun LoadingState() {
+internal fun LoadingState(message: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Metrics.gap)) {
         CircularProgressIndicator()
-        Text(stringResource(R.string.loading), color = UiColors.secondary)
+        Text(message, color = UiColors.secondary, style = UiType.body)
     }
 }
 

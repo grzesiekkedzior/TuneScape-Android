@@ -66,6 +66,13 @@
     <string name="privacy">Privacy</string>
     <string name="no_tracking">No tracking</string>
     <string name="open_source_summary">Free and open source.\nNo advertising. No telemetry.</string>
-    <string name="loading">Loading</string>
+    <string name="loading_popular_stations">Loading popular stations…</string>
+    <string name="empty_popular_stations">No popular stations are available right now.</string>
+    <string name="catalog_directory_error">Could not reach the station directory.</string>
+    <string name="catalog_timeout">The station directory took too long to respond.</string>
+    <string name="catalog_secure_connection_error">Could not connect securely to the station directory.</string>
+    <string name="catalog_server_error">The station directory is temporarily unavailable.</string>
+    <string name="catalog_invalid_response">The station directory returned an unreadable response.</string>
+    <string name="catalog_unexpected_error">Could not load popular stations.</string>
     <string name="retry">Retry</string>
 </resources>

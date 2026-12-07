@@ -52,7 +52,7 @@ class UiFoundationTest {
             text("TuneScape")
             selected("Discover")
             selected("Popular")
-            text("Station listings will be available when the directory is connected.")
+            text("No popular stations are available right now.")
             assertFalse(visibleNodes().any { it.contentDescription == "Stop" })
             clickText("Favorites")
             text("No favorite stations yet.")

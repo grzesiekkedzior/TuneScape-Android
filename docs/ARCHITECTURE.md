@@ -452,7 +452,7 @@ This document includes the approved initial architecture and subsequent implemen
 
 ## Native UI foundation
 
-The Activity owns an `AppViewModel` and collects its immutable navigation StateFlow through the lifecycle-aware Compose collector. The state models the primary tab, discovery category, search fields and a nested destination stack. Compose sends navigation intents back to the ViewModel and draws a native edge-to-edge shell. The shell takes passive station and player UI data and emits callbacks. Opening the production Activity supplies empty catalog and favorites lists and no player selection. Debug previews and instrumentation tests supply illustrative content through the same shell.
+The Activity owns an `AppViewModel` and collects its immutable navigation StateFlow through the lifecycle-aware Compose collector. The state models the primary tab, discovery category, search fields and a nested destination stack. Compose sends navigation intents back to the ViewModel and draws a native edge-to-edge shell. The shell takes passive station and player UI data and emits callbacks. Debug previews and instrumentation tests can supply illustrative content through the same shell. The production shell provides an empty favorites list and no player selection.
 
 The visual roles and dimensions follow the [approved design specification](design/UI-DESIGN-SPECIFICATION.md). Screen composables share local station art, outline controls, search fields, list components and playback controls. Future catalog and playback entry points consume their respective domain owners through UI state adapters. The navigation owner does not instantiate a repository or playback controller. [Stage 1F.1](stages/STAGE-1F.1.md)
 
@@ -486,7 +486,9 @@ Within each batch the first valid UUID or country code wins. Mapping preserves s
 
 ## Radio Browser station repository
 
-`RadioBrowserStationRepository` implements the four existing `StationRepository` operations. The future application composition root supplies the application version and retains one repository with a reusable remote data source, API client and decoder. Catalog calls reuse the transport's discovery cache and connection pool. Construction is local and the repository is independent of the startup path.
+`RadioBrowserStationRepository` implements the four existing `StationRepository` operations. The application composition root lazily supplies the installed build version and retains one repository with a reusable remote data source, API client and decoder. Catalog calls reuse the transport's discovery cache and connection pool. Construction is local.
+
+The Activity injects the shared repository into an Activity-scoped `DiscoverViewModel`. When the STARTED Activity observes Discover/Popular with a blank query and no detail destination, the ViewModel requests the first page with limit 50 and offset 0. It publishes immutable NotRequested, Loading, Content, Empty or Error state, and exposes a single retry event. Route departure cancels an unfinished page. Configuration changes and ordinary backgrounding keep any bounded in-flight operation and its result in the surviving ViewModel. The ViewModel cancels its scope when cleared. Only this catalog read is wired into the production UI. [Stage 1F.2](stages/STAGE-1F.2.md)
 
 The source validates pagination and handles blank search. Each call maps the source's decoded batch and returns its immutable domain list. Failures and cancellation propagate, and independent callers can overlap. The existing transport deadline covers DNS and HTTP, with decoding and mapping following on their CPU dispatcher.
 

@@ -50,6 +50,8 @@ internal data class NavigationState(
     val tagQuery: String = "",
 ) {
     val detail get() = details.lastOrNull()
+    val isPopular get() = primary == Primary.Discover && category == Category.Popular &&
+        detail == null && query.isBlank()
     val canGoBack get() = details.isNotEmpty() || query.isNotEmpty() ||
         category != Category.Popular || primary != Primary.Discover
 }

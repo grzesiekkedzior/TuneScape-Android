@@ -6,6 +6,9 @@ import android.content.Context
 import android.os.Bundle
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.AndroidJUnitRunner
+import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.model.Country
+import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackLifecycleProbe
 
@@ -34,7 +37,18 @@ class PlaybackTestRunner : AndroidJUnitRunner() {
 
 internal class PlaybackTestApplication : TuneScapeApplication() {
     var engineForTest: (() -> ExoPlayerPlaybackEngine)? = null
+    @Volatile var stationRepositoryForTest: StationRepository? = null
+    override val stationRepository: StationRepository
+        get() = stationRepositoryForTest ?: EmptyPopularCatalog
 
     override fun createPlaybackEngine(): ExoPlayerPlaybackEngine =
         engineForTest?.invoke() ?: super.createPlaybackEngine()
+}
+
+/** Activity-based regressions have no dependency on the public catalog. */
+private object EmptyPopularCatalog : StationRepository {
+    override suspend fun getPopularStations(limit: Int, offset: Int) = emptyList<RadioStation>()
+    override suspend fun searchStations(query: String, limit: Int, offset: Int) = error("Unexpected catalog search")
+    override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) = error("Unexpected country lookup")
+    override suspend fun getCountries() = error("Unexpected country catalog lookup")
 }

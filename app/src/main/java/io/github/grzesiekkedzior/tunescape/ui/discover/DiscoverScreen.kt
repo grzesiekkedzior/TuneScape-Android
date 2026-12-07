@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
@@ -24,7 +26,9 @@ import io.github.grzesiekkedzior.tunescape.ui.components.CountryListItem
 import io.github.grzesiekkedzior.tunescape.ui.components.DetailHeader
 import io.github.grzesiekkedzior.tunescape.ui.components.DiscoverCategorySelector
 import io.github.grzesiekkedzior.tunescape.ui.components.EmptyState
+import io.github.grzesiekkedzior.tunescape.ui.components.ErrorState
 import io.github.grzesiekkedzior.tunescape.ui.components.GenreTile
+import io.github.grzesiekkedzior.tunescape.ui.components.LoadingState
 import io.github.grzesiekkedzior.tunescape.ui.components.Pill
 import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
 import io.github.grzesiekkedzior.tunescape.ui.components.StationSearchField
@@ -43,6 +47,8 @@ internal fun DiscoverScreen(
     navigation: AppViewModel,
     content: AppContent,
     stationRow: @Composable (RadioStation) -> Unit,
+    popular: PopularUiState? = null,
+    onPopularRetry: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxWidth().padding(horizontal = Metrics.margin).testTag("discover-screen")) {
         Spacer(Modifier.height(Metrics.gap))
@@ -74,12 +80,50 @@ internal fun DiscoverScreen(
                         CountryListItem(country) { navigation.open(Detail.CountryStations(country)) }
                     }
                 }
+                popular != null -> PopularStations(popular, onPopularRetry, stationRow)
                 else -> StationResults(
                     stringResource(R.string.popular_stations), content, content.stations, stationRow = stationRow,
                     trailing = if (content.stations.isNotEmpty()) stringResource(R.string.top_stations) else null,
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun PopularStations(
+    state: PopularUiState,
+    onRetry: () -> Unit,
+    stationRow: @Composable (RadioStation) -> Unit,
+) {
+    val stations = (state as? PopularUiState.Content)?.stations.orEmpty()
+    LazyColumn {
+        item {
+            ScreenSectionHeader(
+                stringResource(R.string.popular_stations),
+                trailing = if (stations.isNotEmpty()) stringResource(R.string.top_stations) else null,
+            )
+        }
+        when (state) {
+            PopularUiState.NotRequested, is PopularUiState.Content -> Unit
+            PopularUiState.Loading -> item { LoadingState(stringResource(R.string.loading_popular_stations)) }
+            PopularUiState.Empty -> item {
+                EmptyState(stringResource(R.string.empty_popular_stations))
+                TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+            }
+            is PopularUiState.Error -> item {
+                val message = when (state.reason) {
+                    CatalogError.Directory -> R.string.catalog_directory_error
+                    CatalogError.Timeout -> R.string.catalog_timeout
+                    CatalogError.SecureConnection -> R.string.catalog_secure_connection_error
+                    CatalogError.Server -> R.string.catalog_server_error
+                    CatalogError.InvalidResponse -> R.string.catalog_invalid_response
+                    CatalogError.Unexpected -> R.string.catalog_unexpected_error
+                }
+                ErrorState(stringResource(message), onRetry)
+            }
+        }
+        items(stations, key = { it.id }) { stationRow(it) }
     }
 }
 

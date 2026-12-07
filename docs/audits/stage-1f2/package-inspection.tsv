@@ -1,0 +1,59 @@
+Mode	Artifact	Marker	Finding
+online	Unsigned release APK	Native libraries with matching CRC	4
+online	Unsigned release APK	UiFixture	0
+online	Unsigned release APK	UiFoundationTest	0
+online	Unsigned release APK	PlayerPreviews	0
+online	Unsigned release APK	fixture.invalid	0
+online	Unsigned release APK	Radio Paradise	0
+online	Unsigned release APK	DiscoverPopularAndroidTest	0
+online	Unsigned release APK	DiscoverLiveProbe	0
+online	Unsigned release APK	mockwebserver3	0
+online	Unsigned release APK	com/google/android/gms	0
+online	Unsigned release APK	TuneScapeAppShell	present
+online	Unsigned release APK	PlaybackSessionService	present
+online	Unsigned release APK	DiscoverViewModel	present
+online	Unsigned release APK	RadioBrowserStationRepository	present
+online	Release AAB	Native libraries with matching CRC	4
+online	Release AAB	UiFixture	0
+online	Release AAB	UiFoundationTest	0
+online	Release AAB	PlayerPreviews	0
+online	Release AAB	fixture.invalid	0
+online	Release AAB	Radio Paradise	0
+online	Release AAB	DiscoverPopularAndroidTest	0
+online	Release AAB	DiscoverLiveProbe	0
+online	Release AAB	mockwebserver3	0
+online	Release AAB	com/google/android/gms	0
+online	Release AAB	TuneScapeAppShell	present
+online	Release AAB	PlaybackSessionService	present
+online	Release AAB	DiscoverViewModel	present
+online	Release AAB	RadioBrowserStationRepository	present
+online	R8 mapping	Compiler 9.5.29, min API 24	0c6ae953c33b31bbe1b73493bcba335ec02fc7ecbd3941741bc799e065c4c0a0
+offline	Unsigned release APK	Native libraries with matching CRC	4
+offline	Unsigned release APK	UiFixture	0
+offline	Unsigned release APK	UiFoundationTest	0
+offline	Unsigned release APK	PlayerPreviews	0
+offline	Unsigned release APK	fixture.invalid	0
+offline	Unsigned release APK	Radio Paradise	0
+offline	Unsigned release APK	DiscoverPopularAndroidTest	0
+offline	Unsigned release APK	DiscoverLiveProbe	0
+offline	Unsigned release APK	mockwebserver3	0
+offline	Unsigned release APK	com/google/android/gms	0
+offline	Unsigned release APK	TuneScapeAppShell	present
+offline	Unsigned release APK	PlaybackSessionService	present
+offline	Unsigned release APK	DiscoverViewModel	present
+offline	Unsigned release APK	RadioBrowserStationRepository	present
+offline	Release AAB	Native libraries with matching CRC	4
+offline	Release AAB	UiFixture	0
+offline	Release AAB	UiFoundationTest	0
+offline	Release AAB	PlayerPreviews	0
+offline	Release AAB	fixture.invalid	0
+offline	Release AAB	Radio Paradise	0
+offline	Release AAB	DiscoverPopularAndroidTest	0
+offline	Release AAB	DiscoverLiveProbe	0
+offline	Release AAB	mockwebserver3	0
+offline	Release AAB	com/google/android/gms	0
+offline	Release AAB	TuneScapeAppShell	present
+offline	Release AAB	PlaybackSessionService	present
+offline	Release AAB	DiscoverViewModel	present
+offline	Release AAB	RadioBrowserStationRepository	present
+offline	R8 mapping	Compiler 9.5.29, min API 24	0c6ae953c33b31bbe1b73493bcba335ec02fc7ecbd3941741bc799e065c4c0a0

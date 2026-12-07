@@ -47,6 +47,7 @@ import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
 import io.github.grzesiekkedzior.tunescape.ui.components.StationListItem
 import io.github.grzesiekkedzior.tunescape.ui.components.UiIcon
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverScreen
+import io.github.grzesiekkedzior.tunescape.ui.discover.PopularUiState
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesScreen
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.NowPlaying
@@ -63,6 +64,8 @@ internal fun TuneScapeAppShell(
     onFavorite: ((RadioStation) -> Unit)? = null,
     onPlayerToggle: (() -> Unit)? = null,
     onPlayerStop: (() -> Unit)? = null,
+    popular: PopularUiState? = null,
+    onPopularRetry: () -> Unit = {},
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
@@ -93,7 +96,7 @@ internal fun TuneScapeAppShell(
                     content.favorites.any { it.id == player.station.id },
                     navigation::back, openTag, onFavorite?.let { { it(player.station) } }, onPlayerToggle, onPlayerStop,
                 )
-                inDiscovery -> DiscoverScreen(state, navigation, content, row)
+                inDiscovery -> DiscoverScreen(state, navigation, content, row, popular, onPopularRetry)
                 state.primary == Primary.Favorites -> FavoritesScreen(content.favorites, row)
                 else -> SettingsScreen()
             }
