@@ -504,3 +504,5 @@ Lifecycle Runtime 2.10.0 restores `UnsafeLifecycleWhenUsage` and `RepeatOnLifecy
 
 `PlaybackSessionService` owns one `MediaSession`, a controlled `SessionPlayer` and one `ExoPlayerPlaybackEngine` on the main looper. The adapter exposes display metadata and only Play/Pause and Stop. A verified same-app `SessionPlaybackController` may select a station using the private Media3 session command. The service publishes the engine snapshot through per-controller session extras. Playback resources survive an Activity controller disconnect while playback is active. The existing greeting starts no controller or service. [Stage 1D.3 design and verification](stages/STAGE-1D.3.md)
 
+The controller retains the last service snapshot when a connection closes. Consumers use its `connection` flow to decide whether that snapshot is current. The pause-retention timeout is owned by a specific user-paused snapshot and is checked again on the engine's command queue. A continuous interruption uses one five-second suppression deadline even when its reason changes. [Stage 1E verification](stages/STAGE-1E.md)
+

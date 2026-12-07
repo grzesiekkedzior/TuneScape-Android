@@ -16,6 +16,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionCommand
+import androidx.media3.session.SessionError
 import androidx.media3.session.SessionToken
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
@@ -30,6 +31,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import mockwebserver3.MockResponse
+import mockwebserver3.SocketEffect
 import okio.Buffer
 import org.junit.Assert.*
 import org.junit.Test
@@ -179,6 +181,213 @@ class PlaybackSessionAndroidTest {
                 onMain(reconnected::stop)
                 await(reconnected) { it.phase == PlaybackPhase.Idle }
             }
+        }
+    }
+
+    @Test
+    fun closingOneControllerRetainsItsLastSnapshotWhileAnotherReceivesStop() = runBlocking<Unit> {
+        withService { scenario, radio, engines ->
+            val server = radio.server()
+            server.enqueue(icyResponse("Shared snapshot"))
+            val first = connect(scenario)
+            val second = connect(scenario)
+            onMain { first.play(RadioStation("shared", "Shared station", radio.url(server, "live"))) }
+            val last = await(first) { it.phase == PlaybackPhase.Playing && it.metadata != null }
+            await(second) { it == last }
+            onMain(first::close)
+            assertEquals(SessionPlaybackController.Connection.Closed, first.connection.value)
+            assertEquals(last, first.state.value)
+            onMain(second::stop)
+            await(second) { it.phase == PlaybackPhase.Idle }
+            assertEquals(last, first.state.value)
+            assertEquals(1, onMain { engines.size })
+            assertEquals(1, server.requestCount)
+        }
+    }
+
+    @Test
+    fun selectingWithMissingOrOversizedFieldsProducesNoFixtureCalls() = runBlocking<Unit> {
+        withService { scenario, radio, _ ->
+            val controller = connect(scenario)
+            val future = onMain {
+                MediaController.Builder(app, SessionToken(app, ComponentName(app, PlaybackSessionService::class.java)))
+                    .buildAsync()
+            }
+            val media = future.get(8, TimeUnit.SECONDS)
+            try {
+                val station = RadioStation("id", "Example", "https://radio.audit.test/live")
+                val valid = PlaybackSessionProtocol.encodeSelection(station)
+                val cases = listOf(
+                    Bundle(valid).apply { remove("id") },
+                    Bundle(valid).apply { putInt("name", 17) },
+                    Bundle(valid).apply { putString("id", "a".repeat(257)) },
+                    Bundle(valid).apply { putString("name", "a".repeat(513)) },
+                    Bundle(valid).apply { putString("stream", "a".repeat(8_193)) },
+                )
+                for (selection in cases) {
+                    val result = onMain { media.sendCustomCommand(PlaybackSessionProtocol.selectStation, selection) }
+                    assertEquals(SessionError.ERROR_BAD_VALUE, result.get(4, TimeUnit.SECONDS).resultCode)
+                }
+                assertEquals(PlaybackState(), controller.state.value)
+                assertTrue(radio.started.isEmpty())
+                assertPrivateService()
+            } finally {
+                onMain { MediaController.releaseFuture(future) }
+            }
+        }
+    }
+
+    @Test
+    fun incompleteSnapshotCannotBeInterpretedAsAuthoritativeIdle() {
+        assertNull(PlaybackSessionProtocol.decodeState(Bundle.EMPTY))
+        assertNull(PlaybackSessionProtocol.decodeState(Bundle().apply { putString("phase", "invalid") }))
+        val reported = PlaybackState(
+            station = PlaybackStation("station", "Example"), phase = PlaybackPhase.Paused,
+            failure = PlaybackFailure(PlaybackFailure.Kind.HttpFailure, 503, 3_000),
+        )
+        val payload = PlaybackSessionProtocol.encodeState(reported)
+        assertFalse(payload.containsKey("stream"))
+        assertEquals(reported, PlaybackSessionProtocol.decodeState(payload))
+    }
+
+    @Test
+    fun systemStopDuringConnectingCancelsThePendingResponse() = runBlocking<Unit> {
+        withService { scenario, radio, _ ->
+            val server = radio.server()
+            server.enqueue(MockResponse.Builder().onResponseStart(SocketEffect.Stall).build())
+            val controller = connect(scenario)
+            onMain { controller.play(RadioStation("connect", "Connecting station", radio.url(server, "live"))) }
+            await(controller) { it.phase == PlaybackPhase.Connecting }
+            assertNotNull(server.takeRequest(3, TimeUnit.SECONDS))
+            awaitCondition { isForeground() }
+
+            dispatch("stop")
+            await(controller) { it.phase == PlaybackPhase.Idle && it.station == null }
+            assertNotNull(radio.finished.poll(5, TimeUnit.SECONDS))
+            awaitCondition { !isForeground() && notificationToken() == null }
+            assertEquals(1, server.requestCount)
+        }
+    }
+
+    @Test
+    fun systemStopDuringBufferingClosesTheStartedCall() = runBlocking<Unit> {
+        withService { scenario, radio, _ ->
+            val server = radio.server()
+            server.enqueue(MockResponse.Builder().body("pending audio").bodyDelay(8, TimeUnit.SECONDS).build())
+            val controller = connect(scenario)
+            onMain { controller.play(RadioStation("buffer", "Buffering station", radio.url(server, "live"))) }
+            await(controller) { it.phase == PlaybackPhase.Buffering }
+            awaitCondition { isForeground() }
+            dispatch("stop")
+            await(controller) { it.phase == PlaybackPhase.Idle && it.station == null }
+            assertNotNull(radio.finished.poll(5, TimeUnit.SECONDS))
+            awaitCondition { !isForeground() && notificationToken() == null }
+            assertEquals(1, server.requestCount)
+        }
+    }
+
+    @Test
+    fun activityRecreationDuringBufferingKeepsTheInFlightStream() = runBlocking<Unit> {
+        withService { scenario, radio, engines ->
+            val server = radio.server()
+            server.enqueue(MockResponse.Builder().body("pending audio").onResponseBody(SocketEffect.Stall).build())
+            val original = connect(scenario)
+            onMain { original.play(RadioStation("buffer", "Buffering station", radio.url(server, "live"))) }
+            val buffering = await(original) { it.phase == PlaybackPhase.Buffering }
+            awaitCondition { isForeground() }
+
+            scenario.recreate()
+            assertEquals(SessionPlaybackController.Connection.Closed, original.connection.value)
+            val replacement = connect(scenario)
+            assertEquals(buffering, await(replacement) { it.phase == PlaybackPhase.Buffering })
+            assertEquals(1, onMain { engines.size })
+            assertEquals(1, radio.started.size)
+            assertTrue(radio.finished.isEmpty())
+
+            onMain(replacement::stop)
+            await(replacement) { it.phase == PlaybackPhase.Idle }
+            assertNotNull(radio.finished.poll(5, TimeUnit.SECONDS))
+            assertEquals(1, server.requestCount)
+        }
+    }
+
+    @Test
+    fun systemPlayPauseToggleWorksWithoutAnActivityController() = runBlocking<Unit> {
+        withService { scenario, radio, engines ->
+            val server = radio.server()
+            repeat(2) { server.enqueue(icyResponse("System toggle")) }
+            val controller = connect(scenario)
+            onMain { controller.play(RadioStation("toggle", "System toggle", radio.url(server, "live"))) }
+            await(controller) { it.phase == PlaybackPhase.Playing }
+            awaitCondition { isForeground() && notificationToken() != null }
+            scenario.moveToState(Lifecycle.State.CREATED)
+            onMain(controller::close)
+
+            dispatch("play-pause")
+            awaitCondition {
+                val snapshot = onMain { engines.single().state.value }
+                snapshot.phase == PlaybackPhase.Paused && !snapshot.playRequested
+            }
+            assertNotNull(radio.finished.poll(5, TimeUnit.SECONDS))
+            awaitCondition { !isForeground() && notificationToken() != null }
+
+            dispatch("play-pause")
+            awaitCondition { onMain { engines.single().state.value.phase == PlaybackPhase.Playing } }
+            assertEquals(2, server.requestCount)
+            dispatch("stop")
+            assertNotNull(radio.finished.poll(5, TimeUnit.SECONDS))
+            awaitCondition { !isForeground() && notificationToken() == null }
+        }
+    }
+
+    @Test
+    fun pauseNotificationExpiresWhileAControllerRemainsBound() = runBlocking<Unit> {
+        withService { scenario, radio, engines ->
+            val server = radio.server()
+            server.enqueue(icyResponse("Pause retention"))
+            val first = connect(scenario)
+            onMain { first.play(RadioStation("pause", "Paused station", radio.url(server, "live"))) }
+            await(first) { it.phase == PlaybackPhase.Playing }
+            onMain(first::pause)
+            await(first) { it.phase == PlaybackPhase.Paused && !it.playRequested }
+            assertNotNull(radio.finished.poll(5, TimeUnit.SECONDS))
+            awaitCondition { !isForeground() && notificationToken() != null }
+            val second = connect(scenario)
+            await(second) { it.phase == PlaybackPhase.Paused && it.station?.id == "pause" }
+            onMain(first::close)
+            withTimeout(75_000) { second.state.first { it.phase == PlaybackPhase.Idle } }
+            awaitCondition { notificationToken() == null && !isForeground() }
+            onMain(second::resume)
+            assertEquals(SessionPlaybackController.Connection.Connected, second.connection.value)
+            assertEquals(PlaybackState(), second.state.value)
+            assertEquals(1, onMain { engines.size })
+            assertEquals(1, server.requestCount)
+        }
+    }
+
+    @Test
+    fun fiftyConnectionsAndFiftyCancellationsLeaveOneOwnerAndReleaseIt() = runBlocking<Unit> {
+        withService { scenario, radio, engines ->
+            val anchor = connect(scenario)
+            await(anchor) { it.phase == PlaybackPhase.Idle }
+            logPlaybackProbeResources("bindings-before", 1, 0)
+            repeat(50) { index ->
+                val attached = connect(scenario)
+                assertEquals(PlaybackState(), attached.state.value)
+                onMain(attached::close)
+                scenario.onActivity { activity ->
+                    SessionPlaybackController(activity, activity.lifecycle).also {
+                        it.close()
+                        assertEquals(SessionPlaybackController.Connection.Closed, it.connection.value)
+                    }
+                }
+                if (index == 24) logPlaybackProbeResources("bindings-during", onMain { engines.size }, 0)
+            }
+            assertEquals(1, onMain { engines.size })
+            assertTrue(radio.started.isEmpty())
+            onMain(anchor::close)
+            awaitCondition { onMain { engines.single().state.value.failure?.kind == PlaybackFailure.Kind.Released } }
+            logPlaybackProbeResources("bindings-after", 0, 0)
         }
     }
 

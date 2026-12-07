@@ -37,12 +37,13 @@ internal object PlaybackSessionProtocol {
         }
     }
 
-    fun decodeState(extras: Bundle): PlaybackState {
+    fun decodeState(extras: Bundle): PlaybackState? {
+        val phase = extras.enum<PlaybackPhase>("phase") ?: return null
         val id = extras.getString("id")
         val name = extras.getString("name")
         return PlaybackState(
             station = if (id != null && name != null) PlaybackStation(id, name) else null,
-            phase = extras.enum<PlaybackPhase>("phase") ?: PlaybackPhase.Idle,
+            phase = phase,
             playRequested = extras.getBoolean("playRequested"),
             suppression = extras.enum<PlaybackSuppression>("suppression"),
             transport = extras.enum<StreamTransport>("transport"),

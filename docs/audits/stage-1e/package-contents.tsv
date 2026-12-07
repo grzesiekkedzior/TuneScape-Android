@@ -1,0 +1,55 @@
+Mode	Package	DEX or native marker	Count
+online	Debug APK	PlaybackSessionService;	1
+online	Debug APK	ExoPlayerPlaybackEngine;	1
+online	Debug APK	MediaSessionService;	2
+online	Debug APK	PlaybackLifecycleProbe	0
+online	Debug APK	PlaybackTestRunner	0
+online	Debug APK	ControlledRadio	0
+online	Debug APK	MockWebServer	0
+online	Debug APK	com/google/android/gms/	0
+online	Debug APK	native shared libraries	4
+offline	Debug APK	PlaybackSessionService;	1
+offline	Debug APK	ExoPlayerPlaybackEngine;	1
+offline	Debug APK	MediaSessionService;	2
+offline	Debug APK	PlaybackLifecycleProbe	0
+offline	Debug APK	PlaybackTestRunner	0
+offline	Debug APK	ControlledRadio	0
+offline	Debug APK	MockWebServer	0
+offline	Debug APK	com/google/android/gms/	0
+offline	Debug APK	native shared libraries	4
+online	Unsigned release APK	PlaybackSessionService;	1
+online	Unsigned release APK	ExoPlayerPlaybackEngine;	1
+online	Unsigned release APK	MediaSessionService;	1
+online	Unsigned release APK	PlaybackLifecycleProbe	0
+online	Unsigned release APK	PlaybackTestRunner	0
+online	Unsigned release APK	ControlledRadio	0
+online	Unsigned release APK	MockWebServer	0
+online	Unsigned release APK	com/google/android/gms/	0
+online	Unsigned release APK	native shared libraries	4
+offline	Unsigned release APK	PlaybackSessionService;	1
+offline	Unsigned release APK	ExoPlayerPlaybackEngine;	1
+offline	Unsigned release APK	MediaSessionService;	1
+offline	Unsigned release APK	PlaybackLifecycleProbe	0
+offline	Unsigned release APK	PlaybackTestRunner	0
+offline	Unsigned release APK	ControlledRadio	0
+offline	Unsigned release APK	MockWebServer	0
+offline	Unsigned release APK	com/google/android/gms/	0
+offline	Unsigned release APK	native shared libraries	4
+online	Release AAB	PlaybackSessionService;	1
+online	Release AAB	ExoPlayerPlaybackEngine;	1
+online	Release AAB	MediaSessionService;	1
+online	Release AAB	PlaybackLifecycleProbe	0
+online	Release AAB	PlaybackTestRunner	0
+online	Release AAB	ControlledRadio	0
+online	Release AAB	MockWebServer	0
+online	Release AAB	com/google/android/gms/	0
+online	Release AAB	native shared libraries	4
+offline	Release AAB	PlaybackSessionService;	1
+offline	Release AAB	ExoPlayerPlaybackEngine;	1
+offline	Release AAB	MediaSessionService;	1
+offline	Release AAB	PlaybackLifecycleProbe	0
+offline	Release AAB	PlaybackTestRunner	0
+offline	Release AAB	ControlledRadio	0
+offline	Release AAB	MockWebServer	0
+offline	Release AAB	com/google/android/gms/	0
+offline	Release AAB	native shared libraries	4

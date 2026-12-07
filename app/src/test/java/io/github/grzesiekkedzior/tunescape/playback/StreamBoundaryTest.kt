@@ -12,6 +12,7 @@ import io.github.grzesiekkedzior.tunescape.playback.stream.*
 import java.io.IOException
 import java.net.Inet6Address
 import java.net.InetSocketAddress
+import java.net.SocketException
 import java.net.SocketTimeoutException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
@@ -255,6 +256,90 @@ class StreamBoundaryTest {
                     assertTrue(fixture.canceled.nextEvent().isCanceled())
                     active.close()
                     assertThrows(IOException::class.java) { open(active, fixture.url(server, "closed")) }
+                    assertEquals(1, server.requestCount)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun cancelDuringCheckedTcpConnectClosesThePendingSocket() {
+        val entered = CountDownLatch(1)
+        val closed = CountDownLatch(1)
+        val workers = Executors.newSingleThreadExecutor()
+        val policy = StreamNetworkPolicy()
+        val socket = object : CheckedStreamSocket() {
+            override fun connectPublic(endpoint: InetSocketAddress, timeout: Int) {
+                assertEquals(policy.connectMillis.toInt(), timeout)
+                entered.countDown()
+                check(closed.await(5, TimeUnit.SECONDS)) { "Cancellation did not close the connecting socket" }
+                throw SocketException("Fixture socket closed")
+            }
+
+            override fun close() {
+                closed.countDown()
+                super.close()
+            }
+        }
+        try {
+            StreamHttpClient(policy, Dns { listOf(InetAddresses.forString("93.184.216.34")) }, GuardedSocketFactory { socket })
+                .use { client ->
+                    client.openAttempt {}.use { attempt ->
+                        val result = workers.submit {
+                            assertThrows(IOException::class.java) { open(attempt, "http://radio.audit.test:8000/live") }
+                        }
+                        assertTrue(entered.await(5, TimeUnit.SECONDS))
+                        attempt.close()
+                        assertTrue(closed.await(5, TimeUnit.SECONDS))
+                        result.get(5, TimeUnit.SECONDS)
+                    }
+                }
+        } finally {
+            workers.shutdownNow()
+        }
+    }
+
+    @Test
+    fun dnsTimeoutCancelsTheBlockedLookupBeforeAnyDial() {
+        val waiting = CountDownLatch(1)
+        val interrupted = CountDownLatch(1)
+        val never = CountDownLatch(1)
+        val lookup = Dns {
+            waiting.countDown()
+            try {
+                never.await()
+            } catch (_: InterruptedException) {
+                interrupted.countDown()
+                Thread.currentThread().interrupt()
+            }
+            emptyList()
+        }
+        val sockets = GuardedSocketFactory { error("No socket should be created before DNS succeeds") }
+        try {
+            StreamHttpClient(StreamNetworkPolicy(dnsMillis = 1_000), lookup, sockets).use { client ->
+                client.openAttempt {}.use { attempt ->
+                    val failure = assertThrows(StreamDnsException::class.java) {
+                        open(attempt, "http://radio.audit.test:8000/live")
+                    }
+                    assertEquals(Kind.DnsFailure, failure.failure.kind)
+                    assertEquals(0L, waiting.count)
+                    assertTrue(interrupted.await(5, TimeUnit.SECONDS))
+                }
+            }
+        } finally {
+            never.countDown()
+        }
+    }
+
+    @Test
+    fun retryAfterHeaderIsCappedForDisplayWithoutOmittingTheStatus() {
+        ControlledRadio().use { fixture ->
+            val server = fixture.server()
+            server.enqueue(MockResponse.Builder().code(503).addHeader("Retry-After", "120").build())
+            fixture.client().use { client ->
+                client.openAttempt {}.use { attempt ->
+                    val thrown = assertThrows(StreamException::class.java) { open(attempt, fixture.url(server, "busy")) }
+                    assertEquals(PlaybackFailure(Kind.HttpFailure, 503, 60_000), thrown.failure)
                     assertEquals(1, server.requestCount)
                 }
             }

@@ -200,6 +200,171 @@ class PlaybackOperationsTest {
         assertEquals(3, output.stopped.size)
     }
 
+    @Test
+    fun changingSuppressionReasonsDoesNotExtendTheInterruptionDeadline() = withMachine { engine, output, clock ->
+        engine.play(a)
+        val generation = output.current
+        advance(engine, generation)
+        engine.suppressed(generation, PlaybackSuppression.AudioFocus)
+        clock.advance(4_999)
+        engine.suppressed(generation, PlaybackSuppression.OutputRoute)
+        assertTrue(engine.state.value.playRequested)
+        clock.advance(1)
+        assertFalse(engine.state.value.playRequested)
+        assertNull(engine.state.value.suppression)
+        assertEquals(listOf(generation), output.stopped)
+    }
+
+    @Test
+    fun replacingAStationDuringRetryCannotReopenThePreviousSelection() = withMachine { engine, output, clock ->
+        engine.play(a)
+        engine.failed(output.current, PlaybackFailure(Kind.DnsFailure))
+        val canceledRetry = clock.lastAction
+        engine.play(b)
+        val replacement = output.current
+        canceledRetry()
+        clock.advance(1_000)
+        assertEquals(replacement, output.current)
+        assertEquals(b.id, engine.state.value.station?.id)
+        assertEquals(2, output.started.size)
+        assertEquals(1, clock.pending)
+    }
+
+    @Test
+    fun stoppingWhileRetryWaitsRejectsTheTimerAndLateTitle() = withMachine { engine, output, clock ->
+        engine.play(a)
+        val generation = output.current
+        engine.failed(generation, PlaybackFailure(Kind.StreamEnded))
+        val canceledRetry = clock.lastAction
+        engine.stop()
+        engine.stop()
+        canceledRetry()
+        engine.metadata(generation, "Late title")
+        clock.advance(60_000)
+        assertEquals(PlaybackState(), engine.state.value)
+        assertEquals(listOf(generation), output.started)
+        assertEquals(listOf(generation), output.stopped)
+        assertEquals(0, clock.pending)
+        assertFalse(output.watching)
+    }
+
+    @Test
+    fun anUnsupportedRetryAfterDoesNotStartAnotherOperation() = withMachine { engine, output, clock ->
+        engine.play(a)
+        val generation = output.current
+        val failure = PlaybackFailure(Kind.HttpFailure, 503, 4_001)
+        engine.failed(generation, failure)
+        clock.advance(60_000)
+        assertEquals(PlaybackPhase.Error, engine.state.value.phase)
+        assertEquals(failure, engine.state.value.failure)
+        assertEquals(1, output.started.size)
+        assertEquals(0, clock.pending)
+    }
+
+    @Test
+    fun rebufferingRestartsTheSixtySecondStableRetryWindow() = withMachine { engine, output, clock ->
+        engine.play(a)
+        engine.failed(output.current, PlaybackFailure(Kind.ConnectionFailure))
+        clock.advance(1_000)
+        val generation = output.current
+        advance(engine, generation)
+        clock.advance(59_000)
+        engine.playingChanged(generation, false)
+        engine.playingChanged(generation, true)
+        clock.advance(59_999)
+        engine.failed(generation, PlaybackFailure(Kind.ReadInactivity))
+        clock.advance(1_999)
+        assertEquals(2, output.started.size)
+        clock.advance(1)
+        assertEquals(3, output.started.size)
+    }
+
+    @Test
+    fun rapidRepeatedPlayDoesNotMultiplyActiveAttemptsOrWatchdogs() = withMachine { engine, output, clock ->
+        repeat(100) { engine.play(a) }
+        assertEquals(1, output.started.size)
+        assertEquals(1, output.peakActive)
+        assertEquals(1, clock.pending)
+        engine.release()
+        assertNull(output.active)
+        assertEquals(0, clock.pending)
+    }
+
+    @Test
+    fun aHundredLifecycleCyclesCloseEveryAttemptAndClearTimers() = withMachine { engine, output, clock ->
+        repeat(100) {
+            engine.play(a)
+            val initial = output.current
+            advance(engine, initial)
+            engine.pause()
+            assertNull(output.active)
+            assertEquals(0, clock.pending)
+            engine.resume()
+            assertNotEquals(initial, output.current)
+            engine.stop()
+            assertEquals(PlaybackState(), engine.state.value)
+            assertNull(output.active)
+            assertEquals(0, clock.pending)
+        }
+        engine.release()
+        assertEquals(200, output.started.toSet().size)
+        assertEquals(output.started, output.stopped)
+        assertEquals(1, output.peakActive)
+        assertEquals(1, output.releases)
+        assertFalse(output.watching)
+    }
+
+    @Test
+    fun aHundredStationReplacementsKeepOneOwnerAndRejectOldCallbacks() = withMachine { engine, output, clock ->
+        engine.play(a)
+        repeat(100) { index ->
+            val retired = output.current
+            val selected = if (index % 2 == 0) b else a
+            engine.play(selected)
+            engine.metadata(retired, "Retired station")
+            engine.failed(retired, PlaybackFailure(Kind.ConnectionFailure))
+            assertEquals(selected.id, engine.state.value.station?.id)
+            assertNull(engine.state.value.metadata)
+            assertNull(engine.state.value.failure)
+            assertEquals(1, clock.pending)
+        }
+        engine.release()
+        assertEquals(101, output.started.toSet().size)
+        assertEquals(output.started, output.stopped)
+        assertEquals(1, output.peakActive)
+        assertEquals(0, clock.pending)
+    }
+
+    @Test
+    fun anExpiredPauseCannotInterruptAResumeAlreadyOnTheCommandQueue() = withMachine { engine, output, _ ->
+        engine.play(a)
+        engine.pause()
+        val firstPause = engine.state.value
+        engine.resume()
+        val resumed = output.current
+        engine.expirePause(firstPause)
+        assertEquals(PlaybackPhase.Connecting, engine.state.value.phase)
+        assertEquals(resumed, output.active)
+    }
+
+    @Test
+    fun anExpiredPauseCannotClearALaterPauseOfTheSameStation() = withMachine { engine, output, _ ->
+        engine.play(a)
+        engine.pause()
+        val firstPause = engine.state.value
+        engine.resume()
+        engine.pause()
+        val secondPause = engine.state.value
+        assertEquals(firstPause, secondPause)
+        assertNotSame(firstPause, secondPause)
+        engine.expirePause(firstPause)
+        assertSame(secondPause, engine.state.value)
+        engine.expirePause(secondPause)
+        engine.resume()
+        assertEquals(PlaybackState(), engine.state.value)
+        assertEquals(2, output.started.size)
+    }
+
     private fun advance(engine: PlaybackOperations, generation: Long) {
         engine.playingChanged(generation, true)
         engine.advancing(generation)
@@ -217,9 +382,21 @@ class PlaybackOperationsTest {
         val current get() = started.last()
         var watching = false
         var releases = 0
+        var active: Long? = null
+            private set
+        var peakActive = 0
+            private set
 
-        override fun start(generation: Long, url: HttpUrl) { started.add(generation) }
-        override fun stop() { stopped.add(current) }
+        override fun start(generation: Long, url: HttpUrl) {
+            check(active == null) { "Previous output remains open" }
+            active = generation
+            peakActive = 1
+            started.add(generation)
+        }
+        override fun stop() {
+            stopped.add(checkNotNull(active))
+            active = null
+        }
         override fun watchNetworkChanges(enabled: Boolean) { watching = enabled }
         override fun release() { releases++ }
     }
@@ -228,6 +405,7 @@ class PlaybackOperationsTest {
         private var elapsed = 0L
         private val timers = mutableListOf<Timer>()
         val lastAction: () -> Unit get() = timers.last().run
+        val pending: Int get() = timers.count { !it.canceled }
 
         fun schedule(delay: Long, task: () -> Unit): ScheduledPlaybackTask {
             val timer = Timer(elapsed + delay, task)

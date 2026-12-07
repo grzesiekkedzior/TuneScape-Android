@@ -25,6 +25,7 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
     private val appContext = context.applicationContext
     private val snapshot = MutableStateFlow(PlaybackState())
     private val connectionStatus = MutableStateFlow(Connection.Connecting)
+    /** The last observed service snapshot. Its initial value and disconnected values are non-authoritative. */
     override val state = snapshot.asStateFlow()
     val connection = connectionStatus.asStateFlow()
     private var controller: MediaController? = null
@@ -42,14 +43,13 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
     ).setListener(object : MediaController.Listener {
         override fun onExtrasChanged(controller: MediaController, extras: Bundle) {
             if (this@SessionPlaybackController.controller === controller) {
-                snapshot.value = PlaybackSessionProtocol.decodeState(extras)
+                PlaybackSessionProtocol.decodeState(extras)?.let { snapshot.value = it }
             }
         }
 
         override fun onDisconnected(controller: MediaController) {
             if (this@SessionPlaybackController.controller === controller) {
                 this@SessionPlaybackController.controller = null
-                snapshot.value = PlaybackState()
                 connectionStatus.value = Connection.Disconnected
             }
         }
@@ -65,7 +65,7 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
                     return
                 }
                 controller = connected
-                snapshot.value = PlaybackSessionProtocol.decodeState(connected.sessionExtras)
+                PlaybackSessionProtocol.decodeState(connected.sessionExtras)?.let { snapshot.value = it }
                 connectionStatus.value = Connection.Connected
             }
 
@@ -100,7 +100,6 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
         if (connectionStatus.value == Connection.Closed) return
         connectionStatus.value = Connection.Closed
         controller = null
-        snapshot.value = PlaybackState()
         lifecycle.removeObserver(observer)
         MediaController.releaseFuture(future)
     }

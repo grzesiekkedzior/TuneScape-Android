@@ -1,0 +1,37 @@
+RESOURCE sample=soak-1800 owners=1 calls=1 fd=168 threads=43 pssKb=152878 nativeBytes=17571456 cpuMs=51192
+RESOURCE sample=soak-60 owners=1 calls=1 fd=168 threads=43 pssKb=151792 nativeBytes=17550032 cpuMs=6207
+RESOURCE sample=soak-900 owners=1 calls=1 fd=168 threads=44 pssKb=150016 nativeBytes=17573008 cpuMs=28833
+RESOURCE sample=soak-before owners=1 calls=0 fd=138 threads=28 pssKb=145782 nativeBytes=16886928 cpuMs=3258
+RESOURCE sample=soak-released owners=0 calls=1 fd=136 threads=39 pssKb=153123 nativeBytes=17422432 cpuMs=51299
+RESOURCE sample=soak-stopped owners=1 calls=1 fd=146 threads=46 pssKb=153095 nativeBytes=17475232 cpuMs=51274
+SOAK seconds=60 phase=Playing active=1 buffers=2349 underruns=0
+SOAK seconds=120 phase=Playing active=1 buffers=4643 underruns=0
+SOAK seconds=180 phase=Playing active=1 buffers=6936 underruns=0
+SOAK seconds=240 phase=Playing active=1 buffers=9232 underruns=0
+SOAK seconds=300 phase=Playing active=1 buffers=11534 underruns=0
+SOAK seconds=360 phase=Playing active=1 buffers=13831 underruns=0
+SOAK seconds=420 phase=Playing active=1 buffers=16122 underruns=0
+SOAK seconds=480 phase=Playing active=1 buffers=18420 underruns=0
+SOAK seconds=540 phase=Playing active=1 buffers=20718 underruns=0
+SOAK seconds=600 phase=Playing active=1 buffers=23016 underruns=0
+SOAK seconds=660 phase=Playing active=1 buffers=25312 underruns=0
+SOAK seconds=720 phase=Playing active=1 buffers=27609 underruns=0
+SOAK seconds=780 phase=Playing active=1 buffers=29906 underruns=0
+SOAK seconds=840 phase=Playing active=1 buffers=32203 underruns=0
+SOAK seconds=900 phase=Playing active=1 buffers=34497 underruns=0
+SOAK seconds=960 phase=Playing active=1 buffers=36801 underruns=0
+SOAK seconds=1020 phase=Playing active=1 buffers=39096 underruns=0
+SOAK seconds=1080 phase=Playing active=1 buffers=41396 underruns=0
+SOAK seconds=1140 phase=Playing active=1 buffers=43691 underruns=0
+SOAK seconds=1200 phase=Playing active=1 buffers=45982 underruns=0
+SOAK seconds=1260 phase=Playing active=1 buffers=48278 underruns=0
+SOAK seconds=1320 phase=Playing active=1 buffers=50577 underruns=0
+SOAK seconds=1380 phase=Playing active=1 buffers=52873 underruns=0
+SOAK seconds=1440 phase=Playing active=1 buffers=55171 underruns=0
+SOAK seconds=1500 phase=Playing active=1 buffers=57467 underruns=0
+SOAK seconds=1560 phase=Playing active=1 buffers=59764 underruns=0
+SOAK seconds=1620 phase=Playing active=1 buffers=62063 underruns=0
+SOAK seconds=1680 phase=Playing active=1 buffers=64364 underruns=0
+SOAK seconds=1740 phase=Playing active=1 buffers=66653 underruns=0
+SOAK seconds=1800 phase=Playing active=1 buffers=68950 underruns=0
+SOAK_COMPLETE milliseconds=1800012 requests=1 buffers=68953 transitions=0

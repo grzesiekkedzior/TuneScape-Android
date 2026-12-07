@@ -36,6 +36,7 @@ internal class PlaybackSessionService : MediaSessionService() {
     private lateinit var adapter: SessionPlayer
     private lateinit var session: MediaSession
     private var pausedTimeout: Job? = null
+    private var retainedPause: PlaybackState? = null
     private var closing = false
 
     override fun onCreate() {
@@ -94,16 +95,19 @@ internal class PlaybackSessionService : MediaSessionService() {
     }
 
     private fun updateLifetime(snapshot: PlaybackState) {
-        if (snapshot.phase == PlaybackPhase.Paused) {
-            if (pausedTimeout == null) {
+        if (snapshot.phase == PlaybackPhase.Paused && !snapshot.playRequested) {
+            if (retainedPause !== snapshot) {
+                pausedTimeout?.cancel()
+                retainedPause = snapshot
                 pausedTimeout = scope.launch {
                     delay(PAUSED_SESSION_TIMEOUT_MS)
-                    engine.stop()
+                    engine.expirePause(snapshot)
                 }
             }
         } else {
             pausedTimeout?.cancel()
             pausedTimeout = null
+            retainedPause = null
             if (snapshot.phase == PlaybackPhase.Idle || snapshot.phase == PlaybackPhase.Error) stopSelf()
         }
     }

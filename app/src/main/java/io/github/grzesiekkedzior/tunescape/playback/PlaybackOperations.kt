@@ -67,6 +67,10 @@ internal class PlaybackOperations(
         }
     }
 
+    fun expirePause(paused: PlaybackState) {
+        if (snapshot.value === paused && paused.phase == PlaybackPhase.Paused && !paused.playRequested) stop()
+    }
+
     override fun stop() {
         if (released || snapshot.value.phase == PlaybackPhase.Idle) return
         snapshot.value = PlaybackState(phase = PlaybackPhase.Stopping)
@@ -121,17 +125,19 @@ internal class PlaybackOperations(
 
     fun suppressed(generation: Long, reason: PlaybackSuppression?) {
         val attempt = attempt(generation) ?: return
-        attempt.focusTimeout?.cancel()
-        attempt.focusTimeout = null
         snapshot.value = snapshot.value.copy(suppression = reason)
         if (reason == null) {
+            attempt.focusTimeout?.cancel()
+            attempt.focusTimeout = null
             buffering(generation)
             publishPlaying(attempt)
         } else {
             endStableRun(attempt)
             phase(PlaybackPhase.Paused)
-            attempt.focusTimeout = schedule(policy.transientFocusMillis) {
-                if (attempt(generation) === attempt && snapshot.value.suppression != null) pause()
+            if (attempt.focusTimeout == null) {
+                attempt.focusTimeout = schedule(policy.transientFocusMillis) {
+                    if (attempt(generation) === attempt && snapshot.value.suppression != null) pause()
+                }
             }
         }
     }
