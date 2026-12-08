@@ -9,7 +9,6 @@
     <string name="search_stations">Search radio stations</string>
     <string name="search_results">Search results</string>
     <string name="popular_stations">Popular stations</string>
-    <string name="top_stations">Top stations</string>
     <string name="browse_genres">Browse genres</string>
     <string name="find_tag">Find a tag</string>
     <string name="catalog_unavailable">Station listings will be available when the directory is connected.</string>

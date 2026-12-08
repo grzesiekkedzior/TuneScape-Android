@@ -1,5 +1,6 @@
 package io.github.grzesiekkedzior.tunescape.ui.navigation
 
+import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,10 +43,12 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.grzesiekkedzior.tunescape.R
+import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
 import io.github.grzesiekkedzior.tunescape.ui.components.StationListItem
 import io.github.grzesiekkedzior.tunescape.ui.components.UiIcon
+import io.github.grzesiekkedzior.tunescape.ui.components.stationLogo
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverScreen
 import io.github.grzesiekkedzior.tunescape.ui.discover.PopularUiState
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesScreen
@@ -66,6 +69,7 @@ internal fun TuneScapeAppShell(
     onPlayerStop: (() -> Unit)? = null,
     popular: PopularUiState? = null,
     onPopularRetry: () -> Unit = {},
+    stationArtwork: StationArtworkStore? = null,
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
@@ -82,12 +86,13 @@ internal fun TuneScapeAppShell(
     ) {
         TopBar(Modifier.widthIn(max = Metrics.contentWidth))
         Box(Modifier.weight(1f).widthIn(max = Metrics.contentWidth).fillMaxWidth()) {
-            val row: @Composable (RadioStation) -> Unit = { station ->
+            val row: @Composable (RadioStation, Bitmap?) -> Unit = { station, logo ->
                 val selected = player?.station?.id == station.id
                 StationListItem(
                     station, selected, selected && player.status == PlayerStatus.Playing,
                     content.favorites.any { it.id == station.id }, content.artwork[station.id],
                     onFavorite?.let { { it(station) } }, onStationPlayback?.let { { it(station) } },
+                    logo,
                 )
             }
             when {
@@ -96,8 +101,13 @@ internal fun TuneScapeAppShell(
                     content.favorites.any { it.id == player.station.id },
                     navigation::back, openTag, onFavorite?.let { { it(player.station) } }, onPlayerToggle, onPlayerStop,
                 )
-                inDiscovery -> DiscoverScreen(state, navigation, content, row, popular, onPopularRetry)
-                state.primary == Primary.Favorites -> FavoritesScreen(content.favorites, row)
+                inDiscovery -> DiscoverScreen(
+                    state, navigation, content, { row(it, null) }, popular, onPopularRetry,
+                    popularRow = { station, visible ->
+                        row(station, stationLogo(stationArtwork, station.faviconUrl, visible))
+                    },
+                )
+                state.primary == Primary.Favorites -> FavoritesScreen(content.favorites) { row(it, null) }
                 else -> SettingsScreen()
             }
         }

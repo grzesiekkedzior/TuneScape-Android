@@ -1,15 +1,28 @@
 package io.github.grzesiekkedzior.tunescape
 
 import android.app.Application
+import android.content.ComponentCallbacks2
+import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 
-/** Composition root for the shared catalog and service-owned playback. */
+/** Composition root for the shared catalog, artwork cache and service-owned playback. */
 internal open class TuneScapeApplication : Application() {
+    private val artwork = lazy { StationArtworkStore(cacheDir) }
+    open val stationArtwork: StationArtworkStore? get() = artwork.value
+
     open val stationRepository: StationRepository by lazy {
         RadioBrowserStationRepository(BuildConfig.VERSION_NAME)
     }
 
     open fun createPlaybackEngine(): ExoPlayerPlaybackEngine = ExoPlayerPlaybackEngine(this)
+
+    @Suppress("DEPRECATION")
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL && artwork.isInitialized()) {
+            artwork.value.trimMemory()
+        }
+    }
 }

@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.AndroidJUnitRunner
+import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
@@ -38,8 +39,12 @@ class PlaybackTestRunner : AndroidJUnitRunner() {
 internal class PlaybackTestApplication : TuneScapeApplication() {
     var engineForTest: (() -> ExoPlayerPlaybackEngine)? = null
     @Volatile var stationRepositoryForTest: StationRepository? = null
+    @Volatile var stationArtworkForTest: StationArtworkStore? = null
+    override val stationArtwork: StationArtworkStore? get() = stationArtworkForTest
     override val stationRepository: StationRepository
         get() = stationRepositoryForTest ?: EmptyPopularCatalog
+
+    fun productionCatalog(): StationRepository = super.stationRepository
 
     override fun createPlaybackEngine(): ExoPlayerPlaybackEngine =
         engineForTest?.invoke() ?: super.createPlaybackEngine()

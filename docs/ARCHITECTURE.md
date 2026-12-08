@@ -514,3 +514,9 @@ Lifecycle Runtime 2.10.0 restores `UnsafeLifecycleWhenUsage` and `RepeatOnLifecy
 
 The controller retains the last service snapshot when a connection closes. Consumers use its `connection` flow to decide whether that snapshot is current. The pause-retention timeout is owned by a specific user-paused snapshot and is checked again on the engine's command queue. A continuous interruption uses one five-second suppression deadline even when its reason changes. [Stage 1E verification](stages/STAGE-1E.md)
 
+## Discover station artwork
+
+The application composition root shares one `StationArtworkStore`. Visible Popular rows observe their Activity's STARTED lifecycle and consume the repository's existing `RadioStation.faviconUrl` as optional presentation data. Content publication, catalog cancellation and playback ownership are independent of artwork. The memory cache and pending operations hold no Activity.
+
+Artwork uses a dedicated direct HTTPS OkHttp client with audited stream URL, DNS and socket checks, manually validated redirects and its own byte and request budgets. Android inspects dimensions before sampled decoding. The store shares one request per validated URL and size variant, and owns byte-limited memory and application-private disk caches. Compose preserves station-row dimensions and renders the existing initials until artwork is available. Startup can contact the catalog and third-party hosts for logos visible in the viewport. [Stage 1F.2A](stages/STAGE-1F.2A.md)
+

@@ -72,3 +72,10 @@ The Mini Player is conditional on a supplied station selection. It sits above th
 ## Native comparison
 
 See the [Stage 1F.1 visual evidence index](../audits/stage-1f1/README.md) for controlled fixture and production captures, accessibility adjustments and the review status.
+
+## Owner-approved Stage 1F.2A amendment
+
+- Discover / Popular keeps the **Popular stations** heading and removes its trailing **Top stations** label.
+- Visible Popular rows can show the station's catalog-supplied logo in the existing 43 dp artwork tile. Use aspect-ratio-preserving containment, the existing 9 dp corners and the existing colored backing. Display deterministic initials until a logo is available and whenever it cannot be loaded. The artwork remains decorative for accessibility and row geometry stays fixed as it resolves.
+
+The original screenshots retain their historical approval. See [Stage 1F.2A visual evidence](../audits/stage-1f2a/README.md).

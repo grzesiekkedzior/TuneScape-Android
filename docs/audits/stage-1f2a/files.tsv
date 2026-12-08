@@ -1,0 +1,42 @@
+Status	Path
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkAndroidTest.kt
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/ArtworkLiveProbe.kt
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverArtworkAndroidTest.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkDecoder.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkDiskCache.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkHttpClient.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkRequests.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/artwork/StationArtworkStore.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationLogo.kt
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkRequestsTest.kt
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkTransportTest.kt
+Added	docs/audits/stage-1f2a/README.md
+Added	docs/audits/stage-1f2a/android-tests.tsv
+Added	docs/audits/stage-1f2a/build.tsv
+Added	docs/audits/stage-1f2a/dependency-graphs.tsv
+Added	docs/audits/stage-1f2a/files.tsv
+Added	docs/audits/stage-1f2a/lint.tsv
+Added	docs/audits/stage-1f2a/merged-manifests.tsv
+Added	docs/audits/stage-1f2a/observations.md
+Added	docs/audits/stage-1f2a/package-inspection.tsv
+Added	docs/audits/stage-1f2a/package-sizes.tsv
+Added	docs/audits/stage-1f2a/regression-attempts.tsv
+Added	docs/audits/stage-1f2a/screenshots/.gitignore
+Added	docs/audits/stage-1f2a/screenshots/01-initials.png
+Added	docs/audits/stage-1f2a/screenshots/02-mixed-aspect-ratios-and-fallbacks.png
+Added	docs/audits/stage-1f2a/startup.tsv
+Added	docs/audits/stage-1f2a/test-counts.tsv
+Added	docs/audits/stage-1f2a/threat-model.md
+Added	docs/stages/STAGE-1F.2A.md
+Local ignored evidence	docs/audits/stage-1f2a/screenshots/live-instrumented.png
+Local ignored evidence	docs/audits/stage-1f2a/screenshots/live-production-cold.png
+Local ignored evidence	docs/audits/stage-1f2a/screenshots/live-production-warm-disk.png
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/PlaybackTestRunner.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/TuneScapeApplication.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationComponents.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverScreen.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt
+Modified	app/src/main/res/values/ui_strings.xml
+Modified	docs/ARCHITECTURE.md
+Modified	docs/design/UI-DESIGN-SPECIFICATION.md

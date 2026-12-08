@@ -39,7 +39,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val popular by discover.state.collectAsStateWithLifecycle()
             TuneScapeTheme {
-                TuneScapeAppShell(navigation, popular = popular, onPopularRetry = discover::retry)
+                TuneScapeAppShell(
+                    navigation, popular = popular, onPopularRetry = discover::retry,
+                    stationArtwork = (application as TuneScapeApplication).stationArtwork,
+                )
             }
         }
     }

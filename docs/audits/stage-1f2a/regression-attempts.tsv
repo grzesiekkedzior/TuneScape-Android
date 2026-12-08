@@ -1,0 +1,4 @@
+Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases
+1	FAILED	4m 57s	84	1	0	3	removingTaskAndTurningOffScreenKeepTheActiveService
+2	FAILED	3m 34s	84	1	0	3	navigationCancelsPendingHttpsCallAndReturnStartsOneNewRequest
+3	SUCCESSFUL	3m 12s	85	0	0	3	none

@@ -10,11 +10,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
@@ -49,6 +53,7 @@ internal fun DiscoverScreen(
     stationRow: @Composable (RadioStation) -> Unit,
     popular: PopularUiState? = null,
     onPopularRetry: () -> Unit = {},
+    popularRow: @Composable (RadioStation, Boolean) -> Unit = { station, _ -> stationRow(station) },
 ) {
     Column(Modifier.fillMaxWidth().padding(horizontal = Metrics.margin).testTag("discover-screen")) {
         Spacer(Modifier.height(Metrics.gap))
@@ -80,10 +85,9 @@ internal fun DiscoverScreen(
                         CountryListItem(country) { navigation.open(Detail.CountryStations(country)) }
                     }
                 }
-                popular != null -> PopularStations(popular, onPopularRetry, stationRow)
+                popular != null -> PopularStations(popular, onPopularRetry, popularRow)
                 else -> StationResults(
                     stringResource(R.string.popular_stations), content, content.stations, stationRow = stationRow,
-                    trailing = if (content.stations.isNotEmpty()) stringResource(R.string.top_stations) else null,
                 )
             }
         }
@@ -94,16 +98,20 @@ internal fun DiscoverScreen(
 private fun PopularStations(
     state: PopularUiState,
     onRetry: () -> Unit,
-    stationRow: @Composable (RadioStation) -> Unit,
+    stationRow: @Composable (RadioStation, Boolean) -> Unit,
 ) {
     val stations = (state as? PopularUiState.Content)?.stations.orEmpty()
-    LazyColumn {
-        item {
-            ScreenSectionHeader(
-                stringResource(R.string.popular_stations),
-                trailing = if (stations.isNotEmpty()) stringResource(R.string.top_stations) else null,
-            )
+    val list = rememberLazyListState()
+    val visibleKeys by remember(list) {
+        derivedStateOf {
+            val layout = list.layoutInfo
+            layout.visibleItemsInfo.filter {
+                it.offset < layout.viewportEndOffset && it.offset + it.size > layout.viewportStartOffset
+            }.mapTo(mutableSetOf()) { it.key }
         }
+    }
+    LazyColumn(state = list) {
+        item { ScreenSectionHeader(stringResource(R.string.popular_stations)) }
         when (state) {
             PopularUiState.NotRequested, is PopularUiState.Content -> Unit
             PopularUiState.Loading -> item { LoadingState(stringResource(R.string.loading_popular_stations)) }
@@ -123,7 +131,7 @@ private fun PopularStations(
                 ErrorState(stringResource(message), onRetry)
             }
         }
-        items(stations, key = { it.id }) { stationRow(it) }
+        items(stations, key = { it.id }) { stationRow(it, it.id in visibleKeys) }
     }
 }
 
@@ -195,11 +203,10 @@ private fun StationResults(
     stations: List<RadioStation>,
     onBack: (() -> Unit)? = null,
     stationRow: @Composable (RadioStation) -> Unit,
-    trailing: String? = null,
 ) {
     LazyColumn {
         item {
-            if (onBack == null) ScreenSectionHeader(title, trailing = trailing)
+            if (onBack == null) ScreenSectionHeader(title)
             else DetailHeader(title, onBack)
         }
         if (stations.isEmpty()) item { EmptyState(emptyMessage(content)) }
