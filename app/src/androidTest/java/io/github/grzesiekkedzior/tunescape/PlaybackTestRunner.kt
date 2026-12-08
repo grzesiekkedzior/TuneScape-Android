@@ -56,4 +56,6 @@ private object EmptyPopularCatalog : StationRepository {
     override suspend fun searchStations(query: String, limit: Int, offset: Int) = error("Unexpected catalog search")
     override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) = error("Unexpected country lookup")
     override suspend fun getCountries() = error("Unexpected country catalog lookup")
+    override suspend fun getTags() = error("Unexpected tag catalog lookup")
+    override suspend fun getStationsByTag(tag: String, limit: Int, offset: Int) = error("Unexpected tag stations lookup")
 }

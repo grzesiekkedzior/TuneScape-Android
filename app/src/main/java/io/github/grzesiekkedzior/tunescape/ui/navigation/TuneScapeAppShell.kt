@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +51,7 @@ import io.github.grzesiekkedzior.tunescape.ui.components.StationListItem
 import io.github.grzesiekkedzior.tunescape.ui.components.UiIcon
 import io.github.grzesiekkedzior.tunescape.ui.components.stationLogo
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverScreen
+import io.github.grzesiekkedzior.tunescape.ui.discover.BrowseSnapshot
 import io.github.grzesiekkedzior.tunescape.ui.discover.PopularUiState
 import io.github.grzesiekkedzior.tunescape.ui.discover.SearchQuery
 import io.github.grzesiekkedzior.tunescape.ui.discover.SearchUiState
@@ -75,13 +77,16 @@ internal fun TuneScapeAppShell(
     search: SearchUiState? = null,
     onSearchSubmit: () -> Unit = {},
     onSearchRetry: (SearchQuery) -> Unit = {},
+    browse: BrowseSnapshot? = null,
+    onBrowseRetry: (BrowseSnapshot) -> Unit = {},
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
     BackHandler(enabled = state.canGoBack, onBack = navigation::back)
     val player = content.player
     val inPlayer = state.detail == Detail.NowPlaying && player != null
-    val inDiscovery = state.detail != null || state.primary == Primary.Discover
+    val inDiscovery = state.primary == Primary.Discover || Detail.NowPlaying in state.details
+    val discoverPosition = rememberSaveableStateHolder()
     val openTag: (String) -> Unit = { navigation.open(Detail.TagStations(it)) }
     Column(
         Modifier.fillMaxSize().background(UiColors.background)
@@ -106,13 +111,16 @@ internal fun TuneScapeAppShell(
                     content.favorites.any { it.id == player.station.id },
                     navigation::back, openTag, onFavorite?.let { { it(player.station) } }, onPlayerToggle, onPlayerStop,
                 )
-                inDiscovery -> DiscoverScreen(
-                    state, navigation, content, { row(it, null) }, popular, onPopularRetry,
-                    catalogRow = { station, visible ->
-                        row(station, stationLogo(stationArtwork, station.faviconUrl, visible))
-                    },
-                    search = search, onSearchSubmit = onSearchSubmit, onSearchRetry = onSearchRetry,
-                )
+                inDiscovery -> discoverPosition.SaveableStateProvider("discover") {
+                    DiscoverScreen(
+                        state, navigation, content, { row(it, null) }, popular, onPopularRetry,
+                        catalogRow = { station, visible ->
+                            row(station, stationLogo(stationArtwork, station.faviconUrl, visible))
+                        },
+                        search = search, onSearchSubmit = onSearchSubmit, onSearchRetry = onSearchRetry,
+                        browse = browse, onBrowseRetry = onBrowseRetry,
+                    )
+                }
                 state.primary == Primary.Favorites -> FavoritesScreen(content.favorites) { row(it, null) }
                 else -> SettingsScreen()
             }

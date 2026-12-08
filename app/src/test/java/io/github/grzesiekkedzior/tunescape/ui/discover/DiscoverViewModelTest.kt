@@ -209,6 +209,8 @@ class DiscoverViewModelTest {
         override suspend fun searchStations(query: String, limit: Int, offset: Int) = error("Unexpected search")
         override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) = error("Unexpected country")
         override suspend fun getCountries() = error("Unexpected countries")
+        override suspend fun getTags() = error("Unexpected tags")
+        override suspend fun getStationsByTag(tag: String, limit: Int, offset: Int) = error("Unexpected tag stations")
     }
 
     private fun station(id: String, name: String = id) = RadioStation(id, name, "https://fixture.invalid/live")

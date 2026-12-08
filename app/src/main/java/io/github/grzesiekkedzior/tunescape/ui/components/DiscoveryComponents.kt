@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -49,6 +50,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.model.Country
+import java.util.Locale
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Category
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Genre
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
@@ -200,15 +202,21 @@ internal fun GenreTile(genre: Genre, onClick: () -> Unit, modifier: Modifier = M
 
 @Composable
 internal fun CountryListItem(country: Country, onClick: () -> Unit) {
-    val flag = buildString { country.code.forEach { appendCodePoint(0x1F1E6 + (it - 'A')) } }
-    ListLine(country.name, onClick, Metrics.countryRow, flag)
+    val flag = remember(country.code) {
+        val regional = buildString { country.code.forEach { appendCodePoint(0x1F1E6 + (it - 'A')) } }
+        if (country.code in flagRegions && android.graphics.Paint().hasGlyph(regional)) regional else country.code
+    }
+    ListLine(country.name, onClick, Metrics.countryRow, flag, country.stationCount)
 }
 
-@Composable
-internal fun TagListItem(tag: String, onClick: () -> Unit) = ListLine(tag, onClick, Metrics.lineRow)
+private val flagRegions = Locale.getISOCountries().toSet()
 
 @Composable
-private fun ListLine(label: String, onClick: () -> Unit, height: Dp, badge: String? = null) {
+internal fun TagListItem(tag: String, stationCount: Int? = null, onClick: () -> Unit) =
+    ListLine(tag, onClick, Metrics.lineRow, stationCount = stationCount)
+
+@Composable
+private fun ListLine(label: String, onClick: () -> Unit, height: Dp, badge: String? = null, stationCount: Int? = null) {
     Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = height - Metrics.rule)
@@ -220,6 +228,11 @@ private fun ListLine(label: String, onClick: () -> Unit, height: Dp, badge: Stri
                 modifier = Modifier.clearAndSetSemantics { })
             Text(label, Modifier.weight(1f), style = UiType.body, color = UiColors.text,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (stationCount != null) {
+                Text(pluralStringResource(R.plurals.station_count, stationCount, stationCount),
+                    modifier = Modifier.weight(0.55f, fill = false),
+                    style = UiType.technical, color = UiColors.secondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
             UiIcon(Glyph.Forward, UiColors.text, size = 14.dp)
         }
         HorizontalDivider(color = UiColors.divider)

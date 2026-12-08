@@ -1,0 +1,4 @@
+Scope	App RX bytes	App TX bytes	Visible by ms after action	Result
+Popular startup window	485918	12970		Popular content
+Countries directory	7939	376	2312	Countries content
+Selected country window	313161	10323	2250	Albania content, playback service absent, rotation retained page, Back restored Countries

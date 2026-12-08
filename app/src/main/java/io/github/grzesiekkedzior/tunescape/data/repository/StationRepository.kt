@@ -2,6 +2,7 @@ package io.github.grzesiekkedzior.tunescape.data.repository
 
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationTag
 
 /**
  * Provides one-time station discovery results. Implementations support coroutine cancellation
@@ -28,4 +29,10 @@ interface StationRepository {
 
     /** Returns countries available for station discovery. */
     suspend fun getCountries(): List<Country>
+
+    /** Returns the bounded initial directory of available tags and reported counts. */
+    suspend fun getTags(): List<StationTag>
+
+    /** Returns the station page for one exact catalog tag. */
+    suspend fun getStationsByTag(tag: String, limit: Int = 50, offset: Int = 0): List<RadioStation>
 }

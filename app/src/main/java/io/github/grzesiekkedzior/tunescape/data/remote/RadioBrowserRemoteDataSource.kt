@@ -2,8 +2,12 @@ package io.github.grzesiekkedzior.tunescape.data.remote
 
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClient.Companion.COUNTRY_RESPONSE_LIMIT
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClient.Companion.STATION_RESPONSE_LIMIT
+import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClient.Companion.TAG_RESPONSE_LIMIT
 import io.github.grzesiekkedzior.tunescape.data.remote.dto.RadioBrowserCountryDto
 import io.github.grzesiekkedzior.tunescape.data.remote.dto.RadioBrowserStationDto
+import io.github.grzesiekkedzior.tunescape.data.remote.dto.RadioBrowserTagDto
+import io.github.grzesiekkedzior.tunescape.model.TAG_DIRECTORY_LIMIT
+import io.github.grzesiekkedzior.tunescape.model.validatedTagName
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
@@ -47,6 +51,17 @@ internal class RadioBrowserRemoteDataSource(
 
     suspend fun getCountries(): DecodedBatch<RadioBrowserCountryDto> =
         decoder.decodeCountries(get("/json/countrycodes", page("name", false, 1000, 0), COUNTRY_RESPONSE_LIMIT))
+
+    suspend fun getTags(): DecodedBatch<RadioBrowserTagDto> = decoder.decodeTags(
+        get("/json/tags", page("stationcount", true, TAG_DIRECTORY_LIMIT, 0), TAG_RESPONSE_LIMIT),
+        TAG_DIRECTORY_LIMIT,
+    )
+
+    suspend fun getStationsByTag(tag: String, limit: Int, offset: Int): DecodedBatch<RadioBrowserStationDto> {
+        validatePagination(limit, offset)
+        val name = requireNotNull(validatedTagName(tag)) { "A tag must be a single valid catalog name." }
+        return getStations(listOf("tag" to name, "tagExact" to "true") + page("name", false, limit, offset))
+    }
 
     private suspend fun getStations(query: List<Pair<String, String>>): DecodedBatch<RadioBrowserStationDto> =
         decoder.decodeStations(get("/json/stations/search", query, STATION_RESPONSE_LIMIT))

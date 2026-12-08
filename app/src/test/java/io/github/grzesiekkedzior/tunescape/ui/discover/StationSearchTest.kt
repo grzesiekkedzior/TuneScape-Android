@@ -225,6 +225,8 @@ class StationSearchTest {
 
         override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) = error("Unexpected country")
         override suspend fun getCountries() = error("Unexpected countries")
+        override suspend fun getTags() = error("Unexpected tags")
+        override suspend fun getStationsByTag(tag: String, limit: Int, offset: Int) = error("Unexpected tag stations")
     }
 
     private data class Gate(val millis: Long, val release: CompletableDeferred<Unit> = CompletableDeferred())

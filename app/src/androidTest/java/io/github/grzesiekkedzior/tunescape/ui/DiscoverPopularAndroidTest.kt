@@ -9,6 +9,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.PlaybackTestApplication
 import io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketFixture
+import io.github.grzesiekkedzior.tunescape.data.remote.COUNTRIES
 import io.github.grzesiekkedzior.tunescape.data.remote.MIRROR_A
 import io.github.grzesiekkedzior.tunescape.data.remote.STATIONS
 import io.github.grzesiekkedzior.tunescape.data.remote.enqueueJson
@@ -84,13 +85,15 @@ class DiscoverPopularAndroidTest {
             text("GPL-3.0-only")
             click("Discover")
             text("Fixture Radio")
+            mirror.enqueueJson("""[{"name":"PL","stationcount":17}]""")
             click("Countries")
-            text("Station listings will be available when the directory is connected.")
+            text("Poland")
+            assertEquals(COUNTRIES, mirror.recorded().url.encodedPath)
             click("Genres")
             text("Browse genres")
             click("Popular")
             text("Fixture Radio")
-            assertEquals(1, mirror.requestCount)
+            assertEquals(2, mirror.requestCount)
         }
     }
 

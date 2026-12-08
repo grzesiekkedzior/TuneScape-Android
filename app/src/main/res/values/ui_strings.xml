@@ -70,6 +70,11 @@
     <string name="no_tracking">No tracking</string>
     <string name="open_source_summary">Free and open source.\nNo advertising. No telemetry.</string>
     <string name="loading_popular_stations">Loading popular stations…</string>
+    <string name="loading_countries">Loading countries…</string>
+    <string name="empty_countries">No countries are available right now.</string>
+    <string name="loading_tags">Loading tags…</string>
+    <string name="loading_browse_stations">Loading stations…</string>
+    <string name="tag_directory_scope">Partial directory · limit %1$d</string>
     <string name="empty_popular_stations">No popular stations are available right now.</string>
     <string name="catalog_directory_error">Could not reach the station directory.</string>
     <string name="catalog_timeout">The station directory took too long to respond.</string>

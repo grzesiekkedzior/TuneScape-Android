@@ -21,19 +21,32 @@ internal enum class Category(@StringRes val title: Int) {
     Popular(R.string.popular), Countries(R.string.countries), Genres(R.string.genres)
 }
 
-internal enum class Genre(@StringRes val title: Int, val color: Long, val filters: List<Int> = emptyList()) {
-    Rock(R.string.rock, 0xFF753E45, listOf(R.string.classic_rock, R.string.alternative, R.string.hard_rock, R.string.indie)),
-    Pop(R.string.pop, 0xFF454F7D),
-    Jazz(R.string.jazz, 0xFF806040, listOf(R.string.smooth_jazz, R.string.bebop, R.string.swing, R.string.jazz_fusion)),
-    Classical(R.string.classical, 0xFF475F70),
-    Electronic(R.string.electronic, 0xFF644B82),
-    Ambient(R.string.ambient, 0xFF32656B),
-    HipHop(R.string.hip_hop, 0xFF6B6044),
-    Blues(R.string.blues, 0xFF3A567E),
-    Metal(R.string.metal, 0xFF57414B),
-    Country(R.string.country, 0xFF6B624B),
-    Reggae(R.string.reggae, 0xFF456B51),
-    AllTags(R.string.all_tags, 0xFF373E4C),
+internal enum class Genre(
+    @StringRes val title: Int,
+    val color: Long,
+    val stationTag: String?,
+    val subgenres: Map<Int, String> = emptyMap(),
+) {
+    Rock(R.string.rock, 0xFF753E45, "rock", mapOf(
+        R.string.classic_rock to "classic rock", R.string.alternative to "alternative",
+        R.string.hard_rock to "hard rock", R.string.indie to "indie",
+    )),
+    Pop(R.string.pop, 0xFF454F7D, "pop"),
+    Jazz(R.string.jazz, 0xFF806040, "jazz", mapOf(
+        R.string.smooth_jazz to "smooth jazz", R.string.bebop to "bebop",
+        R.string.swing to "swing", R.string.jazz_fusion to "jazz fusion",
+    )),
+    Classical(R.string.classical, 0xFF475F70, "classical"),
+    Electronic(R.string.electronic, 0xFF644B82, "electronic"),
+    Ambient(R.string.ambient, 0xFF32656B, "ambient"),
+    HipHop(R.string.hip_hop, 0xFF6B6044, "hip-hop"),
+    Blues(R.string.blues, 0xFF3A567E, "blues"),
+    Metal(R.string.metal, 0xFF57414B, "metal"),
+    Country(R.string.country, 0xFF6B624B, "country"),
+    Reggae(R.string.reggae, 0xFF456B51, "reggae"),
+    AllTags(R.string.all_tags, 0xFF373E4C, null);
+
+    fun exactTag(@StringRes filter: Int?): String? = if (filter == null) stationTag else subgenres[filter]
 }
 
 internal sealed interface Detail {
@@ -54,7 +67,7 @@ internal data class NavigationState(
 ) {
     val detail get() = details.lastOrNull()
     val searchQuery get() = query.trim().takeIf(String::isNotEmpty)?.let { SearchQuery(it, queryRevision) }
-    val isSearchActive get() = primary == Primary.Discover && detail == null && searchQuery != null
+    val isSearchActive get() = primary == Primary.Discover && Detail.NowPlaying !in details && searchQuery != null
     val isPopular get() = primary == Primary.Discover && category == Category.Popular &&
         detail == null && query.isBlank()
     val canGoBack get() = details.isNotEmpty() || query.isNotEmpty() ||
@@ -70,31 +83,40 @@ internal class AppViewModel : ViewModel() {
     private val navigation = MutableStateFlow(NavigationState())
     val state = navigation.asStateFlow()
 
-    fun primary(primary: Primary) = navigation.update { it.copy(primary = primary, details = emptyList()) }
+    fun primary(primary: Primary) = navigation.update {
+        it.copy(primary = primary, details = it.details.takeWhile { detail -> detail != Detail.NowPlaying })
+    }
 
     fun category(category: Category) = navigation.update {
         it.withSearchInput("").copy(primary = Primary.Discover, category = category, details = emptyList())
     }
 
     fun query(query: String) = navigation.update {
-        it.withSearchInput(boundSearchInput(query)).copy(primary = Primary.Discover, details = emptyList())
+        it.withSearchInput(boundSearchInput(query)).copy(primary = Primary.Discover)
     }
-    fun tagQuery(query: String) = navigation.update { it.copy(tagQuery = query) }
+    fun tagQuery(query: String) = navigation.update { it.copy(tagQuery = boundSearchInput(query)) }
 
     fun open(detail: Detail) = navigation.update {
-        it.copy(details = it.details + detail, tagQuery = if (detail is Detail.Tags) "" else it.tagQuery)
+        val parents = when (detail) {
+            Detail.NowPlaying -> it.details.takeWhile { parent -> parent != Detail.NowPlaying }
+            is Detail.TagStations -> if (it.detail == Detail.Tags || it.detail == Detail.NowPlaying) it.details else emptyList()
+            else -> emptyList()
+        }
+        it.copy(details = parents + detail, tagQuery = if (detail == Detail.Tags) "" else it.tagQuery)
     }
 
     fun filter(@StringRes filter: Int?) = navigation.update {
         val detail = it.detail as? Detail.GenreStations ?: return@update it
+        if (filter != null && filter !in detail.genre.subgenres) return@update it
         it.copy(details = it.details.dropLast(1) + detail.copy(filter = filter))
     }
 
     fun back() = navigation.update {
         when {
-            it.details.isNotEmpty() -> it.copy(details = it.details.dropLast(1))
+            Detail.NowPlaying in it.details -> it.copy(details = it.details.dropLast(1))
             it.primary != Primary.Discover -> it.copy(primary = Primary.Discover)
             it.query.isNotEmpty() -> it.withSearchInput("")
+            it.details.isNotEmpty() -> it.copy(details = it.details.dropLast(1))
             else -> it.copy(category = Category.Popular)
         }
     }

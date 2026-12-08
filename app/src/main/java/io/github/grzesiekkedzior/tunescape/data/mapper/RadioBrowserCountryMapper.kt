@@ -9,7 +9,9 @@ internal object RadioBrowserCountryMapper {
     private val isoCountries = Locale.getISOCountries().toHashSet()
 
     suspend fun map(batch: DecodedBatch<RadioBrowserCountryDto>): MappedBatch<Country> =
-        mapCatalogBatch(batch, { dto, _ -> resolve(dto.name) }, Country::code)
+        mapCatalogBatch(batch, { dto, _ ->
+            resolve(dto.name)?.copy(stationCount = dto.stationCount?.takeIf { it >= 0 })
+        }, Country::code)
 
     /** Resolves a country for either endpoint using the same platform ISO inventory. */
     fun resolve(value: String?): Country? {

@@ -162,7 +162,7 @@ class DiscoverSearchAndroidTest {
             ui.text("Newest Result")
             assertEquals(listOf("Obsolete", "Newest", "Newest"), repo.queries.toList())
             ui.click("Clear search")
-            ui.text("Station listings will be available when the directory is connected.")
+            ui.text("Poland")
             assertEquals(1, repo.popularCalls.get())
             assertFalse(ui.visible("Newest Result"))
             ui.logFixture("replacement_requests=${repo.queries.size} cancelled=${cancelled.get()} obsolete_visible=0")
@@ -208,7 +208,9 @@ class DiscoverSearchAndroidTest {
         }
 
         override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) = error("Unexpected countries")
-        override suspend fun getCountries() = error("Unexpected countries")
+        override suspend fun getCountries() = listOf(Country("PL", "Poland"))
+        override suspend fun getTags() = error("Unexpected tags")
+        override suspend fun getStationsByTag(tag: String, limit: Int, offset: Int) = error("Unexpected tag stations")
     }
 
     private companion object {
@@ -265,10 +267,10 @@ internal class SearchUiDriver {
         if (evidence) capture(name)
     }
 
-    fun capture(name: String) {
+    fun capture(name: String, folder: String = "stage-1f3") {
         instrumentation.waitForIdleSync()
         SystemClock.sleep(120)
-        val directory = File(app.filesDir, "stage-1f3").apply { mkdirs() }
+        val directory = File(app.filesDir, folder).apply { mkdirs() }
         val image = checkNotNull(automation.takeScreenshot())
         try {
             File(directory, "$name.png").outputStream().use { check(image.compress(Bitmap.CompressFormat.PNG, 100, it)) }

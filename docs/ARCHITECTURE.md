@@ -524,3 +524,7 @@ Artwork uses a dedicated direct HTTPS OkHttp client with audited stream URL, DNS
 
 `AppViewModel` owns the station search input and its normalized revision. The Activity forwards route activation to `DiscoverViewModel`, which owns a separate query-keyed search StateFlow and cancels retired work. Eligible input debounces for 400 ms. Keyboard Search can start pending work immediately, and Retry applies to the current error. The application-scoped repository serves the first station-name page through the same bounded catalog transport. Popular and search use the same visible-row artwork consumer and preserve completed state independently across Activity recreation. Search terms are sent to Radio Browser and are kept in memory by the app. [Stage 1F.3](stages/STAGE-1F.3.md)
 
+## Discover browse catalog
+
+`AppViewModel` owns the nested Discover route and keeps it under global station-name search. An Activity-scoped `DiscoverCatalogViewModel` observes route activation separately from the Popular and Search owner. Its route-generation state cancels retired requests and retains one country directory, one bounded tag directory and up to 12 first station pages by country code or exact tag. Curated names and chips map to a single remote tag criterion. Country and tag directories display optional aggregates. Station pages reuse the bounded Radio Browser client, mapper and visible-row artwork path. [Stage 1F.4](stages/STAGE-1F.4.md)
+

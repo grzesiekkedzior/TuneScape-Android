@@ -5,9 +5,11 @@ import com.google.gson.stream.JsonReader
 import com.google.gson.stream.JsonToken
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClient.Companion.COUNTRY_RESPONSE_LIMIT
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClient.Companion.STATION_RESPONSE_LIMIT
+import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClient.Companion.TAG_RESPONSE_LIMIT
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserDecodingException.Kind
 import io.github.grzesiekkedzior.tunescape.data.remote.dto.RadioBrowserCountryDto
 import io.github.grzesiekkedzior.tunescape.data.remote.dto.RadioBrowserStationDto
+import io.github.grzesiekkedzior.tunescape.data.remote.dto.RadioBrowserTagDto
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStreamReader
@@ -29,10 +31,14 @@ internal class RadioBrowserJsonDecoder(
     suspend fun decodeCountries(input: ByteArray): DecodedBatch<RadioBrowserCountryDto> =
         decode(input, COUNTRY_RESPONSE_LIMIT, RecordReader::readCountry)
 
+    suspend fun decodeTags(input: ByteArray, maxRecords: Int): DecodedBatch<RadioBrowserTagDto> =
+        decode(input, TAG_RESPONSE_LIMIT, RecordReader::readTag, maxRecords)
+
     private suspend fun <T : Any> decode(
         input: ByteArray,
         byteLimit: Int,
         readRecord: (RecordReader) -> T?,
+        maxRecords: Int = Int.MAX_VALUE,
     ): DecodedBatch<T> = withContext(Dispatchers.Default) {
         coroutineContext.ensureActive()
         if (input.size !in 1..byteLimit) throw RadioBrowserDecodingException(Kind.INVALID_SIZE)
@@ -41,7 +47,7 @@ internal class RadioBrowserJsonDecoder(
             JsonReader(openReader(input)).use { reader ->
                 reader.setStrictness(Strictness.STRICT)
                 reader.setNestingLimit(32)
-                readBatch(reader, coroutineContext, readRecord)
+                readBatch(reader, coroutineContext, readRecord, maxRecords)
             }
         } catch (failure: RadioBrowserDecodingException) {
             throw RadioBrowserDecodingException(failure.kind)
@@ -68,6 +74,7 @@ private fun <T : Any> readBatch(
     reader: JsonReader,
     context: CoroutineContext,
     readRecord: (RecordReader) -> T?,
+    maxRecords: Int,
 ): DecodedBatch<T> {
     context.ensureActive()
     if (reader.peek() != JsonToken.BEGIN_ARRAY) {
@@ -83,6 +90,7 @@ private fun <T : Any> readBatch(
         reader.beginArray()
         while (reader.hasNext()) {
             context.ensureActive()
+            if (originalCount == maxRecords) throw RadioBrowserDecodingException(Kind.INVALID_SIZE)
             originalCount++
             if (reader.peek() == JsonToken.BEGIN_OBJECT) {
                 val record = readRecord(RecordReader(reader, context))
@@ -145,6 +153,16 @@ private class RecordReader(private val reader: JsonReader, private val context: 
     }
 
     fun readCountry(): RadioBrowserCountryDto? {
+        val (name, count) = readDirectoryEntry() ?: return null
+        return RadioBrowserCountryDto(name, count)
+    }
+
+    fun readTag(): RadioBrowserTagDto? {
+        val (name, count) = readDirectoryEntry() ?: return null
+        return RadioBrowserTagDto(name, count)
+    }
+
+    private fun readDirectoryEntry(): Pair<String?, Int?>? {
         var name: String? = null
         var count: Int? = null
         readObject { property ->
@@ -155,7 +173,7 @@ private class RecordReader(private val reader: JsonReader, private val context: 
             }
         }
         if (hasDuplicate) return null
-        return RadioBrowserCountryDto(name, count)
+        return name to count
     }
 
     private inline fun readObject(readProperty: (String) -> Unit) {

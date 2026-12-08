@@ -152,18 +152,18 @@ internal class DiscoverViewModel(
         snapshot.value = PopularUiState.Loading
         operation.start()
     }
+}
 
-    private fun Exception.toCatalogError(): CatalogError = when (this) {
-        is RadioBrowserNetworkException -> when (kind) {
-            Kind.DISCOVERY, Kind.CONNECTION -> CatalogError.Directory
-            Kind.MIRRORS_EXHAUSTED -> (cause as? RadioBrowserNetworkException)
-                ?.takeUnless { it.kind == Kind.MIRRORS_EXHAUSTED }?.toCatalogError() ?: CatalogError.Directory
-            Kind.TIMEOUT, Kind.DEADLINE -> CatalogError.Timeout
-            Kind.TLS -> CatalogError.SecureConnection
-            Kind.HTTP, Kind.RATE_LIMITED -> CatalogError.Server
-            Kind.RESPONSE_TOO_LARGE, Kind.INVALID_RESPONSE -> CatalogError.InvalidResponse
-        }
-        is RadioBrowserDecodingException, is RadioBrowserMappingException -> CatalogError.InvalidResponse
-        else -> CatalogError.Unexpected
+internal fun Exception.toCatalogError(): CatalogError = when (this) {
+    is RadioBrowserNetworkException -> when (kind) {
+        Kind.DISCOVERY, Kind.CONNECTION -> CatalogError.Directory
+        Kind.MIRRORS_EXHAUSTED -> (cause as? RadioBrowserNetworkException)
+            ?.takeUnless { it.kind == Kind.MIRRORS_EXHAUSTED }?.toCatalogError() ?: CatalogError.Directory
+        Kind.TIMEOUT, Kind.DEADLINE -> CatalogError.Timeout
+        Kind.TLS -> CatalogError.SecureConnection
+        Kind.HTTP, Kind.RATE_LIMITED -> CatalogError.Server
+        Kind.RESPONSE_TOO_LARGE, Kind.INVALID_RESPONSE -> CatalogError.InvalidResponse
     }
+    is RadioBrowserDecodingException, is RadioBrowserMappingException -> CatalogError.InvalidResponse
+    else -> CatalogError.Unexpected
 }

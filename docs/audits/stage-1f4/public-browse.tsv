@@ -1,0 +1,14 @@
+Probe	Operation and criterion	Mirror	Attempts	HTTP status	TLS	Body bytes	Mapped rows	Repository ms	Action to visible ms	Observed UI
+public-1	popular	de1.api.radio-browser.info	1	200	TLSv1.3	60478	50	2445	179	content
+public-1	countries	de1.api.radio-browser.info	1	200	TLSv1.3	7531	232	151	343	content
+public-1	country:AL	de1.api.radio-browser.info	1	200	TLSv1.3	56408	50	339	538	content
+public-4	countries	de1.api.radio-browser.info	1	503						RadioBrowserNetworkException
+public-5	countries	de1.api.radio-browser.info	1	200	TLSv1.3	7500	232	1734	5778	content
+public-5	country:AL	de1.api.radio-browser.info	1	200	TLSv1.3	56328	50	425	606	content
+public-5	country:PL	de1.api.radio-browser.info	1	200	TLSv1.3	56771	50	331	3175	content
+public-5	tag:jazz	de1.api.radio-browser.info	1	200	TLSv1.3	64100	50	430	567	content
+public-5	tag:smooth jazz	de1.api.radio-browser.info	1	200	TLSv1.3	61855	50	371	379	content
+public-5	tag:rock	de1.api.radio-browser.info	1	200	TLSv1.3	64571	50	440	827	content
+public-5	tags	de1.api.radio-browser.info	1	200	TLSv1.3	19665	500	283	405	content
+public-5	tag:ambient	de1.api.radio-browser.info	1	200	TLSv1.3	65931	50	743	7738	content
+public-5	search	de1.api.radio-browser.info	1	200	TLSv1.3	60916	50	499	1661	content

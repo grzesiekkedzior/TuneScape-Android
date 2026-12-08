@@ -55,6 +55,7 @@ internal class RadioBrowserApiClient(
         val endpointLimit = when (endpoint) {
             "/json/stations/search" -> STATION_RESPONSE_LIMIT
             "/json/countrycodes" -> COUNTRY_RESPONSE_LIMIT
+            "/json/tags" -> TAG_RESPONSE_LIMIT
             else -> throw IllegalArgumentException("Invalid Radio Browser catalog endpoint.")
         }
         require(maxResponseBytes in 1..endpointLimit) { "Invalid Radio Browser response byte limit." }
@@ -153,6 +154,7 @@ internal class RadioBrowserApiClient(
     companion object {
         const val STATION_RESPONSE_LIMIT = 4 * 1024 * 1024
         const val COUNTRY_RESPONSE_LIMIT = 1024 * 1024
+        const val TAG_RESPONSE_LIMIT = COUNTRY_RESPONSE_LIMIT
     }
 }
 

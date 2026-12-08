@@ -3,10 +3,13 @@ package io.github.grzesiekkedzior.tunescape.data.repository
 import io.github.grzesiekkedzior.tunescape.data.mapper.MappedBatch
 import io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserCountryMapper
 import io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserStationMapper
+import io.github.grzesiekkedzior.tunescape.data.mapper.mapCatalogBatch
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClient
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserRemoteDataSource
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationTag
+import io.github.grzesiekkedzior.tunescape.model.validatedTagName
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
@@ -32,6 +35,16 @@ internal class RadioBrowserStationRepository(
 
     override suspend fun getCountries(): List<Country> = records {
         RadioBrowserCountryMapper.map(source.getCountries())
+    }
+
+    override suspend fun getTags(): List<StationTag> = records {
+        mapCatalogBatch(source.getTags(), { dto, _ ->
+            validatedTagName(dto.name)?.let { StationTag(it, dto.stationCount?.takeIf { count -> count >= 0 }) }
+        }, StationTag::key)
+    }
+
+    override suspend fun getStationsByTag(tag: String, limit: Int, offset: Int): List<RadioStation> = records {
+        RadioBrowserStationMapper.map(source.getStationsByTag(tag, limit, offset))
     }
 
     private suspend fun <T> records(load: suspend () -> MappedBatch<T>): List<T> {

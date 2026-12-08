@@ -59,8 +59,14 @@ internal fun DiscoverScreen(
     search: SearchUiState? = null,
     onSearchSubmit: () -> Unit = {},
     onSearchRetry: (SearchQuery) -> Unit = {},
+    browse: BrowseSnapshot? = null,
+    onBrowseRetry: (BrowseSnapshot) -> Unit = {},
 ) {
     val popularList = rememberLazyListState()
+    val countriesList = rememberLazyListState()
+    val genresList = rememberLazyListState()
+    val tagList = rememberLazyListState()
+    val detailList = key(state.detail) { rememberLazyListState() }
     Column(Modifier.fillMaxWidth().padding(horizontal = Metrics.margin).testTag("discover-screen")) {
         Spacer(Modifier.height(Metrics.gap))
         StationSearchField(state.query, stringResource(R.string.search_stations), navigation::query,
@@ -69,8 +75,24 @@ internal fun DiscoverScreen(
         DiscoverCategorySelector(state.category) { focus.clearFocus(); navigation.category(it) }
         val detail = state.detail
         val query = state.searchQuery
+        val route = state.browseRoute
         key(state.category, detail?.javaClass) {
             when {
+                search != null && state.isSearchActive && query != null -> key(query.revision) {
+                    SearchResults(query, search, onSearchRetry, catalogRow)
+                }
+                search == null && state.isSearchActive -> StationResults(stringResource(R.string.search_results), content,
+                    content.stations.filter { it.name.contains(state.query.trim(), ignoreCase = true) ||
+                        it.tags.any { tag -> tag.contains(state.query.trim(), ignoreCase = true) } },
+                    stationRow = stationRow)
+                browse != null && route != null -> BrowseScreen(
+                    route, browse, state.tagQuery, navigation,
+                    when (route) {
+                        BrowseRoute.Countries -> countriesList
+                        BrowseRoute.Tags -> tagList
+                        else -> detailList
+                    }, onBrowseRetry, catalogRow,
+                )
                 detail == Detail.Tags -> Tags(content.tags, state.tagQuery, navigation)
                 detail is Detail.GenreStations -> GenreStations(detail, content, navigation, stationRow)
                 detail is Detail.CountryStations -> StationResults(detail.country.name, content,
@@ -78,14 +100,7 @@ internal fun DiscoverScreen(
                 detail is Detail.TagStations -> StationResults(detail.tag, content,
                     content.stations.filter { station -> station.tags.any { it.equals(detail.tag, ignoreCase = true) } },
                     navigation::back, stationRow)
-                search != null && query != null -> key(query.revision) {
-                    SearchResults(query, search, onSearchRetry, catalogRow)
-                }
-                search == null && state.query.isNotBlank() -> StationResults(stringResource(R.string.search_results), content,
-                    content.stations.filter { it.name.contains(state.query.trim(), ignoreCase = true) ||
-                        it.tags.any { tag -> tag.contains(state.query.trim(), ignoreCase = true) } },
-                    stationRow = stationRow)
-                state.category == Category.Genres -> Genres { genre ->
+                state.category == Category.Genres -> Genres(genresList) { genre ->
                     navigation.open(if (genre == Genre.AllTags) Detail.Tags else Detail.GenreStations(genre))
                 }
                 state.category == Category.Countries -> LazyColumn {
@@ -112,7 +127,7 @@ private fun PopularStations(
     list: LazyListState,
 ) {
     val stations = (state as? PopularUiState.Content)?.stations.orEmpty()
-    CatalogStationList(stringResource(R.string.popular_stations), stations, stationRow, list) {
+    CatalogStationList(stations, stationRow, list, { ScreenSectionHeader(stringResource(R.string.popular_stations)) }) {
         when (state) {
             PopularUiState.NotRequested, is PopularUiState.Content -> Unit
             PopularUiState.Loading -> item { LoadingState(stringResource(R.string.loading_popular_stations)) }
@@ -136,7 +151,7 @@ private fun SearchResults(
 ) {
     val current = (state as? SearchUiState.ForQuery)?.takeIf { it.query == query }
     val stations = (current as? SearchUiState.Content)?.stations.orEmpty()
-    CatalogStationList(stringResource(R.string.search_results), stations, stationRow, rememberLazyListState()) {
+    CatalogStationList(stations, stationRow, rememberLazyListState(), { ScreenSectionHeader(stringResource(R.string.search_results)) }) {
         when (current) {
             is SearchUiState.Content -> Unit
             is SearchUiState.Empty -> item {
@@ -152,11 +167,11 @@ private fun SearchResults(
 }
 
 @Composable
-private fun CatalogStationList(
-    title: String,
+internal fun CatalogStationList(
     stations: List<RadioStation>,
     stationRow: @Composable (RadioStation, Boolean) -> Unit,
     list: LazyListState,
+    heading: @Composable () -> Unit,
     status: LazyListScope.() -> Unit,
 ) {
     val visibleKeys by remember(list) {
@@ -168,13 +183,13 @@ private fun CatalogStationList(
         }
     }
     LazyColumn(state = list) {
-        item { ScreenSectionHeader(title) }
+        item { heading() }
         status()
         items(stations, key = { it.id }) { stationRow(it, it.id in visibleKeys) }
     }
 }
 
-private val CatalogError.message: Int get() = when (this) {
+internal val CatalogError.message: Int get() = when (this) {
     CatalogError.Directory -> R.string.catalog_directory_error
     CatalogError.Timeout -> R.string.catalog_timeout
     CatalogError.SecureConnection -> R.string.catalog_secure_connection_error
@@ -184,9 +199,10 @@ private val CatalogError.message: Int get() = when (this) {
 }
 
 @Composable
-private fun Genres(open: (Genre) -> Unit) {
+private fun Genres(list: LazyListState, open: (Genre) -> Unit) {
     LazyColumn(
-        Modifier.testTag("genre-grid"),
+        state = list,
+        modifier = Modifier.testTag("genre-grid"),
         verticalArrangement = Arrangement.spacedBy(Metrics.gridGap),
     ) {
         item { ScreenSectionHeader(stringResource(R.string.browse_genres), bottomPadding = 4.dp) }
@@ -210,20 +226,23 @@ private fun GenreStations(
     val filter = route.filter?.let { stringResource(it) } ?: genreLabel
     LazyColumn {
         item { DetailHeader(genreLabel, navigation::back) }
-        if (route.genre.filters.isNotEmpty()) {
-            item {
-                FlowRow(Modifier.fillMaxWidth().selectableGroup(),
-                    horizontalArrangement = Arrangement.spacedBy(Metrics.compact)) {
-                    Pill(stringResource(R.string.all), route.filter == null, { navigation.filter(null) })
-                    for (id in route.genre.filters) {
-                        Pill(stringResource(id), route.filter == id, { navigation.filter(id) })
-                    }
-                }
-            }
-        }
+        if (route.genre.subgenres.isNotEmpty()) item { GenreFilters(route.genre, route.filter, navigation::filter) }
         val matches = content.stations.filter { station -> station.tags.any { it.equals(filter, ignoreCase = true) } }
         if (matches.isEmpty()) item { EmptyState(emptyMessage(content)) }
         items(matches, key = { it.id }) { stationRow(it) }
+    }
+}
+
+@Composable
+internal fun GenreFilters(genre: Genre, selected: Int?, select: (Int?) -> Unit) {
+    FlowRow(
+        Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(Metrics.compact),
+    ) {
+        Pill(stringResource(R.string.all), selected == null, { select(null) })
+        for (id in genre.subgenres.keys) {
+            Pill(stringResource(id), selected == id, { select(id) })
+        }
     }
 }
 
