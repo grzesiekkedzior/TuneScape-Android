@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -60,38 +61,57 @@ internal fun StationSearchField(
     placeholder: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onSearch: () -> Unit = {},
+    onClear: (() -> Unit)? = null,
 ) {
     val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(Metrics.fieldRadius)
-    BasicTextField(
-        value, onValueChange, singleLine = true,
-        modifier = modifier.fillMaxWidth().heightIn(min = Metrics.touch)
-            .onFocusChanged { focused = it.isFocused }
-            .semantics { contentDescription = placeholder },
-        textStyle = UiType.body.copy(color = if (focused) UiColors.text else UiColors.secondary),
-        cursorBrush = SolidColor(UiColors.accent),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-        decorationBox = { input ->
-            Box(contentAlignment = Alignment.Center) {
-                Row(
-                    Modifier.fillMaxWidth().heightIn(min = Metrics.search)
-                        .clip(shape).background(UiColors.elevated)
-                        .then(if (focused) Modifier.border(Metrics.focus, UiColors.accent, shape) else Modifier)
-                        .padding(horizontal = 13.dp, vertical = Metrics.compact),
-                    horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    UiIcon(Glyph.Search, UiColors.secondary, size = Metrics.smallIcon)
-                    Box(Modifier.weight(1f)) {
-                        if (value.isEmpty()) Text(placeholder, style = UiType.body, color = UiColors.secondary, maxLines = 1)
-                        input()
+    val clearAction = onClear?.takeIf { value.isNotEmpty() }
+    Box(Modifier.fillMaxWidth()) {
+        BasicTextField(
+            value, onValueChange, singleLine = true,
+            modifier = modifier.fillMaxWidth().heightIn(min = Metrics.touch)
+                .onFocusChanged { focused = it.isFocused }
+                .semantics { contentDescription = placeholder },
+            textStyle = UiType.body.copy(color = if (focused) UiColors.text else UiColors.secondary),
+            cursorBrush = SolidColor(UiColors.accent),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = {
+                onSearch()
+                keyboard?.hide()
+                focus.clearFocus()
+            }),
+            decorationBox = { input ->
+                Box(contentAlignment = Alignment.Center) {
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = Metrics.search)
+                            .clip(shape).background(UiColors.elevated)
+                            .then(if (focused) Modifier.border(Metrics.focus, UiColors.accent, shape) else Modifier)
+                            .padding(start = 13.dp, end = if (clearAction != null) Metrics.touch else 13.dp,
+                                top = Metrics.compact, bottom = Metrics.compact),
+                        horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        UiIcon(Glyph.Search, UiColors.secondary, size = Metrics.smallIcon)
+                        Box(Modifier.weight(1f)) {
+                            if (value.isEmpty()) Text(placeholder, style = UiType.body, color = UiColors.secondary, maxLines = 1)
+                            input()
+                        }
                     }
                 }
-            }
-        },
-    )
+            },
+        )
+        if (clearAction != null) {
+            IconAction(Glyph.Close, stringResource(R.string.clear_station_search), UiColors.secondary,
+                {
+                    keyboard?.hide()
+                    focus.clearFocus()
+                    clearAction()
+                }, Modifier.align(Alignment.CenterEnd), iconSize = Metrics.smallIcon)
+        }
+    }
 }
 
 @Composable

@@ -51,6 +51,8 @@ import io.github.grzesiekkedzior.tunescape.ui.components.UiIcon
 import io.github.grzesiekkedzior.tunescape.ui.components.stationLogo
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverScreen
 import io.github.grzesiekkedzior.tunescape.ui.discover.PopularUiState
+import io.github.grzesiekkedzior.tunescape.ui.discover.SearchQuery
+import io.github.grzesiekkedzior.tunescape.ui.discover.SearchUiState
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesScreen
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.NowPlaying
@@ -70,6 +72,9 @@ internal fun TuneScapeAppShell(
     popular: PopularUiState? = null,
     onPopularRetry: () -> Unit = {},
     stationArtwork: StationArtworkStore? = null,
+    search: SearchUiState? = null,
+    onSearchSubmit: () -> Unit = {},
+    onSearchRetry: (SearchQuery) -> Unit = {},
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
@@ -103,9 +108,10 @@ internal fun TuneScapeAppShell(
                 )
                 inDiscovery -> DiscoverScreen(
                     state, navigation, content, { row(it, null) }, popular, onPopularRetry,
-                    popularRow = { station, visible ->
+                    catalogRow = { station, visible ->
                         row(station, stationLogo(stationArtwork, station.faviconUrl, visible))
                     },
+                    search = search, onSearchSubmit = onSearchSubmit, onSearchRetry = onSearchRetry,
                 )
                 state.primary == Primary.Favorites -> FavoritesScreen(content.favorites) { row(it, null) }
                 else -> SettingsScreen()

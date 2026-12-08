@@ -1,0 +1,2 @@
+Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases	Emulator configuration
+1	SUCCESSFUL	3m 48s	88	0	0	4	none	AVD TuneScape_Stage1F3 (rebooted, isolated) | API 37, 1095x2190, 480 dpi, 4 emulator cores | Window, transition and animator scales 0 | Standard test selection, public and visual export opt-ins disabled

@@ -1,0 +1,3 @@
+Scope	App RX bytes	App TX bytes	Visible by ms after input	Result
+Popular startup window	406991	13770		Popular content
+Search window	322019	9944	11078	Search content, playback service absent, Popular restored

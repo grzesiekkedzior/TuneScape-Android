@@ -1,0 +1,4 @@
+Mode	Suite	Existing passed	New passed	Total	Pass	Failure	Error	Skipped
+online	JVM	200	8	208	208	0	0	0
+online	Android API 37	85	3	92	88	0	0	4
+offline	JVM	200	8	208	208	0	0	0

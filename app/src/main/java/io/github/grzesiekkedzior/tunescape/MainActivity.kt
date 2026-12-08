@@ -33,15 +33,39 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = darkBars, navigationBarStyle = darkBars)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                navigation.state.collect { discover.setPopularActive(it.isPopular) }
+                try {
+                    navigation.state.collect {
+                        discover.setPopularActive(it.isPopular)
+                        discover.setSearchRoute(it.searchQuery, it.isSearchActive)
+                    }
+                } finally {
+                    discover.setSearchRoute(navigation.state.value.searchQuery, active = false)
+                }
             }
         }
         setContent {
             val popular by discover.state.collectAsStateWithLifecycle()
+            val search by discover.searchState.collectAsStateWithLifecycle()
             TuneScapeTheme {
                 TuneScapeAppShell(
                     navigation, popular = popular, onPopularRetry = discover::retry,
                     stationArtwork = (application as TuneScapeApplication).stationArtwork,
+                    search = search,
+                    onSearchSubmit = {
+                        val route = navigation.state.value
+                        if (route.isSearchActive && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                            route.searchQuery?.let {
+                                discover.setSearchRoute(it, active = true)
+                                discover.submitSearch(it)
+                            }
+                        }
+                    },
+                    onSearchRetry = {
+                        val route = navigation.state.value
+                        if (route.isSearchActive && route.searchQuery == it &&
+                            lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                        ) discover.retrySearch(it)
+                    },
                 )
             }
         }

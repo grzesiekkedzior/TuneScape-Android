@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
@@ -53,15 +55,20 @@ internal fun DiscoverScreen(
     stationRow: @Composable (RadioStation) -> Unit,
     popular: PopularUiState? = null,
     onPopularRetry: () -> Unit = {},
-    popularRow: @Composable (RadioStation, Boolean) -> Unit = { station, _ -> stationRow(station) },
+    catalogRow: @Composable (RadioStation, Boolean) -> Unit = { station, _ -> stationRow(station) },
+    search: SearchUiState? = null,
+    onSearchSubmit: () -> Unit = {},
+    onSearchRetry: (SearchQuery) -> Unit = {},
 ) {
+    val popularList = rememberLazyListState()
     Column(Modifier.fillMaxWidth().padding(horizontal = Metrics.margin).testTag("discover-screen")) {
         Spacer(Modifier.height(Metrics.gap))
         StationSearchField(state.query, stringResource(R.string.search_stations), navigation::query,
-            Modifier.testTag("station-search"))
+            Modifier.testTag("station-search"), onSearch = onSearchSubmit, onClear = { navigation.query("") })
         val focus = LocalFocusManager.current
         DiscoverCategorySelector(state.category) { focus.clearFocus(); navigation.category(it) }
         val detail = state.detail
+        val query = state.searchQuery
         key(state.category, detail?.javaClass) {
             when {
                 detail == Detail.Tags -> Tags(content.tags, state.tagQuery, navigation)
@@ -71,7 +78,10 @@ internal fun DiscoverScreen(
                 detail is Detail.TagStations -> StationResults(detail.tag, content,
                     content.stations.filter { station -> station.tags.any { it.equals(detail.tag, ignoreCase = true) } },
                     navigation::back, stationRow)
-                state.query.isNotBlank() -> StationResults(stringResource(R.string.search_results), content,
+                search != null && query != null -> key(query.revision) {
+                    SearchResults(query, search, onSearchRetry, catalogRow)
+                }
+                search == null && state.query.isNotBlank() -> StationResults(stringResource(R.string.search_results), content,
                     content.stations.filter { it.name.contains(state.query.trim(), ignoreCase = true) ||
                         it.tags.any { tag -> tag.contains(state.query.trim(), ignoreCase = true) } },
                     stationRow = stationRow)
@@ -85,7 +95,7 @@ internal fun DiscoverScreen(
                         CountryListItem(country) { navigation.open(Detail.CountryStations(country)) }
                     }
                 }
-                popular != null -> PopularStations(popular, onPopularRetry, popularRow)
+                popular != null -> PopularStations(popular, onPopularRetry, catalogRow, popularList)
                 else -> StationResults(
                     stringResource(R.string.popular_stations), content, content.stations, stationRow = stationRow,
                 )
@@ -99,9 +109,56 @@ private fun PopularStations(
     state: PopularUiState,
     onRetry: () -> Unit,
     stationRow: @Composable (RadioStation, Boolean) -> Unit,
+    list: LazyListState,
 ) {
     val stations = (state as? PopularUiState.Content)?.stations.orEmpty()
-    val list = rememberLazyListState()
+    CatalogStationList(stringResource(R.string.popular_stations), stations, stationRow, list) {
+        when (state) {
+            PopularUiState.NotRequested, is PopularUiState.Content -> Unit
+            PopularUiState.Loading -> item { LoadingState(stringResource(R.string.loading_popular_stations)) }
+            PopularUiState.Empty -> item {
+                EmptyState(stringResource(R.string.empty_popular_stations))
+                TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+            }
+            is PopularUiState.Error -> item {
+                ErrorState(stringResource(state.reason.message), onRetry)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchResults(
+    query: SearchQuery,
+    state: SearchUiState,
+    onRetry: (SearchQuery) -> Unit,
+    stationRow: @Composable (RadioStation, Boolean) -> Unit,
+) {
+    val current = (state as? SearchUiState.ForQuery)?.takeIf { it.query == query }
+    val stations = (current as? SearchUiState.Content)?.stations.orEmpty()
+    CatalogStationList(stringResource(R.string.search_results), stations, stationRow, rememberLazyListState()) {
+        when (current) {
+            is SearchUiState.Content -> Unit
+            is SearchUiState.Empty -> item {
+                EmptyState(stringResource(R.string.empty_station_search))
+            }
+            is SearchUiState.Error -> item { ErrorState(stringResource(current.reason.message)) { onRetry(query) } }
+            else -> item {
+                if (query.eligible) LoadingState(stringResource(R.string.loading_station_search))
+                else EmptyState(stringResource(R.string.short_station_search))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CatalogStationList(
+    title: String,
+    stations: List<RadioStation>,
+    stationRow: @Composable (RadioStation, Boolean) -> Unit,
+    list: LazyListState,
+    status: LazyListScope.() -> Unit,
+) {
     val visibleKeys by remember(list) {
         derivedStateOf {
             val layout = list.layoutInfo
@@ -111,28 +168,19 @@ private fun PopularStations(
         }
     }
     LazyColumn(state = list) {
-        item { ScreenSectionHeader(stringResource(R.string.popular_stations)) }
-        when (state) {
-            PopularUiState.NotRequested, is PopularUiState.Content -> Unit
-            PopularUiState.Loading -> item { LoadingState(stringResource(R.string.loading_popular_stations)) }
-            PopularUiState.Empty -> item {
-                EmptyState(stringResource(R.string.empty_popular_stations))
-                TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
-            }
-            is PopularUiState.Error -> item {
-                val message = when (state.reason) {
-                    CatalogError.Directory -> R.string.catalog_directory_error
-                    CatalogError.Timeout -> R.string.catalog_timeout
-                    CatalogError.SecureConnection -> R.string.catalog_secure_connection_error
-                    CatalogError.Server -> R.string.catalog_server_error
-                    CatalogError.InvalidResponse -> R.string.catalog_invalid_response
-                    CatalogError.Unexpected -> R.string.catalog_unexpected_error
-                }
-                ErrorState(stringResource(message), onRetry)
-            }
-        }
+        item { ScreenSectionHeader(title) }
+        status()
         items(stations, key = { it.id }) { stationRow(it, it.id in visibleKeys) }
     }
+}
+
+private val CatalogError.message: Int get() = when (this) {
+    CatalogError.Directory -> R.string.catalog_directory_error
+    CatalogError.Timeout -> R.string.catalog_timeout
+    CatalogError.SecureConnection -> R.string.catalog_secure_connection_error
+    CatalogError.Server -> R.string.catalog_server_error
+    CatalogError.InvalidResponse -> R.string.catalog_invalid_response
+    CatalogError.Unexpected -> R.string.catalog_unexpected_error
 }
 
 @Composable

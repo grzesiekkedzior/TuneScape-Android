@@ -7,6 +7,8 @@ import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.ui.components.Artwork
+import io.github.grzesiekkedzior.tunescape.ui.discover.SearchQuery
+import io.github.grzesiekkedzior.tunescape.ui.discover.boundSearchInput
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -48,12 +50,20 @@ internal data class NavigationState(
     val details: List<Detail> = emptyList(),
     val query: String = "",
     val tagQuery: String = "",
+    val queryRevision: Long = 0,
 ) {
     val detail get() = details.lastOrNull()
+    val searchQuery get() = query.trim().takeIf(String::isNotEmpty)?.let { SearchQuery(it, queryRevision) }
+    val isSearchActive get() = primary == Primary.Discover && detail == null && searchQuery != null
     val isPopular get() = primary == Primary.Discover && category == Category.Popular &&
         detail == null && query.isBlank()
     val canGoBack get() = details.isNotEmpty() || query.isNotEmpty() ||
         category != Category.Popular || primary != Primary.Discover
+
+    fun withSearchInput(input: String): NavigationState = copy(
+        query = input,
+        queryRevision = if (input.trim() == query.trim()) queryRevision else queryRevision + 1,
+    )
 }
 
 internal class AppViewModel : ViewModel() {
@@ -63,11 +73,11 @@ internal class AppViewModel : ViewModel() {
     fun primary(primary: Primary) = navigation.update { it.copy(primary = primary, details = emptyList()) }
 
     fun category(category: Category) = navigation.update {
-        it.copy(primary = Primary.Discover, category = category, details = emptyList(), query = "")
+        it.withSearchInput("").copy(primary = Primary.Discover, category = category, details = emptyList())
     }
 
     fun query(query: String) = navigation.update {
-        it.copy(primary = Primary.Discover, query = query, details = emptyList())
+        it.withSearchInput(boundSearchInput(query)).copy(primary = Primary.Discover, details = emptyList())
     }
     fun tagQuery(query: String) = navigation.update { it.copy(tagQuery = query) }
 
@@ -84,7 +94,7 @@ internal class AppViewModel : ViewModel() {
         when {
             it.details.isNotEmpty() -> it.copy(details = it.details.dropLast(1))
             it.primary != Primary.Discover -> it.copy(primary = Primary.Discover)
-            it.query.isNotEmpty() -> it.copy(query = "")
+            it.query.isNotEmpty() -> it.withSearchInput("")
             else -> it.copy(category = Category.Popular)
         }
     }

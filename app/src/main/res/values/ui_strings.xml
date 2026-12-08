@@ -8,6 +8,10 @@
     <string name="genres">Genres</string>
     <string name="search_stations">Search radio stations</string>
     <string name="search_results">Search results</string>
+    <string name="clear_station_search">Clear search</string>
+    <string name="loading_station_search">Searching stations…</string>
+    <string name="short_station_search">Enter two or more characters.</string>
+    <string name="empty_station_search">No stations found\nTry a different station name.</string>
     <string name="popular_stations">Popular stations</string>
     <string name="browse_genres">Browse genres</string>
     <string name="find_tag">Find a tag</string>
