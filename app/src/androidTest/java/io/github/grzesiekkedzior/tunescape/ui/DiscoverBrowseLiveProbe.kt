@@ -16,6 +16,8 @@ import io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserStationRe
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import io.github.grzesiekkedzior.tunescape.model.StationTag
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -192,7 +194,7 @@ class DiscoverBrowseLiveProbe {
 
     private data class Observation(val count: Int, val names: Set<String>, val elapsed: Long)
 
-    private class RecordingRepository(private val source: StationRepository) : StationRepository {
+    private class RecordingRepository(private val source: StationRepository) : StationRepository by source {
         private val observations = ConcurrentHashMap<String, CompletableDeferred<Observation>>()
         private val invocations = ConcurrentHashMap<String, AtomicInteger>()
         val countries = CompletableDeferred<List<Country>>()
@@ -201,36 +203,39 @@ class DiscoverBrowseLiveProbe {
         fun observation(key: String) = observations.computeIfAbsent(key) { CompletableDeferred() }
         fun count(key: String) = invocations[key]?.get() ?: 0
 
-        override suspend fun getPopularStations(limit: Int, offset: Int) =
-            record("popular", RadioStation::name) { source.getPopularStations(limit, offset) }
-        override suspend fun searchStations(query: String, limit: Int, offset: Int) =
-            record("search", RadioStation::name) { source.searchStations(query, limit, offset) }
-        override suspend fun getCountries() = record("countries", Country::name) {
+        override suspend fun getCountries() = record("countries", { it }, Country::name) {
             source.getCountries().also { countries.complete(it) }
         }
-        override suspend fun getTags() = record("tags", StationTag::name) {
+        override suspend fun getTags() = record("tags", { it }, StationTag::name) {
             source.getTags().also { tags.complete(it) }
         }
-        override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) =
-            record("country:${country.code}", RadioStation::name) {
-                source.getStationsByCountry(country, limit, offset).also { list ->
-                    check(list.none { it.country?.code?.let { code -> code != country.code } == true })
-                }
-            }
-        override suspend fun getStationsByTag(tag: String, limit: Int, offset: Int) =
-            record("tag:$tag", RadioStation::name) {
-                val identity = tag.lowercase(Locale.ROOT)
-                source.getStationsByTag(tag, limit, offset).also { list ->
-                    check(list.all { identity in it.tags })
-                }
-            }
 
-        private suspend fun <T> record(key: String, name: (T) -> String, load: suspend () -> List<T>): List<T> {
+        override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage {
+            val key = when (query) {
+                StationQuery.Popular -> "popular"
+                is StationQuery.ByName -> "search"
+                is StationQuery.ByCountry -> "country:${query.country.code}"
+                is StationQuery.ByTag -> "tag:${query.name}"
+            }
+            return record(key, StationPage::stations, RadioStation::name) {
+                source.getStationPage(query, limit, offset).also { page ->
+                    when (query) {
+                        is StationQuery.ByCountry ->
+                            check(page.stations.none { it.country?.code?.let { code -> code != query.country.code } == true })
+                        is StationQuery.ByTag -> check(page.stations.all { query.name.lowercase(Locale.ROOT) in it.tags })
+                        else -> Unit
+                    }
+                }
+            }
+        }
+
+        private suspend fun <T, Row> record(key: String, rows: (T) -> List<Row>, name: (Row) -> String, load: suspend () -> T): T {
             invocations.computeIfAbsent(key) { AtomicInteger() }.incrementAndGet()
             val started = SystemClock.elapsedRealtime()
             try {
-                return load().also { rows ->
-                    observation(key).complete(Observation(rows.size, rows.mapTo(mutableSetOf(), name), SystemClock.elapsedRealtime() - started))
+                return load().also { result ->
+                    val items = rows(result)
+                    observation(key).complete(Observation(items.size, items.mapTo(mutableSetOf(), name), SystemClock.elapsedRealtime() - started))
                 }
             } catch (failure: Exception) {
                 observation(key).completeExceptionally(failure)

@@ -17,6 +17,7 @@ import io.github.grzesiekkedzior.tunescape.data.artwork.artworkFixture
 import io.github.grzesiekkedzior.tunescape.data.artwork.withCache
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.model.StationTag
@@ -230,7 +231,7 @@ class DiscoverBrowseAndroidTest {
         }
     }
 
-    private class BrowseFixture : StationRepository {
+    private class BrowseFixture : FixtureStationRepository {
         val calls = CopyOnWriteArrayList<String>()
         var countries: suspend () -> List<Country> = { listOf(Country("PL", "Poland")) }
         var tagDirectory: suspend () -> List<StationTag> = { emptyList() }

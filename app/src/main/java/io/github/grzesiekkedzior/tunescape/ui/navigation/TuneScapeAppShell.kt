@@ -52,9 +52,11 @@ import io.github.grzesiekkedzior.tunescape.ui.components.UiIcon
 import io.github.grzesiekkedzior.tunescape.ui.components.stationLogo
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverScreen
 import io.github.grzesiekkedzior.tunescape.ui.discover.BrowseSnapshot
+import io.github.grzesiekkedzior.tunescape.ui.discover.PageIntent
 import io.github.grzesiekkedzior.tunescape.ui.discover.PopularUiState
 import io.github.grzesiekkedzior.tunescape.ui.discover.SearchQuery
 import io.github.grzesiekkedzior.tunescape.ui.discover.SearchUiState
+import io.github.grzesiekkedzior.tunescape.ui.discover.StationListTarget
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesScreen
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.NowPlaying
@@ -79,6 +81,7 @@ internal fun TuneScapeAppShell(
     onSearchRetry: (SearchQuery) -> Unit = {},
     browse: BrowseSnapshot? = null,
     onBrowseRetry: (BrowseSnapshot) -> Unit = {},
+    onStationPage: (StationListTarget, PageIntent) -> Unit = { _, _ -> },
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
@@ -118,7 +121,7 @@ internal fun TuneScapeAppShell(
                             row(station, stationLogo(stationArtwork, station.faviconUrl, visible))
                         },
                         search = search, onSearchSubmit = onSearchSubmit, onSearchRetry = onSearchRetry,
-                        browse = browse, onBrowseRetry = onBrowseRetry,
+                        browse = browse, onBrowseRetry = onBrowseRetry, onStationPage = onStationPage,
                     )
                 }
                 state.primary == Primary.Favorites -> FavoritesScreen(content.favorites) { row(it, null) }

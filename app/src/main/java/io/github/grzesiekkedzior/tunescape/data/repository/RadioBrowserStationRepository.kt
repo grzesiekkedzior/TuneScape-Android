@@ -8,6 +8,8 @@ import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClient
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserRemoteDataSource
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import io.github.grzesiekkedzior.tunescape.model.StationTag
 import io.github.grzesiekkedzior.tunescape.model.validatedTagName
 import kotlinx.coroutines.currentCoroutineContext
@@ -20,6 +22,23 @@ internal class RadioBrowserStationRepository(
     /** The caller supplies the version of the installed application for the User-Agent. */
     constructor(applicationVersion: String) :
         this(RadioBrowserRemoteDataSource(RadioBrowserApiClient(applicationVersion)))
+
+    override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage {
+        currentCoroutineContext().ensureActive()
+        val decoded = when (query) {
+            StationQuery.Popular -> source.getPopularStations(limit, offset, paginated = true)
+            is StationQuery.ByName -> source.searchStations(query.name, limit, offset, paginated = true)
+            is StationQuery.ByCountry -> source.getStationsByCountry(query.country.code, limit, offset, paginated = true)
+            is StationQuery.ByTag -> source.getStationsByTag(query.name, limit, offset, paginated = true)
+        }
+        val mapped = RadioBrowserStationMapper.map(decoded, retainRejectedWindow = true)
+        currentCoroutineContext().ensureActive()
+        return StationPage(
+            mapped.records, offset, limit, mapped.originalCount,
+            mapped.structurallyRejectedCount + mapped.duplicateFieldRejectedCount + mapped.semanticallyRejectedCount,
+            mapped.duplicateRecordCount,
+        )
+    }
 
     override suspend fun getPopularStations(limit: Int, offset: Int): List<RadioStation> = records {
         RadioBrowserStationMapper.map(source.getPopularStations(limit, offset))

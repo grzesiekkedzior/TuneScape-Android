@@ -24,29 +24,32 @@ internal class RadioBrowserRemoteDataSource(
         decoder: RadioBrowserJsonDecoder = RadioBrowserJsonDecoder(),
     ) : this(client::get, decoder)
 
-    suspend fun getPopularStations(limit: Int, offset: Int): DecodedBatch<RadioBrowserStationDto> {
+    suspend fun getPopularStations(limit: Int, offset: Int, paginated: Boolean = false): DecodedBatch<RadioBrowserStationDto> {
         validatePagination(limit, offset)
-        return getStations(page("clickcount", reverse = true, limit, offset))
+        return getStations(page("clickcount", reverse = true, limit, offset), limit.takeIf { paginated })
     }
 
-    suspend fun searchStations(query: String, limit: Int, offset: Int): DecodedBatch<RadioBrowserStationDto> {
+    suspend fun searchStations(query: String, limit: Int, offset: Int, paginated: Boolean = false): DecodedBatch<RadioBrowserStationDto> {
         validatePagination(limit, offset)
         currentCoroutineContext().ensureActive()
         val name = query.trim()
         if (name.isEmpty()) return DecodedBatch(emptyList(), 0, 0, 0)
-        return getStations(listOf("name" to name, "nameExact" to "false") + page("name", false, limit, offset))
+        return getStations(listOf("name" to name, "nameExact" to "false") + page("name", false, limit, offset),
+            limit.takeIf { paginated })
     }
 
     suspend fun getStationsByCountry(
         countryCode: String,
         limit: Int,
         offset: Int,
+        paginated: Boolean = false,
     ): DecodedBatch<RadioBrowserStationDto> {
         validatePagination(limit, offset)
         require(countryCode.length == 2 && countryCode.all { it in 'A'..'Z' }) {
             "Country code must contain two uppercase ASCII letters."
         }
-        return getStations(listOf("countrycode" to countryCode) + page("name", false, limit, offset))
+        return getStations(listOf("countrycode" to countryCode) + page("name", false, limit, offset),
+            limit.takeIf { paginated })
     }
 
     suspend fun getCountries(): DecodedBatch<RadioBrowserCountryDto> =
@@ -57,14 +60,17 @@ internal class RadioBrowserRemoteDataSource(
         TAG_DIRECTORY_LIMIT,
     )
 
-    suspend fun getStationsByTag(tag: String, limit: Int, offset: Int): DecodedBatch<RadioBrowserStationDto> {
+    suspend fun getStationsByTag(tag: String, limit: Int, offset: Int, paginated: Boolean = false): DecodedBatch<RadioBrowserStationDto> {
         validatePagination(limit, offset)
         val name = requireNotNull(validatedTagName(tag)) { "A tag must be a single valid catalog name." }
-        return getStations(listOf("tag" to name, "tagExact" to "true") + page("name", false, limit, offset))
+        return getStations(listOf("tag" to name, "tagExact" to "true") + page("name", false, limit, offset),
+            limit.takeIf { paginated })
     }
 
-    private suspend fun getStations(query: List<Pair<String, String>>): DecodedBatch<RadioBrowserStationDto> =
-        decoder.decodeStations(get("/json/stations/search", query, STATION_RESPONSE_LIMIT))
+    private suspend fun getStations(query: List<Pair<String, String>>, rawLimit: Int?): DecodedBatch<RadioBrowserStationDto> {
+        val bytes = get("/json/stations/search", query, STATION_RESPONSE_LIMIT)
+        return if (rawLimit == null) decoder.decodeStations(bytes) else decoder.decodeStationPage(bytes, rawLimit)
+    }
 
     private fun validatePagination(limit: Int, offset: Int) {
         require(limit > 0) { "Station page limit must be positive." }

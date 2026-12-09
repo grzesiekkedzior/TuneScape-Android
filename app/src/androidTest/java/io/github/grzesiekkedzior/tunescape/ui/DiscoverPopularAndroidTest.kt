@@ -15,7 +15,8 @@ import io.github.grzesiekkedzior.tunescape.data.remote.STATIONS
 import io.github.grzesiekkedzior.tunescape.data.remote.enqueueJson
 import io.github.grzesiekkedzior.tunescape.data.remote.recorded
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
-import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import java.io.File
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -37,9 +38,9 @@ class DiscoverPopularAndroidTest {
         val showPage = CompletableDeferred<Unit>()
         val real = fixture.repository(fixture.api(MIRROR_A))
         val repository = object : StationRepository by real {
-            override suspend fun getPopularStations(limit: Int, offset: Int): List<RadioStation> {
-                val mapped = real.getPopularStations(limit, offset)
-                showPage.await()
+            override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage {
+                val mapped = real.getStationPage(query, limit, offset)
+                if (query == StationQuery.Popular) showPage.await()
                 return mapped
             }
         }

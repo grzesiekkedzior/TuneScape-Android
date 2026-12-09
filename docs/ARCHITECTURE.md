@@ -528,3 +528,7 @@ Artwork uses a dedicated direct HTTPS OkHttp client with audited stream URL, DNS
 
 `AppViewModel` owns the nested Discover route and keeps it under global station-name search. An Activity-scoped `DiscoverCatalogViewModel` observes route activation separately from the Popular and Search owner. Its route-generation state cancels retired requests and retains one country directory, one bounded tag directory and up to 12 first station pages by country code or exact tag. Curated names and chips map to a single remote tag criterion. Country and tag directories display optional aggregates. Station pages reuse the bounded Radio Browser client, mapper and visible-row artwork path. [Stage 1F.4](stages/STAGE-1F.4.md)
 
+## Discover station pagination
+
+All production station destinations use the same typed `StationQuery` and `StationPage` repository operation. The station decoder and mapper preserve raw-window accounting, including windows with no usable records. The next offset advances by raw records and a short raw window is terminal. Each Activity-scoped catalog owner uses `StationPager` to validate, merge and cancel continuation work. The UI prefetches within eight station rows while STARTED. The cursor identifies append progress and retry, and the pager stops automatic work after a run of sparse windows or at its memory boundary. Active windows contain up to 600 unique stations. The Browse LRU now retains at most 10 inactive criteria and 800 rows, alongside the bounded Popular and current Search state. [Stage 1F.5A](stages/STAGE-1F.5A.md)
+

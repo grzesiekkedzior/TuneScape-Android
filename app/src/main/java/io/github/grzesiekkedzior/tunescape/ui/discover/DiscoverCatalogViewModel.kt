@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import io.github.grzesiekkedzior.tunescape.model.StationTag
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Category
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Detail
@@ -56,7 +57,10 @@ internal sealed interface BrowsePhase {
     data object Empty : BrowsePhase
     data class Countries(val values: List<Country>) : BrowsePhase
     data class Tags(val values: List<StationTag>) : BrowsePhase
-    data class Stations(val values: List<RadioStation>) : BrowsePhase
+    data class Stations(val rows: StationRows) : BrowsePhase {
+        constructor(values: List<RadioStation>) : this(StationRows(values))
+        val values get() = rows.stations
+    }
     data class Error(val reason: CatalogError) : BrowsePhase
 }
 
@@ -66,8 +70,8 @@ internal data class BrowseSnapshot(
     val phase: BrowsePhase = BrowsePhase.NotRequested,
 )
 
-internal const val RETAINED_BROWSE_PAGES = 12
-private const val BROWSE_PAGE_SIZE = 50
+internal const val RETAINED_BROWSE_PAGES = 10
+internal const val RETAINED_BROWSE_STATIONS = 800
 
 /** Owns asynchronous browse results for the current route supplied by navigation. */
 internal class DiscoverCatalogViewModel(
@@ -84,11 +88,14 @@ internal class DiscoverCatalogViewModel(
     private var countries: BrowsePhase? = null
     private var tags: BrowsePhase? = null
     private val pages = LinkedHashMap<PageKey, BrowsePhase>(RETAINED_BROWSE_PAGES, 0.75f, true)
+    private val pager = StationPager(repository, viewModelScope)
     private var request: Job? = null
 
     @MainThread
     fun activate(route: BrowseRoute?) {
         if (route == snapshot.value.route) return
+        pager.cancelAppend()
+        retainStationWindow(snapshot.value)
         request?.cancel()
         val next = BrowseSnapshot(route, snapshot.value.generation + 1, cached(route) ?: BrowsePhase.NotRequested)
         snapshot.value = next
@@ -101,6 +108,16 @@ internal class DiscoverCatalogViewModel(
         failed.route?.let(::load)
     }
 
+    @MainThread
+    fun more(route: BrowseRoute, generation: Long, intent: PageIntent) {
+        val current = snapshot.value
+        if (current.route != route || current.generation != generation) return
+        val rows = (current.phase as? BrowsePhase.Stations)?.rows ?: return
+        pager.append(route.stationQuery(), rows, intent) {
+            snapshot.value = current.copy(phase = stationResults(it))
+        }
+    }
+
     private fun load(route: BrowseRoute) {
         if (!viewModelScope.isActive) return
         val loading = BrowseSnapshot(route, snapshot.value.generation + 1, BrowsePhase.Loading)
@@ -109,7 +126,11 @@ internal class DiscoverCatalogViewModel(
                 val result = fetch(route)
                 currentCoroutineContext().ensureActive()
                 if (snapshot.value == loading) {
-                    retain(route, result)
+                    when (route) {
+                        BrowseRoute.Countries -> countries = result
+                        BrowseRoute.Tags -> tags = result
+                        else -> Unit
+                    }
                     snapshot.value = loading.copy(phase = result)
                 }
             } catch (cancelled: CancellationException) {
@@ -140,15 +161,11 @@ internal class DiscoverCatalogViewModel(
                 withContext(Dispatchers.Default) { rows.distinctBy(StationTag::key).sortedBy(StationTag::key) }
             }, { BrowsePhase.Tags(it) },
         )
-        is BrowseRoute.CountryPage -> stationResults(repository.getStationsByCountry(route.country, BROWSE_PAGE_SIZE, 0))
-        is BrowseRoute.GenrePage -> stationResults(repository.getStationsByTag(route.tag, BROWSE_PAGE_SIZE, 0))
-        is BrowseRoute.TagPage -> stationResults(repository.getStationsByTag(route.tag, BROWSE_PAGE_SIZE, 0))
+        else -> stationResults(pager.first(route.stationQuery()))
     }
 
-    private fun stationResults(stations: List<RadioStation>) =
-        result(stations.asSequence().distinctBy(RadioStation::id).take(BROWSE_PAGE_SIZE).toList()) {
-            BrowsePhase.Stations(it)
-        }
+    private fun stationResults(rows: StationRows): BrowsePhase =
+        if (rows.stations.isEmpty() && rows.tail == PageTail.End) BrowsePhase.Empty else BrowsePhase.Stations(rows)
 
     private fun <T> result(rows: List<T>, content: (List<T>) -> BrowsePhase): BrowsePhase =
         if (rows.isEmpty()) BrowsePhase.Empty else content(rows)
@@ -157,18 +174,27 @@ internal class DiscoverCatalogViewModel(
         BrowseRoute.Countries -> countries
         BrowseRoute.Tags -> tags
         null -> null
-        else -> pages[route.pageKey()]
+        else -> pages.remove(route.pageKey())
     }
 
-    private fun retain(route: BrowseRoute, result: BrowsePhase) {
-        when (route) {
-            BrowseRoute.Countries -> countries = result
-            BrowseRoute.Tags -> tags = result
-            else -> {
-                pages[route.pageKey()] = result
-                if (pages.size > RETAINED_BROWSE_PAGES) pages.remove(pages.keys.first())
-            }
+    private fun retainStationWindow(current: BrowseSnapshot) {
+        val route = current.route ?: return
+        if (route == BrowseRoute.Countries || route == BrowseRoute.Tags) return
+        val phase = current.phase
+        if (phase != BrowsePhase.Empty && phase !is BrowsePhase.Stations) return
+        pages[route.pageKey()] = phase
+        while (pages.size > RETAINED_BROWSE_PAGES ||
+            pages.values.sumOf { (it as? BrowsePhase.Stations)?.values?.size ?: 0 } > RETAINED_BROWSE_STATIONS
+        ) {
+            pages.remove(pages.keys.first())
         }
+    }
+
+    private fun BrowseRoute.stationQuery(): StationQuery = when (this) {
+        is BrowseRoute.CountryPage -> StationQuery.ByCountry(country)
+        is BrowseRoute.GenrePage -> StationQuery.ByTag(tag)
+        is BrowseRoute.TagPage -> StationQuery.ByTag(tag)
+        BrowseRoute.Countries, BrowseRoute.Tags -> error("Directories do not contain station windows.")
     }
 
     private fun BrowseRoute.pageKey(): PageKey = when (this) {

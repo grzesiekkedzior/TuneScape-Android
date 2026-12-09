@@ -9,6 +9,7 @@ import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserDecodingExcep
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException.Kind
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import kotlinx.coroutines.CompletableDeferred
@@ -204,7 +205,7 @@ class DiscoverViewModelTest {
         val finished = CompletableDeferred<Unit>()
     }
 
-    private class PopularOnly(val load: suspend (Int, Int) -> List<RadioStation>) : StationRepository {
+    private class PopularOnly(val load: suspend (Int, Int) -> List<RadioStation>) : FixtureStationRepository {
         override suspend fun getPopularStations(limit: Int, offset: Int) = load(limit, offset)
         override suspend fun searchStations(query: String, limit: Int, offset: Int) = error("Unexpected search")
         override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) = error("Unexpected country")

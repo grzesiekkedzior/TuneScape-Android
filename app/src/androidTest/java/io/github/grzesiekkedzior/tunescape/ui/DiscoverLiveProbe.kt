@@ -17,7 +17,8 @@ import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserRemoteDataSou
 import io.github.grzesiekkedzior.tunescape.data.remote.radioBrowserHttpClient
 import io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
-import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CancellationException
@@ -67,11 +68,12 @@ class DiscoverLiveProbe {
         val started = AtomicLong()
         val finished = CompletableDeferred<Observation>()
         app.stationRepositoryForTest = object : StationRepository by real {
-            override suspend fun getPopularStations(limit: Int, offset: Int): List<RadioStation> {
+            override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage {
+                if (query != StationQuery.Popular || offset != 0) return real.getStationPage(query, limit, offset)
                 check(started.compareAndSet(0L, SystemClock.elapsedRealtime()))
                 try {
-                    val result = real.getPopularStations(limit, offset)
-                    finished.complete(Observation(result.firstOrNull()?.name, result.size, "success",
+                    val result = real.getStationPage(query, limit, offset)
+                    finished.complete(Observation(result.stations.firstOrNull()?.name, result.stations.size, "success",
                         SystemClock.elapsedRealtime() - started.get()))
                     return result
                 } catch (cancelled: CancellationException) {

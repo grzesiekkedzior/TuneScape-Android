@@ -33,6 +33,7 @@ internal suspend fun <Dto, Domain : Any> mapCatalogBatch(
     input: DecodedBatch<Dto>,
     mapRecord: (Dto, CoroutineContext) -> Domain?,
     recordId: (Domain) -> String,
+    retainRejectedWindow: Boolean = false,
 ): MappedBatch<Domain> = withContext(Dispatchers.Default) {
     coroutineContext.ensureActive()
     val seen = HashSet<String>()
@@ -52,7 +53,7 @@ internal suspend fun <Dto, Domain : Any> mapCatalogBatch(
     }
 
     coroutineContext.ensureActive()
-    if (input.originalCount > 0 && records.isEmpty()) return@withContext null
+    if (!retainRejectedWindow && input.originalCount > 0 && records.isEmpty()) return@withContext null
     MappedBatch(
         records = records,
         originalCount = input.originalCount,

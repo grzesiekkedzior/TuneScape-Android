@@ -15,6 +15,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverViewModel
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverCatalogViewModel
+import io.github.grzesiekkedzior.tunescape.ui.discover.StationListTarget
 import io.github.grzesiekkedzior.tunescape.ui.discover.browseRoute
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
 import io.github.grzesiekkedzior.tunescape.ui.navigation.TuneScapeAppShell
@@ -42,12 +43,15 @@ class MainActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 try {
                     navigation.state.collect {
+                        if (!it.isSearchActive) discover.setSearchRoute(it.searchQuery, active = false)
+                        if (!it.isPopular) discover.setPopularActive(false)
                         catalog.activate(it.browseRoute)
-                        discover.setPopularActive(it.isPopular)
-                        discover.setSearchRoute(it.searchQuery, it.isSearchActive)
+                        if (it.isPopular) discover.setPopularActive(true)
+                        if (it.isSearchActive) discover.setSearchRoute(it.searchQuery, active = true)
                     }
                 } finally {
                     catalog.activate(null)
+                    discover.pausePopularPagination()
                     discover.setSearchRoute(navigation.state.value.searchQuery, active = false)
                 }
             }
@@ -62,6 +66,20 @@ class MainActivity : ComponentActivity() {
                     stationArtwork = (application as TuneScapeApplication).stationArtwork,
                     search = search,
                     browse = browse,
+                    onStationPage = { target, intent ->
+                        if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                            val route = navigation.state.value
+                            when (target) {
+                                StationListTarget.Popular -> if (route.isPopular) discover.morePopular(intent)
+                                is StationListTarget.Search -> if (route.isSearchActive && route.searchQuery == target.query) {
+                                    discover.moreSearch(target.query, intent)
+                                }
+                                is StationListTarget.Browse -> if (route.browseRoute == target.route) {
+                                    catalog.more(target.route, target.generation, intent)
+                                }
+                            }
+                        }
+                    },
                     onBrowseRetry = {
                         if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) &&
                             navigation.state.value.browseRoute == it.route

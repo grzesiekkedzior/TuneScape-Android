@@ -9,6 +9,7 @@ import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkExcept
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException.Kind
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -26,14 +27,16 @@ import kotlinx.coroutines.launch
 internal sealed interface PopularUiState {
     data object NotRequested : PopularUiState
     data object Loading : PopularUiState
-    data class Content(val stations: List<RadioStation>) : PopularUiState
+    data class Content(val rows: StationRows) : PopularUiState {
+        constructor(stations: List<RadioStation>) : this(StationRows(stations))
+    }
     data object Empty : PopularUiState
     data class Error(val reason: CatalogError) : PopularUiState
 }
 
 internal enum class CatalogError { Directory, Timeout, SecureConnection, Server, InvalidResponse, Unexpected }
 
-/** Owns independent first pages for Popular and station-name search. */
+/** Owns independent windows for Popular and station-name search. */
 internal class DiscoverViewModel(
     private val repository: StationRepository,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
@@ -48,10 +51,13 @@ internal class DiscoverViewModel(
     private var searchQuery: SearchQuery? = null
     private var searchActive = false
     private var searchRequest: Job? = null
+    private val popularPager = StationPager(repository, viewModelScope)
+    private val searchPager = StationPager(repository, viewModelScope)
 
     @MainThread
     fun setSearchRoute(query: SearchQuery?, active: Boolean) {
         if (searchQuery != query) {
+            searchPager.cancelAppend()
             searchRequest?.cancel()
             searchRequest = null
             searchSnapshot.value = SearchUiState.Idle
@@ -59,6 +65,7 @@ internal class DiscoverViewModel(
         }
         searchActive = active && query != null
         if (!searchActive) {
+            searchPager.cancelAppend()
             if (searchSnapshot.value is SearchUiState.Loading || searchSnapshot.value is SearchUiState.Debouncing) {
                 searchRequest?.cancel()
                 searchRequest = null
@@ -94,10 +101,9 @@ internal class DiscoverViewModel(
                     currentCoroutineContext().ensureActive()
                     searchSnapshot.value = SearchUiState.Loading(query)
                 }
-                val stations = repository.searchStations(query.name, limit = 50, offset = 0).distinctBy(RadioStation::id)
+                val rows = searchPager.first(StationQuery.ByName(query.name))
                 currentCoroutineContext().ensureActive()
-                searchSnapshot.value = if (stations.isEmpty()) SearchUiState.Empty(query)
-                else SearchUiState.Content(query, stations)
+                publishSearch(query, rows)
             } catch (cancelled: CancellationException) {
                 if (currentCoroutineContext().isActive) searchSnapshot.value = SearchUiState.Idle
                 throw cancelled
@@ -115,6 +121,7 @@ internal class DiscoverViewModel(
     fun setPopularActive(active: Boolean) {
         if (popularActive == active) return
         popularActive = active
+        if (!active) popularPager.cancelAppend()
         if (!active && snapshot.value == PopularUiState.Loading) {
             request?.cancel()
             request = null
@@ -122,6 +129,33 @@ internal class DiscoverViewModel(
         } else if (active && snapshot.value == PopularUiState.NotRequested) {
             load()
         }
+    }
+
+    @MainThread
+    fun pausePopularPagination() = popularPager.cancelAppend()
+
+    @MainThread
+    fun morePopular(intent: PageIntent) {
+        if (!popularActive) return
+        val rows = (snapshot.value as? PopularUiState.Content)?.rows ?: return
+        popularPager.append(StationQuery.Popular, rows, intent, ::publishPopular)
+    }
+
+    @MainThread
+    fun moreSearch(query: SearchQuery, intent: PageIntent) {
+        if (!searchActive || searchQuery != query) return
+        val rows = (searchSnapshot.value as? SearchUiState.Content)?.rows ?: return
+        searchPager.append(StationQuery.ByName(query.name), rows, intent) { publishSearch(query, it) }
+    }
+
+    private fun publishPopular(rows: StationRows) {
+        snapshot.value = if (rows.stations.isEmpty() && rows.tail == PageTail.End) PopularUiState.Empty
+        else PopularUiState.Content(rows)
+    }
+
+    private fun publishSearch(query: SearchQuery, rows: StationRows) {
+        searchSnapshot.value = if (rows.stations.isEmpty() && rows.tail == PageTail.End) SearchUiState.Empty(query)
+        else SearchUiState.Content(query, rows)
     }
 
     @MainThread
@@ -136,9 +170,9 @@ internal class DiscoverViewModel(
         if (!viewModelScope.isActive) return
         val operation = viewModelScope.launch(start = CoroutineStart.LAZY) {
             try {
-                val stations = repository.getPopularStations(limit = 50, offset = 0).distinctBy(RadioStation::id)
+                val rows = popularPager.first(StationQuery.Popular)
                 currentCoroutineContext().ensureActive()
-                snapshot.value = if (stations.isEmpty()) PopularUiState.Empty else PopularUiState.Content(stations)
+                publishPopular(rows)
             } catch (cancelled: CancellationException) {
                 if (currentCoroutineContext().isActive) snapshot.value = PopularUiState.NotRequested
                 throw cancelled

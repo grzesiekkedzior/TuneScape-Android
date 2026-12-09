@@ -6,9 +6,12 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException
-import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.fixtureStationPage
+import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import io.github.grzesiekkedzior.tunescape.model.StationTag
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Category
@@ -137,6 +140,35 @@ class DiscoverCatalogViewModelTest {
     }
 
     @Test
+    fun keepsBoundedInactiveStationRowsAndRestoresContinuationAcrossRoutes() = controlled {
+        window = { query, limit, offset ->
+            val name = (query as StationQuery.ByTag).name
+            calls += "$name:$offset"
+            fixtureStationPage(List(limit) { station("$name-${offset + it}") }, limit, offset)
+        }
+        val jazz = BrowseRoute.GenrePage(Genre.Jazz, null, "jazz")
+        val subgenre = BrowseRoute.GenrePage(Genre.Jazz, R.string.smooth_jazz, "smooth jazz")
+        val rockTag = BrowseRoute.TagPage("rock")
+        model.activate(jazz)
+        settled()
+        repeat(8) { advance() }
+        assertEquals(450, (model.state.value.phase as BrowsePhase.Stations).values.size)
+        model.activate(subgenre)
+        settled()
+        repeat(8) { advance() }
+        model.activate(rockTag)
+        settled()
+        model.activate(subgenre)
+        assertEquals(450, (model.state.value.phase as BrowsePhase.Stations).values.size)
+        assertEquals(1, calls.count { it == "smooth jazz:0" })
+        advance()
+        assertEquals("smooth jazz:450", calls.last())
+        model.activate(jazz)
+        settled()
+        assertEquals(2, calls.count { it == "jazz:0" })
+    }
+
+    @Test
     fun curatedAliasesAreUniqueAndGlobalSearchRestoresNestedRoutes() {
         val all = Genre.entries.flatMap { listOfNotNull(it.stationTag) + it.subgenres.values }
         assertEquals(all.size, all.toSet().size)
@@ -218,12 +250,13 @@ class DiscoverCatalogViewModelTest {
         }
     }
 
-    private class Fixture(caller: CoroutineScope) : StationRepository {
+    private class Fixture(caller: CoroutineScope) : FixtureStationRepository {
         val store = ViewModelStore()
         val calls = mutableListOf<String>()
         var countryDirectory: suspend () -> List<Country> = { emptyList() }
         var tagDirectory: suspend () -> List<StationTag> = { emptyList() }
         var stationPage: suspend (String) -> List<RadioStation> = { emptyList() }
+        var window: (suspend (StationQuery, Int, Int) -> StationPage)? = null
         val model = ViewModelProvider.create(store, viewModelFactory {
             initializer {
                 DiscoverCatalogViewModel(this@Fixture, CoroutineScope(caller.coroutineContext + SupervisorJob(caller.coroutineContext[Job])))
@@ -231,6 +264,18 @@ class DiscoverCatalogViewModelTest {
         })[DiscoverCatalogViewModel::class]
 
         suspend fun settled() = model.state.first { it.phase !in listOf(BrowsePhase.NotRequested, BrowsePhase.Loading) }.phase
+
+        suspend fun advance() {
+            val snapshot = model.state.value
+            val route = checkNotNull(snapshot.route)
+            val phase = snapshot.phase as BrowsePhase.Stations
+            val cursor = (phase.rows.tail as PageTail.Ready).cursor
+            model.more(route, snapshot.generation, PageIntent(cursor, automatic = true))
+            model.state.first { (it.phase as? BrowsePhase.Stations)?.rows?.tail != PageTail.Loading }
+        }
+
+        override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int) =
+            window?.invoke(query, limit, offset) ?: super.getStationPage(query, limit, offset)
 
         override suspend fun getCountries(): List<Country> {
             calls += "countries"

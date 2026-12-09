@@ -28,6 +28,9 @@ internal class RadioBrowserJsonDecoder(
     suspend fun decodeStations(input: ByteArray): DecodedBatch<RadioBrowserStationDto> =
         decode(input, STATION_RESPONSE_LIMIT, RecordReader::readStation)
 
+    suspend fun decodeStationPage(input: ByteArray, limit: Int): DecodedBatch<RadioBrowserStationDto> =
+        decode(input, STATION_RESPONSE_LIMIT, RecordReader::readStation, limit, retainRejectedWindow = true)
+
     suspend fun decodeCountries(input: ByteArray): DecodedBatch<RadioBrowserCountryDto> =
         decode(input, COUNTRY_RESPONSE_LIMIT, RecordReader::readCountry)
 
@@ -39,6 +42,7 @@ internal class RadioBrowserJsonDecoder(
         byteLimit: Int,
         readRecord: (RecordReader) -> T?,
         maxRecords: Int = Int.MAX_VALUE,
+        retainRejectedWindow: Boolean = false,
     ): DecodedBatch<T> = withContext(Dispatchers.Default) {
         coroutineContext.ensureActive()
         if (input.size !in 1..byteLimit) throw RadioBrowserDecodingException(Kind.INVALID_SIZE)
@@ -59,6 +63,9 @@ internal class RadioBrowserJsonDecoder(
         }
 
         coroutineContext.ensureActive()
+        if (!retainRejectedWindow && batch.originalCount > 0 && batch.records.isEmpty()) {
+            throw RadioBrowserDecodingException(Kind.INVALID_RECORDS)
+        }
         batch
     }
 }
@@ -104,9 +111,6 @@ private fun <T : Any> readBatch(
     }
 
     reader.requireEndOfDocument()
-    if (originalCount > 0 && records.isEmpty()) {
-        throw RadioBrowserDecodingException(Kind.INVALID_RECORDS)
-    }
     return DecodedBatch(records, originalCount, structuralRejections, duplicateRejections)
 }
 

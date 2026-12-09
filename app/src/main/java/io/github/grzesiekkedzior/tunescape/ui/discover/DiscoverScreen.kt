@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -15,17 +16,28 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.ui.components.CountryListItem
@@ -46,6 +58,9 @@ import io.github.grzesiekkedzior.tunescape.ui.navigation.Detail
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Genre
 import io.github.grzesiekkedzior.tunescape.ui.navigation.NavigationState
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import kotlinx.coroutines.flow.first
 
 @Composable
 internal fun DiscoverScreen(
@@ -61,6 +76,7 @@ internal fun DiscoverScreen(
     onSearchRetry: (SearchQuery) -> Unit = {},
     browse: BrowseSnapshot? = null,
     onBrowseRetry: (BrowseSnapshot) -> Unit = {},
+    onStationPage: (StationListTarget, PageIntent) -> Unit = { _, _ -> },
 ) {
     val popularList = rememberLazyListState()
     val countriesList = rememberLazyListState()
@@ -79,7 +95,9 @@ internal fun DiscoverScreen(
         key(state.category, detail?.javaClass) {
             when {
                 search != null && state.isSearchActive && query != null -> key(query.revision) {
-                    SearchResults(query, search, onSearchRetry, catalogRow)
+                    SearchResults(query, search, onSearchRetry, catalogRow) {
+                        onStationPage(StationListTarget.Search(query), it)
+                    }
                 }
                 search == null && state.isSearchActive -> StationResults(stringResource(R.string.search_results), content,
                     content.stations.filter { it.name.contains(state.query.trim(), ignoreCase = true) ||
@@ -92,6 +110,7 @@ internal fun DiscoverScreen(
                         BrowseRoute.Tags -> tagList
                         else -> detailList
                     }, onBrowseRetry, catalogRow,
+                    { onStationPage(StationListTarget.Browse(route, browse.generation), it) },
                 )
                 detail == Detail.Tags -> Tags(content.tags, state.tagQuery, navigation)
                 detail is Detail.GenreStations -> GenreStations(detail, content, navigation, stationRow)
@@ -110,7 +129,9 @@ internal fun DiscoverScreen(
                         CountryListItem(country) { navigation.open(Detail.CountryStations(country)) }
                     }
                 }
-                popular != null -> PopularStations(popular, onPopularRetry, catalogRow, popularList)
+                popular != null -> PopularStations(popular, onPopularRetry, catalogRow, popularList) {
+                    onStationPage(StationListTarget.Popular, it)
+                }
                 else -> StationResults(
                     stringResource(R.string.popular_stations), content, content.stations, stationRow = stationRow,
                 )
@@ -125,9 +146,10 @@ private fun PopularStations(
     onRetry: () -> Unit,
     stationRow: @Composable (RadioStation, Boolean) -> Unit,
     list: LazyListState,
+    onMore: (PageIntent) -> Unit,
 ) {
-    val stations = (state as? PopularUiState.Content)?.stations.orEmpty()
-    CatalogStationList(stations, stationRow, list, { ScreenSectionHeader(stringResource(R.string.popular_stations)) }) {
+    val rows = (state as? PopularUiState.Content)?.rows
+    CatalogStationList(rows, stationRow, list, { ScreenSectionHeader(stringResource(R.string.popular_stations)) }, onMore) {
         when (state) {
             PopularUiState.NotRequested, is PopularUiState.Content -> Unit
             PopularUiState.Loading -> item { LoadingState(stringResource(R.string.loading_popular_stations)) }
@@ -148,10 +170,12 @@ private fun SearchResults(
     state: SearchUiState,
     onRetry: (SearchQuery) -> Unit,
     stationRow: @Composable (RadioStation, Boolean) -> Unit,
+    onMore: (PageIntent) -> Unit,
 ) {
     val current = (state as? SearchUiState.ForQuery)?.takeIf { it.query == query }
-    val stations = (current as? SearchUiState.Content)?.stations.orEmpty()
-    CatalogStationList(stations, stationRow, rememberLazyListState(), { ScreenSectionHeader(stringResource(R.string.search_results)) }) {
+    val rows = (current as? SearchUiState.Content)?.rows
+    CatalogStationList(rows, stationRow, rememberLazyListState(),
+        { ScreenSectionHeader(stringResource(R.string.search_results)) }, onMore) {
         when (current) {
             is SearchUiState.Content -> Unit
             is SearchUiState.Empty -> item {
@@ -168,24 +192,87 @@ private fun SearchResults(
 
 @Composable
 internal fun CatalogStationList(
-    stations: List<RadioStation>,
+    rows: StationRows?,
     stationRow: @Composable (RadioStation, Boolean) -> Unit,
     list: LazyListState,
     heading: @Composable () -> Unit,
+    onMore: (PageIntent) -> Unit,
     status: LazyListScope.() -> Unit,
 ) {
     val visibleKeys by remember(list) {
-        derivedStateOf {
-            val layout = list.layoutInfo
-            layout.visibleItemsInfo.filter {
-                it.offset < layout.viewportEndOffset && it.offset + it.size > layout.viewportStartOffset
-            }.mapTo(mutableSetOf()) { it.key }
-        }
+        derivedStateOf { visibleStationKeys(list) }
     }
+    val stations = rows?.stations.orEmpty()
+    if (rows != null) ObserveStationContinuation(list, rows, onMore)
     LazyColumn(state = list) {
         item { heading() }
         status()
         items(stations, key = { it.id }) { stationRow(it, it.id in visibleKeys) }
+        when (val tail = rows?.tail) {
+            PageTail.Loading -> item(key = "catalog-footer") {
+                Row(
+                    Modifier.padding(vertical = Metrics.gap),
+                    horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                    Text(stringResource(R.string.loading_more_stations), color = UiColors.secondary, style = UiType.body)
+                }
+            }
+            PageTail.OffsetLimit -> item(key = "catalog-footer") { EmptyState(stringResource(R.string.catalog_offset_limit)) }
+            is PageTail.Failed -> item(key = "catalog-footer") {
+                val message = if (tail.reason == CatalogError.Unexpected) stringResource(R.string.append_station_unexpected)
+                else stringResource(R.string.append_station_error, stringResource(tail.reason.message))
+                ErrorState(message) {
+                    onMore(PageIntent(tail.cursor, automatic = false))
+                }
+            }
+            is PageTail.Paused -> item(key = "catalog-footer") {
+                CatalogContinuation(R.string.catalog_sparse_pages, tail.cursor, onMore)
+            }
+            is PageTail.WindowLimit -> item(key = "catalog-footer") {
+                CatalogContinuation(R.string.catalog_window_limit, tail.cursor, onMore)
+            }
+            else -> Unit
+        }
+    }
+}
+
+@Composable
+private fun ObserveStationContinuation(list: LazyListState, rows: StationRows, onMore: (PageIntent) -> Unit) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val send by rememberUpdatedState(onMore)
+    var windowStart by rememberSaveable { mutableIntStateOf(rows.windowStart) }
+    LaunchedEffect(list, rows.windowStart) {
+        if (windowStart != rows.windowStart) {
+            list.scrollToItem(0)
+            windowStart = rows.windowStart
+        }
+    }
+    val ready = rows.tail as? PageTail.Ready ?: return
+    val threshold = remember(rows.stations) { rows.stations.takeLast(STATION_PREFETCH_ROWS).map(RadioStation::id).toSet() }
+    LaunchedEffect(lifecycle, list, ready.cursor) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            snapshotFlow { threshold.isEmpty() || visibleStationKeys(list).any { it in threshold } }.first { it }
+            send(PageIntent(ready.cursor, automatic = true))
+        }
+    }
+}
+
+private fun visibleStationKeys(list: LazyListState): Set<Any> {
+    val layout = list.layoutInfo
+    return layout.visibleItemsInfo.filter {
+        it.offset < layout.viewportEndOffset && it.offset + it.size > layout.viewportStartOffset
+    }.mapTo(mutableSetOf()) { it.key }
+}
+
+@Composable
+private fun CatalogContinuation(message: Int, cursor: PageCursor, onMore: (PageIntent) -> Unit) {
+    Column {
+        EmptyState(stringResource(message))
+        TextButton(onClick = { onMore(PageIntent(cursor, automatic = false)) }) {
+            Text(stringResource(R.string.continue_loading_stations))
+        }
     }
 }
 

@@ -19,7 +19,7 @@ import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.artwork.artworkFixture
 import io.github.grzesiekkedzior.tunescape.data.artwork.withCache
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException
-import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import java.io.File
@@ -192,7 +192,7 @@ class DiscoverSearchAndroidTest {
         return visible
     }
 
-    private class SearchFixture(private val search: suspend (String) -> List<RadioStation>) : StationRepository {
+    private class SearchFixture(private val search: suspend (String) -> List<RadioStation>) : FixtureStationRepository {
         val queries = CopyOnWriteArrayList<String>()
         val popularCalls = AtomicInteger()
 

@@ -26,7 +26,10 @@ internal sealed interface SearchUiState {
     data class TooShort(override val query: SearchQuery) : ForQuery
     data class Debouncing(override val query: SearchQuery) : ForQuery
     data class Loading(override val query: SearchQuery) : ForQuery
-    data class Content(override val query: SearchQuery, val stations: List<RadioStation>) : ForQuery
+    data class Content(override val query: SearchQuery, val rows: StationRows) : ForQuery {
+        constructor(query: SearchQuery, stations: List<RadioStation>) : this(query, StationRows(stations))
+        val stations get() = rows.stations
+    }
     data class Empty(override val query: SearchQuery) : ForQuery
     data class Error(override val query: SearchQuery, val reason: CatalogError) : ForQuery
 }

@@ -14,6 +14,8 @@ import io.github.grzesiekkedzior.tunescape.data.artwork.artworkUrl
 import io.github.grzesiekkedzior.tunescape.data.artwork.withCache
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
@@ -32,8 +34,10 @@ class ArtworkLiveProbe {
             val captured = CompletableDeferred<List<RadioStation>>()
             val repo = app.productionCatalog()
             app.stationRepositoryForTest = object : StationRepository by repo {
-                override suspend fun getPopularStations(limit: Int, offset: Int): List<RadioStation> = try {
-                    repo.getPopularStations(limit, offset).also { captured.complete(it) }
+                override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage = try {
+                    repo.getStationPage(query, limit, offset).also {
+                        if (query == StationQuery.Popular && offset == 0) captured.complete(it.stations)
+                    }
                 } catch (failure: Exception) {
                     captured.completeExceptionally(failure)
                     throw failure

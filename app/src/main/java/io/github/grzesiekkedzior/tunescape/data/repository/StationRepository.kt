@@ -2,6 +2,8 @@ package io.github.grzesiekkedzior.tunescape.data.repository
 
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import io.github.grzesiekkedzior.tunescape.model.StationTag
 
 /**
@@ -14,6 +16,9 @@ import io.github.grzesiekkedzior.tunescape.model.StationTag
  * with [IllegalArgumentException], including for blank searches.
  */
 interface StationRepository {
+    /** Returns the requested remote window, including consumed records rejected during validation. */
+    suspend fun getStationPage(query: StationQuery, limit: Int = 50, offset: Int = 0): StationPage
+
     /** Returns stations ordered by catalog popularity, most popular first. */
     suspend fun getPopularStations(limit: Int = 50, offset: Int = 0): List<RadioStation>
 

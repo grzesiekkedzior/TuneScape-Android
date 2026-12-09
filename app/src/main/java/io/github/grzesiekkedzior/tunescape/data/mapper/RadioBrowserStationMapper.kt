@@ -11,8 +11,10 @@ internal object RadioBrowserStationMapper {
     private val uuidShape = Regex("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
     private const val NIL_UUID = "00000000-0000-0000-0000-000000000000"
 
-    suspend fun map(batch: DecodedBatch<RadioBrowserStationDto>): MappedBatch<RadioStation> =
-        mapCatalogBatch(batch, ::mapStation, RadioStation::id)
+    suspend fun map(
+        batch: DecodedBatch<RadioBrowserStationDto>,
+        retainRejectedWindow: Boolean = false,
+    ): MappedBatch<RadioStation> = mapCatalogBatch(batch, ::mapStation, RadioStation::id, retainRejectedWindow)
 
     private fun mapStation(dto: RadioBrowserStationDto, context: CoroutineContext): RadioStation? {
         val id = dto.stationUuid?.trim()?.takeIf { uuidShape.matches(it) && it != NIL_UUID }

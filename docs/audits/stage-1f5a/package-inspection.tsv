@@ -1,0 +1,79 @@
+Mode	Package	Check	Result
+online	Unsigned release APK	Native libraries with matching CRC	4
+online	Unsigned release APK	Raster entries with matching CRC	11
+online	Unsigned release APK	License and notice entries with matching CRC	5
+online	Unsigned release APK	CatalogPaginationLiveProbe	absent
+online	Unsigned release APK	CatalogPaginationAndroidTest	absent
+online	Unsigned release APK	TuneScapePaginationFixture	absent
+online	Unsigned release APK	TuneScapePaginationLive	absent
+online	Unsigned release APK	Popular fixture 106	absent
+online	Unsigned release APK	mockwebserver3	absent
+online	Unsigned release APK	com/google/android/gms	absent
+online	Unsigned release APK	station-artwork-v1	present
+online	Unsigned release APK	image/png	present
+online	Unsigned release APK	image/webp	present
+online	Unsigned release APK	PlaybackSessionService	present
+online	Unsigned release APK	RadioBrowserStationRepository	present
+online	Unsigned release APK	/json/tags	present
+online	Unsigned release APK	tagExact	present
+online	Unsigned release APK	catalog-footer	present
+online	Unsigned release APK	The repository returned a different station window.	present
+online	Release AAB	Native libraries with matching CRC	4
+online	Release AAB	Raster entries with matching CRC	11
+online	Release AAB	License and notice entries with matching CRC	5
+online	Release AAB	CatalogPaginationLiveProbe	absent
+online	Release AAB	CatalogPaginationAndroidTest	absent
+online	Release AAB	TuneScapePaginationFixture	absent
+online	Release AAB	TuneScapePaginationLive	absent
+online	Release AAB	Popular fixture 106	absent
+online	Release AAB	mockwebserver3	absent
+online	Release AAB	com/google/android/gms	absent
+online	Release AAB	station-artwork-v1	present
+online	Release AAB	image/png	present
+online	Release AAB	image/webp	present
+online	Release AAB	PlaybackSessionService	present
+online	Release AAB	RadioBrowserStationRepository	present
+online	Release AAB	/json/tags	present
+online	Release AAB	tagExact	present
+online	Release AAB	catalog-footer	present
+online	Release AAB	The repository returned a different station window.	present
+online	R8 mapping	Compiler 9.5.29, min API 24	d4f8bbd8f5381c9367ae3f44905ad0c4e76ea9fcb6f34c70c8c91e7c321e1cf8
+offline	Unsigned release APK	Native libraries with matching CRC	4
+offline	Unsigned release APK	Raster entries with matching CRC	11
+offline	Unsigned release APK	License and notice entries with matching CRC	5
+offline	Unsigned release APK	CatalogPaginationLiveProbe	absent
+offline	Unsigned release APK	CatalogPaginationAndroidTest	absent
+offline	Unsigned release APK	TuneScapePaginationFixture	absent
+offline	Unsigned release APK	TuneScapePaginationLive	absent
+offline	Unsigned release APK	Popular fixture 106	absent
+offline	Unsigned release APK	mockwebserver3	absent
+offline	Unsigned release APK	com/google/android/gms	absent
+offline	Unsigned release APK	station-artwork-v1	present
+offline	Unsigned release APK	image/png	present
+offline	Unsigned release APK	image/webp	present
+offline	Unsigned release APK	PlaybackSessionService	present
+offline	Unsigned release APK	RadioBrowserStationRepository	present
+offline	Unsigned release APK	/json/tags	present
+offline	Unsigned release APK	tagExact	present
+offline	Unsigned release APK	catalog-footer	present
+offline	Unsigned release APK	The repository returned a different station window.	present
+offline	Release AAB	Native libraries with matching CRC	4
+offline	Release AAB	Raster entries with matching CRC	11
+offline	Release AAB	License and notice entries with matching CRC	5
+offline	Release AAB	CatalogPaginationLiveProbe	absent
+offline	Release AAB	CatalogPaginationAndroidTest	absent
+offline	Release AAB	TuneScapePaginationFixture	absent
+offline	Release AAB	TuneScapePaginationLive	absent
+offline	Release AAB	Popular fixture 106	absent
+offline	Release AAB	mockwebserver3	absent
+offline	Release AAB	com/google/android/gms	absent
+offline	Release AAB	station-artwork-v1	present
+offline	Release AAB	image/png	present
+offline	Release AAB	image/webp	present
+offline	Release AAB	PlaybackSessionService	present
+offline	Release AAB	RadioBrowserStationRepository	present
+offline	Release AAB	/json/tags	present
+offline	Release AAB	tagExact	present
+offline	Release AAB	catalog-footer	present
+offline	Release AAB	The repository returned a different station window.	present
+offline	R8 mapping	Compiler 9.5.29, min API 24	d4f8bbd8f5381c9367ae3f44905ad0c4e76ea9fcb6f34c70c8c91e7c321e1cf8

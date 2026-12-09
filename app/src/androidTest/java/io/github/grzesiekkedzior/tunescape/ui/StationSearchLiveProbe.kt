@@ -15,6 +15,8 @@ import io.github.grzesiekkedzior.tunescape.data.remote.radioBrowserHttpClient
 import io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CompletableDeferred
@@ -63,15 +65,17 @@ class StationSearchLiveProbe {
             val artwork = StationArtworkStore(directory)
             ui.app.stationArtworkForTest = artwork
             ui.app.stationRepositoryForTest = object : StationRepository by repository {
-                override suspend fun getPopularStations(limit: Int, offset: Int) =
-                    repository.getPopularStations(limit, offset).also { popularReceived.complete(it) }
-
-                override suspend fun searchStations(query: String, limit: Int, offset: Int): List<RadioStation> {
+                override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage {
+                    if (query !is StationQuery.ByName || offset != 0) {
+                        return repository.getStationPage(query, limit, offset).also {
+                            if (query == StationQuery.Popular && offset == 0) popularReceived.complete(it.stations)
+                        }
+                    }
                     check(started.compareAndSet(0, SystemClock.elapsedRealtime()))
                     try {
-                        return repository.searchStations(query, limit, offset).also {
+                        return repository.getStationPage(query, limit, offset).also {
                             completed.set(SystemClock.elapsedRealtime())
-                            received.complete(it)
+                            received.complete(it.stations)
                         }
                     } catch (failure: Exception) {
                         received.completeExceptionally(failure)

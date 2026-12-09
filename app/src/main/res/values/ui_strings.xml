@@ -83,4 +83,11 @@
     <string name="catalog_invalid_response">The station directory returned an unreadable response.</string>
     <string name="catalog_unexpected_error">Could not load popular stations.</string>
     <string name="retry">Retry</string>
+    <string name="loading_more_stations">Loading more stations…</string>
+    <string name="append_station_error">Could not load more stations. %1$s</string>
+    <string name="append_station_unexpected">Could not load more stations.</string>
+    <string name="catalog_sparse_pages">The last few pages added few or no stations. More pages may be available.</string>
+    <string name="catalog_window_limit">Continue to the next group of stations. This will replace the current list.</string>
+    <string name="catalog_offset_limit">The catalog position exceeds the supported range.</string>
+    <string name="continue_loading_stations">Continue</string>
 </resources>

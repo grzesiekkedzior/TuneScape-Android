@@ -41,6 +41,7 @@ internal fun BrowseScreen(
     list: LazyListState,
     onRetry: (BrowseSnapshot) -> Unit,
     stationRow: @Composable (RadioStation, Boolean) -> Unit,
+    onMore: (PageIntent) -> Unit,
 ) {
     val phase = snapshot.takeIf { it.route == route }?.phase ?: BrowsePhase.NotRequested
     val retry = { onRetry(snapshot) }
@@ -60,8 +61,9 @@ internal fun BrowseScreen(
                 is BrowseRoute.TagPage -> route.tag
             }
             CatalogStationList(
-                (phase as? BrowsePhase.Stations)?.values.orEmpty(), stationRow, list,
+                (phase as? BrowsePhase.Stations)?.rows, stationRow, list,
                 heading = { DetailHeader(title, navigation::back) },
+                onMore = onMore,
             ) {
                 if (route is BrowseRoute.GenrePage && route.genre.subgenres.isNotEmpty()) {
                     item { GenreFilters(route.genre, route.filter, navigation::filter) }

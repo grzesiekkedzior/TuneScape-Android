@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException
-import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
@@ -185,7 +185,7 @@ class StationSearchTest {
         }
     }
 
-    private class Fixture(caller: CoroutineScope) : StationRepository {
+    private class Fixture(caller: CoroutineScope) : FixtureStationRepository {
         val store = ViewModelStore()
         val gates = Channel<Gate>(Channel.UNLIMITED)
         val requests = Channel<Request>(Channel.UNLIMITED)

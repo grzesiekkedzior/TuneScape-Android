@@ -8,6 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.AndroidJUnitRunner
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
@@ -51,7 +52,7 @@ internal class PlaybackTestApplication : TuneScapeApplication() {
 }
 
 /** Activity-based regressions have no dependency on the public catalog. */
-private object EmptyPopularCatalog : StationRepository {
+private object EmptyPopularCatalog : FixtureStationRepository {
     override suspend fun getPopularStations(limit: Int, offset: Int) = emptyList<RadioStation>()
     override suspend fun searchStations(query: String, limit: Int, offset: Int) = error("Unexpected catalog search")
     override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) = error("Unexpected country lookup")

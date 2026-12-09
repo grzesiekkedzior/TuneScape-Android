@@ -18,7 +18,7 @@ import io.github.grzesiekkedzior.tunescape.data.artwork.EncodedArtwork
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.artwork.artworkFixture
 import io.github.grzesiekkedzior.tunescape.data.artwork.withCache
-import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import java.io.File
@@ -148,7 +148,7 @@ class DiscoverArtworkAndroidTest {
         store: StationArtworkStore,
         block: (ActivityScenario<MainActivity>) -> Unit,
     ) {
-        app.stationRepositoryForTest = object : StationRepository {
+        app.stationRepositoryForTest = object : FixtureStationRepository {
             override suspend fun getPopularStations(limit: Int, offset: Int) = stations
             override suspend fun searchStations(query: String, limit: Int, offset: Int) = error("Unexpected search")
             override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) = error("Unexpected country")
