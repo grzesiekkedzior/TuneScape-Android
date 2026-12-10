@@ -1,0 +1,221 @@
+package io.github.grzesiekkedzior.tunescape.ui.playback
+
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackMetadata
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackPhase
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionConnection
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackState
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
+import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController.Connection
+import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
+import org.junit.Assert.*
+import org.junit.Test
+
+class PlaybackViewModelTest {
+    @Test
+    fun coldEntryDoesNotBindAndOnlyTheLatestPendingSelectionDispatches() = controlled {
+        model.attachExisting()
+        assertTrue(sessions.isEmpty())
+        assertEquals(PlaybackPresentation(), model.state.value)
+        model.play(station("a"))
+        model.play(station("b"))
+        model.play(station("b"))
+        val owned = sessions.single()
+        assertEquals(PlayerStatus.ControllerConnecting, model.state.value.status)
+        assertEquals("b", model.state.value.station?.id)
+        assertTrue(owned.calls.isEmpty())
+        owned.connection.value = Connection.Connected
+        state(PlayerStatus.Connecting)
+        assertEquals(listOf("play:b"), owned.calls)
+        owned.publish("b", PlaybackPhase.Playing, title = "Broadcast title")
+        val playing = state(PlayerStatus.Playing)
+        assertEquals("Broadcast title", playing.liveTitle)
+        assertEquals(StationControl.Pause, playing.rowControl(station("b").copy(name = "Other list").id))
+        assertEquals(StationControl.Play, playing.rowControl("a"))
+        assertEquals("https://images.invalid/b.png", playing.faviconUrl)
+    }
+
+    @Test
+    fun stopWhileBindingClosesItAndACompletionCannotDispatchPlay() = controlled {
+        model.play(station("a"))
+        val retired = sessions.single()
+        model.controlPlayer(StationControl.Cancel)
+        assertEquals(PlaybackPresentation(), model.state.value)
+        retired.connection.value = Connection.Connected
+        retired.publish("a", PlaybackPhase.Playing)
+        yield()
+        assertEquals(listOf("close"), retired.calls)
+        assertNull(model.state.value.station)
+    }
+
+    @Test
+    fun activeSelectionPauseResumeAndConfirmedStopAreSerialized() = controlled {
+        val owned = playReady()
+        model.controlStation(station("a"), StationControl.Pause)
+        model.controlStation(station("a"), StationControl.Pause)
+        assertEquals(listOf("play:a", "pause"), owned.calls)
+        owned.publish("a", PlaybackPhase.Paused)
+        state(PlayerStatus.Paused)
+        model.controlPlayer(StationControl.Resume)
+        model.controlPlayer(StationControl.Resume)
+        owned.publish("a", PlaybackPhase.Buffering)
+        state(PlayerStatus.Buffering)
+        assertEquals(listOf("play:a", "pause", "resume"), owned.calls)
+        model.stop()
+        model.stop()
+        assertEquals(PlayerStatus.Stopping, model.state.value.status)
+        owned.publish("a", PlaybackPhase.Playing)
+        yield()
+        assertEquals(PlayerStatus.Stopping, model.state.value.status)
+        owned.stopOutcome?.invoke(true)
+        assertEquals(PlaybackPresentation(), model.state.value)
+        assertEquals(listOf("play:a", "pause", "resume", "stop", "close"), owned.calls)
+    }
+
+    @Test
+    fun replacementAndReturningToSameIdentityIgnoreOldCommandRejections() = controlled {
+        val owned = playReady()
+        model.play(station("b"))
+        val rejectB = owned.rejectLast
+        model.play(station("a"))
+        rejectB?.invoke()
+        owned.publish("b", PlaybackPhase.Playing)
+        yield()
+        assertEquals("a", model.state.value.station?.id)
+        assertEquals(PlayerStatus.Connecting, model.state.value.status)
+        owned.publish("a", PlaybackPhase.Playing, title = "New attempt")
+        assertEquals("New attempt", state(PlayerStatus.Playing).liveTitle)
+        assertEquals(listOf("play:a", "play:b", "play:a"), owned.calls)
+    }
+
+    @Test
+    fun disconnectKeepsDisplayIdentityWithoutPresentingHistoricalPlaying() = controlled {
+        val owned = playReady()
+        owned.connection.value = Connection.Disconnected
+        val lost = state(PlayerStatus.Disconnected)
+        assertEquals("a", lost.station?.id)
+        assertNull(lost.liveTitle)
+        assertEquals(StationControl.Play, lost.control)
+        assertEquals(listOf("play:a", "close"), owned.calls)
+        yield()
+        assertEquals(1, sessions.size)
+    }
+
+    @Test
+    fun reattachmentObservesServiceWithoutPlayingAndCleanupNeverStopsIt() = controlled {
+        retained = true
+        model.attachExisting()
+        model.attachExisting()
+        val owned = sessions.single()
+        owned.publish("already-active", PlaybackPhase.Playing)
+        owned.connection.value = Connection.Connected
+        assertEquals("already-active", state(PlayerStatus.Playing).station?.id)
+        assertTrue(owned.calls.isEmpty())
+        store.clear()
+        assertEquals(listOf("close"), owned.calls)
+    }
+
+    @Test
+    fun connectionFailureAndRetiredStreamErrorsHaveDistinctPresentation() = controlled {
+        model.play(station("a"))
+        sessions.single().connection.value = Connection.Failed
+        assertNull(state(PlayerStatus.ControllerFailed).failure)
+        model.controlPlayer(StationControl.Play)
+        val owned = sessions.last()
+        owned.connection.value = Connection.Connected
+        state(PlayerStatus.Connecting)
+        owned.publish("a", PlaybackPhase.Connecting, PlaybackFailure(PlaybackFailure.Kind.ConnectionFailure))
+        state(PlayerStatus.Reconnecting)
+        owned.publish("a", PlaybackPhase.Error, PlaybackFailure(PlaybackFailure.Kind.RetryExhausted))
+        val failure = state(PlayerStatus.StreamFailed)
+        assertEquals(PlaybackFailure.Kind.RetryExhausted, failure.failure)
+        assertTrue(failure.canRetryFromPlayer)
+        assertEquals(listOf("play:a", "close"), owned.calls)
+    }
+
+    private fun controlled(block: suspend Fixture.() -> Unit) = runBlocking {
+        val fixture = Fixture(this)
+        try {
+            withTimeout(5_000) { fixture.block() }
+        } finally {
+            fixture.store.clear()
+        }
+    }
+
+    private class Fixture(caller: CoroutineScope) {
+        val store = ViewModelStore()
+        val sessions = mutableListOf<ConnectionFixture>()
+        var retained = false
+        val model = ViewModelProvider.create(store, viewModelFactory {
+            initializer {
+                PlaybackViewModel(
+                    { ConnectionFixture().also(sessions::add) },
+                    { retained },
+                    CoroutineScope(caller.coroutineContext + SupervisorJob(caller.coroutineContext[Job])),
+                )
+            }
+        })[PlaybackViewModel::class]
+
+        suspend fun state(status: PlayerStatus) = model.state.first { it.status == status }
+
+        suspend fun playReady(): ConnectionFixture {
+            model.play(station("a"))
+            return sessions.single().also {
+                it.connection.value = Connection.Connected
+                state(PlayerStatus.Connecting)
+                it.publish("a", PlaybackPhase.Playing)
+                state(PlayerStatus.Playing)
+            }
+        }
+    }
+
+    private class ConnectionFixture : PlaybackSessionConnection {
+        override val connection = MutableStateFlow(Connection.Connecting)
+        override val state = MutableStateFlow(PlaybackState())
+        val calls = mutableListOf<String>()
+        var stopOutcome: ((Boolean) -> Unit)? = null
+        var rejectLast: (() -> Unit)? = null
+
+        override fun play(station: RadioStation) = select(station) {}
+        override fun select(station: RadioStation, rejected: () -> Unit) {
+            calls += "play:${station.id}"
+            rejectLast = rejected
+        }
+        override fun pause() { calls += "pause" }
+        override fun resume() { calls += "resume" }
+        override fun stop() { calls += "platform-stop" }
+        override fun stopSelection(completed: (Boolean) -> Unit) {
+            calls += "stop"
+            stopOutcome = completed
+        }
+        override fun close() { calls += "close" }
+
+        fun publish(id: String, phase: PlaybackPhase, failure: PlaybackFailure? = null, title: String? = null) {
+            state.value = PlaybackState(
+                station = PlaybackStation(id, "Station $id"),
+                phase = phase,
+                playRequested = phase in listOf(PlaybackPhase.Playing, PlaybackPhase.Connecting, PlaybackPhase.Buffering),
+                failure = failure,
+                metadata = title?.let(::PlaybackMetadata),
+            )
+        }
+    }
+
+    private companion object {
+        fun station(id: String) = RadioStation(id, "Station $id", "https://radio.invalid/$id",
+            faviconUrl = "https://images.invalid/$id.png")
+    }
+}

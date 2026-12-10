@@ -27,11 +27,14 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
+import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.ArtworkColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
@@ -47,11 +50,22 @@ internal fun StationArtwork(
     modifier: Modifier = Modifier,
     large: Boolean = false,
     logo: Bitmap? = null,
+) = StationArtwork(station.id, station.name, artwork, size, modifier, large, logo)
+
+@Composable
+internal fun StationArtwork(
+    id: String,
+    name: String,
+    artwork: Artwork?,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    large: Boolean = false,
+    logo: Bitmap? = null,
 ) {
-    val initials = artwork?.initials ?: station.name.splitToSequence(' ')
+    val initials = artwork?.initials ?: name.splitToSequence(' ')
         .filter { it.isNotBlank() }.take(2)
         .joinToString("") { String(Character.toChars(it.codePointAt(0))) }.uppercase()
-    val swatch = artwork?.swatch ?: (station.id.hashCode() and Int.MAX_VALUE) % ArtworkColors.size
+    val swatch = artwork?.swatch ?: (id.hashCode() and Int.MAX_VALUE) % ArtworkColors.size
     val shape = RoundedCornerShape(if (large) Metrics.largeRadius else Metrics.artworkRadius)
     Box(
         modifier.size(size).clearAndSetSemantics { }
@@ -86,12 +100,18 @@ internal fun StationListItem(
     onFavorite: (() -> Unit)?,
     onPlayback: (() -> Unit)?,
     logo: Bitmap? = null,
+    playbackStatus: PlayerStatus? = null,
+    control: StationControl? = if (playing) StationControl.Pause else StationControl.Play,
 ) {
     val technical = stationTechnical(station)
+    val statusText = playbackStatus?.let { stringResource(it.title) }
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(Metrics.smallRadius))
             .background(if (selected) UiColors.activeStation else UiColors.background)
-            .semantics { this.selected = selected }
+            .semantics {
+                this.selected = selected
+                if (statusText != null) stateDescription = statusText
+            }
             .testTag("station-${station.id}"),
     ) {
         Row(
@@ -106,8 +126,10 @@ internal fun StationListItem(
                 Text(station.name, style = UiType.stationTitle,
                     color = if (selected) UiColors.accent else UiColors.text,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (station.tags.isNotEmpty()) {
-                    Text(station.tags.take(2).joinToString(" · "), style = UiType.meta, color = UiColors.secondary,
+                val detail = statusText?.takeUnless { playbackStatus == PlayerStatus.Playing }
+                    ?: station.tags.take(2).joinToString(" · ")
+                if (detail.isNotEmpty()) {
+                    Text(detail, style = UiType.meta, color = UiColors.secondary,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (technical.isNotEmpty()) {
@@ -116,12 +138,24 @@ internal fun StationListItem(
                 }
             }
             FavoriteAction(favorite, onFavorite)
-            IconAction(if (playing) Glyph.Pause else Glyph.Play,
-                stringResource(if (playing) R.string.pause else R.string.play),
-                UiColors.accent, onPlayback, iconSize = Metrics.rowIcon)
+            IconAction(control.glyph, stringResource(control.label),
+                UiColors.accent, onPlayback.takeIf { control != null }, iconSize = Metrics.rowIcon)
         }
         if (!selected) HorizontalDivider(color = UiColors.divider)
     }
+}
+
+internal val StationControl?.glyph: Glyph get() = when (this) {
+    StationControl.Pause -> Glyph.Pause
+    StationControl.Cancel -> Glyph.Stop
+    else -> Glyph.Play
+}
+
+internal val StationControl?.label: Int get() = when (this) {
+    StationControl.Pause -> R.string.pause
+    StationControl.Resume -> R.string.resume_playback
+    StationControl.Cancel -> R.string.cancel_playback
+    else -> R.string.play
 }
 
 @Composable

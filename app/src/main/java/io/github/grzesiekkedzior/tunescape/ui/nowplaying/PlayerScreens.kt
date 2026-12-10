@@ -1,5 +1,6 @@
 package io.github.grzesiekkedzior.tunescape.ui.nowplaying
 
+import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +34,10 @@ import io.github.grzesiekkedzior.tunescape.ui.components.IconAction
 import io.github.grzesiekkedzior.tunescape.ui.components.Pill
 import io.github.grzesiekkedzior.tunescape.ui.components.StationArtwork
 import io.github.grzesiekkedzior.tunescape.ui.components.stationTechnical
+import io.github.grzesiekkedzior.tunescape.ui.components.glyph
+import io.github.grzesiekkedzior.tunescape.ui.components.label
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
+import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
 import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerUi
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
@@ -41,13 +46,15 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 
 @Composable
 internal fun MiniPlayer(
-    player: PlayerUi,
+    station: PlaybackStation,
+    statusText: String,
     artwork: Artwork?,
-    open: () -> Unit,
+    open: (() -> Unit)?,
+    control: StationControl?,
     toggle: (() -> Unit)?,
     stop: (() -> Unit)?,
+    logo: Bitmap? = null,
 ) {
-    val playing = player.status == PlayerStatus.Playing
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 7.dp).heightIn(min = Metrics.mini)
             .clip(RoundedCornerShape(Metrics.cardRadius)).background(UiColors.miniPlayer)
@@ -56,23 +63,20 @@ internal fun MiniPlayer(
     ) {
         Row(
             Modifier.weight(1f).heightIn(min = Metrics.mini).testTag("open-player")
-                .clickable(role = Role.Button, onClick = open),
+                .clickable(enabled = open != null, role = Role.Button, onClick = { open?.invoke() }),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
-            StationArtwork(player.station, artwork, Metrics.miniArtwork)
+            StationArtwork(station.id, station.name, artwork, Metrics.miniArtwork, logo = logo)
             Column(Modifier.weight(1f).padding(vertical = Metrics.gap)) {
-                Text(player.station.name, style = UiType.stationTitle, color = UiColors.text,
+                Text(station.name, style = UiType.stationTitle, color = UiColors.text,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                val status = stringResource(player.status.title)
-                Text(listOfNotNull(status, player.liveTitle?.takeIf(String::isNotBlank)).joinToString(" · "),
+                Text(statusText,
                     style = UiType.meta, color = UiColors.miniSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        IconAction(if (playing) Glyph.Pause else Glyph.Play, stringResource(if (playing) R.string.pause else R.string.play),
-            UiColors.text, toggle.takeUnless { player.status == PlayerStatus.Disconnected })
-        IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text,
-            stop.takeUnless { player.status == PlayerStatus.Disconnected }, iconSize = Metrics.smallIcon)
+        IconAction(control.glyph, stringResource(control.label), UiColors.text, toggle.takeIf { control != null })
+        IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text, stop, iconSize = Metrics.smallIcon)
     }
 }
 

@@ -124,7 +124,13 @@ internal class AppViewModel : ViewModel() {
 
 internal enum class PlayerStatus(@StringRes val title: Int) {
     Playing(R.string.playing_live), Connecting(R.string.connecting), Buffering(R.string.buffering),
-    Paused(R.string.paused), Disconnected(R.string.disconnected)
+    Paused(R.string.paused), Disconnected(R.string.disconnected),
+    ControllerConnecting(R.string.connecting_player),
+    ControllerFailed(R.string.player_connection_failed),
+    Reconnecting(R.string.reconnecting_stream),
+    Interrupted(R.string.playback_interrupted),
+    Stopping(R.string.stopping_playback),
+    StreamFailed(R.string.playback_failed),
 }
 
 @Immutable

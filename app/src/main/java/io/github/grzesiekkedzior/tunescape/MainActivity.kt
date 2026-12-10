@@ -19,6 +19,8 @@ import io.github.grzesiekkedzior.tunescape.ui.discover.StationListTarget
 import io.github.grzesiekkedzior.tunescape.ui.discover.browseRoute
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
 import io.github.grzesiekkedzior.tunescape.ui.navigation.TuneScapeAppShell
+import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController
+import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
 import kotlinx.coroutines.launch
 
@@ -33,6 +35,19 @@ class MainActivity : ComponentActivity() {
         viewModelFactory {
             initializer { DiscoverCatalogViewModel((application as TuneScapeApplication).stationRepository) }
         }
+    }
+    private val playback by viewModels<PlaybackViewModel> {
+        viewModelFactory {
+            initializer {
+                val app = application as TuneScapeApplication
+                PlaybackViewModel({ SessionPlaybackController(app) }, { app.hasRetainedPlaybackSession })
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        playback.attachExisting()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,9 +75,16 @@ class MainActivity : ComponentActivity() {
             val popular by discover.state.collectAsStateWithLifecycle()
             val search by discover.searchState.collectAsStateWithLifecycle()
             val browse by catalog.state.collectAsStateWithLifecycle()
+            val player by playback.state.collectAsStateWithLifecycle()
             TuneScapeTheme {
                 TuneScapeAppShell(
                     navigation, popular = popular, onPopularRetry = discover::retry,
+                    playback = player,
+                    onStationPlayback = { station ->
+                        player.rowControl(station.id)?.let { playback.controlStation(station, it) }
+                    },
+                    onPlayerToggle = { player.control?.let(playback::controlPlayer) },
+                    onPlayerStop = playback::stop,
                     stationArtwork = (application as TuneScapeApplication).stationArtwork,
                     search = search,
                     browse = browse,

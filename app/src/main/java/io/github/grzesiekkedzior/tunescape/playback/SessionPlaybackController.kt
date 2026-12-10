@@ -10,16 +10,25 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.media3.session.MediaController
+import androidx.media3.session.SessionCommand
+import androidx.media3.session.SessionResult
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+internal interface PlaybackSessionConnection : PlaybackController, AutoCloseable {
+    val connection: StateFlow<SessionPlaybackController.Connection>
+    fun select(station: RadioStation, rejected: () -> Unit)
+    fun stopSelection(completed: (Boolean) -> Unit)
+}
 
 /** An on-demand main-thread connection for a UI owner. The service survives UI recreation. */
 @MainThread
-class SessionPlaybackController(context: Context, private val lifecycle: Lifecycle) : PlaybackController, AutoCloseable {
+internal class SessionPlaybackController(context: Context, private val lifecycle: Lifecycle? = null) : PlaybackSessionConnection {
     enum class Connection { Connecting, Connected, Failed, Disconnected, Closed }
 
     private val appContext = context.applicationContext
@@ -27,7 +36,7 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
     private val connectionStatus = MutableStateFlow(Connection.Connecting)
     /** The last observed service snapshot. Its initial value and disconnected values are non-authoritative. */
     override val state = snapshot.asStateFlow()
-    val connection = connectionStatus.asStateFlow()
+    override val connection = connectionStatus.asStateFlow()
     private var controller: MediaController? = null
     private val observer = object : DefaultLifecycleObserver {
         override fun onDestroy(owner: LifecycleOwner) = close()
@@ -35,7 +44,7 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
 
     init {
         requireMainThread()
-        require(lifecycle.currentState != Lifecycle.State.DESTROYED)
+        require(lifecycle?.currentState != Lifecycle.State.DESTROYED)
     }
 
     private val future = MediaController.Builder(
@@ -56,16 +65,17 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
     }).buildAsync()
 
     init {
-        lifecycle.addObserver(observer)
+        lifecycle?.addObserver(observer)
         Futures.addCallback(future, object : FutureCallback<MediaController> {
             override fun onSuccess(connected: MediaController) {
                 if (connectionStatus.value == Connection.Closed) return
-                if (!connected.isConnected) {
+                val initial = if (connected.isConnected) PlaybackSessionProtocol.decodeState(connected.sessionExtras) else null
+                if (initial == null) {
                     connectionStatus.value = Connection.Failed
                     return
                 }
                 controller = connected
-                PlaybackSessionProtocol.decodeState(connected.sessionExtras)?.let { snapshot.value = it }
+                snapshot.value = initial
                 connectionStatus.value = Connection.Connected
             }
 
@@ -75,9 +85,27 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
         }, ContextCompat.getMainExecutor(appContext))
     }
 
-    override fun play(station: RadioStation) {
+    override fun play(station: RadioStation) = select(station) {}
+
+    override fun select(station: RadioStation, rejected: () -> Unit) =
+        send(PlaybackSessionProtocol.selectStation, PlaybackSessionProtocol.encodeSelection(station)) {
+            if (!it) rejected()
+        }
+
+    override fun stopSelection(completed: (Boolean) -> Unit) =
+        send(PlaybackSessionProtocol.stopSelection, Bundle.EMPTY, completed)
+
+    private fun send(command: SessionCommand, arguments: Bundle, completed: (Boolean) -> Unit) {
         requireMainThread()
-        controller?.sendCustomCommand(PlaybackSessionProtocol.selectStation, PlaybackSessionProtocol.encodeSelection(station))
+        val connected = controller
+        if (connected == null) {
+            completed(false)
+            return
+        }
+        Futures.addCallback(connected.sendCustomCommand(command, arguments), object : FutureCallback<SessionResult> {
+            override fun onSuccess(result: SessionResult) = completed(result.resultCode == SessionResult.RESULT_SUCCESS)
+            override fun onFailure(cause: Throwable) = completed(false)
+        }, ContextCompat.getMainExecutor(appContext))
     }
 
     override fun pause() {
@@ -100,7 +128,7 @@ class SessionPlaybackController(context: Context, private val lifecycle: Lifecyc
         if (connectionStatus.value == Connection.Closed) return
         connectionStatus.value = Connection.Closed
         controller = null
-        lifecycle.removeObserver(observer)
+        lifecycle?.removeObserver(observer)
         MediaController.releaseFuture(future)
     }
 

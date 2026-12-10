@@ -6,6 +6,7 @@ import io.github.grzesiekkedzior.tunescape.model.RadioStation
 
 internal object PlaybackSessionProtocol {
     val selectStation = SessionCommand("io.github.grzesiekkedzior.tunescape.SELECT_STATION", Bundle.EMPTY)
+    val stopSelection = SessionCommand("io.github.grzesiekkedzior.tunescape.STOP_SELECTION", Bundle.EMPTY)
 
     fun encodeSelection(station: RadioStation) = Bundle().apply {
         putString("id", station.id)

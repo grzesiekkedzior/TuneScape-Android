@@ -1,0 +1,79 @@
+Mode	Package	Check	Result
+online	Unsigned release APK	Native libraries with matching CRC	4
+online	Unsigned release APK	Raster entries with matching CRC	11
+online	Unsigned release APK	License and notice entries with matching CRC	5
+online	Unsigned release APK	PublicCatalogPlaybackProbe	absent
+online	Unsigned release APK	CatalogPlaybackAndroidTest	absent
+online	Unsigned release APK	TuneScapePlaybackUi	absent
+online	Unsigned release APK	TuneScapePublicPlayback	absent
+online	Unsigned release APK	Fixture Radio One	absent
+online	Unsigned release APK	mockwebserver3	absent
+online	Unsigned release APK	com/google/android/gms	absent
+online	Unsigned release APK	station-artwork-v1	present
+online	Unsigned release APK	image/png	present
+online	Unsigned release APK	image/webp	present
+online	Unsigned release APK	PlaybackSessionService	present
+online	Unsigned release APK	RadioBrowserStationRepository	present
+online	Unsigned release APK	/json/tags	present
+online	Unsigned release APK	tagExact	present
+online	Unsigned release APK	catalog-footer	present
+online	Unsigned release APK	io.github.grzesiekkedzior.tunescape.STOP_SELECTION	present
+online	Release AAB	Native libraries with matching CRC	4
+online	Release AAB	Raster entries with matching CRC	11
+online	Release AAB	License and notice entries with matching CRC	5
+online	Release AAB	PublicCatalogPlaybackProbe	absent
+online	Release AAB	CatalogPlaybackAndroidTest	absent
+online	Release AAB	TuneScapePlaybackUi	absent
+online	Release AAB	TuneScapePublicPlayback	absent
+online	Release AAB	Fixture Radio One	absent
+online	Release AAB	mockwebserver3	absent
+online	Release AAB	com/google/android/gms	absent
+online	Release AAB	station-artwork-v1	present
+online	Release AAB	image/png	present
+online	Release AAB	image/webp	present
+online	Release AAB	PlaybackSessionService	present
+online	Release AAB	RadioBrowserStationRepository	present
+online	Release AAB	/json/tags	present
+online	Release AAB	tagExact	present
+online	Release AAB	catalog-footer	present
+online	Release AAB	io.github.grzesiekkedzior.tunescape.STOP_SELECTION	present
+online	R8 mapping	Compiler 9.5.29, min API 24	06a4232b19db5d5c4b6054eab73602944f31426b0c2bc1c1fcec6b3c36594c91
+offline	Unsigned release APK	Native libraries with matching CRC	4
+offline	Unsigned release APK	Raster entries with matching CRC	11
+offline	Unsigned release APK	License and notice entries with matching CRC	5
+offline	Unsigned release APK	PublicCatalogPlaybackProbe	absent
+offline	Unsigned release APK	CatalogPlaybackAndroidTest	absent
+offline	Unsigned release APK	TuneScapePlaybackUi	absent
+offline	Unsigned release APK	TuneScapePublicPlayback	absent
+offline	Unsigned release APK	Fixture Radio One	absent
+offline	Unsigned release APK	mockwebserver3	absent
+offline	Unsigned release APK	com/google/android/gms	absent
+offline	Unsigned release APK	station-artwork-v1	present
+offline	Unsigned release APK	image/png	present
+offline	Unsigned release APK	image/webp	present
+offline	Unsigned release APK	PlaybackSessionService	present
+offline	Unsigned release APK	RadioBrowserStationRepository	present
+offline	Unsigned release APK	/json/tags	present
+offline	Unsigned release APK	tagExact	present
+offline	Unsigned release APK	catalog-footer	present
+offline	Unsigned release APK	io.github.grzesiekkedzior.tunescape.STOP_SELECTION	present
+offline	Release AAB	Native libraries with matching CRC	4
+offline	Release AAB	Raster entries with matching CRC	11
+offline	Release AAB	License and notice entries with matching CRC	5
+offline	Release AAB	PublicCatalogPlaybackProbe	absent
+offline	Release AAB	CatalogPlaybackAndroidTest	absent
+offline	Release AAB	TuneScapePlaybackUi	absent
+offline	Release AAB	TuneScapePublicPlayback	absent
+offline	Release AAB	Fixture Radio One	absent
+offline	Release AAB	mockwebserver3	absent
+offline	Release AAB	com/google/android/gms	absent
+offline	Release AAB	station-artwork-v1	present
+offline	Release AAB	image/png	present
+offline	Release AAB	image/webp	present
+offline	Release AAB	PlaybackSessionService	present
+offline	Release AAB	RadioBrowserStationRepository	present
+offline	Release AAB	/json/tags	present
+offline	Release AAB	tagExact	present
+offline	Release AAB	catalog-footer	present
+offline	Release AAB	io.github.grzesiekkedzior.tunescape.STOP_SELECTION	present
+offline	R8 mapping	Compiler 9.5.29, min API 24	06a4232b19db5d5c4b6054eab73602944f31426b0c2bc1c1fcec6b3c36594c91

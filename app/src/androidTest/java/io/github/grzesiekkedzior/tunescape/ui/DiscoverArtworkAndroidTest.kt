@@ -63,7 +63,7 @@ class DiscoverArtworkAndroidTest {
             val rowsMs = SystemClock.elapsedRealtime() - start
             text("Popular stations")
             assertFalse(visible("Top stations"))
-            assertTrue(nodes().any { it.contentDescription == "Play" && !it.isEnabled })
+            assertTrue(nodes().any { it.contentDescription == "Play" && it.isEnabled })
             assertFalse(hasColor("Tall Fixture", Color.MAGENTA))
             capture("01-initials")
             release.complete(Unit)

@@ -19,6 +19,7 @@ import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
 import com.google.common.util.concurrent.Futures.immediateFuture
 import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.SettableFuture
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.TuneScapeApplication
 import kotlinx.coroutines.CoroutineScope
@@ -38,13 +39,16 @@ internal class PlaybackSessionService : MediaSessionService() {
     private var pausedTimeout: Job? = null
     private var retainedPause: PlaybackState? = null
     private var closing = false
+    private val app get() = application as TuneScapeApplication
 
     override fun onCreate() {
         super.onCreate()
-        engine = (application as TuneScapeApplication).createPlaybackEngine()
+        engine = app.createPlaybackEngine()
         adapter = SessionPlayer(engine, Looper.getMainLooper())
         val openApp = PendingIntent.getActivity(
-            this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
+            this, 0, Intent(this, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE,
         )
         session = MediaSession.Builder(this, adapter)
             .setSessionActivity(openApp)
@@ -57,6 +61,8 @@ internal class PlaybackSessionService : MediaSessionService() {
         })
         scope.launch {
             engine.state.collect { snapshot ->
+                app.hasRetainedPlaybackSession = snapshot.station != null &&
+                    (snapshot.playRequested || snapshot.phase == PlaybackPhase.Paused)
                 adapter.publishState()
                 val extras = PlaybackSessionProtocol.encodeState(snapshot)
                 for (controller in session.connectedControllers) {
@@ -86,6 +92,7 @@ internal class PlaybackSessionService : MediaSessionService() {
 
     override fun onDestroy() {
         closing = true
+        app.hasRetainedPlaybackSession = false
         scope.cancel()
         // Media3 unregisters released sessions, including bindings canceled before registration.
         session.release()
@@ -149,10 +156,19 @@ internal class PlaybackSessionService : MediaSessionService() {
             customCommand: SessionCommand,
             args: Bundle,
         ): ListenableFuture<SessionResult> {
-            if (closing || customCommand != PlaybackSessionProtocol.selectStation ||
-                !isAppController(controller) || session.isMediaNotificationController(controller)
+            if (closing || !isAppController(controller) || session.isMediaNotificationController(controller)
             ) return immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
 
+            if (customCommand == PlaybackSessionProtocol.stopSelection) {
+                if (!args.isEmpty) return immediateFuture(SessionResult(SessionError.ERROR_BAD_VALUE))
+                val applied = SettableFuture.create<SessionResult>()
+                // Idle controllers may lack COMMAND_STOP while an authorized selection is queued.
+                engine.stopAndConfirm { applied.set(SessionResult(SessionResult.RESULT_SUCCESS)) }
+                return applied
+            }
+            if (customCommand != PlaybackSessionProtocol.selectStation) {
+                return immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
+            }
             val station = try {
                 PlaybackSessionProtocol.decodeSelection(args)
             } catch (_: BadParcelableException) {
@@ -177,6 +193,7 @@ internal class PlaybackSessionService : MediaSessionService() {
         const val PAUSED_SESSION_TIMEOUT_MS = 60_000L
         val APP_COMMANDS: SessionCommands = SessionCommands.Builder()
             .add(PlaybackSessionProtocol.selectStation)
+            .add(PlaybackSessionProtocol.stopSelection)
             .build()
     }
 }

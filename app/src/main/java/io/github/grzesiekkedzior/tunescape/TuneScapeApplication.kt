@@ -9,6 +9,9 @@ import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 
 /** Composition root for the shared catalog, artwork cache and service-owned playback. */
 internal open class TuneScapeApplication : Application() {
+    // Both the unexported service and the Activity run on this process's main looper.
+    var hasRetainedPlaybackSession = false
+
     private val artwork = lazy { StationArtworkStore(cacheDir) }
     open val stationArtwork: StationArtworkStore? get() = artwork.value
 

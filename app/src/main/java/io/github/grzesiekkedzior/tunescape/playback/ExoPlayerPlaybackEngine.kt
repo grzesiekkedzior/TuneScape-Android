@@ -86,6 +86,10 @@ internal class ExoPlayerPlaybackEngine(
     override fun pause() = command(operations::pause)
     override fun resume() = command(operations::resume)
     override fun stop() = command(operations::stop)
+    fun stopAndConfirm(applied: () -> Unit) = command {
+        operations.stop()
+        applied()
+    }
     fun expirePause(paused: PlaybackState) = command { operations.expirePause(paused) }
     fun release() = command(operations::release)
 
