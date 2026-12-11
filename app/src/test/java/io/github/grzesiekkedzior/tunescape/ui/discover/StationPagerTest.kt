@@ -1,5 +1,6 @@
 package io.github.grzesiekkedzior.tunescape.ui.discover
 
+import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserDecodingException
 import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException
 import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
@@ -115,6 +116,99 @@ class StationPagerTest {
         assertEquals(STATION_WINDOW_LIMIT, rows.windowStart)
         assertEquals(50, rows.stations.size)
         assertEquals("station-${STATION_WINDOW_LIMIT}", rows.stations.first().id)
+    }
+
+    @Test
+    fun repeatedWindowReplacementDropsOldIdsAndRetriesTheFailedBoundaryOffset() = exercise {
+        val windowCount = 4
+        val pagesPerWindow = STATION_WINDOW_LIMIT / STATION_PAGE_SIZE
+        val failAt = STATION_WINDOW_LIMIT * 2
+        var failOnce = true
+        respond = { _, offset ->
+            if (offset == failAt && failOnce) {
+                failOnce = false
+                throw RadioBrowserNetworkException(RadioBrowserNetworkException.Kind.HTTP, statusCode = 503)
+            }
+            val index = offset % STATION_WINDOW_LIMIT
+            // Repeat IDs after each boundary as a mutable remote directory may do.
+            page(offset, index until index + STATION_PAGE_SIZE)
+        }
+
+        first()
+        repeat(windowCount) { window ->
+            val offset = window * STATION_WINDOW_LIMIT
+            assertEquals(offset, rows.windowStart)
+            assertEquals(STATION_PAGE_SIZE, rows.stations.size)
+            repeat(pagesPerWindow - 1) {
+                send(automatic())
+                settled()
+            }
+            assertEquals(STATION_WINDOW_LIMIT, rows.stations.map { it.id }.distinct().size)
+            val boundary = (rows.tail as PageTail.WindowLimit).cursor
+            assertEquals(offset + STATION_WINDOW_LIMIT, boundary.offset)
+            val originalRequests = requests.size
+            send(PageIntent(boundary, automatic = true))
+            assertEquals(originalRequests, requests.size)
+            if (window == windowCount - 1) return@repeat
+
+            val previous = rows
+            send(PageIntent(boundary, automatic = false))
+            settled()
+            if (boundary.offset == failAt) {
+                val failed = rows.tail as PageTail.Failed
+                assertEquals(failAt, failed.cursor.offset)
+                assertTrue(failed.newWindow)
+                assertEquals(previous.stations, rows.stations)
+                send(PageIntent(failed.cursor, automatic = false))
+                settled()
+            }
+            send(PageIntent(boundary, automatic = true))
+            assertEquals(offset + STATION_WINDOW_LIMIT, rows.windowStart)
+            assertEquals("station-0", rows.stations.first().id)
+        }
+        val expected = (0 until STATION_WINDOW_LIMIT * windowCount step STATION_PAGE_SIZE).toMutableList()
+        expected.add(expected.indexOf(failAt), failAt)
+        assertEquals(expected, requests)
+    }
+
+    @Test
+    fun repeatedAppendFailuresRetainTheVisiblePageAndKeepRetryOnTheSameOffset() = exercise {
+        val failures = listOf(
+            RadioBrowserNetworkException(RadioBrowserNetworkException.Kind.DISCOVERY) to CatalogError.Directory,
+            RadioBrowserNetworkException(RadioBrowserNetworkException.Kind.CONNECTION) to CatalogError.Directory,
+            RadioBrowserNetworkException(RadioBrowserNetworkException.Kind.TIMEOUT) to CatalogError.Timeout,
+            RadioBrowserNetworkException(RadioBrowserNetworkException.Kind.TLS) to CatalogError.SecureConnection,
+            RadioBrowserNetworkException(RadioBrowserNetworkException.Kind.HTTP, statusCode = 502) to CatalogError.Server,
+            RadioBrowserNetworkException(RadioBrowserNetworkException.Kind.HTTP, statusCode = 503) to CatalogError.Server,
+            RadioBrowserNetworkException(RadioBrowserNetworkException.Kind.INVALID_RESPONSE) to CatalogError.InvalidResponse,
+            RadioBrowserDecodingException(RadioBrowserDecodingException.Kind.INVALID_JSON) to CatalogError.InvalidResponse,
+            RadioBrowserDecodingException(RadioBrowserDecodingException.Kind.INVALID_UTF8) to CatalogError.InvalidResponse,
+        )
+        val responses = failures.iterator()
+        respond = { _, offset ->
+            when (offset) {
+                0 -> page(0, 0..49)
+                50 -> if (responses.hasNext()) throw responses.next().first else page(50, 50..55, raw = 6)
+                else -> error("An append failure must not advance the offset")
+            }
+        }
+        first()
+        val retained = rows.stations
+        var retry = automatic()
+        for ((_, expectedError) in failures) {
+            send(retry)
+            settled()
+            val failure = rows.tail as PageTail.Failed
+            assertEquals(expectedError, failure.reason)
+            assertEquals(50, failure.cursor.offset)
+            assertEquals(retained, rows.stations)
+            retry = PageIntent(failure.cursor, automatic = false)
+        }
+        send(retry)
+        settled()
+        assertEquals(56, rows.stations.size)
+        assertEquals(PageTail.End, rows.tail)
+        assertEquals(listOf(0) + List(failures.size + 1) { 50 }, requests)
     }
 
     @Test

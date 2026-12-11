@@ -1,0 +1,4 @@
+Run	Valid cold	Valid warm	Separate hot return	Observed package ANR/crash events	Notes
+First quiet series	20	0	121 ms	0	Twenty attempted warm launches rejected the named NEW_TASK switch before starting an Activity
+Quiet series with numeric flags	20	20	224 ms	0	New process for cold starts; resident process for warm starts and the hot return; all samples had zero playback services
+ATrace	1	—	—	—	Separate traced launch; 1643 ms reported by Android and 1635 ms between launch trace markers

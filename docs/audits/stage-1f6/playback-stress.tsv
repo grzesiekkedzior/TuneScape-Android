@@ -1,0 +1,9 @@
+Batch	Completed	Audio advancement callbacks
+play-stop	50	
+switch	50	
+pause-resume	30	
+rapid-replacement	20	
+stop-during-connection	20	
+stop-during-reconnect	1	152
+recover-after-reset	1	
+exhaust-reconnect-budget	1	

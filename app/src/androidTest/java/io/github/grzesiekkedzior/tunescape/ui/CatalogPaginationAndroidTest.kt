@@ -3,11 +3,16 @@ package io.github.grzesiekkedzior.tunescape.ui
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Color
 import android.graphics.Rect
+import android.os.Build
 import android.os.Debug
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.grzesiekkedzior.tunescape.MainActivity
@@ -22,6 +27,8 @@ import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.model.StationPage
 import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import io.github.grzesiekkedzior.tunescape.model.StationTag
+import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverViewModel
+import io.github.grzesiekkedzior.tunescape.ui.discover.SearchUiState
 import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicInteger
@@ -116,12 +123,28 @@ class CatalogPaginationAndroidTest {
                 else -> error("Unexpected search window")
             }
         }
-        withActivity(fixture) {
+        withActivity(fixture) { scenario ->
             ui.text("Popular fixture 1")
             ui.replace("jazz")
             ui.text("jazz fixture 1")
+            hideKeyboardBeforeScrolling(scenario)
             scrollToRequestedOffset(fixture, "jazz", 50)
-            visibleAppended("jazz", 51..100, long = true)
+            try {
+                visibleAppended("jazz", 51..100, long = true)
+            } catch (failure: IllegalStateException) {
+                scenario.onActivity { activity ->
+                    val search = ViewModelProvider.create(activity)[DiscoverViewModel::class.java].searchState.value
+                    val count = (search as? SearchUiState.Content)?.stations?.size
+                    val ime = ViewCompat.getRootWindowInsets(activity.window.decorView)
+                        ?.isVisible(WindowInsetsCompat.Type.ime())
+                    Log.i("TuneScapePaginationFixture",
+                        "search_state=${search.javaClass.simpleName} rows=$count keyboard=$ime offsets=${fixture.offsets("jazz")}")
+                }
+                if (InstrumentationRegistry.getArguments().getString("paginationDiagnostics") == "true") {
+                    runCatching { ui.capture("search-viewport-stall", "stage-1f6") }
+                }
+                throw failure
+            }
             capture("06-search-appended")
             reveal(ui, "Loading more stations…")
             ui.replace("news")
@@ -206,12 +229,13 @@ class CatalogPaginationAndroidTest {
 
     private fun visibleAppended(query: String, expectedIndices: IntRange, long: Boolean = false): String {
         val expected = expectedIndices.map { "$query fixture $it" }.toSet()
-        repeat(if (long) 12 else 8) {
-            ui.nodes().mapNotNull { it.text?.toString() }.firstOrNull { it in expected }?.let { return it }
-            swipeRows(long)
+        val maximumSwipes = if (long) 12 else 8
+        repeat(maximumSwipes + 1) { swipes ->
+            freshViewportNodes().mapNotNull { it.text?.toString() }.firstOrNull { it in expected }?.let { return it }
+            if (swipes < maximumSwipes) swipeRows(long)
         }
         error("No appended row is visible. Screen text: " +
-            ui.nodes().mapNotNull { it.text?.toString() }.joinToString())
+            freshViewportNodes().mapNotNull { it.text?.toString() }.joinToString())
     }
 
     private fun scrollToRequestedOffset(fixture: PaginationFixture, query: String, offset: Int) {
@@ -222,9 +246,23 @@ class CatalogPaginationAndroidTest {
         error("Scrolling $query did not request offset $offset. Requests: ${fixture.offsets(query)}")
     }
 
+    private fun hideKeyboardBeforeScrolling(scenario: ActivityScenario<MainActivity>) {
+        val ime = WindowInsetsCompat.Type.ime()
+        scenario.onActivity { activity ->
+            WindowCompat.getInsetsController(activity.window, activity.window.decorView).hide(ime)
+        }
+        ui.await {
+            var visible = true
+            scenario.onActivity { activity ->
+                visible = ViewCompat.getRootWindowInsets(activity.window.decorView)?.isVisible(ime) == true
+            }
+            !visible
+        }
+    }
+
     private fun swipeRows(long: Boolean) {
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
-        val viewport = ui.nodes().filter(AccessibilityNodeInfo::isScrollable)
+        val viewport = freshViewportNodes().filter(AccessibilityNodeInfo::isScrollable)
             .map { Rect().also(it::getBoundsInScreen) }.maxByOrNull { it.height() }?.takeIf { it.height() > 200 }
         val bounds = viewport ?: Rect().also(checkNotNull(automation.rootInActiveWindow)::getBoundsInScreen)
         val x = bounds.centerX()
@@ -239,6 +277,14 @@ class CatalogPaginationAndroidTest {
             automation.executeShellCommand("input swipe $x $bottom $x $upper 380"),
         ).use { it.readBytes() }
         SystemClock.sleep(250)
+    }
+
+    private fun freshViewportNodes(): Sequence<AccessibilityNodeInfo> {
+        // API 37 can return rows from before the last gesture even after the new rows have drawn.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            InstrumentationRegistry.getInstrumentation().uiAutomation.clearCache()
+        }
+        return ui.nodes()
     }
 
     private fun systemBack() {

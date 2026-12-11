@@ -3,7 +3,10 @@ package io.github.grzesiekkedzior.tunescape
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
+import android.os.StrictMode
+import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.AndroidJUnitRunner
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
@@ -13,6 +16,7 @@ import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackLifecycleProbe
+import io.github.grzesiekkedzior.tunescape.playback.runPlaybackStressProbe
 
 class PlaybackTestRunner : AndroidJUnitRunner() {
     override fun newApplication(cl: ClassLoader, className: String, context: Context): Application =
@@ -27,13 +31,53 @@ class PlaybackTestRunner : AndroidJUnitRunner() {
         // The host runs opt-in lifecycle probes separately from the JUnit regression count.
         val result = Bundle()
         try {
-            runPlaybackLifecycleProbe(this, mode)
+            when (mode) {
+                "Stress" -> runPlaybackStressProbe(this)
+                "ColdInitialization" -> observeColdInitialization()
+                else -> runPlaybackLifecycleProbe(this, mode)
+            }
             result.putString("playbackLifecycleProbe", "PASS")
             finish(Activity.RESULT_OK, result)
         } catch (failure: Exception) {
             result.putString("playbackLifecycleProbe", "FAIL: ${failure.javaClass.simpleName}: ${failure.message}")
             finish(Activity.RESULT_CANCELED, result)
         }
+    }
+
+    private fun observeColdInitialization() {
+        check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+        val app = targetContext.applicationContext as PlaybackTestApplication
+        val violations = mutableListOf<String>()
+        lateinit var saved: StrictMode.ThreadPolicy
+        try {
+            runOnMainSync {
+                saved = StrictMode.getThreadPolicy()
+                StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.Builder()
+                    .detectDiskReads().detectDiskWrites().detectNetwork()
+                    .penaltyListener({ it.run() }) { violation ->
+                        if (violation.stackTrace.any {
+                                it.className == TuneScapeApplication::class.java.name ||
+                                    it.className.startsWith("${TuneScapeApplication::class.java.name}$")
+                            }
+                        ) {
+                            val frames = violation.stackTrace.filter {
+                                it.className.startsWith(app.packageName) ||
+                                    it.className.startsWith("okhttp3.") ||
+                                    it.className.startsWith("android.app.ContextImpl")
+                            }.take(8).joinToString(",") { "${it.className}.${it.methodName}" }
+                            violations += violation.javaClass.simpleName
+                            Log.i("TuneScapeColdInit", "violation=${violation.javaClass.simpleName} frames=$frames")
+                        }
+                    }.build())
+                app.productionCatalog()
+                app.productionArtwork()
+            }
+            // StrictMode delivers the batched violations after the main-looper callback returns.
+            waitForIdleSync()
+        } finally {
+            runOnMainSync { StrictMode.setThreadPolicy(saved) }
+        }
+        check(violations.isEmpty()) { "Cold app composition performed main-looper I/O: $violations" }
     }
 }
 
@@ -46,6 +90,7 @@ internal class PlaybackTestApplication : TuneScapeApplication() {
         get() = stationRepositoryForTest ?: EmptyPopularCatalog
 
     fun productionCatalog(): StationRepository = super.stationRepository
+    fun productionArtwork(): StationArtworkStore? = super.stationArtwork
 
     override fun createPlaybackEngine(): ExoPlayerPlaybackEngine =
         engineForTest?.invoke() ?: super.createPlaybackEngine()

@@ -516,7 +516,7 @@ The controller retains the last service snapshot when a connection closes. Consu
 
 ## Discover station artwork
 
-The application composition root shares one `StationArtworkStore`. Visible Popular rows observe their Activity's STARTED lifecycle and consume the repository's existing `RadioStation.faviconUrl` as optional presentation data. Content publication, catalog cancellation and playback ownership are independent of artwork. The memory cache and pending operations hold no Activity.
+The application composition root shares one `StationArtworkStore`. Its disk cache resolves Android's cache directory on first use by an artwork worker. Visible Popular rows observe their Activity's STARTED lifecycle and consume the repository's existing `RadioStation.faviconUrl` as optional presentation data. Content publication, catalog cancellation and playback ownership are independent of artwork. The memory cache and pending operations hold no Activity.
 
 Artwork uses a dedicated direct HTTPS OkHttp client with audited stream URL, DNS and socket checks, manually validated redirects and its own byte and request budgets. Android inspects dimensions before sampled decoding. The store shares one request per validated URL and size variant, and owns byte-limited memory and application-private disk caches. Compose preserves station-row dimensions and renders the existing initials until artwork is available. Startup can contact the catalog and third-party hosts for logos visible in the viewport. [Stage 1F.2A](stages/STAGE-1F.2A.md)
 

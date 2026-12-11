@@ -1,0 +1,9 @@
+Phase	Termination	Gone	New process	No playback service after relaunch	Relaunch RX delta	Relaunch TX delta	Result
+Idle	SIGKILL via same-UID run-as	True	True	True	5649	1457	PASS
+CatalogLoading	SIGKILL via same-UID run-as	True	True	True	222235	9676	PASS
+ArtworkLoading	SIGKILL via same-UID run-as	True	True	True	133854	4375	PASS
+Connecting	SIGKILL via same-UID run-as	True	True	True	121377	4319	PASS
+Buffering	SIGKILL via same-UID run-as	True	True	True	178221	5855	PASS
+Playing	SIGKILL via same-UID run-as	True	True	True	183655	5095	PASS
+Paused	SIGKILL via same-UID run-as	True	True	True	166466	4775	PASS
+Reconnect	SIGKILL via same-UID run-as	True	True	True	146174	4495	PASS

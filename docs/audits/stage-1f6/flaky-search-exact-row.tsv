@@ -1,0 +1,4 @@
+Attempt	Case	Elapsed s	Result
+1	ui.CatalogPaginationAndroidTest#searchAppendsAndReplacingTheQueryCancelsItsNextWindow	45.34	FAIL
+2	ui.CatalogPaginationAndroidTest#searchAppendsAndReplacingTheQueryCancelsItsNextWindow	44.66	FAIL
+3	ui.CatalogPaginationAndroidTest#searchAppendsAndReplacingTheQueryCancelsItsNextWindow	46.94	FAIL

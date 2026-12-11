@@ -12,7 +12,7 @@ internal open class TuneScapeApplication : Application() {
     // Both the unexported service and the Activity run on this process's main looper.
     var hasRetainedPlaybackSession = false
 
-    private val artwork = lazy { StationArtworkStore(cacheDir) }
+    private val artwork = lazy { StationArtworkStore(cache = { cacheDir }) }
     open val stationArtwork: StationArtworkStore? get() = artwork.value
 
     open val stationRepository: StationRepository by lazy {

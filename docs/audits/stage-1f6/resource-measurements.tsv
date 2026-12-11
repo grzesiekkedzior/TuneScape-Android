@@ -1,0 +1,54 @@
+Workload	Attempt	Phase	Owners	Calls	Descriptors	Descriptor categories	Threads	PSS KiB	Native allocated B	Java used B	CPU ms	Graphics KiB	Thread categories
+Soak60	PASS	soak-before	1	0	143	{anon=23, device=23, path=81, pipe=2, socket=14}	29	164190	17787808	40496816	3479		
+Soak60	PASS	soak-60	1	1	186	{anon=29, device=24, path=115, pipe=2, socket=16}	43	177176	18518144	45612608	6741		
+Soak60	PASS	soak-300	1	1	184	{anon=29, device=24, path=113, pipe=2, socket=16}	43	188822	18527184	56819392	14327		
+Soak60	PASS	soak-600	1	1	164	{anon=20, device=18, path=111, pipe=2, socket=13}	46	180980	18383776	47604096	23592		
+Soak60	PASS	soak-900	1	1	167	{anon=20, device=18, path=114, pipe=2, socket=13}	46	179332	18392032	45973840	31340		
+Soak60	PASS	soak-1200	1	1	167	{anon=20, device=18, path=114, pipe=2, socket=13}	46	178673	18393440	45261184	38879		
+Soak60	PASS	soak-1500	1	1	168	{anon=20, device=18, path=115, pipe=2, socket=13}	46	178729	18394944	45199648	46448		
+Soak60	PASS	soak-1800	1	1	165	{anon=20, device=18, path=112, pipe=2, socket=13}	45	178671	18386768	45101344	53687		
+Soak60	PASS	soak-2100	1	1	167	{anon=20, device=18, path=114, pipe=2, socket=13}	46	178687	18399136	45142352	60708		
+Soak60	PASS	soak-2400	1	1	165	{anon=20, device=18, path=112, pipe=2, socket=13}	46	175784	18396544	45244752	68096		
+Soak60	PASS	soak-2700	1	1	167	{anon=20, device=18, path=114, pipe=2, socket=13}	45	175717	18392752	45089056	74963		
+Soak60	PASS	soak-3000	1	1	167	{anon=20, device=18, path=114, pipe=2, socket=13}	45	175653	18393200	44998944	82008		
+Soak60	PASS	soak-3300	1	1	165	{anon=20, device=18, path=112, pipe=2, socket=13}	46	175769	18397728	45138256	89340		
+Soak60	PASS	soak-3600	1	1	167	{anon=20, device=18, path=114, pipe=2, socket=13}	45	176321	18829232	45142304	96620		
+Soak60	PASS	soak-stopped	1	0	144	{anon=18, device=18, path=94, pipe=2, socket=12}	45	176025	18268368	45437504	96727		
+Soak60	PASS	soak-released	0	0	135	{anon=16, device=18, path=87, pipe=2, socket=12}	40	176192	18239104	45634112	96766		
+Playback stress	PASS	idle	0	0	142	{anon=21, device=24, path=81, pipe=2, socket=14}	27	137175	17671504	10163680	3720	0	{binder=6, network=1, other=19, render=1}
+Playback stress	PASS	playing	1	1	187	{anon=29, device=25, path=115, pipe=2, socket=16}	45	145305	18588496	15050640	4528	0	{binder=6, media=9, network=5, other=24, render=1}
+Playback stress	PASS	stop-10	1	0	202	{anon=27, device=25, path=124, pipe=2, socket=24}	48	151597	18728960	23294400	5537	0	{binder=8, media=5, network=8, other=24, render=1}
+Playback stress	PASS	stop-20	1	0	252	{anon=27, device=25, path=164, pipe=2, socket=34}	49	157668	19001088	32397824	6589	0	{binder=9, media=7, network=8, other=24, render=1}
+Playback stress	PASS	stop-30	1	0	278	{anon=27, device=24, path=181, pipe=2, socket=44}	49	144488	18932368	10710368	7626	0	{binder=9, media=7, network=8, other=24, render=1}
+Playback stress	PASS	stop-40	1	0	283	{anon=27, device=24, path=176, pipe=2, socket=54}	49	146166	19012672	13130640	8785	0	{binder=9, media=5, network=8, other=24, render=1}
+Playback stress	PASS	stop-50	1	0	285	{anon=27, device=24, path=168, pipe=2, socket=64}	49	143778	19001280	9990064	9867	0	{binder=9, media=7, network=8, other=24, render=1}
+Playback stress	PASS	switch-10	1	1	334	{anon=29, device=24, path=203, pipe=2, socket=76}	51	145938	19271024	13142880	10968	0	{binder=9, media=9, network=8, other=24, render=1}
+Playback stress	PASS	switch-20	1	1	352	{anon=29, device=24, path=211, pipe=2, socket=86}	51	143716	19282960	9203248	11923	0	{binder=9, media=9, network=8, other=24, render=1}
+Playback stress	PASS	switch-30	1	1	361	{anon=29, device=24, path=210, pipe=2, socket=96}	51	145267	19363056	11562032	12772	0	{binder=9, media=9, network=8, other=24, render=1}
+Playback stress	PASS	switch-40	1	1	376	{anon=29, device=24, path=215, pipe=2, socket=106}	52	146626	19467408	13556192	13608	0	{binder=9, media=9, network=9, other=24, render=1}
+Playback stress	PASS	switch-50	1	1	386	{anon=29, device=24, path=215, pipe=2, socket=116}	52	143398	19446432	15136832	14521	0	{binder=9, media=9, network=9, other=24, render=1}
+Playback stress	PASS	paused	1	0	356	{anon=27, device=24, path=187, pipe=2, socket=116}	48	144641	19329504	10366896	14678	0	{binder=9, media=5, network=9, other=24, render=1}
+Playback stress	PASS	resume-10	1	1	393	{anon=29, device=24, path=211, pipe=2, socket=127}	52	146911	19576496	13331536	15646	0	{binder=9, media=9, network=9, other=24, render=1}
+Playback stress	PASS	resume-20	1	1	402	{anon=29, device=24, path=210, pipe=2, socket=137}	53	144003	19562208	15656992	16615	0	{binder=10, media=9, network=9, other=24, render=1}
+Playback stress	PASS	resume-30	1	1	412	{anon=29, device=24, path=210, pipe=2, socket=147}	53	146151	19668288	11938832	17633	0	{binder=10, media=9, network=8, other=25, render=1}
+Playback stress	PASS	recreated	1	1	415	{anon=35, device=24, path=207, pipe=2, socket=147}	53	148701	20131808	14593456	17946	0	{binder=10, media=9, network=9, other=24, render=1}
+Playback stress	PASS	rapid-5	1	0	399	{anon=39, device=24, path=180, pipe=2, socket=154}	51	150453	20001344	14847600	18553	0	{binder=10, media=7, network=9, other=24, render=1}
+Playback stress	PASS	rapid-10	1	0	400	{anon=39, device=24, path=176, pipe=2, socket=159}	51	144575	19751088	13991568	19097	0	{binder=10, media=7, network=9, other=24, render=1}
+Playback stress	PASS	rapid-15	1	0	407	{anon=39, device=24, path=178, pipe=2, socket=164}	51	141791	19929392	13999664	19644	0	{binder=10, media=7, network=9, other=24, render=1}
+Playback stress	PASS	rapid-20	1	0	415	{anon=39, device=24, path=180, pipe=2, socket=170}	51	149089	19970592	14392992	20149	0	{binder=10, media=7, network=9, other=24, render=1}
+Playback stress	PASS	connecting	1	1	416	{anon=39, device=24, path=179, pipe=2, socket=172}	50	145909	19882816	9318400	20214	0	{binder=10, media=6, network=7, other=26, render=1}
+Playback stress	PASS	cancel-5	1	0	419	{anon=39, device=24, path=179, pipe=2, socket=175}	52	147941	19968176	12251808	20349	0	{binder=10, media=5, network=8, other=28, render=1}
+Playback stress	PASS	cancel-10	1	0	424	{anon=39, device=24, path=179, pipe=2, socket=180}	56	140913	20078416	15316512	20518	0	{binder=10, media=5, network=7, other=33, render=1}
+Playback stress	PASS	cancel-15	1	0	429	{anon=39, device=24, path=179, pipe=2, socket=185}	62	148357	20070176	11039680	20685	0	{binder=11, media=5, network=7, other=38, render=1}
+Playback stress	PASS	cancel-20	1	0	434	{anon=39, device=24, path=179, pipe=2, socket=190}	67	151081	20200320	14542752	20894	0	{binder=11, media=5, network=7, other=43, render=1}
+Playback stress	PASS	final-idle	0	0	321	{anon=37, device=24, path=87, pipe=2, socket=171}	63	148737	19989952	12382736	21162	0	{binder=12, media=4, network=23, other=23, render=1}
+Playback stress	PASS	fixture-closed	0	0	131	{anon=14, device=18, path=87, pipe=2, socket=10}	59	144788	19549360	9760768	21337	0	{binder=12, media=4, network=15, other=23, render=1}
+Artwork stress	PASS	artwork-initial	0	0	103	{anon=7, device=13, path=74, pipe=2, socket=7}	23	110628	6037024	6632448	1470	0	{binder=3, network=1, other=19}
+Artwork stress	PASS	artwork-batch-1	0	0	103	{anon=7, device=13, path=74, pipe=2, socket=7}	84	122362	9122272	16900912	2063	0	{binder=3, coroutine=6, network=15, other=60}
+Artwork stress	PASS	artwork-batch-2	0	0	103	{anon=7, device=13, path=74, pipe=2, socket=7}	126	131697	12085920	28515280	2404	0	{binder=3, coroutine=8, network=15, other=100}
+Artwork stress	PASS	artwork-batch-3	0	0	103	{anon=7, device=13, path=74, pipe=2, socket=7}	166	126938	10706912	42132736	2866	0	{binder=3, coroutine=8, network=15, other=140}
+Artwork stress	PASS	artwork-batch-4	0	0	102	{anon=7, device=12, path=74, pipe=2, socket=7}	48	121908	11769424	5973248	3363	0	{binder=3, coroutine=8, network=15, other=20}
+Artwork stress	PASS	artwork-batch-5	0	0	102	{anon=7, device=12, path=74, pipe=2, socket=7}	46	122253	13083904	6255872	3843	0	{binder=3, coroutine=8, network=15, other=20}
+Artwork stress	PASS	artwork-batch-6	0	0	102	{anon=7, device=12, path=74, pipe=2, socket=7}	46	124045	14410528	6034688	4331	0	{binder=3, coroutine=8, network=15, other=20}
+Artwork stress	PASS	artwork-batch-7	0	0	102	{anon=7, device=12, path=74, pipe=2, socket=7}	46	123995	14937632	7337216	4853	0	{binder=3, coroutine=8, network=15, other=20}
+Artwork stress	PASS	artwork-settled	0	0	107	{anon=7, device=12, path=74, pipe=6, socket=8}	48	115575	6647056	5031168	4967	0	{binder=3, coroutine=8, network=14, other=21}

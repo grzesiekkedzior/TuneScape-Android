@@ -4,15 +4,36 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
 import android.os.Looper
+import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.grzesiekkedzior.tunescape.playback.logPlaybackProbeResources
+import io.github.grzesiekkedzior.tunescape.playback.stream.CheckedStreamSocket
+import io.github.grzesiekkedzior.tunescape.playback.stream.GuardedSocketFactory
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
+import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.util.UUID
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import mockwebserver3.Dispatcher
+import mockwebserver3.MockResponse
+import mockwebserver3.MockWebServer
+import mockwebserver3.RecordedRequest
+import okhttp3.Dns
+import okhttp3.Protocol
+import okhttp3.tls.HandshakeCertificates
+import okhttp3.tls.HeldCertificate
+import okio.Buffer
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -32,6 +53,9 @@ class ArtworkAndroidTest {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 add(Bitmap.CompressFormat.WEBP_LOSSY to "image/webp")
                 add(Bitmap.CompressFormat.WEBP_LOSSLESS to "image/webp")
+            } else {
+                @Suppress("DEPRECATION")
+                add(Bitmap.CompressFormat.WEBP to "image/webp")
             }
         }
         for ((format, mime) in formats) {
@@ -71,15 +95,23 @@ class ArtworkAndroidTest {
             var now = 1_800_000_000_000L
             val networkReads = AtomicInteger()
             val png = artworkFixture(32, 24, Color.MAGENTA)
-            fun store() = StationArtworkStore(directory, clock = { now }, memoryBudget = 3_200, fetch = { _, hit, bytes ->
+            val directoryLookups = AtomicInteger()
+            val cache = {
+                assertNotSame(Looper.getMainLooper().thread, Thread.currentThread())
+                directoryLookups.incrementAndGet()
+                directory
+            }
+            fun store() = StationArtworkStore(cache, clock = { now }, memoryBudget = 3_200, fetch = { _, hit, bytes ->
                 assertNotSame(Looper.getMainLooper().thread, Thread.currentThread())
                 hit()
                 bytes(png.size.toLong())
                 networkReads.incrementAndGet()
                 EncodedArtwork(png, null)
             })
-            val first = store()
-            val firstLogo = first.load(A)
+            val first = withContext(Dispatchers.Main) { store() }
+            assertEquals(0, directoryLookups.get())
+            val firstLogo = withContext(Dispatchers.Main) { first.load(A) }
+            assertEquals(1, directoryLookups.get())
             assertNotNull(firstLogo)
             assertSame(firstLogo, first.load(A))
             assertEquals(1, first.stats().memoryHits)
@@ -158,6 +190,87 @@ class ArtworkAndroidTest {
             assertNotNull(store.load(A))
             assertEquals(2, count.get())
             assertEquals(1, store.stats().failures.getValue(ArtworkFailure.Timeout))
+        }
+    }
+
+    @Test
+    fun repeatedHttpsArtworkLoadsReleaseSlotsAndKeepDecodedAndDiskReuseBounded() = withCache { directory ->
+        runBlocking {
+            val host = "radio.example"
+            val publicAddress = InetAddress.getByAddress(byteArrayOf(93, 184.toByte(), 216.toByte(), 34))
+            val loopback = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
+            val certificate = HeldCertificate.Builder().addSubjectAlternativeName(host).build()
+            val serverTls = HandshakeCertificates.Builder().heldCertificate(certificate).build()
+            val clientTls = HandshakeCertificates.Builder().addTrustedCertificate(certificate.certificate).build()
+            val png = artworkFixture(128, 128, Color.CYAN)
+            val response = MockResponse.Builder().addHeader("Content-Type", "image/png")
+                .body(Buffer().write(png)).build()
+            val pending = response.newBuilder().bodyDelay(3, TimeUnit.SECONDS).build()
+            MockWebServer().use { server ->
+                server.protocols = listOf(Protocol.HTTP_1_1)
+                server.useHttps(serverTls.sslSocketFactory())
+                server.dispatcher = object : Dispatcher() {
+                    override fun dispatch(request: RecordedRequest): MockResponse = when (request.url.encodedPath) {
+                        "/missing" -> MockResponse(code = 404)
+                        "/pending" -> pending
+                        else -> response
+                    }
+                }
+                server.start(loopback, 0)
+                val client = ArtworkHttpClient(
+                    lookup = Dns { listOf(publicAddress) },
+                    sockets = GuardedSocketFactory {
+                        object : CheckedStreamSocket() {
+                            override fun connectPublic(endpoint: InetSocketAddress, timeout: Int) {
+                                check(endpoint.address == publicAddress && endpoint.port == server.port)
+                                super.connectPublic(InetSocketAddress(loopback, server.port), timeout)
+                            }
+                        }
+                    },
+                    tls = clientTls.sslSocketFactory() to clientTls.trustManager,
+                )
+                val base = "https://$host:${server.port}"
+                val store = StationArtworkStore(directory, fetch = client::fetch)
+                suspend fun sample(phase: String): ArtworkStats {
+                    withTimeout(5_000) {
+                        while (store.stats().queue.active != 0) delay(10)
+                    }
+                    val stats = store.stats()
+                    assertEquals(0, stats.queue.pending)
+                    assertTrue(stats.memoryBytes <= ARTWORK_MEMORY_BUDGET)
+                    assertTrue(stats.diskBytes <= ARTWORK_DISK_BUDGET)
+                    assertTrue(stats.queue.peakActive <= MAX_ACTIVE_ARTWORK)
+                    assertTrue(stats.queue.peakPending <= MAX_PENDING_ARTWORK)
+                    Log.i("TuneScapeArtworkStress", "sample=$phase stats=$stats")
+                    logPlaybackProbeResources("artwork-$phase", 0, 0)
+                    return stats
+                }
+                sample("initial")
+                repeat(7) { batch ->
+                    val indices = batch * 20 until (batch + 1) * 20
+                    assertTrue(indices.map { async { store.load("$base/logo-$it") } }.awaitAll().all { it != null })
+                    assertEquals((batch + 1) * 20, sample("batch-${batch + 1}").decoded)
+                }
+                assertNotNull(store.load("$base/logo-139"))
+                assertEquals(1, store.stats().memoryHits)
+                assertNotNull(store.load("$base/logo-0"))
+                assertEquals(1, store.stats().diskHits)
+                store.trimMemory()
+                assertEquals(0, store.stats().memoryBytes)
+                assertNotNull(store.load("$base/logo-139"))
+                assertEquals(2, store.stats().diskHits)
+                repeat(20) { assertNull(store.load("$base/missing")) }
+                assertEquals(141, server.requestCount)
+
+                val canceled = async { store.load("$base/pending") }
+                withTimeout(5_000) {
+                    while (server.requestCount != 142) delay(10)
+                }
+                canceled.cancelAndJoin()
+                val final = sample("settled")
+                assertEquals(1, final.queue.cancelled)
+                assertEquals(1, final.failures.getValue(ArtworkFailure.Http))
+            }
         }
     }
 

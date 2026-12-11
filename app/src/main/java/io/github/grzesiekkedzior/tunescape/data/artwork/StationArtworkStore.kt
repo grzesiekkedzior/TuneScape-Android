@@ -35,16 +35,24 @@ internal data class ArtworkStats(
 )
 
 internal class StationArtworkStore(
-    cache: File,
+    cache: () -> File,
     private val clock: () -> Long = System::currentTimeMillis,
     memoryBudget: Int = ARTWORK_MEMORY_BUDGET,
-    private val disk: ArtworkDiskCache = ArtworkDiskCache(File(cache, ARTWORK_CACHE_DIRECTORY), clock),
     private val fetch: (suspend (HttpUrl, () -> Unit, (Long) -> Unit) -> EncodedArtwork)? = null,
 ) {
+    constructor(
+        cache: File,
+        clock: () -> Long = System::currentTimeMillis,
+        memoryBudget: Int = ARTWORK_MEMORY_BUDGET,
+        fetch: (suspend (HttpUrl, () -> Unit, (Long) -> Unit) -> EncodedArtwork)? = null,
+    ) : this({ cache }, clock, memoryBudget, fetch)
+
     private data class MemoryEntry(val bitmap: Bitmap, val createdAt: Long)
 
     private val lock = Any()
     private val http by lazy { ArtworkHttpClient() }
+    // Android's cacheDir lookup can touch disk. Only workers and off-main diagnostics use this cache.
+    private val disk by lazy { ArtworkDiskCache(File(cache(), ARTWORK_CACHE_DIRECTORY), clock) }
     private val memory = object : LruCache<String, MemoryEntry>(memoryBudget) {
         override fun sizeOf(key: String, value: MemoryEntry): Int = value.bitmap.allocationByteCount
     }

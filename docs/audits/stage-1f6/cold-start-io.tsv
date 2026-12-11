@@ -1,0 +1,3 @@
+APK	Probe	Result	Main-looper disk read violations	Observed source	Raw files under .gradle/stage-1f6
+Committed production composition	ColdInitialization	FAIL	2	TuneScapeApplication initial artwork composition called ContextImpl.getCacheDir on the main looper	cold-init.log; cold-init-events.log
+Corrected production composition	ColdInitialization	PASS	0	Cache-directory lookup deferred past synchronous creation of the artwork store	cold-init-fixed.log; cold-init-fixed-events.log

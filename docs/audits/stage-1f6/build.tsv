@@ -1,0 +1,29 @@
+Mode	Task	Result	Elapsed
+online	connectedDebugAndroidTest attempt 1	SUCCESSFUL	5m 12s
+online	connectedDebugAndroidTest attempt 2	INTERRUPTED	
+online	connectedDebugAndroidTest attempt 3	SUCCESSFUL	5m 50s
+online	connectedDebugAndroidTest attempt 4	SUCCESSFUL	5m 38s
+online	connectedDebugAndroidTest attempt 5	SUCCESSFUL	5m 5s
+online	assembleDebugAndroidTest (eviction driver)	SUCCESSFUL	50s
+online	assembleDebugAndroidTest (Search driver)	SUCCESSFUL	12s
+online	lintDebug after resumed regression	SUCCESSFUL	1m 22s
+offline	lintDebug after resumed regression	SUCCESSFUL	40s
+online	lintDebug after final Search driver	SUCCESSFUL	59s
+offline	lintDebug after final Search driver	SUCCESSFUL	33s
+online	assembleDebugAndroidTest (Search diagnostic)	SUCCESSFUL	5s
+online	assembleDebugAndroidTest and lintDebug (cache refresh)	SUCCESSFUL	32s
+offline	lintDebug (cache refresh)	SUCCESSFUL	16s
+online	assembleDebug	SUCCESSFUL	38s
+online	assembleDebugAndroidTest	SUCCESSFUL	28s
+online	assembleRelease	SUCCESSFUL	1m 25s
+online	auditResolved	SUCCESSFUL	8s
+online	bundleRelease	SUCCESSFUL	8s
+online	clean	SUCCESSFUL	10s
+online	lintDebug	SUCCESSFUL	1m
+online	testDebugUnitTest	SUCCESSFUL	40s
+offline	assembleDebug	SUCCESSFUL	30s
+offline	assembleRelease	SUCCESSFUL	1m 22s
+offline	bundleRelease	SUCCESSFUL	10s
+offline	clean	SUCCESSFUL	6s
+offline	lintDebug	SUCCESSFUL	48s
+offline	testDebugUnitTest	SUCCESSFUL	38s

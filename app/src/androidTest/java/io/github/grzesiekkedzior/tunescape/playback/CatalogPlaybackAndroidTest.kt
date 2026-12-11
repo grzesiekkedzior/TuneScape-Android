@@ -4,10 +4,12 @@ import android.accessibilityservice.AccessibilityService
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Rect
 import android.os.Debug
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.util.Log
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.OptIn
 import androidx.media3.common.Format
 import androidx.media3.common.util.UnstableApi
@@ -16,14 +18,22 @@ import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.grzesiekkedzior.tunescape.MainActivity
+import io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketFixture
+import io.github.grzesiekkedzior.tunescape.data.remote.MIRROR_A
+import io.github.grzesiekkedzior.tunescape.data.remote.enqueueJson
 import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.repository.stationJson
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationPage
+import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import io.github.grzesiekkedzior.tunescape.model.StationTag
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
 import io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver
 import io.github.grzesiekkedzior.tunescape.ui.reveal
 import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Dispatchers
@@ -31,10 +41,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import mockwebserver3.MockResponse
 import mockwebserver3.SocketEffect
 import okio.Buffer
 import org.junit.Assert.*
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 @OptIn(markerClass = [UnstableApi::class])
@@ -199,9 +211,122 @@ class CatalogPlaybackAndroidTest {
         }
     }
 
+    @Test
+    fun catalogHttpFailuresAndExplicitRetryLeaveTheActiveAudioConnectionAlone() = runBlocking {
+        ControlledRadio().use { radio ->
+            CatalogSocketFixture().use { catalog ->
+                val stream = radio.server()
+                stream.enqueue(toneResponse(false))
+                val mirror = catalog.server(MIRROR_A)
+                mirror.enqueue(MockResponse(code = 502))
+                mirror.enqueue(MockResponse(code = 503))
+                mirror.enqueueJson("[${stationJson(name = "Recovered catalog station")}]")
+                val station = RadioStation("on-air", "Controlled on air", radio.url(stream, "on-air"))
+                val firstPage = CatalogFixture(listOf(station), emptyList())
+                val remote = catalog.repository(catalog.api(MIRROR_A))
+                val repository = object : StationRepository by firstPage {
+                    override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage =
+                        if (query is StationQuery.ByName) remote.getStationPage(query, limit, offset)
+                        else firstPage.getStationPage(query, limit, offset)
+                }
+                withPlayback(radio, repository, PlaybackOutputEvidence()) { _, engines ->
+                    ui.text(station.name)
+                    clickRowControl(station.name, "Play")
+                    awaitEngine(engines, station.id, PlaybackPhase.Playing)
+                    ui.replace("recovered")
+
+                    repeat(2) { failureIndex ->
+                        ui.await { catalog.endedCalls.size >= failureIndex + 1 }
+                        ui.text("The station directory is temporarily unavailable.")
+                        awaitEngine(engines, station.id, PlaybackPhase.Playing)
+                        assertEquals(1, stream.requestCount)
+                        assertTrue(radio.finished.isEmpty())
+                        ui.click("Retry")
+                    }
+                    ui.text("Recovered catalog station")
+                    assertEquals(3, mirror.requestCount)
+                    assertEquals(listOf("0", "0", "0"), catalog.calls.map { it.request().url.queryParameter("offset") })
+                    awaitEngine(engines, station.id, PlaybackPhase.Playing)
+                    assertEquals(1, stream.requestCount)
+                    assertTrue(radio.finished.isEmpty())
+                    ui.click("Stop")
+                    awaitCondition { notifications().isEmpty() }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun playbackSurvivesScrollingPastTheStationWindowAndEvictingTheSelectedRow() = runBlocking {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("catalogEviction") == "true")
+        ControlledRadio().use { radio ->
+            val server = radio.server()
+            server.enqueue(toneResponse(false, copies = 48))
+            val seed = RadioStation("window-0", "Window fixture 0", radio.url(server, "selected"))
+            val base = CatalogFixture(listOf(seed), emptyList())
+            val offsets = CopyOnWriteArrayList<Int>()
+            val repository = object : StationRepository by base {
+                override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage {
+                    check(query == StationQuery.Popular && limit == 50 && offset in 0..600)
+                    offsets.add(offset)
+                    val count = if (offset == 600) 6 else limit
+                    val rows = (offset until offset + count).map {
+                        seed.copy(id = "window-$it", name = "Window fixture $it")
+                    }
+                    return StationPage(rows, offset, limit, count, 0, 0)
+                }
+            }
+            withPlayback(radio, repository, PlaybackOutputEvidence()) { _, engines ->
+                ui.text(seed.name)
+                clickRowControl(seed.name, "Play")
+                awaitEngine(engines, seed.id, PlaybackPhase.Playing)
+                fun inViewport() = ui.nodes().mapNotNull { it.text?.toString() }
+                    .filter { it.startsWith("Window fixture ") }.toList()
+                var gestures = 0
+                var unchanged = 0
+                while (!ui.visible("Continue") && gestures < 170) {
+                    val before = inViewport()
+                    val lastOffset = offsets.last()
+                    val viewport = checkNotNull(ui.nodes().filter(AccessibilityNodeInfo::isScrollable)
+                        .map { it to Rect().also(it::getBoundsInScreen) }.maxByOrNull { it.second.height() }) {
+                        "Missing scrollable station list after remote offset $lastOffset"
+                    }
+                    val (node, bounds) = viewport
+                    if (unchanged % 2 == 0 || !node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)) {
+                        val x = bounds.centerX()
+                        val from = bounds.bottom - bounds.height() / 8
+                        val to = bounds.top + bounds.height() / 8
+                        shell("input swipe $x $from $x $to 270")
+                    }
+                    val advanced = withTimeoutOrNull(1_500) {
+                        while (!ui.visible("Continue") && inViewport() == before && offsets.last() == lastOffset) delay(45)
+                        true
+                    } == true
+                    unchanged = if (advanced) 0 else unchanged + 1
+                    gestures++
+                    check(unchanged < 4) {
+                        "No catalog progress after $gestures gestures, offsets=$offsets, rows=${inViewport()}"
+                    }
+                }
+                ui.text("Continue")
+                assertEquals((0..550 step 50).toList(), offsets.toList())
+                ui.click("Continue")
+                ui.text("Window fixture 600")
+                assertTrue(ui.visible(seed.name)) // The Mini Player retains the selected identity.
+                awaitEngine(engines, seed.id, PlaybackPhase.Playing)
+                assertEquals(1, server.requestCount)
+                assertEquals((0..600 step 50).toList(), offsets.toList())
+                ui.click("Stop")
+                awaitCondition { notifications().isEmpty() }
+                ui.await { !ui.visible(seed.name) }
+                Log.i("TuneScapePaginationStress", "pages=${offsets.size} gestures=$gestures selectedReleased=true")
+            }
+        }
+    }
+
     private suspend fun withPlayback(
         radio: ControlledRadio,
-        repository: CatalogFixture,
+        repository: StationRepository,
         diagnostics: PlaybackOutputEvidence,
         run: suspend (ActivityScenario<MainActivity>, List<ExoPlayerPlaybackEngine>) -> Unit,
     ) {
@@ -258,14 +383,14 @@ class CatalogPlaybackAndroidTest {
         }
     }
 
-    private fun toneResponse(aac: Boolean, delayMs: Long = 0, title: String? = null): MockResponse {
+    private fun toneResponse(aac: Boolean, delayMs: Long = 0, title: String? = null, copies: Int = 16): MockResponse {
         val audio = instrumentation.context.assets.open(if (aac) "radio-tone.aac" else "radio-tone.mp3")
             .use { it.readBytes() }
         val response = MockResponse.Builder().addHeader("Content-Type", if (aac) "audio/aac" else "audio/mpeg")
         val body = Buffer()
-        if (title == null) repeat(16) { body.write(audio) } else {
+        if (title == null) repeat(copies) { body.write(audio) } else {
             val interval = 2_048
-            val bytes = ByteArray(audio.size * 16) { audio[it % audio.size] }
+            val bytes = ByteArray(audio.size * copies) { audio[it % audio.size] }
             val metadata = "StreamTitle='$title';".encodeToByteArray()
             val units = (metadata.size + 15) / 16
             var start = 0

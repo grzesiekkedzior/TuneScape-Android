@@ -1,0 +1,7 @@
+Run	Sample	Transport	Input MIME	Time to Playing ms	Result	Notes
+Combined	HTTPS MP3	HTTPS	audio/mpeg	1506	Playing	Actual Compose row action and Media3 audio-position advancement
+Combined	HTTP MP3	HTTP	audio/mpeg	992	Playing	Actual Compose row action replaced the HTTPS station; playback had survived navigation to Search
+Combined	AAC				Row not observed	Catalog candidate existed but the viewport driver did not reach it
+Combined	Lifecycle	HTTP audio		—	Observed	Pause, Resume, Home, return and Stop completed; 991 rendered audio buffers across both MP3 stations and Resume
+AAC-only first attempt	AAC				Catalog mirror attempts exhausted	HTTP failure before the Popular page returned and before selecting any stream
+AAC-only retry	AAC ADTS	HTTPS	audio/mp4a-latm	3207	Playing	Current catalog station selected through the Activity's production PlaybackViewModel; advancing audio and 43 rendered buffers; Pause, Resume, Home, return and Stop completed
