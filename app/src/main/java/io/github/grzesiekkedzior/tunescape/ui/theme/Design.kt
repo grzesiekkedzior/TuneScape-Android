@@ -1,32 +1,10 @@
 package io.github.grzesiekkedzior.tunescape.ui.theme
 
-import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-@Immutable
-internal data class TuneScapeColors(
-    val background: Color = Color(0xFF15181F),
-    val elevated: Color = Color(0xFF242932),
-    val accent: Color = Color(0xFF8CB7FF),
-    val text: Color = Color(0xFFEEF1F7),
-    val activeStation: Color = Color(0xFF202F46),
-    val secondary: Color = Color(0xFF929BAA),
-    val inactiveNavigation: Color = Color(0xFF9DA6B6),
-    val divider: Color = Color(0xFF252A33),
-    val navigationDivider: Color = Color(0xFF303541),
-    val chip: Color = Color(0xFF272C35),
-    val activeChip: Color = Color(0xFF294B7B),
-    val chipText: Color = Color(0xFFB9D5FF),
-    val miniPlayer: Color = Color(0xFF28374D),
-    val miniSecondary: Color = Color(0xFFA7B9D2),
-    val onAccent: Color = Color(0xFF14253B),
-)
-
-internal val UiColors = TuneScapeColors()
 
 internal object Metrics {
     val margin = 16.dp
@@ -58,7 +36,6 @@ internal object Metrics {
     val smallIcon = 16.dp
     val rule = 1.dp
     val focus = 2.dp
-    val tileDecoration = Color.White.copy(alpha = .09f)
 }
 
 internal object UiType {
@@ -76,7 +53,7 @@ internal object UiType {
     val largeInitials = initials.copy(fontSize = 68.sp, lineHeight = 76.sp)
 }
 
-internal val ArtworkColors = listOf(
+internal val ArtworkSwatches = listOf(
     Color(0xFF506A7F), Color(0xFF79629B), Color(0xFF337B78), Color(0xFF906A46),
     Color(0xFF4A6D97), Color(0xFF646F86), Color(0xFF665382), Color(0xFF3B587E),
 )

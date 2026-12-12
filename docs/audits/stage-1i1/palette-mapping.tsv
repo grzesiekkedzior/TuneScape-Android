@@ -1,0 +1,163 @@
+Theme	Android token	Desktop role	Original color or System input	Android color	Mapping	Desktop selector or rationale
+System light	background	background	#FFFFFF	#FFFFFF	Platform-derived	QWidget#centralwidget and station panel
+System light	navigation	sidebar	#FAFAFA	#FAFAFA	Platform-derived	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+System light	elevated	surface	#F5F5F5	#F5F5F5	Platform-derived	QLineEdit, QComboBox, QMenu and quick tag controls
+System light	divider	line	#C8C8C8	#C8C8C8	Platform-derived	Brand, sidebar, menu and search borders and dividers
+System light	text	text	#212121	#212121	Platform-derived	Shell, station and selected foreground
+System light	secondary	muted	#5B5B5B	#5B5B5B	Platform-derived	Metadata and search placeholder on background and surface
+System light	hover	hover	#EFEFEF	#EFEFEF	Platform-derived	Hover and alternate base, exposed as highest Material surface
+System light	activeStation	playing	#D3DBF0	#D3DBF0	Platform-derived	Theme::playingRowColor and CustomColorDelegate
+System light	activeMeta	muted	#5B5B5B	#5B5B5B	Platform-derived	Metadata on playing-row background
+System light	activeChip	selected	#D3DBF0	#D3DBF0	Platform-derived	Selection, pressed, checked and selected navigation surface
+System light	miniSecondary	muted	#5B5B5B	#5B5B5B	Platform-derived	QLabel#playerSubtitle and idle navigation ink
+System light	accent	accent	#3E62BD	#3E62BD	Exact	Desktop accent provenance
+System light	action	accent	#3E62BD	#3C5CB0	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+System light	playButton	accent	#3E62BD	#3E62BD	Exact	QPushButton#playPause, tuned only if below 3:1
+System light	onAccent	accentText	#FFFFFF	#FFFFFF	Exact	AccentIconProperty or white, retuned only if below 4.5:1
+System light	disabled	muted	#5B5B5B	#7C7C7C	Platform-derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+System light	disabledOnAccent	accentText	#FFFFFF	#ADBCE3	Derived	Disabled glyph on filled transport button
+System light	error	record	#AD2336	#AD2336	Exact	Red status ink for existing Android error messages
+System dark	background	background	#202124	#202124	Platform-derived	QWidget#centralwidget and station panel
+System dark	navigation	sidebar	#171717	#171717	Platform-derived	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+System dark	elevated	surface	#292A2D	#292A2D	Platform-derived	QLineEdit, QComboBox, QMenu and quick tag controls
+System dark	divider	line	#545658	#545658	Platform-derived	Brand, sidebar, menu and search borders and dividers
+System dark	text	text	#F1F3F4	#F1F3F4	Platform-derived	Shell, station and selected foreground
+System dark	secondary	muted	#BBBCBE	#BBBCBE	Platform-derived	Metadata and search placeholder on background and surface
+System dark	hover	hover	#2F3033	#2F3033	Platform-derived	Hover and alternate base, exposed as highest Material surface
+System dark	activeStation	playing	#3C4253	#3C4253	Platform-derived	Theme::playingRowColor and CustomColorDelegate
+System dark	activeMeta	muted	#BBBCBE	#BBBCBE	Platform-derived	Metadata on playing-row background
+System dark	activeChip	selected	#3C4253	#3C4253	Platform-derived	Selection, pressed, checked and selected navigation surface
+System dark	miniSecondary	muted	#BBBCBE	#BBBCBE	Platform-derived	QLabel#playerSubtitle and idle navigation ink
+System dark	accent	accent	#3E62BD	#3E62BD	Exact	Desktop accent provenance
+System dark	action	accent	#3E62BD	#9BAEDA	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+System dark	playButton	accent	#3E62BD	#4467BF	Derived	QPushButton#playPause, tuned only if below 3:1
+System dark	onAccent	accentText	#FFFFFF	#FFFFFF	Exact	AccentIconProperty or white, retuned only if below 4.5:1
+System dark	disabled	muted	#BBBCBE	#939596	Platform-derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+System dark	disabledOnAccent	accentText	#FFFFFF	#B4C3E5	Derived	Disabled glyph on filled transport button
+System dark	error	record	#FF898E	#FF898E	Exact	Red status ink for existing Android error messages
+Dark	background	background	#121722	#121722	Exact	QWidget#centralwidget and station panel
+Dark	navigation	sidebar	#171D2B	#171D2B	Exact	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+Dark	elevated	surface	#1E2534	#1E2534	Exact	QLineEdit, QComboBox, QMenu and quick tag controls
+Dark	divider	line	#343D50	#343D50	Exact	Brand, sidebar, menu and search borders and dividers
+Dark	text	text	#F1F3FB	#F1F3FB	Exact	Shell, station and selected foreground
+Dark	secondary	muted	#B6C0D5	#B6C0D5	Exact	Metadata and search placeholder on background and surface
+Dark	hover	hover	#222A3A	#222A3A	Exact	Hover and alternate base, exposed as highest Material surface
+Dark	activeStation	playing	#343E68	#343E68	Exact	Theme::playingRowColor and CustomColorDelegate
+Dark	activeMeta	muted	#B6C0D5	#B6C0D5	Exact	Metadata on playing-row background
+Dark	activeChip	selected	#303960	#303960	Exact	Selection, pressed, checked and selected navigation surface
+Dark	miniSecondary	muted	#B6C0D5	#B6C0D5	Exact	QLabel#playerSubtitle and idle navigation ink
+Dark	accent	accent	#5264DC	#5264DC	Exact	Desktop accent provenance
+Dark	action	accent	#5264DC	#9DA7EB	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+Dark	playButton	accent	#5264DC	#5264DC	Exact	QPushButton#playPause, tuned only if below 3:1
+Dark	onAccent	accentText	#FFFFFF	#FFFFFF	Exact	AccentIconProperty or white, retuned only if below 4.5:1
+Dark	disabled	muted	#B6C0D5	#8D9099	Derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+Dark	disabledOnAccent	accentText	#FFFFFF	#C0C7F2	Derived	Disabled glyph on filled transport button
+Dark	error	record	#FF898E	#FF898E	Exact	Red status ink for existing Android error messages
+Classic	background	background	#F7F5F0	#F7F5F0	Exact	QWidget#centralwidget and station panel
+Classic	navigation	sidebar	#EEEBE3	#EEEBE3	Exact	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+Classic	elevated	surface	#FFFEFA	#FFFEFA	Exact	QLineEdit, QComboBox, QMenu and quick tag controls
+Classic	divider	line	#D4CFC3	#D4CFC3	Exact	Brand, sidebar, menu and search borders and dividers
+Classic	text	text	#222B2A	#222B2A	Exact	Shell, station and selected foreground
+Classic	secondary	muted	#555F5B	#555F5B	Exact	Metadata and search placeholder on background and surface
+Classic	hover	hover	#EAE8DF	#EAE8DF	Exact	Hover and alternate base, exposed as highest Material surface
+Classic	activeStation	playing	#D9EAD3	#D9EAD3	Exact	Theme::playingRowColor and CustomColorDelegate
+Classic	activeMeta	muted	#555F5B	#555F5B	Exact	Metadata on playing-row background
+Classic	activeChip	selected	#D7E8DC	#D7E8DC	Exact	Selection, pressed, checked and selected navigation surface
+Classic	miniSecondary	muted	#555F5B	#555F5B	Exact	QLabel#playerSubtitle and idle navigation ink
+Classic	accent	accent	#347458	#347458	Exact	Desktop accent provenance
+Classic	action	accent	#347458	#337156	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+Classic	playButton	accent	#347458	#347458	Exact	QPushButton#playPause, tuned only if below 3:1
+Classic	onAccent	accentText	#FFFFFF	#FFFFFF	Exact	AccentIconProperty or white, retuned only if below 4.5:1
+Classic	disabled	muted	#555F5B	#808482	Derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+Classic	disabledOnAccent	accentText	#FFFFFF	#ABC5B9	Derived	Disabled glyph on filled transport button
+Classic	error	record	#A72235	#A72235	Exact	Red status ink for existing Android error messages
+Cyberpunk	background	background	#101321	#101321	Exact	QWidget#centralwidget and station panel
+Cyberpunk	navigation	sidebar	#1C1529	#1C1529	Exact	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+Cyberpunk	elevated	surface	#242037	#242037	Exact	QLineEdit, QComboBox, QMenu and quick tag controls
+Cyberpunk	divider	line	#4B3A5C	#4B3A5C	Exact	Brand, sidebar, menu and search borders and dividers
+Cyberpunk	text	text	#F2ECFF	#F2ECFF	Exact	Shell, station and selected foreground
+Cyberpunk	secondary	muted	#C9B8DC	#C9B8DC	Exact	Metadata and search placeholder on background and surface
+Cyberpunk	hover	hover	#28253D	#28253D	Exact	Hover and alternate base, exposed as highest Material surface
+Cyberpunk	activeStation	playing	#323E62	#323E62	Exact	Theme::playingRowColor and CustomColorDelegate
+Cyberpunk	activeMeta	muted	#C9B8DC	#C9B8DC	Exact	Metadata on playing-row background
+Cyberpunk	activeChip	selected	#343252	#343252	Exact	Selection, pressed, checked and selected navigation surface
+Cyberpunk	miniSecondary	muted	#C9B8DC	#C9B8DC	Exact	QLabel#playerSubtitle and idle navigation ink
+Cyberpunk	accent	accent	#246981	#246981	Exact	Desktop accent provenance
+Cyberpunk	action	accent	#246981	#90AEC3	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+Cyberpunk	playButton	accent	#246981	#246981	Exact	QPushButton#playPause, tuned only if below 3:1
+Cyberpunk	onAccent	accentText	#FFFFFF	#FFFFFF	Exact	AccentIconProperty or white, retuned only if below 4.5:1
+Cyberpunk	disabled	muted	#C9B8DC	#8C8A9B	Derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+Cyberpunk	disabledOnAccent	accentText	#FFFFFF	#9CBCC6	Derived	Disabled glyph on filled transport button
+Cyberpunk	error	record	#FF8CAC	#FF8CAC	Exact	Red status ink for existing Android error messages
+Nordic	background	background	#2E3440	#2E3440	Exact	QWidget#centralwidget and station panel
+Nordic	navigation	sidebar	#252B35	#252B35	Exact	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+Nordic	elevated	surface	#3B4252	#3B4252	Exact	QLineEdit, QComboBox, QMenu and quick tag controls
+Nordic	divider	line	#566174	#566174	Exact	Brand, sidebar, menu and search borders and dividers
+Nordic	text	text	#ECEFF4	#ECEFF4	Exact	Shell, station and selected foreground
+Nordic	secondary	muted	#B4BFCE	#B4BFCE	Exact	Metadata and search placeholder on background and surface
+Nordic	hover	hover	#434D60	#434D60	Exact	Hover and alternate base, exposed as highest Material surface
+Nordic	activeStation	playing	#344F5A	#344F5A	Exact	Theme::playingRowColor and CustomColorDelegate
+Nordic	activeMeta	muted	#B4BFCE	#B4BFCE	Exact	Metadata on playing-row background
+Nordic	activeChip	selected	#4B596E	#4B596E	Exact	Selection, pressed, checked and selected navigation surface
+Nordic	miniSecondary	muted	#B4BFCE	#B4BFCE	Exact	QLabel#playerSubtitle and idle navigation ink
+Nordic	accent	accent	#88C0D0	#88C0D0	Exact	Desktop accent provenance
+Nordic	action	accent	#88C0D0	#B2D4DF	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+Nordic	playButton	accent	#88C0D0	#88C0D0	Exact	QPushButton#playPause, tuned only if below 3:1
+Nordic	onAccent	accentText	#252B35	#252B35	Exact	AccentIconProperty or white, retuned only if below 4.5:1
+Nordic	disabled	muted	#B4BFCE	#979BA3	Derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+Nordic	disabledOnAccent	accentText	#252B35	#4D6673	Derived	Disabled glyph on filled transport button
+Nordic	error	record	#FF898E	#FE8D92	Derived	Red status ink for existing Android error messages
+Graphite	background	background	#202020	#202020	Exact	QWidget#centralwidget and station panel
+Graphite	navigation	sidebar	#171717	#171717	Exact	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+Graphite	elevated	surface	#303030	#303030	Exact	QLineEdit, QComboBox, QMenu and quick tag controls
+Graphite	divider	line	#555555	#555555	Exact	Brand, sidebar, menu and search borders and dividers
+Graphite	text	text	#F0F0F0	#F0F0F0	Exact	Shell, station and selected foreground
+Graphite	secondary	muted	#B5B5B5	#B5B5B5	Exact	Metadata and search placeholder on background and surface
+Graphite	hover	hover	#383838	#383838	Exact	Hover and alternate base, exposed as highest Material surface
+Graphite	activeStation	playing	#404040	#404040	Exact	Theme::playingRowColor and CustomColorDelegate
+Graphite	activeMeta	muted	#B5B5B5	#B5B5B5	Exact	Metadata on playing-row background
+Graphite	activeChip	selected	#4A4A4A	#4A4A4A	Exact	Selection, pressed, checked and selected navigation surface
+Graphite	miniSecondary	muted	#B5B5B5	#B5B5B5	Exact	QLabel#playerSubtitle and idle navigation ink
+Graphite	accent	accent	#B0B0B0	#B0B0B0	Exact	Desktop accent provenance
+Graphite	action	accent	#B0B0B0	#B9B9B9	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+Graphite	playButton	accent	#B0B0B0	#B0B0B0	Exact	QPushButton#playPause, tuned only if below 3:1
+Graphite	onAccent	accentText	#171717	#171717	Exact	AccentIconProperty or white, retuned only if below 4.5:1
+Graphite	disabled	muted	#B5B5B5	#929292	Derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+Graphite	disabledOnAccent	accentText	#171717	#5C5C5C	Derived	Disabled glyph on filled transport button
+Graphite	error	record	#FF797E	#FF797E	Exact	Red status ink for existing Android error messages
+Ivory	background	background	#F2EFE8	#F2EFE8	Exact	QWidget#centralwidget and station panel
+Ivory	navigation	sidebar	#E7E2D8	#E7E2D8	Exact	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+Ivory	elevated	surface	#FFFFFF	#FFFFFF	Exact	QLineEdit, QComboBox, QMenu and quick tag controls
+Ivory	divider	line	#B6AC9D	#B6AC9D	Exact	Brand, sidebar, menu and search borders and dividers
+Ivory	text	text	#38342E	#38342E	Exact	Shell, station and selected foreground
+Ivory	secondary	muted	#696052	#696052	Exact	Metadata and search placeholder on background and surface
+Ivory	hover	hover	#E8E3D9	#E8E3D9	Exact	Hover and alternate base, exposed as highest Material surface
+Ivory	activeStation	playing	#ECE1CA	#ECE1CA	Exact	Theme::playingRowColor and CustomColorDelegate
+Ivory	activeMeta	muted	#696052	#696052	Exact	Metadata on playing-row background
+Ivory	activeChip	selected	#DFCFB8	#DFCFB8	Exact	Selection, pressed, checked and selected navigation surface
+Ivory	miniSecondary	muted	#696052	#696052	Exact	QLabel#playerSubtitle and idle navigation ink
+Ivory	accent	accent	#98744C	#98744C	Exact	Desktop accent provenance
+Ivory	action	accent	#98744C	#6C563E	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+Ivory	playButton	accent	#98744C	#98744C	Exact	QPushButton#playPause, tuned only if below 3:1
+Ivory	onAccent	accentText	#FFFFFF	#000000	Derived	AccentIconProperty or white, retuned only if below 4.5:1
+Ivory	disabled	muted	#696052	#84807A	Derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+Ivory	disabledOnAccent	accentText	#FFFFFF	#3E2F1F	Derived	Disabled glyph on filled transport button
+Ivory	error	record	#B32135	#B32135	Exact	Red status ink for existing Android error messages
+Obsidian	background	background	#141414	#141414	Exact	QWidget#centralwidget and station panel
+Obsidian	navigation	sidebar	#0C0C0C	#0C0C0C	Exact	QFrame#sidebar and #playerBar, navigation bar and Mini Player
+Obsidian	elevated	surface	#232323	#232323	Exact	QLineEdit, QComboBox, QMenu and quick tag controls
+Obsidian	divider	line	#55483B	#55483B	Exact	Brand, sidebar, menu and search borders and dividers
+Obsidian	text	text	#F1E9DF	#F1E9DF	Exact	Shell, station and selected foreground
+Obsidian	secondary	muted	#B5A89B	#B5A89B	Exact	Metadata and search placeholder on background and surface
+Obsidian	hover	hover	#302A24	#302A24	Exact	Hover and alternate base, exposed as highest Material surface
+Obsidian	activeStation	playing	#35352C	#35352C	Exact	Theme::playingRowColor and CustomColorDelegate
+Obsidian	activeMeta	muted	#B5A89B	#B5A89B	Exact	Metadata on playing-row background
+Obsidian	activeChip	selected	#493C30	#493C30	Exact	Selection, pressed, checked and selected navigation surface
+Obsidian	miniSecondary	muted	#B5A89B	#B5A89B	Exact	QLabel#playerSubtitle and idle navigation ink
+Obsidian	accent	accent	#D49A58	#D49A58	Exact	Desktop accent provenance
+Obsidian	action	accent	#D49A58	#D59E5E	Derived	Wordmark, action text, focus, checked border, hearts and active navigation
+Obsidian	playButton	accent	#D49A58	#D49A58	Exact	QPushButton#playPause, tuned only if below 3:1
+Obsidian	onAccent	accentText	#141414	#141414	Exact	AccentIconProperty or white, retuned only if below 4.5:1
+Obsidian	disabled	muted	#B5A89B	#8E8984	Derived	Disabled monochrome icon alpha .55, adjusted to 3:1
+Obsidian	disabledOnAccent	accentText	#141414	#6A5033	Derived	Disabled glyph on filled transport button
+Obsidian	error	record	#FF797E	#FF797E	Exact	Red status ink for existing Android error messages

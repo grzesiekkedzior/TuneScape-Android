@@ -1,12 +1,17 @@
 package io.github.grzesiekkedzior.tunescape
 
+import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -23,6 +28,8 @@ import io.github.grzesiekkedzior.tunescape.ui.navigation.TuneScapeAppShell
 import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemePalettes
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeSelectionViewModel
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -30,6 +37,7 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val navigation by viewModels<AppViewModel>()
+    private val themeSelection by viewModels<ThemeSelectionViewModel>()
     private val discover by viewModels<DiscoverViewModel> {
         viewModelFactory {
             initializer { DiscoverViewModel((application as TuneScapeApplication).stationRepository) }
@@ -61,8 +69,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val darkBars = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-        enableEdgeToEdge(statusBarStyle = darkBars, navigationBarStyle = darkBars)
+        // API 24–25 have white navigation icons. A fixed dark scrim keeps them visible on light themes.
+        val navigationScrim = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) Color.DKGRAY else Color.TRANSPARENT
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(navigationScrim))
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 try {
@@ -85,10 +94,15 @@ class MainActivity : ComponentActivity() {
             val search by discover.searchState.collectAsStateWithLifecycle()
             val browse by catalog.state.collectAsStateWithLifecycle()
             val player by playback.state.collectAsStateWithLifecycle()
-            TuneScapeTheme {
+            val selectedTheme by themeSelection.selected.collectAsStateWithLifecycle()
+            val colors = ThemePalettes.resolve(selectedTheme, isSystemInDarkTheme())
+            LaunchedEffect(colors.isDark) { updateSystemBars(colors.isDark) }
+            TuneScapeTheme(colors) {
                 TuneScapeAppShell(
                     navigation, popular = popular, onPopularRetry = discover::retry,
                     playback = player,
+                    selectedTheme = selectedTheme,
+                    onSelectTheme = themeSelection::select,
                     favorites = favorites,
                     onPlayFavorite = { id ->
                         val owner = playback
@@ -157,6 +171,13 @@ class MainActivity : ComponentActivity() {
                     },
                 )
             }
+        }
+    }
+
+    private fun updateSystemBars(isDark: Boolean) {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !isDark
+            isAppearanceLightNavigationBars = !isDark
         }
     }
 }

@@ -1,0 +1,80 @@
+Status	File	Screenshot SHA-256
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/ThemeAndroidTest.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/DiscoveryComponents.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationComponents.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/UiIcon.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/nowplaying/PlayerScreens.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/settings/SettingsScreen.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/Design.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/Theme.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemePalettes.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemeSelection.kt	
+Modified	app/src/main/res/values/themes.xml	
+Modified	app/src/main/res/values/ui_strings.xml	
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemePalettesTest.kt	
+Modified	docs/ARCHITECTURE.md	
+Added	docs/audits/stage-1i1/README.md	
+Added	docs/audits/stage-1i1/android-tests.tsv	
+Added	docs/audits/stage-1i1/build.tsv	
+Added	docs/audits/stage-1i1/contrast.tsv	
+Added	docs/audits/stage-1i1/dependency-graphs.tsv	
+Added	docs/audits/stage-1i1/desktop-combinear-mit.txt	
+Added	docs/audits/stage-1i1/desktop-palettes.tsv	
+Added	docs/audits/stage-1i1/desktop-qss-colors.tsv	
+Added	docs/audits/stage-1i1/files.tsv	
+Added	docs/audits/stage-1i1/focused-attempts.tsv	
+Added	docs/audits/stage-1i1/initial-clean-build.tsv	
+Added	docs/audits/stage-1i1/lint.tsv	
+Added	docs/audits/stage-1i1/merged-manifests.tsv	
+Added	docs/audits/stage-1i1/package-sizes.tsv	
+Added	docs/audits/stage-1i1/palette-mapping.tsv	
+Added	docs/audits/stage-1i1/regression-attempts.tsv	
+Added	docs/audits/stage-1i1/resources.tsv	
+Added	docs/audits/stage-1i1/screenshots/classic/01-discover.png	774e64378ee5135a2076728bb7ad98be83b682f8d019c597a44ebb779e1e4b3e
+Added	docs/audits/stage-1i1/screenshots/classic/02-favorites.png	ef25d787c1d8460f0d6d0a5634791b7f2ecee161f048f79e82775cf69ed0d4c4
+Added	docs/audits/stage-1i1/screenshots/classic/03-now-playing.png	0b4f10fc744e8bd4823c40ca78721946da22a9c1668d3cc3983646ea041ad24a
+Added	docs/audits/stage-1i1/screenshots/classic/04-settings.png	2c11df5c2082df5fb0cc029571ac842dbd0474297cd78640b822b2ee1acf95ce
+Added	docs/audits/stage-1i1/screenshots/cyberpunk/01-discover.png	42285c89c1759408248454d5d41dfbc074fa39940ac7388d3db816572ab9ec88
+Added	docs/audits/stage-1i1/screenshots/cyberpunk/02-favorites.png	665b69932bc8f32d9ecc2c32e46847ca520e957f9a0ddaa29f550a6d48e4b4fe
+Added	docs/audits/stage-1i1/screenshots/cyberpunk/03-now-playing.png	debc43047fb551e42f24f9f5cc0d9ec81e70d658b43063a86820d4a9aca5ba3d
+Added	docs/audits/stage-1i1/screenshots/cyberpunk/04-settings.png	c5732e4cd91c884596dd01d434631069ef408ec12a47635b443dd82abf453ce6
+Added	docs/audits/stage-1i1/screenshots/dark/01-discover.png	9b8eaa9405417882242e8cd4981081c8d7a1dd5f26746b759bacc5b3652d6ce3
+Added	docs/audits/stage-1i1/screenshots/dark/02-favorites.png	7b86bbf23b5a0d650196ed1ba4da6e1a7cbb4630f97ff03637cf102f16a1c706
+Added	docs/audits/stage-1i1/screenshots/dark/03-now-playing.png	248859ac5f673d53da0ca38834522cd13554d1fef3a045783d514570c1a86267
+Added	docs/audits/stage-1i1/screenshots/dark/04-settings.png	d63f54b8942e3fedf45ebb39c91a43de94ce8ac47cf2b09fe8eec9c7ca298169
+Added	docs/audits/stage-1i1/screenshots/graphite/01-discover.png	ca50de24a43d7575cd986768aace0c133e8f8efc07c93e4a01fe19c35e6dbd7c
+Added	docs/audits/stage-1i1/screenshots/graphite/02-favorites.png	cf3a89b9aafce6acb1755a3a124ba81f32656fbf3d2ccccade548cd48dedf8b3
+Added	docs/audits/stage-1i1/screenshots/graphite/03-now-playing.png	aaec9f58079f1a0277135c46c73f407a2378da5f7091065275700f1ceade26ae
+Added	docs/audits/stage-1i1/screenshots/graphite/04-settings.png	ec18ebd91d8980ad804e0bb30b4c97ded8a38fca95fab9ff0ef1bde0ca4f86cb
+Added	docs/audits/stage-1i1/screenshots/ivory/01-discover.png	9f84e0bee93255ba04bea02b054d3be66df7ca95dd3b54146d75e0c5248362b5
+Added	docs/audits/stage-1i1/screenshots/ivory/02-favorites.png	d1bef270e46e48dbab04c27bfac9d84b87d15769c772fe66068c18d0077df8dc
+Added	docs/audits/stage-1i1/screenshots/ivory/03-now-playing.png	75d4e85c5f2d02d2b24fe12f76bf5e3090749d7caccddad8a71578007a880435
+Added	docs/audits/stage-1i1/screenshots/ivory/04-settings.png	edcff3de5e1dcf2222c520546b838c4d033cea52f586cebbc74d4563db062ebf
+Added	docs/audits/stage-1i1/screenshots/nordic/01-discover.png	793a3c479fc7df58a1925932ea022308d1e9685536dfa2bfef3a38ee4251ac43
+Added	docs/audits/stage-1i1/screenshots/nordic/02-favorites.png	e77218aecef4c86febb183caf983b3a3ff52c2927a3a3baef7939ef0f857fdd8
+Added	docs/audits/stage-1i1/screenshots/nordic/03-now-playing.png	6b37b0e24cfc06b92d45b1f81d75293ac77911f9da00061b06dc0b6aed6296f6
+Added	docs/audits/stage-1i1/screenshots/nordic/04-settings.png	aad143467a48da5e98a9ffc0527de0304bf158ea7c85d7b3b0ec977223b39198
+Added	docs/audits/stage-1i1/screenshots/obsidian/01-discover.png	d9f46d4a4e6997ea1b85fad9f20dfe60d50b42bac8e95e1667d2b3acdd7fdbd0
+Added	docs/audits/stage-1i1/screenshots/obsidian/02-favorites.png	c9985dab15f0fc0722f62e9e93f7f42bf5fbd2ea99c1d1fd2145ff8c503bbc3d
+Added	docs/audits/stage-1i1/screenshots/obsidian/03-now-playing.png	2b814ad5039e2efa3919b406a5f7ffa6dc52542a3249f0529c8ccd7b14e6f04a
+Added	docs/audits/stage-1i1/screenshots/obsidian/04-settings.png	1f474c4fbf87ee0faa81811de103a389245eba48666081f9746e2e8ab8c2238a
+Added	docs/audits/stage-1i1/screenshots/states/empty-favorites.png	312341505d14a484ff87b6caf0024160363749d4a40d8cad9362d4a0805a5e29
+Added	docs/audits/stage-1i1/screenshots/states/empty-search.png	e9d864aded927f209231261500893b55b2d9feb1e05ce1164725637aca02ee63
+Added	docs/audits/stage-1i1/screenshots/states/error-search.png	c0028fa2f488d551016fe8180c55e0bb006fd8aad46d13295cc33e99a175ff5a
+Added	docs/audits/stage-1i1/screenshots/states/landscape-now-playing.png	e10c7abd6b97c73296639642cd11673f05df5a068f947e188e19f06b419870d3
+Added	docs/audits/stage-1i1/screenshots/states/large-font-now-playing.png	2b814ad5039e2efa3919b406a5f7ffa6dc52542a3249f0529c8ccd7b14e6f04a
+Added	docs/audits/stage-1i1/screenshots/states/loading-search.png	ab781f8a1a6834d7cf61923483f29ca61040c3b46d1c822b1ec06d31db05d440
+Added	docs/audits/stage-1i1/screenshots/system-dark/01-discover.png	d8cbfab9f10012490f51ab3a98e3d0f04263709d8937f21c4582cf7552e9578c
+Added	docs/audits/stage-1i1/screenshots/system-dark/02-favorites.png	4b628b085998b772e73e5c3b91d5f3e696edf72bc53ad5bd711a1329efb65a59
+Added	docs/audits/stage-1i1/screenshots/system-dark/03-now-playing.png	15d9e8433147976e89040540daae2f8f14a7f9d9b625a412ba052434200ddae4
+Added	docs/audits/stage-1i1/screenshots/system-dark/04-settings.png	bdeacd330247b6fb49ada7e212b973ed54955578adbe3efd3e6c849c7abd11ae
+Added	docs/audits/stage-1i1/screenshots/system-light/01-discover.png	c4874726d7452308f2b5915b19751d40e86490daecdf6f1d969f1bf70c720923
+Added	docs/audits/stage-1i1/screenshots/system-light/02-favorites.png	561267be4d3dd41864cc52c7e6a7f93ba5450626c3dce472182f1a612f1372a1
+Added	docs/audits/stage-1i1/screenshots/system-light/03-now-playing.png	22c3e5caa515f9305d9aa4c9000dc77f4f6e093c981b2fab4f8015f1535bd00f
+Added	docs/audits/stage-1i1/screenshots/system-light/04-settings.png	cf13bcea0c52655cf17ad0778c36b75f63770d7312d1b3b79eb0c832e1c56066
+Added	docs/audits/stage-1i1/test-counts.tsv	
+Added	docs/audits/stage-1i1/theme-mapping.md	
+Modified	docs/design/UI-DESIGN-SPECIFICATION.md	
+Added	docs/stages/STAGE-1I.1.md	

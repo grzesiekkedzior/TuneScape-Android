@@ -546,3 +546,7 @@ One application-scoped favorites repository owns a lazy platform SQLite helper i
 
 The authorized Now Playing save command verifies the selected ID and process-unique selection revision on the playback queue. The service passes the captured station directly to the repository. Corrupt or unsupported storage is surfaced without erasing files. [Stage 1H](stages/STAGE-1H.md) · [Approved persistence decision](audits/stage-1h/persistence-decision.md)
 
+## Application appearance
+
+An Activity-scoped `ThemeSelectionViewModel` holds the selected `ThemeId` for the session and survives configuration recreation. The Activity resolves one immutable `TuneScapeColors` from the selection and Android night configuration. The Compose root supplies both the semantic `CompositionLocal` and an aligned Material 3 color scheme. System bar appearance follows the resolved light or dark palette. Theme state is independent of navigation, saved favorites, catalog queries, artwork identities and the MediaSession. [Stage 1I.1](stages/STAGE-1I.1.md) · [Desktop palette mapping](audits/stage-1i1/theme-mapping.md)
+

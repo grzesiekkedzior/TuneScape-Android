@@ -20,6 +20,8 @@ The PNGs illustrate a 365 × 730 viewport. App content below the status area and
 
 ## Color and interaction tokens
 
+The table below records the historical Modern Dark palette through Stage 1H. Stage 1I.1 adopts the owner-approved desktop palettes at the same theme boundary while preserving Compact Professional geometry. Dark remains the default. System resolves light or dark from Android's appearance. [Production palettes and accessibility mapping](../audits/stage-1i1/theme-mapping.md)
+
 | Role | Color | Role | Color |
 | --- | --- | --- | --- |
 | Background | `#15181F` | Elevated surface | `#242932` |
@@ -30,7 +32,7 @@ The PNGs illustrate a 365 × 730 viewport. App content below the status area and
 | Active chip | `#294B7B` | Active chip text | `#B9D5FF` |
 | Mini Player | `#28374D` | Mini Player secondary text | `#A7B9D2` |
 
-The dark theme maps these roles into Material 3. Use a restrained surface hierarchy with a single-pixel-equivalent dp divider, selection fills and no tonal-elevation overlays. Use a 2 dp accent or high-contrast focus outline on compact controls. Disabled icon content uses reduced opacity and exposes disabled semantics. Keep the system font and avoid dynamic palettes. A future light theme should provide a separately approved palette at the same theme boundary.
+Material 3 follows the same semantic roles as the app. Use a restrained surface hierarchy with a single-pixel-equivalent dp divider, selection fills and no tonal-elevation overlays. Use a 2 dp accent or high-contrast focus outline on compact controls. Disabled icons use subdued theme ink and expose disabled semantics. Keep the system font and use the bundled palettes.
 
 ## Typography and dimensions
 
@@ -65,11 +67,13 @@ Station rows align local artwork on the left, station name and normalized tags i
 | Metal | `#57414B` | Country | `#6B624B` |
 | Reggae | `#456B51` | All Tags | `#373E4C` |
 
-Each tile uses a restrained outline glyph, a label and the subtle circular outline from the reference. Rock and Jazz expose the prototype subgenre concepts. Arbitrary directory tags use their own searchable list and station destination. The production tag taxonomy and service-side query rules are separate decisions.
+Each tile uses a restrained outline glyph, a label and the subtle circular outline from the reference. The swatches remain the genre identities and blend with the current theme surface. Tile ink is contrast-aware. Rock and Jazz expose the prototype subgenre concepts. Arbitrary directory tags use their own searchable list and station destination. The production tag taxonomy and service-side query rules are separate decisions.
 
 The Mini Player is conditional on a supplied station selection. It sits above the bar on all primary destinations, with a single station information action for opening Now Playing and separate Play/Pause and Stop controls. Now Playing places station art, live status and technical metadata above tags and a favorite action, prominent central Play/Pause and separate Stop. It represents live radio without time or queue controls.
 
 Stage 1G binds both player surfaces to the active media session. Available live title text occupies the secondary line in the Mini Player and appears under the playback status in Now Playing. Catalog and decoder values have separate labels. The expanded station tile uses the shared artwork store's large station icon and keeps the approved initials fallback. Now Playing retains the shell and bottom navigation and replaces the Mini Player while open. Its content can scroll for short viewports, large text or long metadata. [Functional integration and verification](../stages/STAGE-1G.md)
+
+In the stacked Now Playing layout, decorative space above artwork uses up to 36 dp of the viewport remaining after measuring the full content. The space shrinks to zero when content fills or exceeds the viewport. Station names, live titles, stream details and tags wrap in the scrollable area. The transport controls stay below it.
 
 ## Native comparison
 
@@ -81,3 +85,7 @@ See the [Stage 1F.1 visual evidence index](../audits/stage-1f1/README.md) for co
 - Visible Popular rows can show the station's catalog-supplied logo in the existing 43 dp artwork tile. Use aspect-ratio-preserving containment, the existing 9 dp corners and the existing colored backing. Display deterministic initials until a logo is available and whenever it cannot be loaded. The artwork remains decorative for accessibility and row geometry stays fixed as it resolves.
 
 The original screenshots retain their historical approval. See [Stage 1F.2A visual evidence](../audits/stage-1f2a/README.md).
+
+## Stage 1I.1 appearance selector
+
+Settings shows the effective light/dark appearance and the selected theme name in separate rows. The Theme row expands to eight accessible choices in the desktop order and collapses after selection. The new palette applies while the destination and current playback remain active. The mini and expanded players retain their existing sizes, spacing, and vertical alignment.

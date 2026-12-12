@@ -1,0 +1,172 @@
+Theme	Pair	Foreground	Background	Ratio	Target
+System light	primary	#212121	#FFFFFF	16.102	4.5
+System light	secondary	#5B5B5B	#FFFFFF	6.791	4.5
+System light	search	#5B5B5B	#F5F5F5	6.229	4.5
+System light	active station	#212121	#D3DBF0	11.625	4.5
+System light	active station metadata	#5B5B5B	#D3DBF0	4.903	4.5
+System light	favorite selected	#3C5CB0	#D3DBF0	4.526	3
+System light	favorite unselected	#5B5B5B	#D3DBF0	4.903	3
+System light	play fill	#3E62BD	#FFFFFF	5.696	3
+System light	play glyph	#FFFFFF	#3E62BD	5.696	3
+System light	disabled	#7C7C7C	#D3DBF0	3.013	3
+System light	disabled on accent	#ADBCE3	#3E62BD	3.005	3
+System light	error	#AD2336	#FFFFFF	6.839	4.5
+System light	selected category	#212121	#D3DBF0	11.625	4.5
+System light	selected category outline	#3C5CB0	#F5F5F5	5.750	3
+System light	inactive navigation	#5B5B5B	#FAFAFA	6.506	4.5
+System light	active navigation	#3C5CB0	#D3DBF0	4.526	4.5
+System light	mini player	#212121	#FAFAFA	15.427	4.5
+System light	mini metadata	#5B5B5B	#FAFAFA	6.506	4.5
+System light	now playing metadata	#5B5B5B	#FFFFFF	6.791	4.5
+System dark	primary	#F1F3F4	#202124	14.464	4.5
+System dark	secondary	#BBBCBE	#202124	8.471	4.5
+System dark	search	#BBBCBE	#292A2D	7.551	4.5
+System dark	active station	#F1F3F4	#3C4253	9.000	4.5
+System dark	active station metadata	#BBBCBE	#3C4253	5.271	4.5
+System dark	favorite selected	#9BAEDA	#3C4253	4.513	3
+System dark	favorite unselected	#BBBCBE	#3C4253	5.271	3
+System dark	play fill	#4467BF	#202124	3.019	3
+System dark	play glyph	#FFFFFF	#4467BF	5.332	3
+System dark	disabled	#939596	#3C4253	3.330	3
+System dark	disabled on accent	#B4C3E5	#4467BF	3.016	3
+System dark	error	#FF898E	#202124	7.069	4.5
+System dark	selected category	#F1F3F4	#3C4253	9.000	4.5
+System dark	selected category outline	#9BAEDA	#292A2D	6.465	3
+System dark	inactive navigation	#BBBCBE	#171717	9.433	4.5
+System dark	active navigation	#9BAEDA	#3C4253	4.513	4.5
+System dark	mini player	#F1F3F4	#171717	16.107	4.5
+System dark	mini metadata	#BBBCBE	#171717	9.433	4.5
+System dark	now playing metadata	#BBBCBE	#202124	8.471	4.5
+Dark	primary	#F1F3FB	#121722	16.180	4.5
+Dark	secondary	#B6C0D5	#121722	9.809	4.5
+Dark	search	#B6C0D5	#1E2534	8.390	4.5
+Dark	active station	#F1F3FB	#343E68	9.314	4.5
+Dark	active station metadata	#B6C0D5	#343E68	5.646	4.5
+Dark	favorite selected	#9DA7EB	#343E68	4.502	3
+Dark	favorite unselected	#B6C0D5	#343E68	5.646	3
+Dark	play fill	#5264DC	#121722	3.598	3
+Dark	play glyph	#FFFFFF	#5264DC	4.982	3
+Dark	disabled	#8D9099	#343E68	3.234	3
+Dark	disabled on accent	#C0C7F2	#5264DC	3.011	3
+Dark	error	#FF898E	#121722	7.872	4.5
+Dark	selected category	#F1F3FB	#303960	10.082	4.5
+Dark	selected category outline	#9DA7EB	#1E2534	6.690	3
+Dark	inactive navigation	#B6C0D5	#171D2B	9.213	4.5
+Dark	active navigation	#9DA7EB	#303960	4.873	4.5
+Dark	mini player	#F1F3FB	#171D2B	15.198	4.5
+Dark	mini metadata	#B6C0D5	#171D2B	9.213	4.5
+Dark	now playing metadata	#B6C0D5	#121722	9.809	4.5
+Classic	primary	#222B2A	#F7F5F0	13.320	4.5
+Classic	secondary	#555F5B	#F7F5F0	6.072	4.5
+Classic	search	#555F5B	#FFFEFA	6.556	4.5
+Classic	active station	#222B2A	#D9EAD3	11.514	4.5
+Classic	active station metadata	#555F5B	#D9EAD3	5.249	4.5
+Classic	favorite selected	#337156	#D9EAD3	4.580	3
+Classic	favorite unselected	#555F5B	#D9EAD3	5.249	3
+Classic	play fill	#347458	#F7F5F0	5.092	3
+Classic	play glyph	#FFFFFF	#347458	5.548	3
+Classic	disabled	#808482	#D9EAD3	3.007	3
+Classic	disabled on accent	#ABC5B9	#347458	3.017	3
+Classic	error	#A72235	#F7F5F0	6.593	4.5
+Classic	selected category	#222B2A	#D7E8DC	11.379	4.5
+Classic	selected category outline	#337156	#FFFEFA	5.721	3
+Classic	inactive navigation	#555F5B	#EEEBE3	5.554	4.5
+Classic	active navigation	#337156	#D7E8DC	4.527	4.5
+Classic	mini player	#222B2A	#EEEBE3	12.182	4.5
+Classic	mini metadata	#555F5B	#EEEBE3	5.554	4.5
+Classic	now playing metadata	#555F5B	#F7F5F0	6.072	4.5
+Cyberpunk	primary	#F2ECFF	#101321	16.021	4.5
+Cyberpunk	secondary	#C9B8DC	#101321	10.002	4.5
+Cyberpunk	search	#C9B8DC	#242037	8.508	4.5
+Cyberpunk	active station	#F2ECFF	#323E62	9.104	4.5
+Cyberpunk	active station metadata	#C9B8DC	#323E62	5.684	4.5
+Cyberpunk	favorite selected	#90AEC3	#323E62	4.512	3
+Cyberpunk	favorite unselected	#C9B8DC	#323E62	5.684	3
+Cyberpunk	play fill	#246981	#101321	3.001	3
+Cyberpunk	play glyph	#FFFFFF	#246981	6.154	3
+Cyberpunk	disabled	#8C8A9B	#323E62	3.110	3
+Cyberpunk	disabled on accent	#9CBCC6	#246981	3.054	3
+Cyberpunk	error	#FF8CAC	#101321	8.441	4.5
+Cyberpunk	selected category	#F2ECFF	#343252	10.567	4.5
+Cyberpunk	selected category outline	#90AEC3	#242037	6.754	3
+Cyberpunk	inactive navigation	#C9B8DC	#1C1529	9.568	4.5
+Cyberpunk	active navigation	#90AEC3	#343252	5.237	4.5
+Cyberpunk	mini player	#F2ECFF	#1C1529	15.326	4.5
+Cyberpunk	mini metadata	#C9B8DC	#1C1529	9.568	4.5
+Cyberpunk	now playing metadata	#C9B8DC	#101321	10.002	4.5
+Nordic	primary	#ECEFF4	#2E3440	10.836	4.5
+Nordic	secondary	#B4BFCE	#2E3440	6.711	4.5
+Nordic	search	#B4BFCE	#3B4252	5.407	4.5
+Nordic	active station	#ECEFF4	#344F5A	7.554	4.5
+Nordic	active station metadata	#B4BFCE	#344F5A	4.678	4.5
+Nordic	favorite selected	#B2D4DF	#344F5A	5.545	3
+Nordic	favorite unselected	#B4BFCE	#344F5A	4.678	3
+Nordic	play fill	#88C0D0	#2E3440	6.243	3
+Nordic	play glyph	#252B35	#88C0D0	7.114	3
+Nordic	disabled	#979BA3	#344F5A	3.123	3
+Nordic	disabled on accent	#4D6673	#88C0D0	3.031	3
+Nordic	error	#FE8D92	#2E3440	5.614	4.5
+Nordic	selected category	#ECEFF4	#4B596E	6.169	4.5
+Nordic	selected category outline	#B2D4DF	#3B4252	6.409	3
+Nordic	inactive navigation	#B4BFCE	#252B35	7.647	4.5
+Nordic	active navigation	#B2D4DF	#4B596E	4.529	4.5
+Nordic	mini player	#ECEFF4	#252B35	12.347	4.5
+Nordic	mini metadata	#B4BFCE	#252B35	7.647	4.5
+Nordic	now playing metadata	#B4BFCE	#2E3440	6.711	4.5
+Graphite	primary	#F0F0F0	#202020	14.297	4.5
+Graphite	secondary	#B5B5B5	#202020	7.946	4.5
+Graphite	search	#B5B5B5	#303030	6.437	4.5
+Graphite	active station	#F0F0F0	#404040	9.098	4.5
+Graphite	active station metadata	#B5B5B5	#404040	5.057	4.5
+Graphite	favorite selected	#B9B9B9	#404040	5.284	3
+Graphite	favorite unselected	#B5B5B5	#404040	5.057	3
+Graphite	play fill	#B0B0B0	#202020	7.513	3
+Graphite	play glyph	#171717	#B0B0B0	8.267	3
+Graphite	disabled	#929292	#404040	3.332	3
+Graphite	disabled on accent	#5C5C5C	#B0B0B0	3.083	3
+Graphite	error	#FF797E	#202020	6.431	4.5
+Graphite	selected category	#F0F0F0	#4A4A4A	7.777	4.5
+Graphite	selected category outline	#B9B9B9	#303030	6.727	3
+Graphite	inactive navigation	#B5B5B5	#171717	8.743	4.5
+Graphite	active navigation	#B9B9B9	#4A4A4A	4.517	4.5
+Graphite	mini player	#F0F0F0	#171717	15.732	4.5
+Graphite	mini metadata	#B5B5B5	#171717	8.743	4.5
+Graphite	now playing metadata	#B5B5B5	#202020	7.946	4.5
+Ivory	primary	#38342E	#F2EFE8	10.765	4.5
+Ivory	secondary	#696052	#F2EFE8	5.386	4.5
+Ivory	search	#696052	#FFFFFF	6.184	4.5
+Ivory	active station	#38342E	#ECE1CA	9.530	4.5
+Ivory	active station metadata	#696052	#ECE1CA	4.768	4.5
+Ivory	favorite selected	#6C563E	#ECE1CA	5.328	3
+Ivory	favorite unselected	#696052	#ECE1CA	4.768	3
+Ivory	play fill	#98744C	#F2EFE8	3.704	3
+Ivory	play glyph	#000000	#98744C	4.938	3
+Ivory	disabled	#84807A	#ECE1CA	3.026	3
+Ivory	disabled on accent	#3E2F1F	#98744C	3.027	3
+Ivory	error	#B32135	#F2EFE8	5.740	4.5
+Ivory	selected category	#38342E	#DFCFB8	8.097	4.5
+Ivory	selected category outline	#6C563E	#FFFFFF	6.912	3
+Ivory	inactive navigation	#696052	#E7E2D8	4.791	4.5
+Ivory	active navigation	#6C563E	#DFCFB8	4.527	4.5
+Ivory	mini player	#38342E	#E7E2D8	9.576	4.5
+Ivory	mini metadata	#696052	#E7E2D8	4.791	4.5
+Ivory	now playing metadata	#696052	#F2EFE8	5.386	4.5
+Obsidian	primary	#F1E9DF	#141414	15.318	4.5
+Obsidian	secondary	#B5A89B	#141414	7.930	4.5
+Obsidian	search	#B5A89B	#232323	6.765	4.5
+Obsidian	active station	#F1E9DF	#35352C	10.290	4.5
+Obsidian	active station metadata	#B5A89B	#35352C	5.327	4.5
+Obsidian	favorite selected	#D59E5E	#35352C	5.234	3
+Obsidian	favorite unselected	#B5A89B	#35352C	5.327	3
+Obsidian	play fill	#D49A58	#141414	7.512	3
+Obsidian	play glyph	#141414	#D49A58	7.512	3
+Obsidian	disabled	#8E8984	#35352C	3.572	3
+Obsidian	disabled on accent	#6A5033	#D49A58	3.049	3
+Obsidian	error	#FF797E	#141414	7.271	4.5
+Obsidian	selected category	#F1E9DF	#493C30	8.853	4.5
+Obsidian	selected category outline	#D59E5E	#232323	6.647	3
+Obsidian	inactive navigation	#B5A89B	#0C0C0C	8.420	4.5
+Obsidian	active navigation	#D59E5E	#493C30	4.503	4.5
+Obsidian	mini player	#F1E9DF	#0C0C0C	16.265	4.5
+Obsidian	mini metadata	#B5A89B	#0C0C0C	8.420	4.5
+Obsidian	now playing metadata	#B5A89B	#141414	7.930	4.5

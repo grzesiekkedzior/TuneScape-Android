@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -64,7 +65,7 @@ internal fun MiniPlayer(
     val openLabel = stringResource(R.string.open_now_playing)
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 7.dp).heightIn(min = Metrics.mini)
-            .clip(RoundedCornerShape(Metrics.cardRadius)).background(UiColors.miniPlayer)
+            .clip(RoundedCornerShape(Metrics.cardRadius)).background(UiColors.navigation)
             .padding(horizontal = Metrics.gap).testTag("mini-player"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -130,14 +131,24 @@ internal fun NowPlaying(
                     }
                 }
             } else {
-                Column(
-                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
-                        .padding(top = 40.dp, bottom = Metrics.gap),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    StationArtwork(station.id, station.name, artwork, artworkSize, large = true, logo = logo)
-                    StationDetails(station, statusText, liveTitle, countryName, streamInfo, production, onTag,
-                        modifier = Modifier.padding(top = 25.dp))
+                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                    val viewportHeight = constraints.maxHeight
+                    Column(
+                        Modifier.fillMaxWidth().testTag("now-playing-content").verticalScroll(rememberScrollState())
+                            .layout { measurable, contentConstraints ->
+                                // The scroll child measures its full content, while the parent supplies the viewport.
+                                val content = measurable.measure(contentConstraints)
+                                val top = (viewportHeight - content.height).coerceIn(0, 36.dp.roundToPx())
+                                layout(content.width, content.height + top) {
+                                    content.placeRelative(0, top)
+                                }
+                            }.padding(bottom = Metrics.gap),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        StationArtwork(station.id, station.name, artwork, artworkSize, large = true, logo = logo)
+                        StationDetails(station, statusText, liveTitle, countryName, streamInfo, production, onTag,
+                            modifier = Modifier.padding(top = 25.dp))
+                    }
                 }
             }
             Row(
@@ -148,7 +159,7 @@ internal fun NowPlaying(
                 FavoriteAction(favorite, onFavorite, large = true)
                 IconAction(control.glyph, stringResource(control.label), UiColors.onAccent,
                     toggle.takeIf { control != null }, target = Metrics.largePlay, iconSize = 31.dp,
-                    background = UiColors.accent)
+                    background = UiColors.playButton)
                 IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text, stop, iconSize = Metrics.icon)
             }
         }
@@ -167,18 +178,18 @@ private fun StationDetails(
     modifier: Modifier = Modifier,
 ) {
     Text(station.name, modifier, style = UiType.playerTitle, color = UiColors.text,
-        textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        textAlign = TextAlign.Center)
     Text(statusText, Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
-        style = UiType.body, color = UiColors.miniSecondary, textAlign = TextAlign.Center)
+        style = UiType.body, color = UiColors.secondary, textAlign = TextAlign.Center)
     liveTitle?.let {
         Text(it, Modifier.padding(top = Metrics.gap), color = UiColors.text, style = UiType.body,
-            textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            textAlign = TextAlign.Center)
     }
     StreamDetails(station, countryName ?: station.country?.name, streamInfo, production)
     if (station.tags.isNotEmpty()) {
         FlowRow(Modifier.padding(top = Metrics.gap),
             horizontalArrangement = Arrangement.spacedBy(Metrics.compact, Alignment.CenterHorizontally)) {
-            for (tag in station.tags) Pill(tag, null, onTag?.let { { it(tag) } })
+            for (tag in station.tags) Pill(tag, null, onTag?.let { { it(tag) } }, maxLines = Int.MAX_VALUE)
         }
     }
 }
@@ -211,5 +222,5 @@ private fun StreamDetails(station: PlaybackStation, country: String?, info: Play
 @Composable
 private fun InfoLine(text: String) {
     Text(text, Modifier.padding(top = 4.dp), style = UiType.meta, color = UiColors.secondary,
-        textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        textAlign = TextAlign.Center)
 }

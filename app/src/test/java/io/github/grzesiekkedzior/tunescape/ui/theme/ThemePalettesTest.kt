@@ -1,0 +1,91 @@
+package io.github.grzesiekkedzior.tunescape.ui.theme
+
+import androidx.compose.ui.graphics.Color
+import io.github.grzesiekkedzior.tunescape.ui.navigation.Genre
+import org.junit.Assert.*
+import org.junit.Test
+
+class ThemePalettesTest {
+    @Test
+    fun inventoryUsesTheOrderedDesktopIdentifiersAndADarkSessionDefault() {
+        assertEquals(listOf("system", "dark", "classic", "cyberpunk", "nordic", "graphite", "ivory", "obsidian"),
+            ThemeId.entries.map(ThemeId::id))
+        assertEquals(ThemeId.entries.size, ThemeId.entries.map(ThemeId::title).toSet().size)
+        val session = ThemeSelectionViewModel()
+        assertEquals(ThemeId.Dark, session.selected.value)
+        for (theme in ThemeId.entries.reversed()) {
+            session.select(theme)
+            assertEquals(theme, session.selected.value)
+        }
+        assertEquals(ThemeId.Dark, ThemeSelectionViewModel().selected.value)
+    }
+
+    @Test
+    fun systemFollowsNightModeAndExplicitThemesIgnoreIt() {
+        val light = ThemePalettes.resolve(ThemeId.System, false)
+        val dark = ThemePalettes.resolve(ThemeId.System, true)
+        assertFalse(light.isDark)
+        assertTrue(dark.isDark)
+        assertEquals(Color.White, light.background)
+        assertEquals(Color(0xFF202124), dark.background)
+        assertEquals(Color(0xFF3E62BD), dark.accent)
+        for (theme in ThemeId.entries - ThemeId.System) {
+            assertSame("Explicit $theme", ThemePalettes.resolve(theme, false), ThemePalettes.resolve(theme, true))
+        }
+    }
+
+    @Test
+    fun fixedThemesPreserveDesktopShellAndPlayingRowValues() {
+        // Desktop f830258, theme.cpp shellColors and playingRowColor.
+        val expected = mapOf(
+            ThemeId.Dark to listOf(0x121722, 0x171D2B, 0x1E2534, 0x343D50, 0x5264DC, 0x343E68),
+            ThemeId.Classic to listOf(0xF7F5F0, 0xEEEBE3, 0xFFFEFA, 0xD4CFC3, 0x347458, 0xD9EAD3),
+            ThemeId.Cyberpunk to listOf(0x101321, 0x1C1529, 0x242037, 0x4B3A5C, 0x246981, 0x323E62),
+            ThemeId.Nordic to listOf(0x2E3440, 0x252B35, 0x3B4252, 0x566174, 0x88C0D0, 0x344F5A),
+            ThemeId.Graphite to listOf(0x202020, 0x171717, 0x303030, 0x555555, 0xB0B0B0, 0x404040),
+            ThemeId.Ivory to listOf(0xF2EFE8, 0xE7E2D8, 0xFFFFFF, 0xB6AC9D, 0x98744C, 0xECE1CA),
+            ThemeId.Obsidian to listOf(0x141414, 0x0C0C0C, 0x232323, 0x55483B, 0xD49A58, 0x35352C),
+        )
+        for ((theme, values) in expected) {
+            val palette = ThemePalettes.resolve(theme, false)
+            assertEquals(theme.id, values.map { Color(0xFF000000L or it.toLong()) }, listOf(
+                palette.background, palette.navigation, palette.elevated, palette.divider, palette.accent,
+                palette.activeStation,
+            ))
+        }
+    }
+
+    @Test
+    fun visibleColorPairsMeetTheTextAndControlTargets() {
+        assertEquals(21f, contrastRatio(Color.White, Color.Black), .01f)
+        val appearances = ThemeId.entries.map { it to false } + (ThemeId.System to true)
+        for ((theme, dark) in appearances) {
+            val p = ThemePalettes.resolve(theme, dark)
+            val textPairs = listOf(
+                Triple("Primary", p.text, p.background), Triple("Secondary", p.secondary, p.background),
+                Triple("Search", p.secondary, p.elevated), Triple("Selected name", p.text, p.activeStation),
+                Triple("Selected metadata", p.activeMeta, p.activeStation), Triple("Chip", p.text, p.elevated),
+                Triple("Selected chip", p.text, p.activeChip), Triple("Mini Player", p.text, p.navigation),
+                Triple("Mini metadata", p.miniSecondary, p.navigation), Triple("Inactive navigation", p.miniSecondary, p.navigation),
+                Triple("Active navigation", p.action, p.activeChip), Triple("Wordmark", p.action, p.background),
+                Triple("Retry", p.action, p.elevated), Triple("Error", p.error, p.background),
+            )
+            val swatches = Genre.entries.map { Color(it.color) } + ArtworkSwatches
+            for ((role, foreground, background) in textPairs + swatches.map { swatch ->
+                val tile = mix(p.elevated, swatch, .65f)
+                Triple("Decorative tile", contrastingInk(tile), tile)
+            }) assertContrast(theme, role, foreground, background, 4.5f)
+            assertContrast(theme, "Selected favorite", p.action, p.activeStation, 3f)
+            assertContrast(theme, "Playback circle", p.playButton, p.background, 3f)
+            assertContrast(theme, "Playback glyph", p.onAccent, p.playButton, 3f)
+            assertContrast(theme, "Disabled glyph", p.disabled, p.background, 3f)
+            assertContrast(theme, "Disabled glyph on active station", p.disabled, p.activeStation, 3f)
+            assertContrast(theme, "Disabled glyph on playback circle", p.disabledOnAccent, p.playButton, 3f)
+        }
+    }
+
+    private fun assertContrast(theme: ThemeId, role: String, foreground: Color, background: Color, minimum: Float) {
+        val ratio = contrastRatio(foreground, background)
+        assertTrue("$theme $role has contrast $ratio, expected $minimum", ratio >= minimum)
+    }
+}

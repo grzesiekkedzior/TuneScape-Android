@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -35,9 +36,11 @@ import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
 import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
-import io.github.grzesiekkedzior.tunescape.ui.theme.ArtworkColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.ArtworkSwatches
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.contrastingInk
+import io.github.grzesiekkedzior.tunescape.ui.theme.mix
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 
 internal data class Artwork(val initials: String, val swatch: Int)
@@ -55,18 +58,19 @@ internal fun StationArtwork(
     val initials = artwork?.initials ?: name.splitToSequence(' ')
         .filter { it.isNotBlank() }.take(2)
         .joinToString("") { String(Character.toChars(it.codePointAt(0))) }.uppercase()
-    val swatch = artwork?.swatch ?: (id.hashCode() and Int.MAX_VALUE) % ArtworkColors.size
+    val swatch = artwork?.swatch ?: (id.hashCode() and Int.MAX_VALUE) % ArtworkSwatches.size
+    val backing = if (logo == null) mix(UiColors.elevated, ArtworkSwatches[swatch], .65f) else UiColors.elevated
     val shape = RoundedCornerShape(if (large) Metrics.largeRadius else Metrics.artworkRadius)
     Box(
         modifier.size(size).clearAndSetSemantics { }
             .then(if (large) Modifier.shadow(Metrics.artworkElevation, shape, clip = false) else Modifier)
             .clip(shape)
-            .background(ArtworkColors[swatch]),
+            .background(backing),
         contentAlignment = Alignment.Center,
     ) {
         if (logo == null) {
             Text(initials, style = if (large) UiType.largeInitials else UiType.initials,
-                color = UiColors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                color = contrastingInk(backing), maxLines = 1, overflow = TextOverflow.Ellipsis)
         } else {
             Image(logo.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Fit)
@@ -95,6 +99,7 @@ internal fun StationListItem(
 ) {
     val technical = stationTechnical(station)
     val statusText = playbackStatus?.let { stringResource(it.title) }
+    val metadataColor = if (selected) UiColors.activeMeta else UiColors.secondary
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(Metrics.smallRadius))
             .background(if (selected) UiColors.activeStation else UiColors.background)
@@ -114,22 +119,22 @@ internal fun StationListItem(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(station.name, style = UiType.stationTitle,
-                    color = if (selected) UiColors.accent else UiColors.text,
+                    color = UiColors.text,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val detail = statusText?.takeUnless { playbackStatus == PlayerStatus.Playing }
                     ?: station.tags.take(2).joinToString(" · ")
                 if (detail.isNotEmpty()) {
-                    Text(detail, style = UiType.meta, color = UiColors.secondary,
+                    Text(detail, style = UiType.meta, color = metadataColor,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (technical.isNotEmpty()) {
-                    Text(technical, style = UiType.technical, color = UiColors.secondary,
+                    Text(technical, style = UiType.technical, color = metadataColor,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            FavoriteAction(favorite, onFavorite)
+            FavoriteAction(favorite, onFavorite, unselected = metadataColor)
             IconAction(control.glyph, stringResource(control.label),
-                UiColors.accent, onPlayback.takeIf { control != null }, iconSize = Metrics.rowIcon)
+                UiColors.action, onPlayback.takeIf { control != null }, iconSize = Metrics.rowIcon)
         }
         if (!selected) HorizontalDivider(color = UiColors.divider)
     }
@@ -149,11 +154,16 @@ internal val StationControl?.label: Int get() = when (this) {
 }
 
 @Composable
-internal fun FavoriteAction(favorite: Boolean, action: (() -> Unit)?, large: Boolean = false) {
+internal fun FavoriteAction(
+    favorite: Boolean,
+    action: (() -> Unit)?,
+    large: Boolean = false,
+    unselected: Color = UiColors.secondary,
+) {
     IconAction(
         if (favorite) Glyph.HeartOn else Glyph.Heart,
         stringResource(if (favorite) R.string.remove_favorite else R.string.add_favorite),
-        if (favorite || large) UiColors.accent else UiColors.secondary,
+        if (favorite || large) UiColors.action else unselected,
         action, iconSize = if (large) Metrics.icon else Metrics.rowIcon,
     )
 }

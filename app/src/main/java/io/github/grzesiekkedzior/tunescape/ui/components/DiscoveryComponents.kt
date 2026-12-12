@@ -55,6 +55,8 @@ import io.github.grzesiekkedzior.tunescape.ui.navigation.Category
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Genre
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.contrastingInk
+import io.github.grzesiekkedzior.tunescape.ui.theme.mix
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 
 @Composable
@@ -78,7 +80,7 @@ internal fun StationSearchField(
                 .onFocusChanged { focused = it.isFocused }
                 .semantics { contentDescription = placeholder },
             textStyle = UiType.body.copy(color = if (focused) UiColors.text else UiColors.secondary),
-            cursorBrush = SolidColor(UiColors.accent),
+            cursorBrush = SolidColor(UiColors.action),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = {
                 onSearch()
@@ -90,7 +92,7 @@ internal fun StationSearchField(
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = Metrics.search)
                             .clip(shape).background(UiColors.elevated)
-                            .then(if (focused) Modifier.border(Metrics.focus, UiColors.accent, shape) else Modifier)
+                            .then(if (focused) Modifier.border(Metrics.focus, UiColors.action, shape) else Modifier)
                             .padding(start = 13.dp, end = if (clearAction != null) Metrics.touch else 13.dp,
                                 top = Metrics.compact, bottom = Metrics.compact),
                         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
@@ -126,7 +128,14 @@ internal fun DiscoverCategorySelector(selected: Category, onSelect: (Category) -
 }
 
 @Composable
-internal fun Pill(label: String, selected: Boolean?, action: (() -> Unit)?, modifier: Modifier = Modifier, tab: Boolean = false) {
+internal fun Pill(
+    label: String,
+    selected: Boolean?,
+    action: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    tab: Boolean = false,
+    maxLines: Int = 2,
+) {
     var focused by remember { mutableStateOf(false) }
     Box(
         modifier.heightIn(min = Metrics.touch).clip(CircleShape).onFocusChanged { focused = it.isFocused }
@@ -139,13 +148,15 @@ internal fun Pill(label: String, selected: Boolean?, action: (() -> Unit)?, modi
     ) {
         Box(
             (if (tab) Modifier.fillMaxWidth() else Modifier).clip(CircleShape)
-                .background(if (selected == true) UiColors.activeChip else UiColors.chip)
-                .then(if (focused) Modifier.border(Metrics.focus, UiColors.accent, CircleShape) else Modifier)
+                .background(if (selected == true) UiColors.activeChip else UiColors.elevated)
+                .then(if (focused || selected == true) {
+                    Modifier.border(if (focused) Metrics.focus else Metrics.rule, UiColors.action, CircleShape)
+                } else Modifier)
                 .padding(horizontal = if (tab) Metrics.compact else 13.dp, vertical = Metrics.gap),
             contentAlignment = Alignment.Center,
         ) {
-            Text(label, style = UiType.chip, color = if (selected == true) UiColors.chipText else UiColors.text,
-                maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(label, style = UiType.chip, color = UiColors.text,
+                maxLines = maxLines, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -156,7 +167,7 @@ internal fun ScreenSectionHeader(
     modifier: Modifier = Modifier,
     trailing: String? = null,
     bottomPadding: Dp = 12.dp,
-    trailingColor: Color = UiColors.accent,
+    trailingColor: Color = UiColors.action,
 ) {
     Row(
         modifier.fillMaxWidth().padding(top = 12.dp, bottom = bottomPadding),
@@ -181,13 +192,15 @@ internal fun DetailHeader(title: String, onBack: () -> Unit, backLabel: Int = R.
 internal fun GenreTile(genre: Genre, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(Metrics.cardRadius)
+    val tile = mix(UiColors.elevated, Color(genre.color), .65f)
+    val ink = contrastingInk(tile)
     Column(
-        modifier.heightIn(min = Metrics.tile).clip(shape).background(Color(genre.color))
+        modifier.heightIn(min = Metrics.tile).clip(shape).background(tile)
             .drawBehind {
-                drawCircle(Metrics.tileDecoration, 52.dp.toPx(), Offset(size.width - 11.dp.toPx(), 14.dp.toPx()),
+                drawCircle(ink.copy(alpha = .09f), 52.dp.toPx(), Offset(size.width - 11.dp.toPx(), 14.dp.toPx()),
                     style = Stroke(Metrics.rule.toPx()))
             }
-            .then(if (focused) Modifier.border(Metrics.focus, UiColors.text, shape) else Modifier)
+            .then(if (focused) Modifier.border(Metrics.focus, ink, shape) else Modifier)
             .onFocusChanged { focused = it.isFocused }.clickable(role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(Metrics.gap, Alignment.Bottom),
@@ -197,8 +210,8 @@ internal fun GenreTile(genre: Genre, onClick: () -> Unit, modifier: Modifier = M
             Genre.AllTags -> Glyph.Tag
             else -> Glyph.Music
         }
-        UiIcon(icon, UiColors.text, size = 25.dp)
-        Text(stringResource(genre.title), style = UiType.tile, color = UiColors.text,
+        UiIcon(icon, ink, size = 25.dp)
+        Text(stringResource(genre.title), style = UiType.tile, color = ink,
             maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -259,7 +272,7 @@ internal fun LoadingState(message: String) {
 @Composable
 internal fun ErrorState(message: String, onRetry: () -> Unit) {
     Column {
-        Text(message, color = UiColors.text, style = UiType.body)
+        Text(message, color = UiColors.error, style = UiType.body)
         TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
     }
 }

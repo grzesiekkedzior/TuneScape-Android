@@ -24,6 +24,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.playback.refreshPlayerViewport
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppContent
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Category
@@ -41,6 +42,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
+import kotlin.math.roundToInt
 
 class UiFoundationTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -134,6 +136,64 @@ class UiFoundationTest {
             text("Radio Swiss Pop")
             back()
             text("Now Playing")
+        }
+    }
+
+    @Test
+    fun nowPlayingUsesSurplusSpaceAndKeepsControlsVisibleWhenDetailsScroll() {
+        val station = RadioStation("spacing", "Spacing fixture", "https://fixture.invalid/live")
+        val player = requireNotNull(UiFixture.content.player).copy(station = station, liveTitle = "Track 1")
+        val initial = UiFixture.content.copy(player = player)
+        val fixture = mutableStateOf(initial)
+        val stops = AtomicInteger()
+        show(initial, fixture = fixture, onStop = { stops.incrementAndGet() }) { scenario ->
+            click("open-player") { it.viewIdResourceName == "open-player" }
+            text("Now Playing")
+            node("Now Playing content") { it.viewIdResourceName == "now-playing-content" }
+            refreshPlayerViewport()
+            val nameTop = Rect().also(text(station.name)::getBoundsInScreen).top
+            val stopBounds = Rect().also(node("Stop") { it.contentDescription == "Stop" }::getBoundsInScreen)
+            var maximumSpacing = 0
+            scenario.onActivity { maximumSpacing = (36 * it.resources.displayMetrics.density).roundToInt() }
+
+            var sawPartialSpacing = false
+            var title = ""
+            for (lines in 2..18) {
+                title = (1..lines).joinToString("\n") { "Track $it" }
+                scenario.onActivity { fixture.value = initial.copy(player = player.copy(liveTitle = title)) }
+                refreshPlayerViewport()
+                text(title)
+                val currentTop = Rect().also(text(station.name)::getBoundsInScreen).top
+                val removed = nameTop - currentTop
+                assertTrue("Removed $removed px with $lines lines, maximum $maximumSpacing px",
+                    removed in 0..maximumSpacing)
+                if (removed in 1 until maximumSpacing) sawPartialSpacing = true
+            }
+            assertTrue("Spacing passes through an intermediate size", sawPartialSpacing)
+            assertEquals(maximumSpacing, nameTop - Rect().also(text(station.name)::getBoundsInScreen).top)
+
+            val tag = "End of details"
+            scenario.onActivity {
+                fixture.value = initial.copy(player = player.copy(station = station.copy(tags = listOf(tag)), liveTitle = title))
+            }
+            instrumentation.waitForIdleSync()
+            refreshPlayerViewport()
+            assertFalse(visibleNodes().any { it.isVisibleToUser && it.text == tag })
+            val viewport = node("Now Playing content") { it.viewIdResourceName == "now-playing-content" }
+            val bounds = Rect().also(viewport::getBoundsInScreen)
+            repeat(3) {
+                if (visibleNodes().none { it.isVisibleToUser && it.text == tag }) {
+                    shellInput("swipe ${bounds.centerX()} ${bounds.bottom - 12} ${bounds.top + 12} 300")
+                    accessibility.waitForIdle(350, 5_000)
+                    refreshPlayerViewport()
+                }
+            }
+            text(tag)
+            val stop = node("Stop") { it.contentDescription == "Stop" }
+            assertEquals(stopBounds, Rect().also(stop::getBoundsInScreen))
+            assertTrue(stop.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+            instrumentation.waitForIdleSync()
+            assertEquals(1, stops.get())
         }
     }
 

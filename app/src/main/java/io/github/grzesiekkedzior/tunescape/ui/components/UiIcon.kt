@@ -84,6 +84,7 @@ internal fun IconAction(
             .clickable(enabled = action != null, role = Role.Button) { action?.invoke() },
         contentAlignment = Alignment.Center,
     ) {
-        UiIcon(glyph, if (action == null) color.copy(alpha = .55f) else color, size = iconSize)
+        val disabled = if (background == Color.Transparent) UiColors.disabled else UiColors.disabledOnAccent
+        UiIcon(glyph, if (action == null) disabled else color, size = iconSize)
     }
 }

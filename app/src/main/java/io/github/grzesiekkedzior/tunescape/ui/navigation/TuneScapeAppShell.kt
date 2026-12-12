@@ -76,6 +76,7 @@ import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.settings.SettingsScreen
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 
 @Composable
@@ -99,6 +100,8 @@ internal fun TuneScapeAppShell(
     favorites: FavoritesViewModel? = null,
     onPlayFavorite: ((String) -> Unit)? = null,
     onSaveCurrentFavorite: ((FavoriteSelection) -> Unit)? = null,
+    selectedTheme: ThemeId = ThemeId.Dark,
+    onSelectTheme: ((ThemeId) -> Unit)? = null,
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
@@ -236,7 +239,7 @@ internal fun TuneScapeAppShell(
                         )
                     }
                 }
-                else -> SettingsScreen()
+                else -> SettingsScreen(selectedTheme, onSelectTheme)
             }
             if (favorites != null) SnackbarHost(notices, Modifier.align(Alignment.BottomCenter))
         }
@@ -291,9 +294,10 @@ private fun TopBar(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
+        val accent = UiColors.action
         Text(buildAnnotatedString {
             append(brand.take(4))
-            withStyle(SpanStyle(color = UiColors.accent)) { append(brand.drop(4)) }
+            withStyle(SpanStyle(color = accent)) { append(brand.drop(4)) }
         }, style = UiType.brand, color = UiColors.text, modifier = Modifier.semantics { heading() })
         Text(stringResource(R.string.radio_label), style = UiType.technical, color = UiColors.secondary)
     }
@@ -301,8 +305,8 @@ private fun TopBar(modifier: Modifier = Modifier) {
 
 @Composable
 private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, select: (Primary) -> Unit) {
-    Column(Modifier.fillMaxWidth()) {
-        HorizontalDivider(color = UiColors.navigationDivider)
+    Column(Modifier.fillMaxWidth().background(UiColors.navigation)) {
+        HorizontalDivider(color = UiColors.divider)
         Row(
             modifier.align(Alignment.CenterHorizontally).fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)).selectableGroup(),
@@ -314,11 +318,13 @@ private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, s
                     Primary.Settings -> Glyph.Gear
                 }
                 val active = selected == destination
-                val color = if (active) UiColors.accent else UiColors.inactiveNavigation
+                val color = if (active) UiColors.action else UiColors.miniSecondary
                 var focused by remember { mutableStateOf(false) }
                 Column(
                     Modifier.weight(1f).heightIn(min = Metrics.navigation)
-                        .then(if (focused) Modifier.border(Metrics.focus, UiColors.accent, RoundedCornerShape(Metrics.smallRadius))
+                        .then(if (active) Modifier.background(UiColors.activeChip, RoundedCornerShape(Metrics.smallRadius))
+                            else Modifier)
+                        .then(if (focused) Modifier.border(Metrics.focus, UiColors.action, RoundedCornerShape(Metrics.smallRadius))
                             else Modifier)
                         .onFocusChanged { focused = it.isFocused }
                         .selectable(active, role = Role.Tab, onClick = { select(destination) }).padding(vertical = Metrics.gap),
