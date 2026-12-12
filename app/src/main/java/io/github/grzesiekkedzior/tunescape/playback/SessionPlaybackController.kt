@@ -15,15 +15,19 @@ import androidx.media3.session.SessionResult
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.FutureCallback
 import com.google.common.util.concurrent.Futures
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import kotlin.coroutines.resume
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 internal interface PlaybackSessionConnection : PlaybackController, AutoCloseable {
     val connection: StateFlow<SessionPlaybackController.Connection>
     fun select(station: RadioStation, rejected: () -> Unit)
     fun stopSelection(completed: (Boolean) -> Unit)
+    suspend fun saveFavorite(selection: FavoriteSelection): FavoriteResult
 }
 
 /** An on-demand main-thread connection for a UI owner. The service survives UI recreation. */
@@ -94,6 +98,26 @@ internal class SessionPlaybackController(context: Context, private val lifecycle
 
     override fun stopSelection(completed: (Boolean) -> Unit) =
         send(PlaybackSessionProtocol.stopSelection, Bundle.EMPTY, completed)
+
+    override suspend fun saveFavorite(selection: FavoriteSelection): FavoriteResult =
+        suspendCancellableCoroutine { continuation ->
+            requireMainThread()
+            val connected = controller
+            if (connected == null) {
+                continuation.resume(FavoriteResult.StaleSelection)
+                return@suspendCancellableCoroutine
+            }
+            val pending = connected.sendCustomCommand(
+                PlaybackSessionProtocol.saveFavorite,
+                PlaybackSessionProtocol.encodeFavoriteSelection(selection),
+            )
+            Futures.addCallback(pending, object : FutureCallback<SessionResult> {
+                override fun onSuccess(result: SessionResult) =
+                    continuation.resume(PlaybackSessionProtocol.decodeFavoriteResult(result))
+
+                override fun onFailure(cause: Throwable) = continuation.resume(FavoriteResult.Unavailable)
+            }, ContextCompat.getMainExecutor(appContext))
+        }
 
     private fun send(command: SessionCommand, arguments: Bundle, completed: (Boolean) -> Unit) {
         requireMainThread()

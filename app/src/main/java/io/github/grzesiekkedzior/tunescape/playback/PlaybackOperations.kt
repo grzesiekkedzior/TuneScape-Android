@@ -5,6 +5,7 @@ import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure.Kind
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamException
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamUrlPolicy
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import okhttp3.HttpUrl
@@ -41,6 +42,10 @@ internal class PlaybackOperations(
         if (selected?.id == station.id && selected?.streamUrl == station.streamUrl &&
             snapshot.value.playRequested
         ) return
+        startSelection(station, selectionRevisions.incrementAndGet())
+    }
+
+    private fun startSelection(station: RadioStation, revision: Long) {
         discardAttempt()
         selected = station
         retries = 0
@@ -48,6 +53,7 @@ internal class PlaybackOperations(
             station = station.playbackIdentity(),
             phase = PlaybackPhase.Connecting,
             playRequested = true,
+            selectionRevision = revision,
         )
         startAttempt(station)
     }
@@ -64,9 +70,13 @@ internal class PlaybackOperations(
 
     override fun resume() {
         if (snapshot.value.phase == PlaybackPhase.Paused && !snapshot.value.playRequested) {
-            selected?.let(::play)
+            val revision = snapshot.value.selectionRevision ?: return
+            selected?.let { startSelection(it, revision) }
         }
     }
+
+    fun stationForFavorite(selection: FavoriteSelection): RadioStation? =
+        selected?.takeIf { it.id == selection.stationId && snapshot.value.selectionRevision == selection.revision }
 
     fun expirePause(paused: PlaybackState) {
         if (snapshot.value === paused && paused.phase == PlaybackPhase.Paused && !paused.playRequested) stop()
@@ -120,7 +130,8 @@ internal class PlaybackOperations(
 
     fun metadata(generation: Long, metadata: PlaybackMetadata?) {
         if (attempt(generation) == null) return
-        if (snapshot.value.metadata != metadata) snapshot.value = snapshot.value.copy(metadata = metadata)
+        val display = metadata?.takeUnless { selected?.containsSourceAddress(it.title) == true }
+        if (snapshot.value.metadata != display) snapshot.value = snapshot.value.copy(metadata = display)
     }
 
     fun audioFormat(generation: Long, codec: DecoderCodec?, bitrate: Int?) {
@@ -128,7 +139,13 @@ internal class PlaybackOperations(
     }
 
     fun icyHeaders(generation: Long, name: String?, genre: String?, bitrate: Int?) {
-        updateStreamInfo(generation) { it.copy(icyName = name, icyGenre = genre, icyBitrateKbps = bitrate) }
+        updateStreamInfo(generation) {
+            it.copy(
+                icyName = name?.takeUnless { value -> selected?.containsSourceAddress(value) == true },
+                icyGenre = genre?.takeUnless { value -> selected?.containsSourceAddress(value) == true },
+                icyBitrateKbps = bitrate,
+            )
+        }
     }
 
     private inline fun updateStreamInfo(generation: Long, update: (PlaybackStreamInfo) -> PlaybackStreamInfo) {
@@ -233,7 +250,7 @@ internal class PlaybackOperations(
         output.watchNetworkChanges(false)
         snapshot.value = snapshot.value.copy(
             phase = PlaybackPhase.Error, playRequested = false, suppression = null, metadata = null, failure = failure,
-            streamInfo = null,
+            streamInfo = null, selectionRevision = null,
         )
     }
 
@@ -276,6 +293,7 @@ internal class PlaybackOperations(
     }
 
     private companion object {
+        val selectionRevisions = AtomicLong()
         val retryDelays = listOf(1_000L, 2_000L, 4_000L)
     }
 }

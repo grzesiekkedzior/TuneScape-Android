@@ -19,13 +19,20 @@ internal const val MAX_PLAYBACK_ARTWORK_URL = 8192
 
 internal fun RadioStation.playbackIdentity() = PlaybackStation(
     id = id,
-    name = name,
-    country = country?.takeIf { it.name.length <= 128 }?.copy(stationCount = null),
-    faviconUrl = faviconUrl?.takeIf { it.length <= MAX_PLAYBACK_ARTWORK_URL },
-    tags = tags.asSequence().filter { it.length <= MAX_PLAYBACK_TAG_LENGTH }.take(MAX_PLAYBACK_TAGS).toList(),
-    codec = codec?.takeIf { it.length <= 32 },
+    name = name.takeUnless(this::containsSourceAddress) ?: id,
+    country = country?.takeIf { it.name.length <= 128 && !containsSourceAddress(it.name) }?.copy(stationCount = null),
+    faviconUrl = faviconUrl?.takeIf { it.length <= MAX_PLAYBACK_ARTWORK_URL && !containsSourceAddress(it) },
+    tags = tags.asSequence().filter { it.length <= MAX_PLAYBACK_TAG_LENGTH && !containsSourceAddress(it) }
+        .take(MAX_PLAYBACK_TAGS).toList(),
+    codec = codec?.takeIf { it.length <= 32 && !containsSourceAddress(it) },
     bitrate = bitrate,
 )
+
+// Some broadcasters reuse the stream address in display fields or ICY headers.
+internal fun RadioStation.containsSourceAddress(text: String): Boolean {
+    val source = streamUrl.substringBefore('#')
+    return source.isNotBlank() && source in text
+}
 
 enum class PlaybackPhase { Idle, Connecting, Buffering, Playing, Paused, Stopping, Error }
 
@@ -34,6 +41,8 @@ enum class StreamTransport { Http, Https }
 enum class PlaybackSuppression { AudioFocus, OutputRoute }
 
 data class PlaybackMetadata(val title: String)
+
+internal data class FavoriteSelection(val stationId: String, val revision: Long)
 
 enum class DecoderCodec { Mp3, Aac }
 
@@ -69,4 +78,5 @@ data class PlaybackState(
     val metadata: PlaybackMetadata? = null,
     val failure: PlaybackFailure? = null,
     val streamInfo: PlaybackStreamInfo? = null,
+    val selectionRevision: Long? = null,
 )

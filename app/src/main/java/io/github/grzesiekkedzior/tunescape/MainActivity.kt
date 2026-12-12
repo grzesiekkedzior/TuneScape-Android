@@ -17,10 +17,12 @@ import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverViewModel
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverCatalogViewModel
 import io.github.grzesiekkedzior.tunescape.ui.discover.StationListTarget
 import io.github.grzesiekkedzior.tunescape.ui.discover.browseRoute
+import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesViewModel
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
 import io.github.grzesiekkedzior.tunescape.ui.navigation.TuneScapeAppShell
 import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
+import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -44,6 +46,11 @@ class MainActivity : ComponentActivity() {
                 val app = application as TuneScapeApplication
                 PlaybackViewModel({ SessionPlaybackController(app) }, { app.hasRetainedPlaybackSession })
             }
+        }
+    }
+    private val favorites by viewModels<FavoritesViewModel> {
+        viewModelFactory {
+            initializer { FavoritesViewModel((application as TuneScapeApplication).favoritesRepository) }
         }
     }
 
@@ -82,11 +89,35 @@ class MainActivity : ComponentActivity() {
                 TuneScapeAppShell(
                     navigation, popular = popular, onPopularRetry = discover::retry,
                     playback = player,
-                    onStationPlayback = { station ->
-                        player.rowControl(station.id)?.let { playback.controlStation(station, it) }
+                    favorites = favorites,
+                    onPlayFavorite = { id ->
+                        val owner = playback
+                        when (val control = owner.state.value.rowControl(id)) {
+                            StationControl.Play -> favorites.playSaved(id, owner::play)
+                            null -> Unit
+                            else -> {
+                                favorites.cancelPlayLookup()
+                                owner.controlPlayer(control)
+                            }
+                        }
                     },
-                    onPlayerToggle = { player.control?.let(playback::controlPlayer) },
-                    onPlayerStop = playback::stop,
+                    onSaveCurrentFavorite = { favorites.saveCurrent(it, playback::saveFavorite) },
+                    onStationPlayback = { station ->
+                        playback.state.value.rowControl(station.id)?.let {
+                            favorites.cancelPlayLookup()
+                            playback.controlStation(station, it)
+                        }
+                    },
+                    onPlayerToggle = {
+                        playback.state.value.control?.let {
+                            favorites.cancelPlayLookup()
+                            playback.controlPlayer(it)
+                        }
+                    },
+                    onPlayerStop = {
+                        favorites.cancelPlayLookup()
+                        playback.stop()
+                    },
                     stationArtwork = (application as TuneScapeApplication).stationArtwork,
                     search = search,
                     browse = browse,

@@ -1,0 +1,3 @@
+Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases
+connected-1	FAILED	6m 55s	106	2	0	10	heartsShareCommittedStateAndSavedPlaybackSurvivesCatalogFailuresAndFavoriteRemoval, loadsControlledHttpsPageAndRetainsItAcrossRecreationAndTabs
+connected-2	SUCCESSFUL	6m 30s	108	0	0	10	

@@ -1,0 +1,27 @@
+Mode	Severity	Issue	Count
+online	Warning	AndroidGradlePluginVersion	1
+online	Warning	CheckResult	3
+online	Warning	GradleDependency	6
+online	Warning	InsecureBaseConfiguration	1
+online	Warning	NewerVersionAvailable	3
+online	Warning	RedundantLabel	1
+online	Warning	UnusedResources	7
+offline	Warning	CheckResult	3
+offline	Warning	GradleDependency	2
+offline	Warning	InsecureBaseConfiguration	1
+offline	Warning	RedundantLabel	1
+offline	Warning	UnusedResources	7
+online after test corrections	Warning	AndroidGradlePluginVersion	1
+online after test corrections	Warning	CheckResult	3
+online after test corrections	Warning	GradleDependency	6
+online after test corrections	Warning	InsecureBaseConfiguration	1
+online after test corrections	Warning	NewerVersionAvailable	3
+online after test corrections	Warning	RedundantLabel	1
+online after test corrections	Warning	UnusedResources	7
+offline after test corrections	Warning	AndroidGradlePluginVersion	1
+offline after test corrections	Warning	CheckResult	3
+offline after test corrections	Warning	GradleDependency	6
+offline after test corrections	Warning	InsecureBaseConfiguration	1
+offline after test corrections	Warning	NewerVersionAvailable	3
+offline after test corrections	Warning	RedundantLabel	1
+offline after test corrections	Warning	UnusedResources	7

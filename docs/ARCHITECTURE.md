@@ -540,3 +540,9 @@ The Mini Player and Now Playing render the same presentation as the station rows
 
 The existing Media3 metadata renderer associates ICY titles with the active media period. Sanitized events cross a one-item handoff to the engine looper, where the active generation and snapshot equality govern publication. Media3 audio input format and optional ICY headers supply separately labeled stream details. The private snapshot carries bounded catalog display fields and the eligible station artwork address. Both player sizes use the shared artwork store. [Stage 1G](stages/STAGE-1G.md)
 
+## Local favorites
+
+One application-scoped favorites repository owns a lazy platform SQLite helper in the app's no-backup directory. It enforces unique station identity and count and payload limits in the write transaction. Committed membership and deterministic addition order drive the shared hearts and Favorites list. Display rows carry no audio source address. The app retrieves the saved source only for an explicit Play action and uses the existing stream checks.
+
+The authorized Now Playing save command verifies the selected ID and process-unique selection revision on the playback queue. The service passes the captured station directly to the repository. Corrupt or unsupported storage is surfaced without erasing files. [Stage 1H](stages/STAGE-1H.md) · [Approved persistence decision](audits/stage-1h/persistence-decision.md)
+

@@ -2,12 +2,37 @@ package io.github.grzesiekkedzior.tunescape.playback
 
 import android.os.Bundle
 import androidx.media3.session.SessionCommand
+import androidx.media3.session.SessionError
+import androidx.media3.session.SessionResult
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
+import io.github.grzesiekkedzior.tunescape.data.favorites.isFavoriteId
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 
 internal object PlaybackSessionProtocol {
     val selectStation = SessionCommand("io.github.grzesiekkedzior.tunescape.SELECT_STATION", Bundle.EMPTY)
     val stopSelection = SessionCommand("io.github.grzesiekkedzior.tunescape.STOP_SELECTION", Bundle.EMPTY)
+    val saveFavorite = SessionCommand("io.github.grzesiekkedzior.tunescape.SAVE_CURRENT_FAVORITE", Bundle.EMPTY)
+
+    fun encodeFavoriteSelection(selection: FavoriteSelection) = Bundle().apply {
+        putString("id", selection.stationId)
+        putLong("selectionRevision", selection.revision)
+    }
+
+    fun decodeFavoriteSelection(arguments: Bundle): FavoriteSelection? {
+        if (arguments.keySet() != setOf("id", "selectionRevision")) return null
+        val id = arguments.getString("id")?.takeIf(::isFavoriteId) ?: return null
+        val revision = arguments.getLong("selectionRevision").takeIf { it > 0 } ?: return null
+        return FavoriteSelection(id, revision)
+    }
+
+    fun encodeFavoriteResult(result: FavoriteResult): SessionResult = SessionResult(
+        if (result == FavoriteResult.Applied) SessionResult.RESULT_SUCCESS else SessionError.ERROR_UNKNOWN,
+        Bundle().apply { putString("favoriteResult", result.name) },
+    )
+
+    fun decodeFavoriteResult(result: SessionResult): FavoriteResult =
+        result.extras.enum<FavoriteResult>("favoriteResult") ?: FavoriteResult.Unavailable
 
     fun encodeSelection(station: RadioStation) = Bundle().apply {
         putStation(station.playbackIdentity())
@@ -31,6 +56,7 @@ internal object PlaybackSessionProtocol {
         putString("suppression", state.suppression?.name)
         putString("transport", state.transport?.name)
         putString("title", state.metadata?.title)
+        state.selectionRevision?.let { putLong("selectionRevision", it) }
         state.streamInfo?.let { info ->
             putBoolean("hasStreamInfo", true)
             putString("decoderCodec", info.decoderCodec?.name)
@@ -56,6 +82,7 @@ internal object PlaybackSessionProtocol {
             suppression = extras.enum<PlaybackSuppression>("suppression"),
             transport = extras.enum<StreamTransport>("transport"),
             metadata = extras.getString("title")?.let(::PlaybackMetadata),
+            selectionRevision = extras.getLong("selectionRevision").takeIf { it > 0 },
             streamInfo = if (extras.getBoolean("hasStreamInfo")) PlaybackStreamInfo(
                 decoderCodec = extras.enum<DecoderCodec>("decoderCodec"),
                 decoderBitrateKbps = extras.getInt("decoderBitrate").takeIf { it > 0 },

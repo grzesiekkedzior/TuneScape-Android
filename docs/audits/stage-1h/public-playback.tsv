@@ -1,0 +1,5 @@
+Run	Scheme	Playback	MIME	Start milliseconds	Now Playing, removal during playback, and notification cleanup
+public-play-1	http	Playing	audio/mpeg	1964	yes
+public-play-1	https	Playing	audio/mpeg	1493	yes
+public-play-2	http	Playing	audio/mpeg	2393	yes
+public-play-2	https	Playing	audio/mpeg	1402	yes

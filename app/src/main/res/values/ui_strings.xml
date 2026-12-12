@@ -19,6 +19,14 @@
     <string name="no_search_results">No matching stations.</string>
     <string name="no_tags">No tags available.</string>
     <string name="empty_favorites">No favorite stations yet.</string>
+    <string name="favorites_empty_hint">Tap a station’s heart to save it here.</string>
+    <string name="favorites_loading">Loading favorites…</string>
+    <string name="favorites_unavailable">Could not load favorites.</string>
+    <string name="favorites_action_failed">Could not complete the favorite action.</string>
+    <string name="favorites_invalid_station">This station’s details cannot be saved.</string>
+    <string name="favorites_limit">Favorites storage limit reached.</string>
+    <string name="favorites_busy">Favorites are busy. Try again shortly.</string>
+    <string name="favorites_selection_changed">The playing station has changed or is unavailable.</string>
     <plurals name="station_count">
         <item quantity="one">%d station</item>
         <item quantity="other">%d stations</item>

@@ -3,6 +3,8 @@ package io.github.grzesiekkedzior.tunescape
 import android.app.Application
 import android.content.ComponentCallbacks2
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
+import io.github.grzesiekkedzior.tunescape.data.favorites.SqliteFavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
@@ -18,6 +20,8 @@ internal open class TuneScapeApplication : Application() {
     open val stationRepository: StationRepository by lazy {
         RadioBrowserStationRepository(BuildConfig.VERSION_NAME)
     }
+
+    open val favoritesRepository: FavoritesRepository by lazy { SqliteFavoritesRepository(this) }
 
     open fun createPlaybackEngine(): ExoPlayerPlaybackEngine = ExoPlayerPlaybackEngine(this)
 

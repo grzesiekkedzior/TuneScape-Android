@@ -70,7 +70,7 @@ class DiscoverPopularAndroidTest {
             assertFalse(visible("Invalid record"))
             assertFalse(visible("https://fixture.invalid/live"))
             assertTrue(nodes().any { it.contentDescription == "Play" && it.isEnabled })
-            assertTrue(nodes().any { it.contentDescription == "Add to favorites" && !it.isEnabled })
+            assertTrue(nodes().any { it.contentDescription == "Add to favorites" && it.isEnabled })
             assertFalse(nodes().any { it.contentDescription == "Stop" })
             capture("02-mapped-fixture")
             capture("06-long-incomplete-fixture")

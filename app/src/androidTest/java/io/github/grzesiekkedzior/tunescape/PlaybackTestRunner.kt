@@ -11,12 +11,17 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.AndroidJUnitRunner
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesAvailability
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesState
 import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackLifecycleProbe
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackStressProbe
+import kotlinx.coroutines.flow.MutableStateFlow
 
 class PlaybackTestRunner : AndroidJUnitRunner() {
     override fun newApplication(cl: ClassLoader, className: String, context: Context): Application =
@@ -85,15 +90,26 @@ internal class PlaybackTestApplication : TuneScapeApplication() {
     var engineForTest: (() -> ExoPlayerPlaybackEngine)? = null
     @Volatile var stationRepositoryForTest: StationRepository? = null
     @Volatile var stationArtworkForTest: StationArtworkStore? = null
+    @Volatile var favoritesRepositoryForTest: FavoritesRepository? = null
     override val stationArtwork: StationArtworkStore? get() = stationArtworkForTest
     override val stationRepository: StationRepository
         get() = stationRepositoryForTest ?: EmptyPopularCatalog
+    override val favoritesRepository: FavoritesRepository
+        get() = favoritesRepositoryForTest ?: EmptyFavorites
 
     fun productionCatalog(): StationRepository = super.stationRepository
     fun productionArtwork(): StationArtworkStore? = super.stationArtwork
 
     override fun createPlaybackEngine(): ExoPlayerPlaybackEngine =
         engineForTest?.invoke() ?: super.createPlaybackEngine()
+}
+
+private object EmptyFavorites : FavoritesRepository {
+    override val state = MutableStateFlow(FavoritesState(availability = FavoritesAvailability.Ready))
+    override suspend fun load() = Unit
+    override suspend fun add(station: RadioStation) = FavoriteResult.Unavailable
+    override suspend fun remove(stationId: String) = FavoriteResult.Unavailable
+    override suspend fun stationForPlayback(stationId: String): RadioStation? = null
 }
 
 /** Activity-based regressions have no dependency on the public catalog. */

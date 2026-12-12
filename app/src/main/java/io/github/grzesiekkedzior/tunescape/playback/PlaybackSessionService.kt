@@ -22,6 +22,9 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.TuneScapeApplication
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
+import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import kotlin.coroutines.resume
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -29,6 +32,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 @OptIn(markerClass = [UnstableApi::class])
 internal class PlaybackSessionService : MediaSessionService() {
@@ -166,6 +170,27 @@ internal class PlaybackSessionService : MediaSessionService() {
                 engine.stopAndConfirm { applied.set(SessionResult(SessionResult.RESULT_SUCCESS)) }
                 return applied
             }
+            if (customCommand == PlaybackSessionProtocol.saveFavorite) {
+                val selection = try {
+                    PlaybackSessionProtocol.decodeFavoriteSelection(args)
+                } catch (_: BadParcelableException) {
+                    null
+                } ?: return immediateFuture(SessionResult(SessionError.ERROR_BAD_VALUE))
+                val saved = SettableFuture.create<SessionResult>()
+                val save = scope.launch {
+                    val station = suspendCancellableCoroutine<RadioStation?> { continuation ->
+                        engine.captureFavorite(selection) {
+                            continuation.resume(it.takeIf { !closing && controller in session.connectedControllers })
+                        }
+                    }
+                    val result = station?.let { app.favoritesRepository.add(it) } ?: FavoriteResult.StaleSelection
+                    saved.set(PlaybackSessionProtocol.encodeFavoriteResult(result))
+                }
+                save.invokeOnCompletion { failure ->
+                    if (failure != null) saved.set(PlaybackSessionProtocol.encodeFavoriteResult(FavoriteResult.Unavailable))
+                }
+                return saved
+            }
             if (customCommand != PlaybackSessionProtocol.selectStation) {
                 return immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
             }
@@ -194,6 +219,7 @@ internal class PlaybackSessionService : MediaSessionService() {
         val APP_COMMANDS: SessionCommands = SessionCommands.Builder()
             .add(PlaybackSessionProtocol.selectStation)
             .add(PlaybackSessionProtocol.stopSelection)
+            .add(PlaybackSessionProtocol.saveFavorite)
             .build()
     }
 }

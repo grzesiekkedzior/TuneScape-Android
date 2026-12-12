@@ -3,7 +3,9 @@ package io.github.grzesiekkedzior.tunescape.ui.playback
 import androidx.annotation.MainThread
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackPhase
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionConnection
@@ -34,6 +36,7 @@ internal data class PlaybackPresentation(
     val streamInfo: PlaybackStreamInfo? = null,
     val failure: PlaybackFailure.Kind? = null,
     val commandFailed: Boolean = false,
+    val favoriteSelection: FavoriteSelection? = null,
 ) {
     fun rowControl(id: String): StationControl? = if (station?.id == id) control else StationControl.Play
 }
@@ -61,6 +64,14 @@ internal class PlaybackViewModel(
 
     fun attachExisting() {
         if (session == null && retainedSessionExists()) bind()
+    }
+
+    suspend fun saveFavorite(selection: FavoriteSelection): FavoriteResult {
+        val owned = session ?: return FavoriteResult.StaleSelection
+        if (state.value.favoriteSelection != selection || owned.connection.value != Connection.Connected) {
+            return FavoriteResult.StaleSelection
+        }
+        return owned.saveFavorite(selection)
     }
 
     fun play(station: RadioStation) {
@@ -255,6 +266,10 @@ internal class PlaybackViewModel(
             },
             failure = snapshot?.failure?.kind.takeIf { status == PlayerStatus.StreamFailed },
             commandFailed = commandFailed && status != PlayerStatus.ControllerFailed,
+            favoriteSelection = selected?.id?.let { id ->
+                snapshot?.selectionRevision?.takeIf { connection == Connection.Connected && pending == null && !stopping }
+                    ?.let { FavoriteSelection(id, it) }
+            },
         )
     }
 

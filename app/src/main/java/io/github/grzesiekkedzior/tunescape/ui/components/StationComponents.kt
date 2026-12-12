@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.R
-import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
 import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.ArtworkColors
@@ -41,16 +41,6 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 
 internal data class Artwork(val initials: String, val swatch: Int)
-
-@Composable
-internal fun StationArtwork(
-    station: RadioStation,
-    artwork: Artwork?,
-    size: Dp,
-    modifier: Modifier = Modifier,
-    large: Boolean = false,
-    logo: Bitmap? = null,
-) = StationArtwork(station.id, station.name, artwork, size, modifier, large, logo)
 
 @Composable
 internal fun StationArtwork(
@@ -85,14 +75,14 @@ internal fun StationArtwork(
 }
 
 @Composable
-internal fun stationTechnical(station: RadioStation, country: String? = null): String {
+private fun stationTechnical(station: PlaybackStation): String {
     val bitrate = station.bitrate?.let { stringResource(R.string.bitrate, it) }
-    return listOfNotNull(station.codec?.takeIf(String::isNotBlank), bitrate, country).joinToString(" · ")
+    return listOfNotNull(station.codec?.takeIf(String::isNotBlank), bitrate).joinToString(" · ")
 }
 
 @Composable
 internal fun StationListItem(
-    station: RadioStation,
+    station: PlaybackStation,
     selected: Boolean,
     playing: Boolean,
     favorite: Boolean,
@@ -118,7 +108,7 @@ internal fun StationListItem(
             Modifier.fillMaxWidth().heightIn(min = Metrics.row).padding(start = Metrics.compact),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            StationArtwork(station, artwork, Metrics.artwork, logo = logo)
+            StationArtwork(station.id, station.name, artwork, Metrics.artwork, logo = logo)
             Column(
                 Modifier.weight(1f).padding(start = 11.dp, end = 2.dp, top = Metrics.compact, bottom = Metrics.compact),
                 verticalArrangement = Arrangement.Center,

@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
+import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackMetadata
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackPhase
@@ -242,6 +244,7 @@ class PlaybackViewModelTest {
     }
 
     private class ConnectionFixture : PlaybackSessionConnection {
+        override suspend fun saveFavorite(selection: FavoriteSelection) = FavoriteResult.Unavailable
         override val connection = MutableStateFlow(Connection.Connecting)
         override val state = MutableStateFlow(PlaybackState())
         val calls = mutableListOf<String>()

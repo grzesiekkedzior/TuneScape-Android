@@ -96,6 +96,9 @@ internal class ExoPlayerPlaybackEngine(
         operations.stop()
         applied()
     }
+    fun captureFavorite(selection: FavoriteSelection, captured: (RadioStation?) -> Unit) = command {
+        captured(operations.stationForFavorite(selection))
+    }
     fun expirePause(paused: PlaybackState) = command { operations.expirePause(paused) }
     fun release() = command(operations::release)
 

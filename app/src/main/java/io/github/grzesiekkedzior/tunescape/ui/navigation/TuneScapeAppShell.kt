@@ -23,6 +23,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,7 +49,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkVariant
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesAvailability
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure.Kind
 import io.github.grzesiekkedzior.tunescape.playback.playbackIdentity
 import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
@@ -62,6 +68,7 @@ import io.github.grzesiekkedzior.tunescape.ui.discover.SearchQuery
 import io.github.grzesiekkedzior.tunescape.ui.discover.SearchUiState
 import io.github.grzesiekkedzior.tunescape.ui.discover.StationListTarget
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesScreen
+import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesViewModel
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.NowPlaying
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackPresentation
@@ -89,9 +96,28 @@ internal fun TuneScapeAppShell(
     onBrowseRetry: (BrowseSnapshot) -> Unit = {},
     onStationPage: (StationListTarget, PageIntent) -> Unit = { _, _ -> },
     playback: PlaybackPresentation? = null,
+    favorites: FavoritesViewModel? = null,
+    onPlayFavorite: ((String) -> Unit)? = null,
+    onSaveCurrentFavorite: ((FavoriteSelection) -> Unit)? = null,
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
+    val favoriteState = favorites?.state?.collectAsStateWithLifecycle()?.value
+    val favoritePending = favorites?.pending?.collectAsStateWithLifecycle()?.value.orEmpty()
+    val favoriteError = favorites?.error?.collectAsStateWithLifecycle()?.value
+    val favoriteIds = favoriteState?.collection?.ids
+        ?: remember(content.favorites) { content.favorites.mapTo(HashSet(), RadioStation::id) }
+    val favoritesAvailable = favoriteState?.availability == FavoritesAvailability.Ready
+    fun canChangeFavorite(id: String) =
+        favoriteState?.availability == FavoritesAvailability.Ready && id !in favoritePending && id !in favoriteState.pending
+    val notices = remember { SnackbarHostState() }
+    if (favoriteError != null) {
+        val message = stringResource(favoriteError.message)
+        LaunchedEffect(favoriteError, message) {
+            notices.showSnackbar(message)
+            favorites.dismiss(favoriteError)
+        }
+    }
     BackHandler(enabled = state.canGoBack, onBack = navigation::back)
     val reference = content.player.takeIf { playback == null }
     val player = playback ?: reference?.let {
@@ -135,19 +161,29 @@ internal fun TuneScapeAppShell(
     ) {
         TopBar(Modifier.widthIn(max = Metrics.contentWidth))
         Box(Modifier.weight(1f).widthIn(max = Metrics.contentWidth).fillMaxWidth()) {
-            val row: @Composable (RadioStation, Bitmap?) -> Unit = { station, logo ->
+            val row: @Composable (PlaybackStation, Bitmap?, (() -> Unit)?, (() -> Unit)?) -> Unit =
+                { station, logo, favoriteAction, playAction ->
                 val selected = liveStation?.id == station.id
                 val status = playback?.status?.takeIf { selected }
                 val playing = selected && (status ?: player.status) == PlayerStatus.Playing
                 StationListItem(
                     station, selected, playing,
-                    content.favorites.any { it.id == station.id }, content.artwork[station.id],
-                    onFavorite?.let { { it(station) } }, onStationPlayback?.let { { it(station) } },
+                    station.id in favoriteIds, content.artwork[station.id],
+                    favoriteAction, playAction,
                     logo,
                     playbackStatus = status,
                     control = if (playback != null) playback.rowControl(station.id)
                     else if (playing) StationControl.Pause else StationControl.Play,
                 )
+            }
+            val catalogRow: @Composable (RadioStation, Bitmap?) -> Unit = { station, logo ->
+                val favoriteAction: (() -> Unit)? = when {
+                    favorites == null -> onFavorite?.let { { it(station) } }
+                    !canChangeFavorite(station.id) -> null
+                    station.id in favoriteIds -> { { favorites.remove(station.id) } }
+                    else -> { { favorites.add(station) } }
+                }
+                row(station.rowIdentity(), logo, favoriteAction, onStationPlayback?.let { { it(station) } })
             }
             when {
                 inPlayer && statusText != null -> NowPlaying(
@@ -159,27 +195,50 @@ internal fun TuneScapeAppShell(
                     countryName = reference?.countryName,
                     artwork = content.artwork[liveStation.id],
                     logo = stationLogo(stationArtwork, liveStation.faviconUrl, true, ArtworkVariant.Large),
-                    favorite = content.favorites.any { it.id == liveStation.id },
+                    favorite = liveStation.id in favoriteIds,
                     onBack = navigation::closeNowPlaying,
                     onTag = openTag.takeIf { reference != null },
-                    onFavorite = reference?.station?.let { station -> onFavorite?.let { { it(station) } } },
+                    onFavorite = when {
+                        favorites == null -> reference?.station?.let { station -> onFavorite?.let { { it(station) } } }
+                        !canChangeFavorite(liveStation.id) -> null
+                        liveStation.id in favoriteIds -> { { favorites.remove(liveStation.id) } }
+                        else -> player.favoriteSelection?.let { selection ->
+                            onSaveCurrentFavorite?.let { save -> { save(selection) } }
+                        }
+                    },
                     control = control,
                     toggle = onPlayerToggle,
                     stop = onPlayerStop.takeIf { player.canStop },
                 )
                 inDiscovery -> discoverPosition.SaveableStateProvider("discover") {
                     DiscoverScreen(
-                        visibleDestination, navigation, content, { row(it, null) }, popular, onPopularRetry,
+                        visibleDestination, navigation, content, { catalogRow(it, null) }, popular, onPopularRetry,
                         catalogRow = { station, visible ->
-                            row(station, stationLogo(stationArtwork, station.faviconUrl, visible))
+                            catalogRow(station, stationLogo(stationArtwork, station.faviconUrl, visible))
                         },
                         search = search, onSearchSubmit = onSearchSubmit, onSearchRetry = onSearchRetry,
                         browse = browse, onBrowseRetry = onBrowseRetry, onStationPage = onStationPage,
                     )
                 }
-                state.primary == Primary.Favorites -> FavoritesScreen(content.favorites) { row(it, null) }
+                state.primary == Primary.Favorites -> FavoritesScreen(
+                    favoriteState?.collection?.stations ?: content.favorites.map(RadioStation::rowIdentity),
+                    favoriteState?.availability ?: FavoritesAvailability.Ready,
+                    onRetry = { favorites?.retry() },
+                ) { station, visible ->
+                    if (favorites == null) {
+                        content.favorites.firstOrNull { it.id == station.id }?.let { catalogRow(it, null) }
+                    } else {
+                        row(
+                            station, stationLogo(stationArtwork, station.faviconUrl, visible),
+                            { favorites.remove(station.id) }.takeIf { canChangeFavorite(station.id) },
+                            onPlayFavorite?.let { play -> { play(station.id) } }
+                                .takeIf { favoritesAvailable || player.rowControl(station.id) != StationControl.Play },
+                        )
+                    }
+                }
                 else -> SettingsScreen()
             }
+            if (favorites != null) SnackbarHost(notices, Modifier.align(Alignment.BottomCenter))
         }
         if (!inPlayer && liveStation != null && statusText != null) {
             Box(Modifier.widthIn(max = Metrics.contentWidth)) {
@@ -201,6 +260,16 @@ internal fun TuneScapeAppShell(
             navigation.primary(it)
         }
     }
+}
+
+private fun RadioStation.rowIdentity() = PlaybackStation(id, name, tags = tags, codec = codec, bitrate = bitrate)
+
+private val FavoriteResult.message: Int get() = when (this) {
+    FavoriteResult.InvalidStation -> R.string.favorites_invalid_station
+    FavoriteResult.CountLimit, FavoriteResult.PayloadLimit -> R.string.favorites_limit
+    FavoriteResult.Busy -> R.string.favorites_busy
+    FavoriteResult.StaleSelection -> R.string.favorites_selection_changed
+    FavoriteResult.Applied, FavoriteResult.Unavailable -> R.string.favorites_action_failed
 }
 
 private val Kind.playbackMessage: Int get() = when (this) {

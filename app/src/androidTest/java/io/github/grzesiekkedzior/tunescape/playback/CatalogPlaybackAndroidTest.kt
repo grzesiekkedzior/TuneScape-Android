@@ -25,6 +25,9 @@ import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.artwork.EncodedArtwork
 import io.github.grzesiekkedzior.tunescape.data.artwork.artworkFixture
 import io.github.grzesiekkedzior.tunescape.data.artwork.withCache
+import io.github.grzesiekkedzior.tunescape.data.favorites.FAVORITES_DATABASE_NAME
+import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
+import io.github.grzesiekkedzior.tunescape.data.favorites.SqliteFavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketFixture
 import io.github.grzesiekkedzior.tunescape.data.remote.MIRROR_A
 import io.github.grzesiekkedzior.tunescape.data.remote.enqueueJson
@@ -41,6 +44,7 @@ import io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver
 import io.github.grzesiekkedzior.tunescape.ui.reveal
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import java.io.File
+import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -222,7 +226,7 @@ class CatalogPlaybackAndroidTest {
                         ui.text("Catalog: MP3 · 192 kbps · Poland")
                         ui.await { ui.nodes().any { it.text?.startsWith("Decoder: MP3") == true } }
                         ui.text("Station broadcast: Studio broadcast · news · 128 kbps")
-                        ui.await { ui.nodes().any { it.contentDescription == "Add to favorites" && !it.isEnabled } }
+                        ui.await { ui.nodes().any { it.contentDescription == "Add to favorites" && it.isEnabled } }
                         ui.await { store.stats().requests == 2 && store.stats().queue.active == 0 }
                         ui.await { hasArtworkColor(Color.CYAN) }
                         captureNow("03-now-playing-artwork")
@@ -528,6 +532,17 @@ class CatalogPlaybackAndroidTest {
     @Test
     fun playbackSurvivesScrollingPastTheStationWindowAndEvictingTheSelectedRow() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("catalogEviction") == "true")
+        val directory = File(app.noBackupFilesDir, "favorites-eviction-${UUID.randomUUID()}").apply { check(mkdir()) }
+        val favorites = SqliteFavoritesRepository(app, databaseFile = { File(directory, FAVORITES_DATABASE_NAME) })
+        try {
+            runCatalogEviction(favorites)
+        } finally {
+            favorites.close()
+            check(directory.deleteRecursively())
+        }
+    }
+
+    private suspend fun runCatalogEviction(favorites: FavoritesRepository) {
         ControlledRadio().use { radio ->
             val server = radio.server()
             server.enqueue(toneResponse(false, copies = 48))
@@ -545,7 +560,7 @@ class CatalogPlaybackAndroidTest {
                     return StationPage(rows, offset, limit, count, 0, 0)
                 }
             }
-            withPlayback(radio, repository, PlaybackOutputEvidence()) { _, engines ->
+            withPlayback(radio, repository, PlaybackOutputEvidence(), favorites = favorites) { _, engines ->
                 ui.text(seed.name)
                 clickRowControl(seed.name, "Play")
                 awaitEngine(engines, seed.id, PlaybackPhase.Playing)
@@ -587,6 +602,8 @@ class CatalogPlaybackAndroidTest {
                 assertEquals((0..600 step 50).toList(), offsets.toList())
                 openNowPlaying(ui)
                 ui.text(seed.name)
+                ui.click("Add to favorites")
+                awaitCondition { favorites.state.value.collection.ids == setOf(seed.id) }
                 ui.click("Close Now Playing")
                 refreshPlayerViewport()
                 ui.text("Window fixture 600")
@@ -595,7 +612,8 @@ class CatalogPlaybackAndroidTest {
                 ui.click("Stop")
                 awaitCondition { notifications().isEmpty() }
                 ui.await { !ui.visible(seed.name) }
-                Log.i("TuneScapePaginationStress", "pages=${offsets.size} gestures=$gestures selectedReleased=true")
+                Log.i("TuneScapePaginationStress",
+                    "pages=${offsets.size} gestures=$gestures selectedReleased=true savedAfterEviction=true")
             }
         }
     }
@@ -605,12 +623,14 @@ class CatalogPlaybackAndroidTest {
         repository: StationRepository,
         diagnostics: PlaybackOutputEvidence,
         artwork: StationArtworkStore? = null,
+        favorites: FavoritesRepository? = null,
         run: suspend (ActivityScenario<MainActivity>, List<ExoPlayerPlaybackEngine>) -> Unit,
     ) {
         val engines = mutableListOf<ExoPlayerPlaybackEngine>()
         main {
             app.stationRepositoryForTest = repository
             app.stationArtworkForTest = artwork
+            app.favoritesRepositoryForTest = favorites
             app.engineForTest = {
                 val policy = StreamNetworkPolicy()
                 ExoPlayerPlaybackEngine(app, policy, radio.client(policy)).also {
@@ -626,6 +646,7 @@ class CatalogPlaybackAndroidTest {
             main {
                 app.stationRepositoryForTest = null
                 app.stationArtworkForTest = null
+                app.favoritesRepositoryForTest = null
                 app.engineForTest = null
                 app.stopService(Intent(app, PlaybackSessionService::class.java))
             }

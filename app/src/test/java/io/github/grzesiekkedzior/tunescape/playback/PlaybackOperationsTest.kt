@@ -88,6 +88,40 @@ class PlaybackOperationsTest {
     }
 
     @Test
+    fun favoriteSelectionRejectsAnOlderRevisionEvenWhenTheSameIdReturns() = withMachine { engine, output, clock ->
+        engine.play(a)
+        val first = FavoriteSelection(a.id, requireNotNull(engine.state.value.selectionRevision))
+        assertEquals(a, engine.stationForFavorite(first))
+        engine.pause()
+        engine.resume()
+        assertEquals(a, engine.stationForFavorite(first))
+        engine.failed(output.current, PlaybackFailure(Kind.ConnectionFailure))
+        clock.advance(1_000)
+        assertEquals(a, engine.stationForFavorite(first))
+        engine.play(b)
+        val replacement = a.copy(streamUrl = "https://radio.audit.test:8443/new")
+        engine.play(replacement)
+        val latest = FavoriteSelection(a.id, requireNotNull(engine.state.value.selectionRevision))
+        assertNull(engine.stationForFavorite(first))
+        assertEquals(replacement, engine.stationForFavorite(latest))
+        engine.stop()
+        assertNull(engine.stationForFavorite(latest))
+    }
+
+    @Test
+    fun snapshotOmitsSourceAddressReusedAsDisplayMetadata() = withMachine { engine, output, _ ->
+        engine.play(a.copy(name = "Play ${a.streamUrl}", faviconUrl = a.streamUrl, tags = listOf(a.streamUrl, "rock")))
+        val generation = output.current
+        advance(engine, generation)
+        engine.receiveTitle(generation, a.streamUrl)
+        engine.icyHeaders(generation, a.streamUrl, "Rock", 128)
+        val snapshot = engine.state.value
+        assertEquals(PlaybackStation(a.id, a.id, tags = listOf("rock")), snapshot.station)
+        assertNull(snapshot.metadata)
+        assertEquals(PlaybackStreamInfo(icyGenre = "Rock", icyBitrateKbps = 128), snapshot.streamInfo)
+    }
+
+    @Test
     fun watchdogAndRetriesAreBoundedAndStopCancelsDelayedCallbacks() = withMachine { engine, output, clock ->
         engine.play(a)
         clock.advance(11_999)
