@@ -22,6 +22,8 @@ import io.github.grzesiekkedzior.tunescape.ui.navigation.TuneScapeAppShell
 import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -57,7 +59,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 try {
-                    navigation.state.collect {
+                    navigation.state.map { it.catalogDestination }.distinctUntilChanged().collect {
                         if (!it.isSearchActive) discover.setSearchRoute(it.searchQuery, active = false)
                         if (!it.isPopular) discover.setPopularActive(false)
                         catalog.activate(it.browseRoute)
@@ -67,7 +69,7 @@ class MainActivity : ComponentActivity() {
                 } finally {
                     catalog.activate(null)
                     discover.pausePopularPagination()
-                    discover.setSearchRoute(navigation.state.value.searchQuery, active = false)
+                    discover.setSearchRoute(navigation.state.value.catalogDestination.searchQuery, active = false)
                 }
             }
         }

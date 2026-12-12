@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,10 +45,11 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.grzesiekkedzior.tunescape.R
+import io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkVariant
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
-import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure.Kind
+import io.github.grzesiekkedzior.tunescape.playback.playbackIdentity
 import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
 import io.github.grzesiekkedzior.tunescape.ui.components.StationListItem
 import io.github.grzesiekkedzior.tunescape.ui.components.UiIcon
@@ -91,9 +93,38 @@ internal fun TuneScapeAppShell(
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
     BackHandler(enabled = state.canGoBack, onBack = navigation::back)
-    val player = content.player
-    val inPlayer = state.detail == Detail.NowPlaying && player != null
-    val inDiscovery = state.primary == Primary.Discover || Detail.NowPlaying in state.details
+    val reference = content.player.takeIf { playback == null }
+    val player = playback ?: reference?.let {
+        PlaybackPresentation(
+            station = it.station.playbackIdentity(),
+            status = it.status,
+            control = if (it.status == PlayerStatus.Playing) StationControl.Pause else StationControl.Play,
+            canStop = it.status != PlayerStatus.Disconnected,
+            canRetryFromPlayer = it.status != PlayerStatus.Disconnected,
+            liveTitle = it.liveTitle,
+        )
+    } ?: PlaybackPresentation()
+    val liveStation = player.station
+    val liveStatus = player.status
+    val inPlayer = state.detail == Detail.NowPlaying && liveStation != null && liveStatus != null
+    LaunchedEffect(state.detail, liveStation == null) {
+        if (playback != null && state.detail == Detail.NowPlaying && liveStation == null) {
+            navigation.closeNowPlaying()
+        }
+    }
+    val control = player.control?.takeUnless {
+        it == StationControl.Cancel || it == StationControl.Play && !player.canRetryFromPlayer
+    }
+    val statusText = if (liveStatus == null) null else when {
+        player.commandFailed -> stringResource(R.string.player_command_failed)
+        player.failure != null -> stringResource(player.failure.playbackMessage)
+        inPlayer && liveStatus == PlayerStatus.Playing -> stringResource(R.string.live_radio)
+        else -> stringResource(liveStatus.title)
+    }
+    // Reveal the origin in the same frame the confirmed selection disappears.
+    val visibleDestination = if (inPlayer) state else state.catalogDestination
+    val inDiscovery = visibleDestination.primary == Primary.Discover ||
+        reference != null && Detail.NowPlaying in visibleDestination.details
     val discoverPosition = rememberSaveableStateHolder()
     val openTag: (String) -> Unit = { navigation.open(Detail.TagStations(it)) }
     Column(
@@ -105,9 +136,9 @@ internal fun TuneScapeAppShell(
         TopBar(Modifier.widthIn(max = Metrics.contentWidth))
         Box(Modifier.weight(1f).widthIn(max = Metrics.contentWidth).fillMaxWidth()) {
             val row: @Composable (RadioStation, Bitmap?) -> Unit = { station, logo ->
-                val selected = (playback?.station?.id ?: player?.station?.id) == station.id
+                val selected = liveStation?.id == station.id
                 val status = playback?.status?.takeIf { selected }
-                val playing = selected && (status ?: player?.status) == PlayerStatus.Playing
+                val playing = selected && (status ?: player.status) == PlayerStatus.Playing
                 StationListItem(
                     station, selected, playing,
                     content.favorites.any { it.id == station.id }, content.artwork[station.id],
@@ -119,14 +150,26 @@ internal fun TuneScapeAppShell(
                 )
             }
             when {
-                inPlayer -> NowPlaying(
-                    player, content.artwork[player.station.id],
-                    content.favorites.any { it.id == player.station.id },
-                    navigation::back, openTag, onFavorite?.let { { it(player.station) } }, onPlayerToggle, onPlayerStop,
+                inPlayer && statusText != null -> NowPlaying(
+                    station = liveStation,
+                    statusText = statusText,
+                    liveTitle = player.liveTitle,
+                    streamInfo = player.streamInfo,
+                    production = playback != null,
+                    countryName = reference?.countryName,
+                    artwork = content.artwork[liveStation.id],
+                    logo = stationLogo(stationArtwork, liveStation.faviconUrl, true, ArtworkVariant.Large),
+                    favorite = content.favorites.any { it.id == liveStation.id },
+                    onBack = navigation::closeNowPlaying,
+                    onTag = openTag.takeIf { reference != null },
+                    onFavorite = reference?.station?.let { station -> onFavorite?.let { { it(station) } } },
+                    control = control,
+                    toggle = onPlayerToggle,
+                    stop = onPlayerStop.takeIf { player.canStop },
                 )
                 inDiscovery -> discoverPosition.SaveableStateProvider("discover") {
                     DiscoverScreen(
-                        state, navigation, content, { row(it, null) }, popular, onPopularRetry,
+                        visibleDestination, navigation, content, { row(it, null) }, popular, onPopularRetry,
                         catalogRow = { station, visible ->
                             row(station, stationLogo(stationArtwork, station.faviconUrl, visible))
                         },
@@ -138,33 +181,17 @@ internal fun TuneScapeAppShell(
                 else -> SettingsScreen()
             }
         }
-        val liveStation = playback?.station
-        val liveStatus = playback?.status
-        if (playback != null && liveStation != null && liveStatus != null) {
+        if (!inPlayer && liveStation != null && statusText != null) {
             Box(Modifier.widthIn(max = Metrics.contentWidth)) {
-                val control = playback.control?.takeUnless {
-                    it == StationControl.Cancel || it == StationControl.Play && !playback.canRetryFromPlayer
-                }
-                val statusText = when {
-                    playback.commandFailed -> stringResource(R.string.player_command_failed)
-                    playback.failure != null -> stringResource(playback.failure.playbackMessage)
-                    else -> listOfNotNull(stringResource(liveStatus.title), playback.liveTitle).joinToString(" · ")
-                }
-                MiniPlayer(liveStation, statusText, null, null, control, onPlayerToggle,
-                    onPlayerStop.takeIf { playback.canStop },
-                    stationLogo(stationArtwork, playback.faviconUrl, visible = true))
-            }
-        } else if (player != null && !inPlayer) {
-            Box(Modifier.widthIn(max = Metrics.contentWidth)) {
-                val status = stringResource(player.status.title)
                 MiniPlayer(
-                    PlaybackStation(player.station.id, player.station.name),
-                    listOfNotNull(status, player.liveTitle?.takeIf(String::isNotBlank)).joinToString(" · "),
-                    content.artwork[player.station.id],
+                    liveStation,
+                    statusText,
+                    player.liveTitle,
+                    content.artwork[liveStation.id],
                     { focus.clearFocus(); navigation.open(Detail.NowPlaying) },
-                    if (player.status == PlayerStatus.Playing) StationControl.Pause else StationControl.Play,
-                    onPlayerToggle.takeUnless { player.status == PlayerStatus.Disconnected },
-                    onPlayerStop.takeUnless { player.status == PlayerStatus.Disconnected },
+                    control, onPlayerToggle,
+                    onPlayerStop.takeIf { player.canStop },
+                    stationLogo(stationArtwork, liveStation.faviconUrl, visible = true),
                 )
             }
         }
@@ -182,7 +209,8 @@ private val Kind.playbackMessage: Int get() = when (this) {
     Kind.TlsTrust, Kind.TlsHostname -> R.string.playback_secure_connection_failed
     Kind.UnsupportedMedia, Kind.DecoderFailure -> R.string.playback_format_unavailable
     Kind.PreparationTimeout, Kind.ReadInactivity -> R.string.playback_stream_timeout
-    Kind.RetryExhausted, Kind.StreamEnded -> R.string.playback_stream_interrupted
+    Kind.RetryExhausted -> R.string.playback_reconnect_exhausted
+    Kind.StreamEnded -> R.string.playback_stream_interrupted
     else -> R.string.playback_failed
 }
 

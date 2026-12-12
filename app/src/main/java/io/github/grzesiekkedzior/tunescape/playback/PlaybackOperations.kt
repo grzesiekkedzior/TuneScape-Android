@@ -45,7 +45,7 @@ internal class PlaybackOperations(
         selected = station
         retries = 0
         snapshot.value = PlaybackState(
-            station = PlaybackStation(station.id, station.name),
+            station = station.playbackIdentity(),
             phase = PlaybackPhase.Connecting,
             playRequested = true,
         )
@@ -58,6 +58,7 @@ internal class PlaybackOperations(
         output.watchNetworkChanges(false)
         snapshot.value = snapshot.value.copy(
             phase = PlaybackPhase.Paused, playRequested = false, suppression = null, metadata = null,
+            streamInfo = null,
         )
     }
 
@@ -73,7 +74,7 @@ internal class PlaybackOperations(
 
     override fun stop() {
         if (released || snapshot.value.phase == PlaybackPhase.Idle) return
-        snapshot.value = PlaybackState(phase = PlaybackPhase.Stopping)
+        snapshot.value = PlaybackState(station = snapshot.value.station, phase = PlaybackPhase.Stopping)
         discardAttempt()
         output.watchNetworkChanges(false)
         selected = null
@@ -117,10 +118,24 @@ internal class PlaybackOperations(
         publishPlaying(attempt)
     }
 
-    fun metadata(generation: Long, rawTitle: String) {
+    fun metadata(generation: Long, metadata: PlaybackMetadata?) {
         if (attempt(generation) == null) return
-        val title = sanitizeIcyTitle(rawTitle) ?: return
-        snapshot.value = snapshot.value.copy(metadata = PlaybackMetadata(title))
+        if (snapshot.value.metadata != metadata) snapshot.value = snapshot.value.copy(metadata = metadata)
+    }
+
+    fun audioFormat(generation: Long, codec: DecoderCodec?, bitrate: Int?) {
+        updateStreamInfo(generation) { it.copy(decoderCodec = codec, decoderBitrateKbps = bitrate) }
+    }
+
+    fun icyHeaders(generation: Long, name: String?, genre: String?, bitrate: Int?) {
+        updateStreamInfo(generation) { it.copy(icyName = name, icyGenre = genre, icyBitrateKbps = bitrate) }
+    }
+
+    private inline fun updateStreamInfo(generation: Long, update: (PlaybackStreamInfo) -> PlaybackStreamInfo) {
+        if (attempt(generation) == null) return
+        val empty = PlaybackStreamInfo()
+        val info = update(snapshot.value.streamInfo ?: empty).takeUnless { it == empty }
+        if (snapshot.value.streamInfo != info) snapshot.value = snapshot.value.copy(streamInfo = info)
     }
 
     fun suppressed(generation: Long, reason: PlaybackSuppression?) {
@@ -166,6 +181,7 @@ internal class PlaybackOperations(
             val formerGeneration = sequence
             snapshot.value = snapshot.value.copy(
                 phase = PlaybackPhase.Connecting, metadata = null, suppression = null, failure = failure,
+                streamInfo = null,
             )
             retry = schedule(delay) {
                 if (!released && sequence == formerGeneration && retry != null && snapshot.value.playRequested) {
@@ -217,6 +233,7 @@ internal class PlaybackOperations(
         output.watchNetworkChanges(false)
         snapshot.value = snapshot.value.copy(
             phase = PlaybackPhase.Error, playRequested = false, suppression = null, metadata = null, failure = failure,
+            streamInfo = null,
         )
     }
 

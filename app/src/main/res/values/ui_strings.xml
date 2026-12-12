@@ -104,4 +104,12 @@
     <string name="catalog_window_limit">Continue to the next group of stations. This will replace the current list.</string>
     <string name="catalog_offset_limit">The catalog position exceeds the supported range.</string>
     <string name="continue_loading_stations">Continue</string>
+    <string name="open_now_playing">Open Now Playing</string>
+    <string name="close_now_playing">Close Now Playing</string>
+    <string name="catalog_format">Catalog: %1$s</string>
+    <string name="decoder_format">Decoder: %1$s</string>
+    <string name="icy_stream_info">Station broadcast: %1$s</string>
+    <string name="codec_mp3">MP3</string>
+    <string name="codec_aac">AAC</string>
+    <string name="playback_reconnect_exhausted">Could not reconnect to this station</string>
 </resources>

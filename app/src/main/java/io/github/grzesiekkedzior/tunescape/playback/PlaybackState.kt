@@ -1,6 +1,31 @@
 package io.github.grzesiekkedzior.tunescape.playback
 
-data class PlaybackStation(val id: String, val name: String)
+import io.github.grzesiekkedzior.tunescape.model.Country
+import io.github.grzesiekkedzior.tunescape.model.RadioStation
+
+data class PlaybackStation(
+    val id: String,
+    val name: String,
+    val country: Country? = null,
+    val faviconUrl: String? = null,
+    val tags: List<String> = emptyList(),
+    val codec: String? = null,
+    val bitrate: Int? = null,
+)
+
+internal const val MAX_PLAYBACK_TAGS = 12
+internal const val MAX_PLAYBACK_TAG_LENGTH = 48
+internal const val MAX_PLAYBACK_ARTWORK_URL = 8192
+
+internal fun RadioStation.playbackIdentity() = PlaybackStation(
+    id = id,
+    name = name,
+    country = country?.takeIf { it.name.length <= 128 }?.copy(stationCount = null),
+    faviconUrl = faviconUrl?.takeIf { it.length <= MAX_PLAYBACK_ARTWORK_URL },
+    tags = tags.asSequence().filter { it.length <= MAX_PLAYBACK_TAG_LENGTH }.take(MAX_PLAYBACK_TAGS).toList(),
+    codec = codec?.takeIf { it.length <= 32 },
+    bitrate = bitrate,
+)
 
 enum class PlaybackPhase { Idle, Connecting, Buffering, Playing, Paused, Stopping, Error }
 
@@ -9,6 +34,17 @@ enum class StreamTransport { Http, Https }
 enum class PlaybackSuppression { AudioFocus, OutputRoute }
 
 data class PlaybackMetadata(val title: String)
+
+enum class DecoderCodec { Mp3, Aac }
+
+/** Values from the current Media3 audio input format and its ICY headers. */
+data class PlaybackStreamInfo(
+    val decoderCodec: DecoderCodec? = null,
+    val decoderBitrateKbps: Int? = null,
+    val icyName: String? = null,
+    val icyGenre: String? = null,
+    val icyBitrateKbps: Int? = null,
+)
 
 data class PlaybackFailure(
     val kind: Kind,
@@ -32,4 +68,5 @@ data class PlaybackState(
     val transport: StreamTransport? = null,
     val metadata: PlaybackMetadata? = null,
     val failure: PlaybackFailure? = null,
+    val streamInfo: PlaybackStreamInfo? = null,
 )

@@ -168,6 +168,35 @@ class StreamBoundaryTest {
     }
 
     @Test
+    fun dropsMalformedIcyNumericHeadersWithoutChangingEligibleHeadersOrAudio() {
+        ControlledRadio().use { fixture ->
+            val server = fixture.server()
+            fixture.client().use { client ->
+                val samples = listOf(
+                    Triple("128", "8192", "128" to "8192"),
+                    Triple("2147483647", "fixture value", null to null),
+                    Triple("fixture value", "4096", null to "4096"),
+                )
+                client.openAttempt {}.use { operation ->
+                    for ((bitrate, interval, expected) in samples) {
+                        server.enqueue(MockResponse.Builder().body("synthetic audio")
+                            .addHeader("icy-br", bitrate).addHeader("icy-metaint", interval)
+                            .addHeader("icy-name", "Studio broadcast").build())
+                        val request = Request.Builder().url(fixture.url(server, "headers")).build()
+                        operation.newCall(request).execute().use { response ->
+                            assertEquals(expected.first, response.header("icy-br"))
+                            assertEquals(expected.second, response.header("icy-metaint"))
+                            assertEquals("Studio broadcast", response.header("icy-name"))
+                            assertEquals("synthetic audio", response.body.string())
+                        }
+                    }
+                }
+                assertEquals(samples.size, server.requestCount)
+            }
+        }
+    }
+
+    @Test
     fun followsThreeRedirectsAndPreservesTlsIdentityWithoutSensitiveHeaders() {
         ControlledRadio().use { fixture ->
             val http = fixture.server()

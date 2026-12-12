@@ -126,12 +126,15 @@ internal fun DiscoverCategorySelector(selected: Category, onSelect: (Category) -
 }
 
 @Composable
-internal fun Pill(label: String, selected: Boolean?, action: () -> Unit, modifier: Modifier = Modifier, tab: Boolean = false) {
+internal fun Pill(label: String, selected: Boolean?, action: (() -> Unit)?, modifier: Modifier = Modifier, tab: Boolean = false) {
     var focused by remember { mutableStateOf(false) }
     Box(
         modifier.heightIn(min = Metrics.touch).clip(CircleShape).onFocusChanged { focused = it.isFocused }
-            .then(if (selected == null) Modifier.clickable(role = Role.Button, onClick = action)
-                else Modifier.selectable(selected, role = if (tab) Role.Tab else Role.RadioButton, onClick = action)),
+            .then(when {
+                action == null -> Modifier
+                selected == null -> Modifier.clickable(role = Role.Button, onClick = action)
+                else -> Modifier.selectable(selected, role = if (tab) Role.Tab else Role.RadioButton, onClick = action)
+            }),
         contentAlignment = Alignment.Center,
     ) {
         Box(
@@ -166,9 +169,9 @@ internal fun ScreenSectionHeader(
 }
 
 @Composable
-internal fun DetailHeader(title: String, onBack: () -> Unit) {
+internal fun DetailHeader(title: String, onBack: () -> Unit, backLabel: Int = R.string.back) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        IconAction(Glyph.Back, stringResource(R.string.back), UiColors.text, onBack, iconSize = Metrics.smallIcon)
+        IconAction(Glyph.Back, stringResource(backLabel), UiColors.text, onBack, iconSize = Metrics.smallIcon)
         Text(title, Modifier.weight(1f).semantics { heading() }, style = UiType.detail, color = UiColors.text,
             maxLines = 2, overflow = TextOverflow.Ellipsis)
     }

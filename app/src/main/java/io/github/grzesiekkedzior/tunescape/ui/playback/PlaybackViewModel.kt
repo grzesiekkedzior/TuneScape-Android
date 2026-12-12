@@ -9,7 +9,9 @@ import io.github.grzesiekkedzior.tunescape.playback.PlaybackPhase
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionConnection
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackState
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackStreamInfo
 import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController.Connection
+import io.github.grzesiekkedzior.tunescape.playback.playbackIdentity
 import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,8 +30,8 @@ internal data class PlaybackPresentation(
     val control: StationControl? = null,
     val canStop: Boolean = false,
     val canRetryFromPlayer: Boolean = false,
-    val faviconUrl: String? = null,
     val liveTitle: String? = null,
+    val streamInfo: PlaybackStreamInfo? = null,
     val failure: PlaybackFailure.Kind? = null,
     val commandFailed: Boolean = false,
 ) {
@@ -219,9 +221,9 @@ internal class PlaybackViewModel(
     }
 
     private fun publish() {
-        val selected = pending?.station?.displayIdentity()
+        val selected = pending?.station?.playbackIdentity()
             ?: snapshot?.station
-            ?: recentStation?.displayIdentity()
+            ?: recentStation?.playbackIdentity()
         val status = when {
             selected == null -> null
             stopping -> PlayerStatus.Stopping
@@ -246,14 +248,15 @@ internal class PlaybackViewModel(
             control = control,
             canStop = selected != null && !stopping && status != PlayerStatus.Disconnected,
             canRetryFromPlayer = remembered != null,
-            faviconUrl = remembered?.faviconUrl,
-            liveTitle = snapshot?.metadata?.title.takeIf { status == PlayerStatus.Playing },
+            liveTitle = snapshot?.metadata?.title.takeIf { status == PlayerStatus.Playing && connection == Connection.Connected },
+            streamInfo = snapshot?.streamInfo.takeIf {
+                connection == Connection.Connected && pending == null &&
+                    (status == PlayerStatus.Playing || status == PlayerStatus.Buffering || status == PlayerStatus.Interrupted)
+            },
             failure = snapshot?.failure?.kind.takeIf { status == PlayerStatus.StreamFailed },
             commandFailed = commandFailed && status != PlayerStatus.ControllerFailed,
         )
     }
-
-    private fun RadioStation.displayIdentity() = PlaybackStation(id, name)
 
     private fun PlaybackState.playerStatus(): PlayerStatus? = when (phase) {
         PlaybackPhase.Idle -> null

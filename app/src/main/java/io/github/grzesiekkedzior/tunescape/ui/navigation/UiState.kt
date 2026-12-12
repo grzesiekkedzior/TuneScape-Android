@@ -66,6 +66,7 @@ internal data class NavigationState(
     val queryRevision: Long = 0,
 ) {
     val detail get() = details.lastOrNull()
+    val catalogDestination get() = if (detail == Detail.NowPlaying) copy(details = details.dropLast(1)) else this
     val searchQuery get() = query.trim().takeIf(String::isNotEmpty)?.let { SearchQuery(it, queryRevision) }
     val isSearchActive get() = primary == Primary.Discover && Detail.NowPlaying !in details && searchQuery != null
     val isPopular get() = primary == Primary.Discover && category == Category.Popular &&
@@ -104,6 +105,8 @@ internal class AppViewModel : ViewModel() {
         }
         it.copy(details = parents + detail, tagQuery = if (detail == Detail.Tags) "" else it.tagQuery)
     }
+
+    fun closeNowPlaying() = navigation.update { it.catalogDestination }
 
     fun filter(@StringRes filter: Int?) = navigation.update {
         val detail = it.detail as? Detail.GenreStations ?: return@update it

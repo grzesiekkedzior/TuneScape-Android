@@ -1,0 +1,17 @@
+Check	Result	Seconds	Observation	Raw log
+Controlled ICY 1	FAIL	15.429	The viewport driver timed out observing the Mini Player title.	first-controlled.log
+Controlled ICY 2	FAIL	16.908	The decoder format was observed. ICY header fields were absent from the sample input format.	second-controlled.log
+Controlled ICY 3	FAIL	19.011	The decoder and ICY header labels were verified. The second title was scheduled beyond the former observation window.	third-controlled.log
+Controlled ICY 4	PASS	21.87	Passed with the initial responsive layout.	fourth-controlled.log
+Controlled ICY 5	FAIL	19.289	The sticky controls exposed the need to scroll to the genre tag assertion.	controlled-2.log
+Controlled ICY final	PASS	26.468	Portrait, landscape, large text, tap actions and Stop.	controlled-3.log
+Navigation stress 1	FAIL	27.121	The bounded title observation timed out.	first-stress.log
+Navigation stress 2	PASS	29.497	Passed after scheduling title observations away from the blocking UI driver.	stress-2.log
+Navigation stress final	PASS	27.909	Final resource samples include cleanup after closing the fixture.	stress-3.log
+Cold composition 2	PASS		StrictMode retained the Stage 1F.6 main-looper requirement.	cold-init-2.log
+Cold composition final	PASS		StrictMode rechecked with the final package.	cold-init-3.log
+Catalog eviction 2	PASS	102.885	13 pages, 99 gestures, same stream and restored catalog window.	eviction-2.log
+Catalog eviction final	PASS	101.504	Check Now Playing with a selection independent of the catalog window.	eviction-3.log
+Artwork viewport repeat 1	PASS	6.734	Refresh UiAutomation and observe a settled viewport at each scroll.	artwork-repeat-1.log
+Artwork viewport repeat 2	PASS	6.426	Refresh UiAutomation and observe a settled viewport at each scroll.	artwork-repeat-2.log
+Artwork viewport repeat 3	PASS	6.249	Refresh UiAutomation and observe a settled viewport at each scroll.	artwork-repeat-3.log

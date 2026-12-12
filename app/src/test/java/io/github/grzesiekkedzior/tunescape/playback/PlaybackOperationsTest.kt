@@ -48,7 +48,7 @@ class PlaybackOperationsTest {
         val playing = output.current
         assertNotEquals(preparing, playing)
         advance(engine, playing)
-        engine.metadata(playing, "Previously playing")
+        engine.receiveTitle(playing, "Previously playing")
         engine.pause()
         assertNull(engine.state.value.metadata)
         engine.resume()
@@ -72,18 +72,18 @@ class PlaybackOperationsTest {
         engine.opened(oldA, StreamTransport.Https)
         engine.advancing(oldA)
         engine.playingChanged(oldA, true)
-        engine.metadata(oldB, "obsolete")
+        engine.receiveTitle(oldB, "obsolete")
         engine.failed(oldA, PlaybackFailure(Kind.TlsHostname))
         assertEquals(PlaybackPhase.Connecting, engine.state.value.phase)
         assertEquals(StreamTransport.Http, engine.state.value.transport)
         assertNull(engine.state.value.failure)
         assertNull(engine.state.value.metadata)
         advance(engine, active)
-        engine.metadata(active, "\u202EEmisja – Ä\u0000")
+        engine.receiveTitle(active, "\u202EEmisja – Ä\u0000")
         assertEquals("Emisja – Ä", engine.state.value.metadata?.title)
-        engine.metadata(oldA, "obsolete")
+        engine.receiveTitle(oldA, "obsolete")
         assertEquals("Emisja – Ä", engine.state.value.metadata?.title)
-        engine.metadata(active, "🎶".repeat(300))
+        engine.receiveTitle(active, "🎶".repeat(300))
         assertEquals("🎶".repeat(256), engine.state.value.metadata?.title)
     }
 
@@ -239,7 +239,7 @@ class PlaybackOperationsTest {
         engine.stop()
         engine.stop()
         canceledRetry()
-        engine.metadata(generation, "Late title")
+        engine.receiveTitle(generation, "Late title")
         clock.advance(60_000)
         assertEquals(PlaybackState(), engine.state.value)
         assertEquals(listOf(generation), output.started)
@@ -321,7 +321,7 @@ class PlaybackOperationsTest {
             val retired = output.current
             val selected = if (index % 2 == 0) b else a
             engine.play(selected)
-            engine.metadata(retired, "Retired station")
+            engine.receiveTitle(retired, "Retired station")
             engine.failed(retired, PlaybackFailure(Kind.ConnectionFailure))
             assertEquals(selected.id, engine.state.value.station?.id)
             assertNull(engine.state.value.metadata)
@@ -363,6 +363,60 @@ class PlaybackOperationsTest {
         engine.resume()
         assertEquals(PlaybackState(), engine.state.value)
         assertEquals(2, output.started.size)
+    }
+
+    @Test
+    fun updatesAreDeduplicatedAndExplicitEmptyTitleClearsTheCurrentConnection() = withMachine { engine, output, _ ->
+        engine.play(a)
+        val generation = output.current
+        advance(engine, generation)
+        assertNull(engine.state.value.metadata)
+        engine.receiveTitle(generation, "Host – programme")
+        val first = engine.state.value
+        engine.receiveTitle(generation, "  Host – programme\u0000 ")
+        assertSame(first, engine.state.value)
+        engine.receiveTitle(generation, "Headlines only")
+        assertEquals("Headlines only", engine.state.value.metadata?.title)
+        engine.receiveTitle(generation, "\r\n\u202e ")
+        assertNull(engine.state.value.metadata)
+        assertEquals(PlaybackPhase.Playing, engine.state.value.phase)
+    }
+
+    @Test
+    fun reconnectDoesNotInheritTitleOrFormatAndOnlyAcceptsEventsFromItsOwnGeneration() =
+        withMachine { engine, output, clock ->
+            engine.play(a)
+            val initial = output.current
+            val info = PlaybackStreamInfo(decoderCodec = DecoderCodec.Mp3, icyBitrateKbps = 128)
+            engine.audioFormat(initial, DecoderCodec.Mp3, null)
+            engine.icyHeaders(initial, null, null, 128)
+            engine.receiveTitle(initial, "Retired title")
+            engine.failed(initial, PlaybackFailure(Kind.ConnectionFailure))
+            assertNull(engine.state.value.metadata)
+            assertNull(engine.state.value.streamInfo)
+            clock.advance(1000)
+            engine.audioFormat(initial, DecoderCodec.Mp3, null)
+            engine.icyHeaders(initial, null, null, 128)
+            engine.receiveTitle(initial, "Late title")
+            assertNull(engine.state.value.metadata)
+            assertNull(engine.state.value.streamInfo)
+            engine.audioFormat(output.current, DecoderCodec.Mp3, null)
+            engine.icyHeaders(output.current, null, null, 128)
+            assertEquals(info, engine.state.value.streamInfo)
+            engine.receiveTitle(output.current, "Current title")
+            engine.stop()
+            assertEquals(PlaybackState(), engine.state.value)
+        }
+
+    @Test
+    fun titleKeepsUnicodeAndWordBoundariesWithinTheIcyInputLimit() {
+        assertEquals("مرحبا 日本 🎸 On air", sanitizeIcyTitle("\u2067مرحبا\u2069 日本 🎸\nOn\tair\uD800\u0001"))
+        assertNull(sanitizeIcyTitle("\u0000".repeat(4_080) + "beyond the ICY block"))
+        assertNull(sanitizeIcyTitle(" "))
+    }
+
+    private fun PlaybackOperations.receiveTitle(generation: Long, raw: String) {
+        metadata(generation, sanitizeIcyTitle(raw)?.let(::PlaybackMetadata))
     }
 
     private fun advance(engine: PlaybackOperations, generation: Long) {

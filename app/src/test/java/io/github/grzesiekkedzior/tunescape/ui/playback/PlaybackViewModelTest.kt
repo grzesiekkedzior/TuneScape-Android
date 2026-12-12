@@ -10,7 +10,11 @@ import io.github.grzesiekkedzior.tunescape.playback.PlaybackMetadata
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackPhase
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionConnection
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackState
-import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackStreamInfo
+import io.github.grzesiekkedzior.tunescape.playback.playbackIdentity
+import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
+import io.github.grzesiekkedzior.tunescape.ui.navigation.Detail
+import io.github.grzesiekkedzior.tunescape.ui.navigation.Primary
 import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController.Connection
 import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
 import kotlinx.coroutines.CoroutineScope
@@ -45,7 +49,7 @@ class PlaybackViewModelTest {
         assertEquals("Broadcast title", playing.liveTitle)
         assertEquals(StationControl.Pause, playing.rowControl(station("b").copy(name = "Other list").id))
         assertEquals(StationControl.Play, playing.rowControl("a"))
-        assertEquals("https://images.invalid/b.png", playing.faviconUrl)
+        assertEquals("https://images.invalid/b.png", playing.station?.faviconUrl)
     }
 
     @Test
@@ -146,6 +150,61 @@ class PlaybackViewModelTest {
         assertEquals(listOf("play:a", "close"), owned.calls)
     }
 
+    @Test
+    fun newUiOwnerReceivesServiceArtworkAndSeparatesCatalogFromCurrentDecoderInformation() = controlled {
+        retained = true
+        model.attachExisting()
+        val owned = sessions.single()
+        val info = PlaybackStreamInfo(decoderBitrateKbps = 96, icyBitrateKbps = 128)
+        owned.publish("on-air", PlaybackPhase.Playing, title = "Live text")
+        owned.state.value = owned.state.value.copy(
+            station = owned.state.value.station?.copy(bitrate = 192),
+            streamInfo = info,
+        )
+        owned.connection.value = Connection.Connected
+        val live = state(PlayerStatus.Playing)
+        assertEquals("https://images.invalid/on-air.png", live.station?.faviconUrl)
+        assertEquals(192, live.station?.bitrate)
+        assertEquals(info, live.streamInfo)
+        assertEquals("Live text", live.liveTitle)
+        owned.connection.value = Connection.Disconnected
+        val disconnected = state(PlayerStatus.Disconnected)
+        assertNull(disconnected.streamInfo)
+        assertNull(disconnected.liveTitle)
+        assertEquals(live.station, disconnected.station)
+    }
+
+    @Test
+    fun rejectingStopRetainsTheSelectionAndReportsTheFailure() = controlled {
+        val owned = playReady()
+        model.stop()
+        assertEquals(PlayerStatus.Stopping, model.state.value.status)
+        assertEquals("a", model.state.value.station?.id)
+        owned.stopOutcome?.invoke(false)
+        assertTrue(model.state.value.commandFailed)
+        assertEquals("a", model.state.value.station?.id)
+        assertEquals(PlayerStatus.Playing, model.state.value.status)
+    }
+
+    @Test
+    fun nowPlayingRestoresSearchAndPrimaryDestinationsWithoutDuplicatingTheRoute() {
+        val nav = AppViewModel()
+        nav.open(Detail.Tags)
+        nav.open(Detail.TagStations("jazz"))
+        nav.query("station search")
+        val origin = nav.state.value
+        repeat(2) { nav.open(Detail.NowPlaying) }
+        assertEquals(origin.details + Detail.NowPlaying, nav.state.value.details)
+        assertEquals(origin, nav.state.value.catalogDestination)
+        nav.back()
+        assertEquals(origin, nav.state.value)
+        nav.primary(Primary.Settings)
+        val settings = nav.state.value
+        nav.open(Detail.NowPlaying)
+        nav.closeNowPlaying()
+        assertEquals(settings, nav.state.value)
+    }
+
     private fun controlled(block: suspend Fixture.() -> Unit) = runBlocking {
         val fixture = Fixture(this)
         try {
@@ -205,7 +264,7 @@ class PlaybackViewModelTest {
 
         fun publish(id: String, phase: PlaybackPhase, failure: PlaybackFailure? = null, title: String? = null) {
             state.value = PlaybackState(
-                station = PlaybackStation(id, "Station $id"),
+                station = station(id).playbackIdentity(),
                 phase = phase,
                 playRequested = phase in listOf(PlaybackPhase.Playing, PlaybackPhase.Connecting, PlaybackPhase.Buffering),
                 failure = failure,

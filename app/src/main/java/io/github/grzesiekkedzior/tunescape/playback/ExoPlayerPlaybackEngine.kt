@@ -6,21 +6,26 @@ import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
+import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import androidx.media3.extractor.ExtractorsFactory
 import androidx.media3.extractor.mp3.Mp3Extractor
+import androidx.media3.extractor.metadata.icy.IcyHeaders
 import androidx.media3.extractor.ts.AdtsExtractor
 import io.github.grzesiekkedzior.tunescape.BuildConfig
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
@@ -32,6 +37,7 @@ import io.github.grzesiekkedzior.tunescape.playback.stream.StreamHttpClient
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
+import java.util.concurrent.atomic.AtomicReference
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLPeerUnverifiedException
 import okhttp3.HttpUrl
@@ -45,6 +51,8 @@ internal class ExoPlayerPlaybackEngine(
 ) : PlaybackController {
     private val handler = Handler(requireMainThread())
     private var calls: StreamCalls? = null
+    private data class TitleUpdate(val generation: Long, val metadata: PlaybackMetadata?)
+    private val pendingTitle = AtomicReference<TitleUpdate?>()
 
     private val operations: PlaybackOperations = PlaybackOperations(object : PlaybackOutput {
         override fun start(generation: Long, url: HttpUrl) = startMedia(generation, url)
@@ -65,9 +73,7 @@ internal class ExoPlayerPlaybackEngine(
 
     private val player = ExoPlayer.Builder(
         context.applicationContext,
-        IcyRenderersFactory(context.applicationContext) { generation, title ->
-            handler.post { operations.metadata(generation, title) }
-        },
+        IcyRenderersFactory(context.applicationContext, ::postTitle),
     ).setLooper(handler.looper)
         .setLoadControl(DefaultLoadControl.Builder()
             // Media3 requires the minimum to cover the rebuffer start threshold.
@@ -101,6 +107,15 @@ internal class ExoPlayerPlaybackEngine(
     private fun command(action: () -> Unit) {
         requireMainThread()
         handler.post(action)
+    }
+
+    private fun postTitle(generation: Long, metadata: PlaybackMetadata?) {
+        // Keep only the latest title if the application looper has not drained the previous one.
+        if (pendingTitle.getAndSet(TitleUpdate(generation, metadata)) == null) {
+            handler.post {
+                pendingTitle.getAndSet(null)?.let { operations.metadata(it.generation, it.metadata) }
+            }
+        }
     }
 
     // In-process callers on the application looper can register standard Media3 diagnostics.
@@ -141,11 +156,50 @@ internal class ExoPlayerPlaybackEngine(
     private fun releaseMedia() {
         player.removeAnalyticsListener(events)
         player.release()
+        pendingTitle.set(null)
         network.close()
         handler.removeCallbacksAndMessages(null)
     }
 
     private inner class PlaybackAnalytics : AnalyticsListener {
+        override fun onAudioInputFormatChanged(
+            time: AnalyticsListener.EventTime,
+            format: Format,
+            decoderReuseEvaluation: DecoderReuseEvaluation?,
+        ) {
+            if (time.mediaPeriodId == null) return
+            val generation = time.generation() ?: return
+            val codec = when (format.sampleMimeType) {
+                MimeTypes.AUDIO_MPEG -> DecoderCodec.Mp3
+                MimeTypes.AUDIO_AAC -> DecoderCodec.Aac
+                else -> null
+            }
+            val bitrate = format.averageBitrate.takeUnless { it == format.icyHeaders()?.bitrate }
+            operations.audioFormat(generation, codec, bitrate?.toKbps())
+        }
+
+        override fun onTracksChanged(time: AnalyticsListener.EventTime, tracks: Tracks) {
+            if (time.mediaPeriodId == null) return
+            val generation = time.generation() ?: return
+            // ProgressiveMediaPeriod enriches the track description with ICY response headers.
+            val icy = tracks.groups.firstNotNullOfOrNull { group ->
+                if (group.type != C.TRACK_TYPE_AUDIO || !group.isSelected) null else {
+                    (0 until group.length).firstNotNullOfOrNull { index ->
+                        if (group.isTrackSelected(index)) group.getTrackFormat(index).icyHeaders() else null
+                    }
+                }
+            }
+            operations.icyHeaders(generation, icy?.name?.let(::sanitizeIcyTitle), icy?.genre?.let(::sanitizeIcyTitle),
+                icy?.bitrate?.toKbps())
+        }
+
+        private fun Format.icyHeaders(): IcyHeaders? {
+            val entries = metadata ?: return null
+            return (0 until entries.length()).firstNotNullOfOrNull { entries.get(it) as? IcyHeaders }
+        }
+
+        private fun Int.toKbps(): Int? = (this / 1000).takeIf { it > 0 }
+
         override fun onPlaybackStateChanged(time: AnalyticsListener.EventTime, playbackState: Int) {
             val generation = time.generation() ?: return
             when (playbackState) {

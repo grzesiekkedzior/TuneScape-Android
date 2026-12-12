@@ -2,6 +2,7 @@ package io.github.grzesiekkedzior.tunescape.playback
 
 import android.os.Bundle
 import androidx.media3.session.SessionCommand
+import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 
 internal object PlaybackSessionProtocol {
@@ -9,27 +10,35 @@ internal object PlaybackSessionProtocol {
     val stopSelection = SessionCommand("io.github.grzesiekkedzior.tunescape.STOP_SELECTION", Bundle.EMPTY)
 
     fun encodeSelection(station: RadioStation) = Bundle().apply {
-        putString("id", station.id)
-        putString("name", station.name)
+        putStation(station.playbackIdentity())
         putString("stream", station.streamUrl)
     }
 
     fun decodeSelection(arguments: Bundle): RadioStation? {
-        val id = arguments.getString("id")?.takeIf { it.isNotBlank() && it.length <= 256 } ?: return null
-        val name = arguments.getString("name")?.takeIf { it.isNotBlank() && it.length <= 512 } ?: return null
+        val station = arguments.station() ?: return null
         val url = arguments.getString("stream")?.takeIf { it.isNotBlank() && it.length <= 8192 } ?: return null
-        return RadioStation(id = id, name = name, streamUrl = url)
+        return RadioStation(
+            station.id, station.name, url, station.country, station.faviconUrl, station.tags,
+            station.codec, station.bitrate,
+        )
     }
 
     // The full snapshot is sent only to a verified same-app controller.
     fun encodeState(state: PlaybackState) = Bundle().apply {
         putString("phase", state.phase.name)
-        putString("id", state.station?.id)
-        putString("name", state.station?.name)
+        state.station?.let { putStation(it) }
         putBoolean("playRequested", state.playRequested)
         putString("suppression", state.suppression?.name)
         putString("transport", state.transport?.name)
         putString("title", state.metadata?.title)
+        state.streamInfo?.let { info ->
+            putBoolean("hasStreamInfo", true)
+            putString("decoderCodec", info.decoderCodec?.name)
+            info.decoderBitrateKbps?.let { putInt("decoderBitrate", it) }
+            putString("icyName", info.icyName)
+            putString("icyGenre", info.icyGenre)
+            info.icyBitrateKbps?.let { putInt("icyBitrate", it) }
+        }
         state.failure?.let { failure ->
             putString("failure", failure.kind.name)
             failure.httpStatus?.let { putInt("httpStatus", it) }
@@ -40,15 +49,20 @@ internal object PlaybackSessionProtocol {
 
     fun decodeState(extras: Bundle): PlaybackState? {
         val phase = extras.enum<PlaybackPhase>("phase") ?: return null
-        val id = extras.getString("id")
-        val name = extras.getString("name")
         return PlaybackState(
-            station = if (id != null && name != null) PlaybackStation(id, name) else null,
+            station = extras.station(),
             phase = phase,
             playRequested = extras.getBoolean("playRequested"),
             suppression = extras.enum<PlaybackSuppression>("suppression"),
             transport = extras.enum<StreamTransport>("transport"),
             metadata = extras.getString("title")?.let(::PlaybackMetadata),
+            streamInfo = if (extras.getBoolean("hasStreamInfo")) PlaybackStreamInfo(
+                decoderCodec = extras.enum<DecoderCodec>("decoderCodec"),
+                decoderBitrateKbps = extras.getInt("decoderBitrate").takeIf { it > 0 },
+                icyName = extras.getString("icyName"),
+                icyGenre = extras.getString("icyGenre"),
+                icyBitrateKbps = extras.getInt("icyBitrate").takeIf { it > 0 },
+            ) else null,
             failure = extras.enum<PlaybackFailure.Kind>("failure")?.let { kind ->
                 PlaybackFailure(
                     kind = kind,
@@ -57,6 +71,33 @@ internal object PlaybackSessionProtocol {
                     lastFailure = extras.enum<PlaybackFailure.Kind>("lastFailure"),
                 )
             },
+        )
+    }
+
+    private fun Bundle.putStation(station: PlaybackStation) {
+        putString("id", station.id)
+        putString("name", station.name)
+        putString("countryCode", station.country?.code)
+        putString("countryName", station.country?.name)
+        putString("favicon", station.faviconUrl)
+        if (station.tags.isNotEmpty()) putStringArrayList("tags", ArrayList(station.tags))
+        putString("catalogCodec", station.codec)
+        station.bitrate?.let { putInt("catalogBitrate", it) }
+    }
+
+    private fun Bundle.station(): PlaybackStation? {
+        val id = getString("id")?.takeIf { it.isNotBlank() && it.length <= 256 } ?: return null
+        val name = getString("name")?.takeIf { it.isNotBlank() && it.length <= 512 } ?: return null
+        val code = getString("countryCode")?.takeIf { it.length == 2 && it.all { c -> c in 'A'..'Z' } }
+        val countryName = getString("countryName")?.takeIf { it.isNotBlank() && it.length <= 128 }
+        return PlaybackStation(
+            id, name,
+            country = if (code != null && countryName != null) Country(code, countryName) else null,
+            faviconUrl = getString("favicon")?.takeIf { it.length <= MAX_PLAYBACK_ARTWORK_URL },
+            tags = getStringArrayList("tags").orEmpty().take(MAX_PLAYBACK_TAGS).filterNotNull()
+                .filter { it.length <= MAX_PLAYBACK_TAG_LENGTH },
+            codec = getString("catalogCodec")?.takeIf { it.isNotBlank() && it.length <= 32 },
+            bitrate = getInt("catalogBitrate").takeIf { it > 0 },
         )
     }
 

@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -22,6 +24,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -33,13 +39,12 @@ import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
 import io.github.grzesiekkedzior.tunescape.ui.components.IconAction
 import io.github.grzesiekkedzior.tunescape.ui.components.Pill
 import io.github.grzesiekkedzior.tunescape.ui.components.StationArtwork
-import io.github.grzesiekkedzior.tunescape.ui.components.stationTechnical
 import io.github.grzesiekkedzior.tunescape.ui.components.glyph
 import io.github.grzesiekkedzior.tunescape.ui.components.label
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
+import io.github.grzesiekkedzior.tunescape.playback.DecoderCodec
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackStreamInfo
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
-import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
-import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerUi
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
@@ -48,6 +53,7 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 internal fun MiniPlayer(
     station: PlaybackStation,
     statusText: String,
+    liveTitle: String?,
     artwork: Artwork?,
     open: (() -> Unit)?,
     control: StationControl?,
@@ -55,6 +61,7 @@ internal fun MiniPlayer(
     stop: (() -> Unit)?,
     logo: Bitmap? = null,
 ) {
+    val openLabel = stringResource(R.string.open_now_playing)
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 7.dp).heightIn(min = Metrics.mini)
             .clip(RoundedCornerShape(Metrics.cardRadius)).background(UiColors.miniPlayer)
@@ -63,7 +70,9 @@ internal fun MiniPlayer(
     ) {
         Row(
             Modifier.weight(1f).heightIn(min = Metrics.mini).testTag("open-player")
-                .clickable(enabled = open != null, role = Role.Button, onClick = { open?.invoke() }),
+                .semantics { stateDescription = statusText }
+                .clickable(enabled = open != null, onClickLabel = openLabel, role = Role.Button,
+                    onClick = { open?.invoke() }),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
@@ -71,7 +80,7 @@ internal fun MiniPlayer(
             Column(Modifier.weight(1f).padding(vertical = Metrics.gap)) {
                 Text(station.name, style = UiType.stationTitle, color = UiColors.text,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(statusText,
+                Text(listOfNotNull(statusText, liveTitle).joinToString(" · "),
                     style = UiType.meta, color = UiColors.miniSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -82,54 +91,125 @@ internal fun MiniPlayer(
 
 @Composable
 internal fun NowPlaying(
-    player: PlayerUi,
+    station: PlaybackStation,
+    statusText: String,
+    liveTitle: String?,
+    streamInfo: PlaybackStreamInfo?,
+    production: Boolean,
+    countryName: String?,
     artwork: Artwork?,
+    logo: Bitmap?,
     favorite: Boolean,
     onBack: () -> Unit,
-    onTag: (String) -> Unit,
+    onTag: ((String) -> Unit)?,
     onFavorite: (() -> Unit)?,
+    control: StationControl?,
     toggle: (() -> Unit)?,
     stop: (() -> Unit)?,
 ) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = Metrics.margin).testTag("now-playing")) {
-        DetailHeader(stringResource(R.string.now_playing), onBack)
-        Column(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 40.dp, bottom = 12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                StationArtwork(player.station, artwork, minOf(maxWidth, Metrics.largeArtwork), large = true)
-            }
-            Text(player.station.name, Modifier.padding(top = 25.dp), style = UiType.playerTitle, color = UiColors.text,
-                textAlign = TextAlign.Center)
-            val playing = player.status == PlayerStatus.Playing
-            Text(stringResource(if (playing) R.string.live_radio else player.status.title),
-                Modifier.padding(top = 4.dp), style = UiType.body, color = UiColors.miniSecondary)
-            player.liveTitle?.takeIf(String::isNotBlank)?.let {
-                Text(it, Modifier.padding(top = Metrics.gap), color = UiColors.text, style = UiType.body,
-                    textAlign = TextAlign.Center)
-            }
-            val technical = stationTechnical(player.station, player.countryName ?: player.station.country?.name)
-            if (technical.isNotEmpty()) Text(technical, Modifier.padding(top = Metrics.sectionGap),
-                style = UiType.meta, color = UiColors.secondary, textAlign = TextAlign.Center)
-            if (player.station.tags.isNotEmpty()) {
-                FlowRow(Modifier.padding(top = Metrics.gap),
-                    horizontalArrangement = Arrangement.spacedBy(Metrics.compact, Alignment.CenterHorizontally)) {
-                    for (tag in player.station.tags) Pill(tag, null, { onTag(tag) })
+    BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = Metrics.margin).testTag("now-playing")) {
+        val compact = maxHeight < 420.dp
+        val artworkSize = minOf(maxWidth, Metrics.largeArtwork)
+        Column(Modifier.fillMaxSize()) {
+            DetailHeader(stringResource(R.string.now_playing), onBack, R.string.close_now_playing)
+            if (compact) {
+                Row(
+                    Modifier.weight(1f).fillMaxWidth().padding(vertical = Metrics.compact),
+                    horizontalArrangement = Arrangement.spacedBy(Metrics.sectionGap),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    BoxWithConstraints(Modifier.weight(0.35f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                        StationArtwork(station.id, station.name, artwork, minOf(maxWidth, maxHeight, 144.dp),
+                            large = true, logo = logo)
+                    }
+                    Column(
+                        Modifier.weight(0.65f).verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        StationDetails(station, statusText, liveTitle, countryName, streamInfo, production, onTag)
+                    }
+                }
+            } else {
+                Column(
+                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                        .padding(top = 40.dp, bottom = Metrics.gap),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    StationArtwork(station.id, station.name, artwork, artworkSize, large = true, logo = logo)
+                    StationDetails(station, statusText, liveTitle, countryName, streamInfo, production, onTag,
+                        modifier = Modifier.padding(top = 25.dp))
                 }
             }
             Row(
-                Modifier.padding(top = Metrics.sectionGap), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(22.dp),
+                Modifier.fillMaxWidth().padding(bottom = 12.dp, top = Metrics.compact),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterHorizontally),
             ) {
                 FavoriteAction(favorite, onFavorite, large = true)
-                IconAction(if (playing) Glyph.Pause else Glyph.Play,
-                    stringResource(if (playing) R.string.pause else R.string.play), UiColors.onAccent,
-                    toggle.takeUnless { player.status == PlayerStatus.Disconnected },
-                    target = Metrics.largePlay, iconSize = 31.dp, background = UiColors.accent)
-                IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text,
-                    stop.takeUnless { player.status == PlayerStatus.Disconnected }, iconSize = Metrics.icon)
+                IconAction(control.glyph, stringResource(control.label), UiColors.onAccent,
+                    toggle.takeIf { control != null }, target = Metrics.largePlay, iconSize = 31.dp,
+                    background = UiColors.accent)
+                IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text, stop, iconSize = Metrics.icon)
             }
         }
     }
+}
+
+@Composable
+private fun StationDetails(
+    station: PlaybackStation,
+    statusText: String,
+    liveTitle: String?,
+    countryName: String?,
+    streamInfo: PlaybackStreamInfo?,
+    production: Boolean,
+    onTag: ((String) -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    Text(station.name, modifier, style = UiType.playerTitle, color = UiColors.text,
+        textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+    Text(statusText, Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        style = UiType.body, color = UiColors.miniSecondary, textAlign = TextAlign.Center)
+    liveTitle?.let {
+        Text(it, Modifier.padding(top = Metrics.gap), color = UiColors.text, style = UiType.body,
+            textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+    }
+    StreamDetails(station, countryName ?: station.country?.name, streamInfo, production)
+    if (station.tags.isNotEmpty()) {
+        FlowRow(Modifier.padding(top = Metrics.gap),
+            horizontalArrangement = Arrangement.spacedBy(Metrics.compact, Alignment.CenterHorizontally)) {
+            for (tag in station.tags) Pill(tag, null, onTag?.let { { it(tag) } })
+        }
+    }
+}
+
+@Composable
+private fun StreamDetails(station: PlaybackStation, country: String?, info: PlaybackStreamInfo?, production: Boolean) {
+    val catalog = listOfNotNull(station.codec, station.bitrate?.let { stringResource(R.string.bitrate, it) })
+        .joinToString(" · ")
+    val catalogLabel = if (production && catalog.isNotEmpty()) stringResource(R.string.catalog_format, catalog) else catalog
+    val description = listOfNotNull(catalogLabel.takeIf(String::isNotEmpty), country).joinToString(" · ")
+    if (description.isNotEmpty()) Text(description, Modifier.padding(top = Metrics.sectionGap),
+        style = UiType.meta, color = UiColors.secondary, textAlign = TextAlign.Center)
+    if (info == null) return
+    val decoder = when (info.decoderCodec) {
+        DecoderCodec.Mp3 -> stringResource(R.string.codec_mp3)
+        DecoderCodec.Aac -> stringResource(R.string.codec_aac)
+        null -> null
+    }
+    val format = listOfNotNull(decoder, info.decoderBitrateKbps?.let { stringResource(R.string.bitrate, it) })
+        .joinToString(" · ")
+    if (format.isNotEmpty()) InfoLine(stringResource(R.string.decoder_format, format))
+    val headers = listOfNotNull(
+        info.icyName?.takeUnless { it.equals(station.name, ignoreCase = true) },
+        info.icyGenre?.takeUnless { genre -> station.tags.any { it.equals(genre, ignoreCase = true) } },
+        info.icyBitrateKbps?.let { stringResource(R.string.bitrate, it) },
+    ).joinToString(" · ")
+    if (headers.isNotEmpty()) InfoLine(stringResource(R.string.icy_stream_info, headers))
+}
+
+@Composable
+private fun InfoLine(text: String) {
+    Text(text, Modifier.padding(top = 4.dp), style = UiType.meta, color = UiColors.secondary,
+        textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
 }

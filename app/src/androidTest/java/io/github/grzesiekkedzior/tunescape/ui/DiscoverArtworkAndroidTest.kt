@@ -3,6 +3,7 @@ package io.github.grzesiekkedzior.tunescape.ui
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Rect
+import android.os.Build
 import android.os.Debug
 import android.os.SystemClock
 import android.util.Log
@@ -131,13 +132,15 @@ class DiscoverArtworkAndroidTest {
             repeat(3) { scroll(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD.id) }
             await { !visible("Scroll station 0") && store.stats().requests > attemptsBefore }
             await { store.stats().queue.active == 0 }
-            val current = nodes().filter {
-                it.isVisibleToUser && it.text?.toString()?.startsWith("Scroll station ") == true &&
-                    it.text.toString() !in setOf("Scroll station 0", "Scroll station 1")
-            }.drop(1).firstOrNull()?.text?.toString()
-            assertNotNull(current)
-            await { hasColor(checkNotNull(current), Color.CYAN) }
-            assertFalse(hasColor(checkNotNull(current), Color.MAGENTA))
+            var candidate: String? = null
+            await {
+                candidate = visibleStationNames().filterNot { it == "Scroll station 0" || it == "Scroll station 1" }
+                    .getOrNull(1)
+                candidate != null
+            }
+            val current = checkNotNull(candidate)
+            await { hasColor(current, Color.CYAN) }
+            assertFalse(hasColor(current, Color.MAGENTA))
             assertTrue(store.stats().requests < stations.size)
             logEvidence("scroll_before=$before scroll_after=${processMeasures()} stats=${store.stats()}")
         }
@@ -171,8 +174,13 @@ class DiscoverArtworkAndroidTest {
         tags = listOf("Alternative", "Community"), codec = "MP3", bitrate = 128,
     )
 
-    private fun nodes(): Sequence<AccessibilityNodeInfo> =
-        ui.rootInActiveWindow?.let(::tree) ?: emptySequence()
+    private fun nodes(): Sequence<AccessibilityNodeInfo> {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ui.clearCache()
+        return ui.rootInActiveWindow?.let(::tree) ?: emptySequence()
+    }
+
+    private fun visibleStationNames() = nodes().filter { it.isVisibleToUser }
+        .mapNotNull { it.text?.toString()?.takeIf { text -> text.startsWith("Scroll station ") } }.toList()
 
     private fun tree(node: AccessibilityNodeInfo): Sequence<AccessibilityNodeInfo> = sequence {
         yield(node)
@@ -194,10 +202,16 @@ class DiscoverArtworkAndroidTest {
     }
 
     private fun scroll(action: Int) {
+        val before = visibleStationNames()
         val scrollable = nodes().firstOrNull { node -> node.actionList.any { it.id == action } }
         assertTrue(scrollable?.performAction(action) == true)
-        instrumentation.waitForIdleSync()
-        SystemClock.sleep(350)
+        var previous = before
+        await {
+            val after = visibleStationNames()
+            val settled = after.isNotEmpty() && after != before && after == previous
+            previous = after
+            settled
+        }
     }
 
     private fun hasColor(label: String, color: Int): Boolean {

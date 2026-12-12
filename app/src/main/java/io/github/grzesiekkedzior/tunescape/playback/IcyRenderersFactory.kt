@@ -23,7 +23,7 @@ import androidx.media3.extractor.metadata.icy.IcyInfo
 @OptIn(markerClass = [UnstableApi::class])
 internal class IcyRenderersFactory(
     context: Context,
-    private val emitTitle: (Long, String) -> Unit,
+    private val emitTitle: (Long, PlaybackMetadata?) -> Unit,
 ) : DefaultRenderersFactory(context) {
     override fun buildMetadataRenderers(
         context: Context,
@@ -44,7 +44,9 @@ internal class IcyRenderersFactory(
                     .mediaItem.mediaId.toLongOrNull()
                 if (generation != null) {
                     for (i in 0 until metadata.length()) {
-                        (metadata.get(i) as? IcyInfo)?.title?.let { emitTitle(generation, it) }
+                        (metadata.get(i) as? IcyInfo)?.title?.let { raw ->
+                            emitTitle(generation, sanitizeIcyTitle(raw)?.let(::PlaybackMetadata))
+                        }
                     }
                 }
             }

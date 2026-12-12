@@ -1,0 +1,19 @@
+Mode	Task	Exit	Seconds
+offline	clean	0	19
+offline	assembleDebug	0	35
+offline	testDebugUnitTest	0	41
+offline	lintDebug	0	44
+offline	assembleRelease	0	82
+offline	bundleRelease	0	10
+online	clean	0	8
+online	assembleDebug	0	24
+online	testDebugUnitTest	0	34
+online	lintDebug	0	45
+online	assembleRelease	0	65
+online	bundleRelease	0	8
+online	assembleDebugAndroidTest	0	27
+online	auditResolved	0	8
+offline	lintDebug and assembleDebugAndroidTest after test driver correction	0	46
+online	lintDebug after test driver correction	0	25
+offline	lintDebug and assembleDebugAndroidTest after public route assertion correction	0	27
+online	lintDebug after public route assertion correction	0	20

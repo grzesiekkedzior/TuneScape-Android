@@ -1,0 +1,6 @@
+Check	Result	Seconds	Observation	Raw log
+public-aac-1	PASS	18.611	HTTPS AAC ADTS with a live title reached Now Playing via the production ViewModel.	public-aac-1.log
+public-aac-2	FAIL	46.536	HTTPS AAC ADTS played. The driver waited for the search heading after scrolling past it.	public-aac-2.log
+public-aac-3	PASS	39.64	Check the preserved navigation state directly when the catalog heading is outside the viewport.	public-aac-3.log
+public-combined-1	FAIL	46.789	Both MP3 samples played. The AAC row was not observed.	public-combined-1.log
+public-combined-2	FAIL	45.999	Both MP3 samples played with origin and notification checks. The AAC row was not observed.	public-combined-2.log

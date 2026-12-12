@@ -23,9 +23,10 @@ internal class SessionPlayer(private val owner: PlaybackController, looper: Loop
         )
         if (station == null) return builder.build()
 
+        val liveTitle = snapshot.metadata?.title.takeIf { snapshot.phase == PlaybackPhase.Playing }
         val description = MediaMetadata.Builder()
-            .setTitle(snapshot.metadata?.title ?: station.name)
-            .setArtist(station.name.takeIf { snapshot.metadata != null })
+            .setTitle(liveTitle ?: station.name)
+            .setArtist(station.name.takeIf { liveTitle != null })
             .build()
         val item = MediaItem.Builder().setMediaId(station.id).setMediaMetadata(description).build()
         val buffering = snapshot.phase == PlaybackPhase.Connecting || snapshot.phase == PlaybackPhase.Buffering

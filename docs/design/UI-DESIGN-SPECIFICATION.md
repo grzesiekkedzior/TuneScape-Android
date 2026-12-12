@@ -67,7 +67,9 @@ Station rows align local artwork on the left, station name and normalized tags i
 
 Each tile uses a restrained outline glyph, a label and the subtle circular outline from the reference. Rock and Jazz expose the prototype subgenre concepts. Arbitrary directory tags use their own searchable list and station destination. The production tag taxonomy and service-side query rules are separate decisions.
 
-The Mini Player is conditional on a supplied station selection. It sits above the bar on all primary destinations, with a single station information action for opening Now Playing and separate Play/Pause and Stop controls. Now Playing places station art, live status and technical metadata above tags and a favorite action, prominent central Play/Pause and separate Stop. It represents live radio without time or queue controls. External artwork and runtime player binding are later stages.
+The Mini Player is conditional on a supplied station selection. It sits above the bar on all primary destinations, with a single station information action for opening Now Playing and separate Play/Pause and Stop controls. Now Playing places station art, live status and technical metadata above tags and a favorite action, prominent central Play/Pause and separate Stop. It represents live radio without time or queue controls.
+
+Stage 1G binds both player surfaces to the active media session. Available live title text occupies the secondary line in the Mini Player and appears under the playback status in Now Playing. Catalog and decoder values have separate labels. The expanded station tile uses the shared artwork store's large station icon and keeps the approved initials fallback. Now Playing retains the shell and bottom navigation and replaces the Mini Player while open. Its content can scroll for short viewports, large text or long metadata. [Functional integration and verification](../stages/STAGE-1G.md)
 
 ## Native comparison
 

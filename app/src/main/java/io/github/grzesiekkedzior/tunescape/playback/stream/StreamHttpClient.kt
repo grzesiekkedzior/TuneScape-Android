@@ -86,7 +86,7 @@ internal class StreamHttpClient(
             .addInterceptor { chain ->
                 val phase = chain.request().tag(HeaderDeadline::class.java)
                 try {
-                    chain.proceed(chain.request()).also { response ->
+                    chain.proceed(chain.request()).withCheckedIcyHeaders().also { response ->
                         transport(if (response.request.url.isHttps) StreamTransport.Https else StreamTransport.Http)
                     }
                 } catch (failure: IOException) {
@@ -124,6 +124,17 @@ internal class StreamHttpClient(
             ?.inWholeMilliseconds?.coerceAtMost(60_000)
         val kind = if (response.code == 429) Kind.RateLimited else Kind.HttpFailure
         return StreamException(PlaybackFailure(kind, response.code, retryAfter))
+    }
+
+    private fun Response.withCheckedIcyHeaders(): Response {
+        // Media3 logs malformed numeric fields as received and converts icy-br from kbps to bps.
+        val validBitrate = headers.values("icy-br").all { (it.toIntOrNull() ?: 0) in 1..Int.MAX_VALUE / 1_000 }
+        val validInterval = headers.values("icy-metaint").all { (it.toIntOrNull() ?: 0) > 0 }
+        if (validBitrate && validInterval) return this
+        val builder = newBuilder()
+        if (!validBitrate) builder.removeHeader("icy-br")
+        if (!validInterval) builder.removeHeader("icy-metaint")
+        return builder.build()
     }
 }
 
