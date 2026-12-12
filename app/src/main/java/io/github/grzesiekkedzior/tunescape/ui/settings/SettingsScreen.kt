@@ -1,5 +1,6 @@
 package io.github.grzesiekkedzior.tunescape.ui.settings
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,24 +28,29 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.R
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsState
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
-import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 
 @Composable
 @OptIn(ExperimentalComposeUiApi::class)
-internal fun SettingsScreen(selected: ThemeId, onSelect: ((ThemeId) -> Unit)?) {
+internal fun SettingsScreen(settings: SettingsState, onSelect: ((ThemeId) -> Unit)?) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    val shownTheme = stringResource(selected.title)
+    val selected = settings.selectedTheme
+    val shownTheme = stringResource(selected.label)
+    val themeValue = if (settings.pendingTheme != null) stringResource(R.string.theme_saving, shownTheme) else shownTheme
     val appearance = stringResource(if (UiColors.isDark) R.string.theme_dark else R.string.appearance_light)
     val expansion = stringResource(if (expanded) R.string.theme_expanded else R.string.theme_collapsed)
     Column(
@@ -53,11 +59,19 @@ internal fun SettingsScreen(selected: ThemeId, onSelect: ((ThemeId) -> Unit)?) {
     ) {
         ScreenSectionHeader(stringResource(R.string.settings))
         SettingsLine(stringResource(R.string.appearance), appearance, emphasized = true)
-        SettingsLine(stringResource(R.string.theme), shownTheme, modifier = if (onSelect == null) Modifier else {
+        SettingsLine(stringResource(R.string.theme), themeValue, modifier = if (onSelect == null) Modifier else {
             Modifier.testTag("theme-selector").semantics(mergeDescendants = true) {
                 stateDescription = expansion
             }.clickable(role = Role.Button) { expanded = !expanded }
         })
+        if (settings.saveFailed) {
+            Text(
+                stringResource(R.string.theme_save_failed),
+                Modifier.fillMaxWidth().padding(vertical = Metrics.gap)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+                style = UiType.body, color = UiColors.error,
+            )
+        }
         if (expanded && onSelect != null) {
             Column(Modifier.selectableGroup()) {
                 for (choice in ThemeId.entries) {
@@ -73,7 +87,7 @@ internal fun SettingsScreen(selected: ThemeId, onSelect: ((ThemeId) -> Unit)?) {
                         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
                     ) {
                         RadioButton(selected = checked, onClick = null)
-                        Text(stringResource(choice.title), style = UiType.body, color = UiColors.text)
+                        Text(stringResource(choice.label), style = UiType.body, color = UiColors.text)
                     }
                 }
             }
@@ -89,6 +103,19 @@ internal fun SettingsScreen(selected: ThemeId, onSelect: ((ThemeId) -> Unit)?) {
             style = UiType.body, color = UiColors.secondary, textAlign = TextAlign.Center)
     }
 }
+
+@get:StringRes
+internal val ThemeId.label: Int
+    get() = when (this) {
+        ThemeId.System -> R.string.theme_system
+        ThemeId.Dark -> R.string.theme_dark
+        ThemeId.Classic -> R.string.theme_classic
+        ThemeId.Cyberpunk -> R.string.theme_cyberpunk
+        ThemeId.Nordic -> R.string.theme_nordic
+        ThemeId.Graphite -> R.string.theme_graphite
+        ThemeId.Ivory -> R.string.theme_ivory
+        ThemeId.Obsidian -> R.string.theme_obsidian
+    }
 
 @Composable
 private fun SettingsLine(label: String, value: String, modifier: Modifier = Modifier, emphasized: Boolean = false) {

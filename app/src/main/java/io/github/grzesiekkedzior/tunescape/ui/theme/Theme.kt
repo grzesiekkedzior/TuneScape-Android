@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 
 private val LocalTuneScapeColors = staticCompositionLocalOf { ThemePalettes.resolve(ThemeId.Dark, false) }
 private val TuneScapeTypography = Typography(bodyMedium = UiType.body, titleMedium = UiType.heading)

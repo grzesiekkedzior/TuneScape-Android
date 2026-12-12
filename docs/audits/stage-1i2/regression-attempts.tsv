@@ -1,0 +1,5 @@
+Source	Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases
+Stage 1I.1A	connected-1	FAILED	7m 20s	111	1	0	11	heartsShareCommittedStateAndSavedPlaybackSurvivesCatalogFailuresAndFavoriteRemoval
+Stage 1I.2	connected-1	FAILED	6m 57s	117	1	0	12	explicitPlaySharesServiceStateAcrossCatalogMiniPlayerAndSystemControls
+Stage 1I.2	connected-2	FAILED	7m	117	1	0	12	heartsShareCommittedStateAndSavedPlaybackSurvivesCatalogFailuresAndFavoriteRemoval
+Stage 1I.2	connected-3	SUCCESSFUL	6m 32s	118	0	0	12	

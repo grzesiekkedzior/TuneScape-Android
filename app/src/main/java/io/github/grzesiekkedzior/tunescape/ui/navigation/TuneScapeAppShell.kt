@@ -51,7 +51,9 @@ import io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkVariant
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesAvailability
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsState
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure.Kind
@@ -76,7 +78,6 @@ import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.settings.SettingsScreen
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
-import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 
 @Composable
@@ -100,7 +101,7 @@ internal fun TuneScapeAppShell(
     favorites: FavoritesViewModel? = null,
     onPlayFavorite: ((String) -> Unit)? = null,
     onSaveCurrentFavorite: ((FavoriteSelection) -> Unit)? = null,
-    selectedTheme: ThemeId = ThemeId.Dark,
+    settings: SettingsState = SettingsState(),
     onSelectTheme: ((ThemeId) -> Unit)? = null,
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
@@ -239,7 +240,7 @@ internal fun TuneScapeAppShell(
                         )
                     }
                 }
-                else -> SettingsScreen(selectedTheme, onSelectTheme)
+                else -> SettingsScreen(settings, onSelectTheme)
             }
             if (favorites != null) SnackbarHost(notices, Modifier.align(Alignment.BottomCenter))
         }

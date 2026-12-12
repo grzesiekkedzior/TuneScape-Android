@@ -1,0 +1,49 @@
+Status	File	Screenshot SHA-256
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/PlaybackTestRunner.kt	
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsStorageAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/CatalogPlaybackAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/FavoritesPlaybackAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/ThemeAndroidTest.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/TuneScapeApplication.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsRepository.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/settings/SharedPreferencesThemeStorage.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/model/AppSettings.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/model/ThemeId.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/settings/SettingsScreen.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/Theme.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemePalettes.kt	
+Removed	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemeSelection.kt	
+Modified	app/src/main/res/values/ui_strings.xml	
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsRepositoryTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/favorites/FavoritesViewModelTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/playback/PlaybackViewModelTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemePalettesTest.kt	
+Modified	docs/ARCHITECTURE.md	
+Added	docs/audits/stage-1i2/README.md	
+Added	docs/audits/stage-1i2/android-tests.tsv	
+Added	docs/audits/stage-1i2/build.tsv	
+Added	docs/audits/stage-1i2/dependency-graphs.tsv	
+Added	docs/audits/stage-1i2/files.tsv	
+Added	docs/audits/stage-1i2/lint.tsv	
+Added	docs/audits/stage-1i2/manual-verification.md	
+Added	docs/audits/stage-1i2/merged-manifests.tsv	
+Added	docs/audits/stage-1i2/package-sizes.tsv	
+Added	docs/audits/stage-1i2/persistence-decision.md	
+Added	docs/audits/stage-1i2/preference-operations.tsv	
+Added	docs/audits/stage-1i2/regression-attempts.tsv	
+Added	docs/audits/stage-1i2/resources.tsv	
+Added	docs/audits/stage-1i2/runtime-verification.tsv	
+Added	docs/audits/stage-1i2/screenshots/restored-ivory.png	34b54bf4fbcd5e6a325a9b1472e29dc50673562da50b7d6c49ba94dcdd09bcd6
+Added	docs/audits/stage-1i2/screenshots/restored-nordic.png	7e6d530e2240bd7c1899139a190b8a9cfbb2a8461873af82fb30c03751c0b953
+Added	docs/audits/stage-1i2/screenshots/restored-now-playing.png	6e9e4d61cdbe547e68837e0308bdb0b35d78e4cdb81584fc741c7582443970a1
+Added	docs/audits/stage-1i2/screenshots/restored-system-dark.png	654488a2931c534c16d36fb726e9a17414c8e9734bbc1f1140f1b5f42614d0d5
+Added	docs/audits/stage-1i2/screenshots/restored-system-light.png	33b8042f18ca65747ea598657a1357dfcabe4df12dd3b9a93870ad4be4df154a
+Added	docs/audits/stage-1i2/screenshots/save-failed.png	267ed344aa6d68e1af8dbb97cb6be66ad593d21f1d6c54b0ceef3dff9b373133
+Added	docs/audits/stage-1i2/screenshots/settings-dark.png	0acbd432a83c21f55e4f7c7d04f003c9a6c5cc27634cc37acb9c5f4dd30658d0
+Added	docs/audits/stage-1i2/screenshots/settings-ivory.png	9b3cae83624b3a49a9a85f095d44e201d4b6c869c5368b32f39f0c9f26e096b8
+Added	docs/audits/stage-1i2/screenshots/settings-nordic.png	98cd005b8834190aaf814f907b7cf0b984c49605335e2f6b17f4e94b8babbdc2
+Added	docs/audits/stage-1i2/screenshots/settings-system.png	6b8bb43cfea35d64a94cc269af9effc6f4f04dc1f2e6fa9fc283cbf55af5d6c6
+Added	docs/audits/stage-1i2/test-counts.tsv	
+Added	docs/stages/STAGE-1I.2.md	

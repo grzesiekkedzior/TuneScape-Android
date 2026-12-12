@@ -1,23 +1,46 @@
 package io.github.grzesiekkedzior.tunescape.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
+import io.github.grzesiekkedzior.tunescape.data.settings.ThemeSettingsStorage
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Genre
+import io.github.grzesiekkedzior.tunescape.ui.settings.label
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.*
 import org.junit.Test
 
 class ThemePalettesTest {
     @Test
-    fun inventoryUsesTheOrderedDesktopIdentifiersAndADarkSessionDefault() {
+    fun inventoryUsesTheOrderedDesktopIdentifiersAndADarkSessionDefault() = runBlocking {
         assertEquals(listOf("system", "dark", "classic", "cyberpunk", "nordic", "graphite", "ivory", "obsidian"),
             ThemeId.entries.map(ThemeId::id))
-        assertEquals(ThemeId.entries.size, ThemeId.entries.map(ThemeId::title).toSet().size)
-        val session = ThemeSelectionViewModel()
-        assertEquals(ThemeId.Dark, session.selected.value)
-        for (theme in ThemeId.entries.reversed()) {
-            session.select(theme)
-            assertEquals(theme, session.selected.value)
+        assertEquals(ThemeId.entries.size, ThemeId.entries.map { it.label }.toSet().size)
+        val scope = CoroutineScope(SupervisorJob())
+        val emptyStore = object : ThemeSettingsStorage {
+            override fun readThemeValue() = null
+            override fun commitTheme(id: String) = true
         }
-        assertEquals(ThemeId.Dark, ThemeSelectionViewModel().selected.value)
+        try {
+            withTimeout(5_000) {
+                val settings = SettingsRepository(emptyStore, scope)
+                assertEquals(ThemeId.Dark, settings.state.first { it.isRestored }.selectedTheme)
+                for (theme in ThemeId.entries.reversed()) {
+                    settings.selectTheme(theme)
+                    assertEquals(theme, settings.state.value.selectedTheme)
+                    assertEquals(theme, settings.state.first { it.pendingTheme == null }.confirmed.theme)
+                }
+                assertEquals(ThemeId.Dark,
+                    SettingsRepository(emptyStore, scope).state.first { it.isRestored }.selectedTheme)
+            }
+        } finally {
+            scope.cancel()
+        }
     }
 
     @Test

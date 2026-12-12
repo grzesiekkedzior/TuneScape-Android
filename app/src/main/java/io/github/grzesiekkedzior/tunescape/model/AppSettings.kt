@@ -1,0 +1,3 @@
+package io.github.grzesiekkedzior.tunescape.model
+
+internal data class AppSettings(val theme: ThemeId = ThemeId.Dark)

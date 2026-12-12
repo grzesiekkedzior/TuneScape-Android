@@ -16,11 +16,15 @@ import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesAvailability
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesState
 import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
+import io.github.grzesiekkedzior.tunescape.data.settings.ThemeSettingsStorage
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackLifecycleProbe
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackStressProbe
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class PlaybackTestRunner : AndroidJUnitRunner() {
@@ -91,6 +95,10 @@ internal class PlaybackTestApplication : TuneScapeApplication() {
     @Volatile var stationRepositoryForTest: StationRepository? = null
     @Volatile var stationArtworkForTest: StationArtworkStore? = null
     @Volatile var favoritesRepositoryForTest: FavoritesRepository? = null
+    @Volatile var settingsRepositoryForTest: SettingsRepository? = null
+    private val fixtureSettings by lazy { memorySettings(CoroutineScope(SupervisorJob())) }
+    override val settingsRepository: SettingsRepository
+        get() = settingsRepositoryForTest ?: fixtureSettings
     override val stationArtwork: StationArtworkStore? get() = stationArtworkForTest
     override val stationRepository: StationRepository
         get() = stationRepositoryForTest ?: EmptyPopularCatalog
@@ -103,6 +111,11 @@ internal class PlaybackTestApplication : TuneScapeApplication() {
     override fun createPlaybackEngine(): ExoPlayerPlaybackEngine =
         engineForTest?.invoke() ?: super.createPlaybackEngine()
 }
+
+internal fun memorySettings(scope: CoroutineScope) = SettingsRepository(object : ThemeSettingsStorage {
+    override fun readThemeValue() = null
+    override fun commitTheme(id: String) = true
+}, scope)
 
 private object EmptyFavorites : FavoritesRepository {
     override val state = MutableStateFlow(FavoritesState(availability = FavoritesAvailability.Ready))

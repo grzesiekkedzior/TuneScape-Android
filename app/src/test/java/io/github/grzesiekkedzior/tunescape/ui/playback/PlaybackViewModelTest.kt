@@ -6,6 +6,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
+import io.github.grzesiekkedzior.tunescape.data.settings.withRestoredThemeSettings
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackMetadata
@@ -31,6 +33,26 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class PlaybackViewModelTest {
+    @Test
+    fun savingThemeLeavesTheActiveSessionAndIcyPresentationIntact() = controlled {
+        val owned = playReady()
+        owned.publish("a", PlaybackPhase.Playing, title = "Live broadcast")
+        val playing = model.state.first { it.liveTitle == "Live broadcast" }
+        withRestoredThemeSettings { settings ->
+            settings.selectTheme(ThemeId.Nordic)
+            settings.state.first { it.confirmed.theme == ThemeId.Nordic }
+            assertEquals(playing, model.state.value)
+            assertSame(owned, sessions.single())
+            assertEquals(listOf("play:a"), owned.calls)
+
+            model.controlPlayer(StationControl.Pause)
+            owned.publish("a", PlaybackPhase.Paused)
+            state(PlayerStatus.Paused)
+            assertEquals(listOf("play:a", "pause"), owned.calls)
+            assertEquals(ThemeId.Nordic, settings.state.value.confirmed.theme)
+        }
+    }
+
     @Test
     fun coldEntryDoesNotBindAndOnlyTheLatestPendingSelectionDispatches() = controlled {
         model.attachExisting()

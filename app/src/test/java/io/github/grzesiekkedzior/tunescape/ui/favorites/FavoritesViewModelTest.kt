@@ -5,7 +5,9 @@ import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesAvailability
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesState
+import io.github.grzesiekkedzior.tunescape.data.settings.withRestoredThemeSettings
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
 import io.github.grzesiekkedzior.tunescape.playback.playbackIdentity
 import kotlinx.coroutines.CompletableDeferred
@@ -23,6 +25,24 @@ import org.junit.Test
 
 class FavoritesViewModelTest {
     private val station = RadioStation("one", "Station", "https://radio.example.org/live")
+
+    @Test
+    fun settingsAndCommittedFavoriteMembershipChangeIndependently() = withModels { repository, first, second ->
+        first.add(station)
+        repository.addOutcome.complete(FavoriteResult.Applied)
+        val saved = second.state.first { station.id in it.collection.ids }
+        withRestoredThemeSettings { settings ->
+            settings.selectTheme(ThemeId.Ivory)
+            settings.state.first { it.confirmed.theme == ThemeId.Ivory }
+            assertSame(saved, first.state.value)
+            assertSame(saved, second.state.value)
+            assertEquals(1, repository.adds)
+
+            first.remove(station.id)
+            second.state.first { it.collection.ids.isEmpty() }
+            assertEquals(ThemeId.Ivory, settings.state.value.confirmed.theme)
+        }
+    }
 
     @Test
     fun rapidActionsShareOneCommittedStateAndFailuresKeepMembership() = withModels { repository, first, second ->

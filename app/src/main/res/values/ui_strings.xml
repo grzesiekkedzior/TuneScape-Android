@@ -93,6 +93,8 @@
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_expanded">Theme choices expanded</string>
     <string name="theme_collapsed">Theme choices collapsed</string>
+    <string name="theme_saving">%1$s (saving…)</string>
+    <string name="theme_save_failed">Couldn’t save the theme. The previous theme was restored.</string>
     <string name="about">About</string>
     <string name="license">License</string>
     <string name="license_value">GPL-3.0-only</string>

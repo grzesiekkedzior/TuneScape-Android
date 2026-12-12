@@ -18,8 +18,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverViewModel
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverCatalogViewModel
+import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverViewModel
 import io.github.grzesiekkedzior.tunescape.ui.discover.StationListTarget
 import io.github.grzesiekkedzior.tunescape.ui.discover.browseRoute
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesViewModel
@@ -29,15 +30,14 @@ import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemePalettes
-import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeSelectionViewModel
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val navigation by viewModels<AppViewModel>()
-    private val themeSelection by viewModels<ThemeSelectionViewModel>()
     private val discover by viewModels<DiscoverViewModel> {
         viewModelFactory {
             initializer { DiscoverViewModel((application as TuneScapeApplication).stationRepository) }
@@ -89,20 +89,29 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        val settings = (application as TuneScapeApplication).settingsRepository
+        lifecycleScope.launch {
+            // Install Compose with the restored palette on its first frame.
+            settings.state.first { it.isRestored }
+            showApp(settings)
+        }
+    }
+
+    private fun showApp(settingsRepository: SettingsRepository) {
         setContent {
             val popular by discover.state.collectAsStateWithLifecycle()
             val search by discover.searchState.collectAsStateWithLifecycle()
             val browse by catalog.state.collectAsStateWithLifecycle()
             val player by playback.state.collectAsStateWithLifecycle()
-            val selectedTheme by themeSelection.selected.collectAsStateWithLifecycle()
-            val colors = ThemePalettes.resolve(selectedTheme, isSystemInDarkTheme())
+            val settings by settingsRepository.state.collectAsStateWithLifecycle()
+            val colors = ThemePalettes.resolve(settings.selectedTheme, isSystemInDarkTheme())
             LaunchedEffect(colors.isDark) { updateSystemBars(colors.isDark) }
             TuneScapeTheme(colors) {
                 TuneScapeAppShell(
                     navigation, popular = popular, onPopularRetry = discover::retry,
                     playback = player,
-                    selectedTheme = selectedTheme,
-                    onSelectTheme = themeSelection::select,
+                    settings = settings,
+                    onSelectTheme = settingsRepository::selectTheme,
                     favorites = favorites,
                     onPlayFavorite = { id ->
                         val owner = playback

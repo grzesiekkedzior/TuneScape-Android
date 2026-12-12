@@ -169,11 +169,12 @@ class FavoritesPlaybackAndroidTest {
                             assertEquals(1, stream.requestCount)
                             assertTrue(radio.finished.isEmpty())
                             await { main { engine?.state?.value?.phase == PlaybackPhase.Playing } }
+                            await { output.currentRendered > 0 }
 
                             ui.click("Stop")
                             ui.text("Favorites")
                             await { notifications().isEmpty() && radio.finished.isNotEmpty() }
-                            assertTrue(output.rendered.get() > 0)
+                            await { output.rendered.get() > 0 }
                             clickRow(second.name, "Remove from favorites")
                             ui.text("No favorite stations yet.")
                             capture("07-empty")

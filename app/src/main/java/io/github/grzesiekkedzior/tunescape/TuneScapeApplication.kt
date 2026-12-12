@@ -7,9 +7,13 @@ import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.favorites.SqliteFavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
+import io.github.grzesiekkedzior.tunescape.data.settings.SharedPreferencesThemeStorage
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 
-/** Composition root for the shared catalog, artwork cache and service-owned playback. */
+/** Composition root for shared settings, catalog, favorites, artwork and service-owned playback. */
 internal open class TuneScapeApplication : Application() {
     // Both the unexported service and the Activity run on this process's main looper.
     var hasRetainedPlaybackSession = false
@@ -22,6 +26,10 @@ internal open class TuneScapeApplication : Application() {
     }
 
     open val favoritesRepository: FavoritesRepository by lazy { SqliteFavoritesRepository(this) }
+
+    open val settingsRepository: SettingsRepository by lazy {
+        SettingsRepository(SharedPreferencesThemeStorage(this), CoroutineScope(SupervisorJob()))
+    }
 
     open fun createPlaybackEngine(): ExoPlayerPlaybackEngine = ExoPlayerPlaybackEngine(this)
 

@@ -13,6 +13,7 @@ import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.OptIn
+import androidx.lifecycle.Lifecycle
 import androidx.media3.common.Format
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DecoderCounters
@@ -409,8 +410,13 @@ class CatalogPlaybackAndroidTest {
                 ui.text("Now playing · LIVE")
                 capture("11-restored")
                 assertTrue(automation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME))
+                awaitCondition { scenario.state == Lifecycle.State.CREATED }
                 awaitEngine(engines, second.id, PlaybackPhase.Playing)
-                shell("am start -f 0x24000000 -n ${app.packageName}/.MainActivity")
+                shell("am start -W -f 0x24000000 -n ${app.packageName}/.MainActivity")
+                ui.await {
+                    refreshPlayerViewport()
+                    automation.rootInActiveWindow?.packageName?.toString() == app.packageName
+                }
                 ui.text("Now playing · LIVE")
                 assertEquals(1, main { engines.size })
 

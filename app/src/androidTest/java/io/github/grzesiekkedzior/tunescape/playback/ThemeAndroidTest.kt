@@ -9,19 +9,23 @@ import android.graphics.Rect
 import android.os.Build
 import android.os.Debug
 import android.os.ParcelFileDescriptor
+import android.os.Process
 import android.os.StrictMode
+import android.os.SystemClock
 import android.system.Os
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.OptIn
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.util.UnstableApi
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.R
+import io.github.grzesiekkedzior.tunescape.memorySettings
 import io.github.grzesiekkedzior.tunescape.data.artwork.EncodedArtwork
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.artwork.artworkFixture
@@ -33,14 +37,21 @@ import io.github.grzesiekkedzior.tunescape.data.remote.MIRROR_A
 import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.fixtureStationPage
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsSource
+import io.github.grzesiekkedzior.tunescape.data.settings.SharedPreferencesThemeStorage
+import io.github.grzesiekkedzior.tunescape.data.settings.ThemeSettingsStorage
+import io.github.grzesiekkedzior.tunescape.data.settings.restored
+import io.github.grzesiekkedzior.tunescape.data.settings.settled
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.model.StationPage
 import io.github.grzesiekkedzior.tunescape.model.StationQuery
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
 import io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
-import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeId
+import io.github.grzesiekkedzior.tunescape.ui.settings.label
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemePalettes
 import java.io.File
 import java.util.UUID
@@ -49,7 +60,10 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -60,7 +74,9 @@ import mockwebserver3.MockWebServer
 import mockwebserver3.RecordedRequest
 import okio.Buffer
 import org.junit.Assert.*
+import org.junit.After
 import org.junit.Assume.assumeTrue
+import org.junit.Before
 import org.junit.Test
 
 @OptIn(markerClass = [UnstableApi::class])
@@ -69,6 +85,280 @@ class ThemeAndroidTest {
     private val ui = SearchUiDriver()
     private val app = ui.app
     private val evidence get() = InstrumentationRegistry.getArguments().getString("themeEvidence") == "true"
+    private val settingsEvidence get() = InstrumentationRegistry.getArguments().getString("settingsEvidence") == "true"
+    private val settingsScope = CoroutineScope(SupervisorJob())
+
+    @Before
+    fun isolateSettings() {
+        app.settingsRepositoryForTest = memorySettings(settingsScope)
+    }
+
+    @After
+    fun releaseSettings() {
+        app.settingsRepositoryForTest = null
+        settingsScope.cancel()
+    }
+
+    @Test
+    fun durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners() = runBlocking<Unit> {
+        val name = if (settingsEvidence) DEVICE_SETTINGS_FIXTURE else "stage1i2_stress_${UUID.randomUUID()}"
+        val storage = TimedThemeStorage(SharedPreferencesThemeStorage(app, name))
+        val settings = SettingsRepository(storage, settingsScope)
+        app.settingsRepositoryForTest = settings
+        try {
+            withOriginalNightMode {
+                setNightMode(false)
+                val strict = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) observeMainDiskIo() else null
+                try {
+                    withFixture { fixture, scenario -> exerciseDurableThemes(fixture, scenario, settings, storage) }
+                    instrumentation.waitForIdleSync()
+                    strict?.let { assertTrue("Main-looper disk I/O: ${it.violations}", it.violations.isEmpty()) }
+                } finally {
+                    strict?.let { instrumentation.runOnMainSync { StrictMode.setThreadPolicy(it.original) } }
+                }
+            }
+        } finally {
+            if (!settingsEvidence) app.deleteSharedPreferences(name)
+        }
+    }
+
+    private suspend fun exerciseDurableThemes(
+        fixture: ThemeFixture,
+        scenario: ActivityScenario<MainActivity>,
+        settings: SettingsRepository,
+        storage: TimedThemeStorage,
+    ) {
+        fixture.server.enqueue(tone("Studio opening", copies = 110, nextTitle = "Studio live session"))
+        ui.text(fixture.station.name)
+        awaitFavoriteHeart()
+        ui.click("Play")
+        await { fixture.snapshot()?.phase == PlaybackPhase.Playing }
+        miniTitle("Studio live session")
+        val owner = playbackOwner(scenario)
+        val revision = fixture.snapshot()?.selectionRevision
+        val engine = fixture.engines.single()
+        ui.click("Favorites")
+        ui.text(fixture.station.name)
+        openNowPlaying(ui)
+        ui.text("Studio live session")
+        val initialControls = playbackControlBounds()
+        closeNowPlaying()
+        await { fixture.artwork.stats().requests >= 2 }
+        val artworkRequests = fixture.artwork.stats().requests
+        val catalogCalls = fixture.catalogCalls.toList()
+        val favorites = fixture.store.state.value.collection.stations.map { it.id }
+        val bytes = withContext(Dispatchers.IO) { fixture.file.readBytes() }
+        fixture.sample("settings-before", 0)
+        ui.click("Settings")
+        var selections = 0
+        for (choice in ThemeId.entries) {
+            select(choice, verifyChecked = true)
+            assertEquals(choice, settings.settled().confirmed.theme)
+            if (choice in listOf(ThemeId.Dark, ThemeId.Nordic, ThemeId.Ivory, ThemeId.System)) {
+                captureSettings("settings-${choice.id}")
+            }
+            selections++
+        }
+        val gate = PreferenceWriteGate()
+        storage.gate = gate
+        val previousWrites = storage.durations.size
+        try {
+            settings.selectTheme(ThemeId.Classic)
+            selections++
+            assertTrue(gate.started.await(10, TimeUnit.SECONDS))
+            repeat(22) { index ->
+                settings.selectTheme(ThemeId.entries[index % ThemeId.entries.size])
+                selections++
+            }
+            settings.selectTheme(ThemeId.Nordic)
+            selections++
+            assertEquals(ThemeId.Nordic, settings.state.value.pendingTheme)
+            assertEquals(ThemeId.Obsidian, settings.state.value.confirmed.theme)
+            ui.click("Favorites")
+            ui.text(fixture.station.name)
+            scenario.recreate()
+            scenario.moveToState(Lifecycle.State.CREATED)
+            scenario.moveToState(Lifecycle.State.RESUMED)
+            assertPalette(ThemeId.Nordic)
+            assertEquals(ThemeId.Nordic, settings.state.value.pendingTheme)
+            assertSame(settings, app.settingsRepository)
+        } finally {
+            gate.released.countDown()
+        }
+        assertEquals(32, selections)
+        assertEquals(ThemeId.Nordic, settings.settled().confirmed.theme)
+        assertEquals(2, storage.durations.size - previousWrites)
+        assertEquals(1, storage.peak.get())
+        assertSame(fixture.store, app.favoritesRepository)
+        assertSame(owner, playbackOwner(scenario))
+        assertSame(engine, fixture.engines.single())
+        assertEquals(revision, fixture.snapshot()?.selectionRevision)
+        assertEquals(PlaybackPhase.Playing, fixture.snapshot()?.phase)
+        assertEquals(1, fixture.server.requestCount)
+        assertEquals(1, fixture.radio.started.size)
+        assertTrue(fixture.radio.finished.isEmpty())
+        assertEquals(artworkRequests, fixture.artwork.stats().requests)
+        assertEquals(catalogCalls, fixture.catalogCalls.toList())
+        assertEquals(favorites, fixture.store.state.value.collection.stations.map { it.id })
+        assertArrayEquals(bytes, withContext(Dispatchers.IO) { fixture.file.readBytes() })
+        openNowPlaying(ui)
+        ui.text("Studio live session")
+        assertPalette(ThemeId.Nordic)
+        assertEquals(initialControls, playbackControlBounds())
+        Log.i("TuneScapeSettingsProbe", "selections=$selections settings_owners=1 active_peak=${storage.peak.get()}" +
+            " queued_peak=1 writes=${storage.durations.size} commit_us=${storage.durations.joinToString(",")}" +
+            " read_us=${storage.readMicros} saved=nordic pid=${Process.myPid()}")
+        fixture.sample("settings-after", selections)
+        ui.click("Stop")
+        await { fixture.notifications().isEmpty() && fixture.radio.finished.isNotEmpty() }
+    }
+
+    @Test
+    fun failedThemeSaveRestoresTheConfirmedPaletteAndShowsAccessibleFeedback() = runBlocking {
+        val settings = SettingsRepository(object : ThemeSettingsStorage {
+            override fun readThemeValue() = ThemeId.Dark.id
+            override fun commitTheme(id: String) = false
+        }, settingsScope)
+        app.settingsRepositoryForTest = settings
+        ActivityScenario.launch(MainActivity::class.java).use {
+            ui.click("Settings")
+            clickSelector(expanded = false)
+            chooseExpanded(ThemeId.Ivory)
+            ui.text(app.getString(R.string.theme_save_failed))
+            val saved = settings.settled()
+            assertTrue(saved.saveFailed)
+            assertEquals(ThemeId.Dark, saved.selectedTheme)
+            assertPalette(ThemeId.Dark)
+            captureSettings("save-failed")
+        }
+    }
+
+    @Test
+    fun isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries() = runBlocking<Unit> {
+        val args = InstrumentationRegistry.getArguments()
+        val action = args.getString("settingsDevice")
+        assumeTrue(action == "seed" || action == "restore")
+        val choice = ThemeId.entries.single { it.id == args.getString("settingsTheme") }
+        val darkSystem = args.getString("settingsNight") == "yes"
+        val settings = SettingsRepository(SharedPreferencesThemeStorage(app, DEVICE_SETTINGS_FIXTURE), settingsScope)
+        app.settingsRepositoryForTest = settings
+        app.engineForTest = { error("Restoring a preference must not start audio") }
+        val directory = withContext(Dispatchers.IO) {
+            File(app.noBackupFilesDir, "stage1i2-device-fixture").apply { check(isDirectory || mkdir()) }
+        }
+        val favorites = SqliteFavoritesRepository(app, databaseFile = { File(directory, FAVORITES_DATABASE_NAME) })
+        val station = RadioStation("stage1i2-restart", "Saved studio before restart", "https://radio.example.org/live")
+        app.favoritesRepositoryForTest = favorites
+        try {
+            val restored = settings.restored()
+            if (action == "seed") {
+                favorites.load()
+                assertEquals(FavoriteResult.Applied, favorites.add(station))
+            } else {
+                assertEquals(SettingsSource.Stored, restored.source)
+                assertEquals(choice, restored.confirmed.theme)
+            }
+            ActivityScenario.launch(MainActivity::class.java).use {
+                ui.click("Settings")
+                if (action == "seed" && restored.confirmed.theme != choice) {
+                    select(choice, darkSystem, verifyChecked = true)
+                } else {
+                    assertPalette(choice, darkSystem)
+                    clickSelector(expanded = false)
+                    ui.await { themeOption(choice, clickable = false)?.let(::checked) == true }
+                    clickSelector(expanded = true)
+                    if (choice == ThemeId.System) ui.text(if (darkSystem) "Dark" else "Light")
+                    val suffix = when {
+                        choice != ThemeId.System -> ""
+                        darkSystem -> "-dark"
+                        else -> "-light"
+                    }
+                    if (action == "restore") captureSettings("restored-${choice.id}$suffix")
+                }
+                assertEquals(choice, settings.settled().confirmed.theme)
+                ui.click("Favorites")
+                ui.text(station.name)
+                assertEquals(station, favorites.stationForPlayback(station.id))
+                assertFalse(app.hasRetainedPlaybackSession)
+            }
+        } finally {
+            app.favoritesRepositoryForTest = null
+            app.engineForTest = null
+            favorites.close()
+        }
+        if (action == "restore" && choice == ThemeId.Nordic) {
+            withFixture { fixture, _ ->
+                fixture.server.enqueue(tone("Studio opening", copies = 32, nextTitle = "Studio live session"))
+                ui.text(fixture.station.name)
+                ui.click("Play")
+                await { fixture.snapshot()?.phase == PlaybackPhase.Playing }
+                openNowPlaying(ui)
+                ui.text("Studio live session")
+                assertPalette(choice)
+                playbackControlBounds()
+                captureSettings("restored-now-playing")
+                ui.click("Stop")
+                await { fixture.notifications().isEmpty() }
+            }
+        }
+        Log.i("TuneScapeSettingsProbe", "action=$action theme=${choice.id} system_dark=$darkSystem" +
+            " pid=${Process.myPid()} uptime_ms=${SystemClock.elapsedRealtime()} favorites=1")
+    }
+
+    private fun playbackControlBounds(): List<Rect> {
+        var controls = emptyList<Rect>()
+        ui.await {
+            refreshPlayerViewport()
+            controls = ui.nodes().filter { it.contentDescription in listOf("Pause", "Stop") }
+                .map { Rect().also(it::getBoundsInScreen) }.toList()
+            controls.size == 2 && controls.all { !it.isEmpty }
+        }
+        return controls
+    }
+
+    private fun captureSettings(name: String) {
+        if (settingsEvidence) ui.capture(name, "stage-1i2")
+    }
+
+    private class PreferenceWriteGate {
+        val started = CountDownLatch(1)
+        val released = CountDownLatch(1)
+    }
+
+    private class TimedThemeStorage(private val delegate: ThemeSettingsStorage) : ThemeSettingsStorage {
+        val peak = AtomicInteger()
+        val durations = CopyOnWriteArrayList<Long>()
+        private val active = AtomicInteger()
+        @Volatile var gate: PreferenceWriteGate? = null
+        @Volatile var readMicros = 0L
+
+        override fun readThemeValue(): Any? {
+            val start = SystemClock.elapsedRealtimeNanos()
+            return delegate.readThemeValue().also { readMicros = (SystemClock.elapsedRealtimeNanos() - start) / 1_000 }
+        }
+
+        override fun commitTheme(id: String): Boolean {
+            val writers = active.incrementAndGet()
+            peak.updateAndGet { maxOf(it, writers) }
+            try {
+                gate?.let {
+                    gate = null
+                    it.started.countDown()
+                    check(it.released.await(30, TimeUnit.SECONDS))
+                }
+                val start = SystemClock.elapsedRealtimeNanos()
+                return delegate.commitTheme(id).also {
+                    durations += (SystemClock.elapsedRealtimeNanos() - start) / 1_000
+                }
+            } finally {
+                active.decrementAndGet()
+            }
+        }
+    }
+
+    private companion object {
+        const val DEVICE_SETTINGS_FIXTURE = "stage1i2_device_fixture"
+    }
 
     @Test
     fun allThemeChoicesAreAccessibleAndSystemTracksTheAndroidConfiguration() {
@@ -434,7 +724,7 @@ class ThemeAndroidTest {
         val nodes = ui.nodes().toList()
         fun matches(node: AccessibilityNodeInfo) = node.isCheckable && (!clickable || node.isClickable)
         nodes.firstOrNull { it.viewIdResourceName == "theme-${choice.id}" && matches(it) }?.let { return it }
-        val name = app.getString(choice.title)
+        val name = app.getString(choice.label)
         val labels = nodes.filter { it.text?.toString() == name }
         for (label in labels) {
             generateSequence(label) { it.parent }.firstOrNull(::matches)?.let { return it }
@@ -563,6 +853,7 @@ class ThemeAndroidTest {
                     if (failure.stackTrace.any {
                         it.className.startsWith("${app.packageName}.ui.theme.") ||
                             it.className.startsWith("${app.packageName}.ui.settings.") ||
+                            it.className.startsWith("${app.packageName}.data.settings.") ||
                             it.className == MainActivity::class.java.name && it.methodName == "updateSystemBars"
                     }) {
                         violations.add(failure.javaClass.simpleName)
@@ -574,7 +865,7 @@ class ThemeAndroidTest {
 
     private data class DiskObservation(val original: StrictMode.ThreadPolicy, val violations: List<String>)
 
-    private fun withOriginalNightMode(action: () -> Unit) {
+    private inline fun withOriginalNightMode(action: () -> Unit) {
         val original = nightMode()
         try {
             action()

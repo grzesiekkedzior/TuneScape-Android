@@ -76,6 +76,8 @@ io.github.grzesiekkedzior.tunescape/
 
 │   ├── repository/
 
+│   ├── settings/
+
 │   └── mapper/
 
 ├── playback/
@@ -548,5 +550,7 @@ The authorized Now Playing save command verifies the selected ID and process-uni
 
 ## Application appearance
 
-An Activity-scoped `ThemeSelectionViewModel` holds the selected `ThemeId` for the session and survives configuration recreation. The Activity resolves one immutable `TuneScapeColors` from the selection and Android night configuration. The Compose root supplies both the semantic `CompositionLocal` and an aligned Material 3 color scheme. System bar appearance follows the resolved light or dark palette. Theme state is independent of navigation, saved favorites, catalog queries, artwork identities and the MediaSession. [Stage 1I.1](stages/STAGE-1I.1.md) · [Desktop palette mapping](audits/stage-1i1/theme-mapping.md)
+One application-scoped `SettingsRepository` exposes the immutable `AppSettings` and save state through StateFlow. It restores the versioned theme preference and serializes confirmed platform SharedPreferences writes on an IO worker. A selection immediately previews while its save is pending. A failed final write restores the last confirmed appearance. This repository owns the state across Activity recreation.
+
+The Activity waits for the initial preference result before installing Compose. It resolves one immutable `TuneScapeColors` from the selected identity and current Android night configuration. The Compose root supplies both the semantic `CompositionLocal` and an aligned Material 3 color scheme. System bar appearance follows the resolved palette. Settings has no dependency on navigation, Favorites, catalog queries, artwork identities or the MediaSession. [Stage 1I.2](stages/STAGE-1I.2.md) · [Persistence decision](audits/stage-1i2/persistence-decision.md) · [Desktop palette mapping](audits/stage-1i1/theme-mapping.md)
 

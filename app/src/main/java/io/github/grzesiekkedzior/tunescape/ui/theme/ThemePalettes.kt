@@ -3,6 +3,7 @@ package io.github.grzesiekkedzior.tunescape.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 
 @Immutable
 internal data class TuneScapeColors(
