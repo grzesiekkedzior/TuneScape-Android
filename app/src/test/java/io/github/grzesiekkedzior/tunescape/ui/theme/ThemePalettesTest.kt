@@ -2,7 +2,7 @@ package io.github.grzesiekkedzior.tunescape.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
-import io.github.grzesiekkedzior.tunescape.data.settings.ThemeSettingsStorage
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorage
 import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Genre
 import io.github.grzesiekkedzior.tunescape.ui.settings.label
@@ -22,9 +22,11 @@ class ThemePalettesTest {
             ThemeId.entries.map(ThemeId::id))
         assertEquals(ThemeId.entries.size, ThemeId.entries.map { it.label }.toSet().size)
         val scope = CoroutineScope(SupervisorJob())
-        val emptyStore = object : ThemeSettingsStorage {
+        val emptyStore = object : SettingsStorage {
             override fun readThemeValue() = null
             override fun commitTheme(id: String) = true
+            override fun readInteractionValue() = null
+            override fun commitInteraction(id: String) = true
         }
         try {
             withTimeout(5_000) {

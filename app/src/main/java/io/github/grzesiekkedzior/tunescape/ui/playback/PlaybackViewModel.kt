@@ -37,8 +37,14 @@ internal data class PlaybackPresentation(
     val failure: PlaybackFailure.Kind? = null,
     val commandFailed: Boolean = false,
     val favoriteSelection: FavoriteSelection? = null,
+    val isActivelyPlaying: Boolean = false,
 ) {
     fun rowControl(id: String): StationControl? = if (station?.id == id) control else StationControl.Play
+
+    fun rowTapControl(id: String): StationControl? = when (val control = rowControl(id)) {
+        StationControl.Play, StationControl.Resume -> control
+        else -> null
+    }
 }
 
 /** Owns one on-demand session binding. The session remains the source of playback facts. */
@@ -270,6 +276,8 @@ internal class PlaybackViewModel(
                 snapshot?.selectionRevision?.takeIf { connection == Connection.Connected && pending == null && !stopping }
                     ?.let { FavoriteSelection(id, it) }
             },
+            isActivelyPlaying = status == PlayerStatus.Playing && connection == Connection.Connected &&
+                snapshot?.let { it.playRequested && it.suppression == null } == true,
         )
     }
 

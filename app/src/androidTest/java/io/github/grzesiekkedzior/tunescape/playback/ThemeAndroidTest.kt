@@ -39,8 +39,8 @@ import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.fixtureStationPage
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsSource
-import io.github.grzesiekkedzior.tunescape.data.settings.SharedPreferencesThemeStorage
-import io.github.grzesiekkedzior.tunescape.data.settings.ThemeSettingsStorage
+import io.github.grzesiekkedzior.tunescape.data.settings.SharedPreferencesSettingsStorage
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorage
 import io.github.grzesiekkedzior.tunescape.data.settings.restored
 import io.github.grzesiekkedzior.tunescape.data.settings.settled
 import io.github.grzesiekkedzior.tunescape.model.Country
@@ -102,7 +102,7 @@ class ThemeAndroidTest {
     @Test
     fun durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners() = runBlocking<Unit> {
         val name = if (settingsEvidence) DEVICE_SETTINGS_FIXTURE else "stage1i2_stress_${UUID.randomUUID()}"
-        val storage = TimedThemeStorage(SharedPreferencesThemeStorage(app, name))
+        val storage = TimedThemeStorage(SharedPreferencesSettingsStorage(app, name))
         val settings = SettingsRepository(storage, settingsScope)
         app.settingsRepositoryForTest = settings
         try {
@@ -215,9 +215,11 @@ class ThemeAndroidTest {
 
     @Test
     fun failedThemeSaveRestoresTheConfirmedPaletteAndShowsAccessibleFeedback() = runBlocking {
-        val settings = SettingsRepository(object : ThemeSettingsStorage {
+        val settings = SettingsRepository(object : SettingsStorage {
             override fun readThemeValue() = ThemeId.Dark.id
             override fun commitTheme(id: String) = false
+            override fun readInteractionValue() = null
+            override fun commitInteraction(id: String) = false
         }, settingsScope)
         app.settingsRepositoryForTest = settings
         ActivityScenario.launch(MainActivity::class.java).use {
@@ -240,7 +242,7 @@ class ThemeAndroidTest {
         assumeTrue(action == "seed" || action == "restore")
         val choice = ThemeId.entries.single { it.id == args.getString("settingsTheme") }
         val darkSystem = args.getString("settingsNight") == "yes"
-        val settings = SettingsRepository(SharedPreferencesThemeStorage(app, DEVICE_SETTINGS_FIXTURE), settingsScope)
+        val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, DEVICE_SETTINGS_FIXTURE), settingsScope)
         app.settingsRepositoryForTest = settings
         app.engineForTest = { error("Restoring a preference must not start audio") }
         val directory = withContext(Dispatchers.IO) {
@@ -325,7 +327,9 @@ class ThemeAndroidTest {
         val released = CountDownLatch(1)
     }
 
-    private class TimedThemeStorage(private val delegate: ThemeSettingsStorage) : ThemeSettingsStorage {
+    private class TimedThemeStorage(private val delegate: SettingsStorage) : SettingsStorage {
+        override fun readInteractionValue(): Any? = delegate.readInteractionValue()
+        override fun commitInteraction(id: String) = delegate.commitInteraction(id)
         val peak = AtomicInteger()
         val durations = CopyOnWriteArrayList<Long>()
         private val active = AtomicInteger()
@@ -733,7 +737,14 @@ class ThemeAndroidTest {
                 matches(node) && Rect().also(node::getBoundsInScreen).contains(bounds)
             }?.let { return it }
         }
-        scrollSettings(nodes, AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+        val firstVisible = nodes.asSequence()
+            .filter { it.isCheckable }
+            .mapNotNull { node -> ThemeId.entries.firstOrNull { "theme-${it.id}" == node.viewIdResourceName } }
+            .minOfOrNull { it.ordinal }
+        val direction = if (firstVisible != null && choice.ordinal < firstVisible) {
+            AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+        } else AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+        scrollSettings(nodes, direction)
         return null
     }
 

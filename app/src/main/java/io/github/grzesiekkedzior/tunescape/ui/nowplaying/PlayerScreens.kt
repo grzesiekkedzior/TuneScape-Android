@@ -12,16 +12,23 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -107,6 +114,7 @@ internal fun NowPlaying(
     control: StationControl?,
     toggle: (() -> Unit)?,
     stop: (() -> Unit)?,
+    animateWaveform: Boolean = false,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = Metrics.margin).testTag("now-playing")) {
         val compact = maxHeight < 420.dp
@@ -133,21 +141,32 @@ internal fun NowPlaying(
             } else {
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                     val viewportHeight = constraints.maxHeight
+                    var detailsHeight by remember { mutableIntStateOf(0) }
+                    val density = LocalDensity.current
+                    val waveformSpace = with(density) {
+                        if (production && detailsHeight > 0) {
+                            (viewportHeight - detailsHeight).toDp().takeIf { it >= 28.dp }?.coerceAtMost(40.dp) ?: 0.dp
+                        } else 0.dp
+                    }
+                    val reservedHeight = with(density) { waveformSpace.roundToPx() }
                     Column(
                         Modifier.fillMaxWidth().testTag("now-playing-content").verticalScroll(rememberScrollState())
                             .layout { measurable, contentConstraints ->
                                 // The scroll child measures its full content, while the parent supplies the viewport.
                                 val content = measurable.measure(contentConstraints)
-                                val top = (viewportHeight - content.height).coerceIn(0, 36.dp.roundToPx())
+                                val top = (viewportHeight - content.height - reservedHeight).coerceIn(0, 36.dp.roundToPx())
                                 layout(content.width, content.height + top) {
                                     content.placeRelative(0, top)
                                 }
-                            }.padding(bottom = Metrics.gap),
+                            }.onSizeChanged { detailsHeight = it.height }.padding(bottom = Metrics.gap),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         StationArtwork(station.id, station.name, artwork, artworkSize, large = true, logo = logo)
                         StationDetails(station, statusText, liveTitle, countryName, streamInfo, production, onTag,
                             modifier = Modifier.padding(top = 25.dp))
+                    }
+                    if (waveformSpace > 0.dp) {
+                        PlaybackWaveform(animateWaveform, Modifier.align(Alignment.BottomCenter).height(waveformSpace))
                     }
                 }
             }

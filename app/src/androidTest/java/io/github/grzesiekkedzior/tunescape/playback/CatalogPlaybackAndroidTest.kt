@@ -3,12 +3,15 @@ package io.github.grzesiekkedzior.tunescape.playback
 import android.accessibilityservice.AccessibilityService
 import android.app.NotificationManager
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Rect
 import android.graphics.Color
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Debug
 import android.os.ParcelFileDescriptor
+import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
@@ -22,6 +25,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.grzesiekkedzior.tunescape.MainActivity
+import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.artwork.EncodedArtwork
 import io.github.grzesiekkedzior.tunescape.data.artwork.artworkFixture
@@ -35,6 +39,10 @@ import io.github.grzesiekkedzior.tunescape.data.remote.enqueueJson
 import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.stationJson
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
+import io.github.grzesiekkedzior.tunescape.data.settings.SharedPreferencesSettingsStorage
+import io.github.grzesiekkedzior.tunescape.model.StationInteraction
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.model.StationPage
@@ -44,14 +52,19 @@ import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
 import io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver
 import io.github.grzesiekkedzior.tunescape.ui.reveal
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
+import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import java.io.File
 import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -66,6 +79,379 @@ import org.junit.Test
 
 @OptIn(markerClass = [UnstableApi::class])
 class CatalogPlaybackAndroidTest {
+    @Test
+    fun rowAndArtworkPlayWhileNestedHeartAndButtonOnlyGesturesStayIndependent() = runBlocking {
+        withStageSettings { settings ->
+            ControlledRadio().use { radio ->
+                val http = radio.server()
+                repeat(4) { http.enqueue(toneResponse(false, copies = 64)) }
+                val first = RadioStation("row-first", "Row Studio One", radio.url(http, "one"))
+                val second = RadioStation("row-second", "Row Studio Two", radio.url(http, "two"))
+                val directory = File(app.noBackupFilesDir, "row-fixture-${UUID.randomUUID()}").apply { check(mkdir()) }
+                val favorites = SqliteFavoritesRepository(app, databaseFile = { File(directory, FAVORITES_DATABASE_NAME) })
+                val catalog = CatalogFixture(listOf(first, second), listOf(first, second))
+                try {
+                    favorites.load()
+                    withPlayback(radio, catalog, PlaybackOutputEvidence(), favorites = favorites) { scenario, engines ->
+                        ui.text(first.name)
+                        val initialCatalog = catalog.popularOffsets.toList()
+                        val start = stationBounds(first.name)
+                        shell("input swipe ${start.centerX()} ${start.centerY()} ${start.centerX() + 110} ${start.centerY()} 220")
+                        shell("input swipe ${start.centerX()} ${start.centerY()} ${start.centerX()} ${start.centerY() + 125} 220")
+                        touchAt(start.centerX(), start.centerY(), android.view.MotionEvent.ACTION_CANCEL)
+                        instrumentation.waitForIdleSync()
+                        assertTrue(main { engines.isEmpty() })
+                        clickRowControl(first.name, "Add to favorites")
+                        awaitCondition { first.id in favorites.state.value.collection.ids }
+                        assertTrue(main { engines.isEmpty() })
+                        tapStation(first.name, artwork = true)
+                        awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                        val attempts = if (stageEvidence) 50 else 3
+                        val label = stationBounds(first.name)
+                        repeat(attempts) { tapAt(label.centerX(), label.centerY()) }
+                        assertEquals(1, http.requestCount)
+                        assertEquals(1, main { engines.size })
+
+                        val hearts = if (stageEvidence) 30 else 2
+                        repeat(hearts) { index ->
+                            val remove = index % 2 == 0
+                            clickRowControl(first.name, if (remove) "Remove from favorites" else "Add to favorites")
+                            awaitCondition { (first.id !in favorites.state.value.collection.ids) == remove }
+                        }
+                        awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                        assertEquals(1, http.requestCount)
+                        tapStation(second.name)
+                        awaitEngine(engines, second.id, PlaybackPhase.Playing)
+                        assertEquals(2, http.requestCount)
+
+                        ui.click("Settings")
+                        ui.await {
+                            refreshPlayerViewport()
+                            ui.nodes().any { it.text?.toString() == "Appearance" && it.isHeading && !it.isClickable }
+                        }
+                        captureStage("settings-entire-row")
+                        clickTag("station-interaction-selector")
+                        clickTag("interaction-play_button_only")
+                        withTimeout(10_000) {
+                            settings.state.first { it.confirmed.stationInteraction == StationInteraction.PlayButtonOnly }
+                        }
+                        captureStage("settings-play-button")
+                        scenario.recreate()
+                        ui.click("Discover")
+                        tapStation(first.name)
+                        clickRowControl(first.name, "Remove from favorites")
+                        awaitCondition { first.id !in favorites.state.value.collection.ids }
+                        assertEquals(2, http.requestCount)
+                        awaitEngine(engines, second.id, PlaybackPhase.Playing)
+                        clickRowControl(first.name, "Play")
+                        awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                        assertEquals(3, http.requestCount)
+                        assertEquals(1, main { engines.size })
+                        if (stageEvidence) {
+                            repeat(30) { index ->
+                                val mode = StationInteraction.entries[index % 2]
+                                settings.selectStationInteraction(mode)
+                                withTimeout(10_000) {
+                                    settings.state.first { it.pendingInteraction == null && it.confirmed.stationInteraction == mode }
+                                }
+                            }
+                            repeat(30) { index ->
+                                val theme = ThemeId.entries[index % ThemeId.entries.size]
+                                val mode = StationInteraction.entries[index % 2]
+                                settings.selectTheme(theme)
+                                settings.selectStationInteraction(mode)
+                                withTimeout(10_000) {
+                                    settings.state.first { it.pendingTheme == null && it.pendingInteraction == null &&
+                                        it.confirmed.theme == theme && it.confirmed.stationInteraction == mode }
+                                }
+                            }
+                            assertEquals(3, http.requestCount)
+                            awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                            Log.i("TuneScapeUxProbe", "settled_interaction_changes=30 settled_dual_changes=30")
+                        }
+                        clickRowControl(second.name, "Add to favorites")
+                        awaitCondition { second.id in favorites.state.value.collection.ids }
+                        ui.click("Favorites")
+                        tapStation(second.name)
+                        instrumentation.waitForIdleSync()
+                        awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                        assertEquals(3, http.requestCount)
+                        ui.click("Settings")
+                        clickTag("station-interaction-selector")
+                        clickTag("interaction-entire_row")
+                        withTimeout(10_000) {
+                            settings.state.first { it.confirmed.stationInteraction == StationInteraction.EntireRow }
+                        }
+                        ui.click("Favorites")
+                        tapStation(second.name)
+                        awaitEngine(engines, second.id, PlaybackPhase.Playing)
+                        assertEquals(4, http.requestCount)
+                        assertEquals(1, main { engines.size })
+                        assertEquals(initialCatalog, catalog.popularOffsets.toList())
+                        Log.i("TuneScapeUxProbe", "row_taps=$attempts heart_taps=$hearts engine_owners=1" +
+                            " stream_requests=${http.requestCount} catalog_calls=${catalog.popularOffsets.size} ${resources()}")
+                    }
+                } finally {
+                    favorites.close()
+                    withContext(Dispatchers.IO) { check(directory.deleteRecursively()) }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun waveformMovesDuringPlaybackAndSettlesWithReducedMotionAndPause() = runBlocking {
+        val originalScale = shell("settings get global animator_duration_scale").trim()
+        try {
+            shell("settings put global animator_duration_scale 1")
+            withStageSettings { settings ->
+                ControlledRadio().use { radio ->
+                    val http = radio.server()
+                    http.enqueue(toneResponse(false, title = "Synthetic studio session", copies = 128))
+                    // This fixture leaves spare height for motion. Long details are covered by the layout regression.
+                    val station = RadioStation("wave-studio", "Wave Studio", radio.url(http, "one"))
+                    withPlayback(radio, CatalogFixture(listOf(station), emptyList()), PlaybackOutputEvidence()) { scenario, engines ->
+                        ui.text(station.name)
+                        lateinit var activity: MainActivity
+                        lateinit var presentation: PlaybackViewModel
+                        scenario.onActivity {
+                            activity = it
+                            presentation = ViewModelProvider.create(it)[PlaybackViewModel::class]
+                        }
+                        clickRowControl(station.name, "Play")
+                        awaitEngine(engines, station.id, PlaybackPhase.Playing)
+                        openNowPlaying(ui)
+                        ui.text("Synthetic studio session")
+                        awaitCondition {
+                            // ActivityScenario waits for main-queue idle, which a running waveform may defer.
+                            main {
+                                activity.hasWindowFocus() && activity.lifecycle.currentState == Lifecycle.State.RESUMED &&
+                                    presentation.state.value.isActivelyPlaying
+                            }
+                        }
+                        refreshPlayerViewport()
+                        val region = waveformBounds()
+                        if (stageEvidence) Log.i("TuneScapeUxProbe", "wave_test_region=$region")
+                        val initial = waveformSample(region)
+                        try {
+                            awaitCondition { waveformSample(region) != initial }
+                        } catch (failure: kotlinx.coroutines.TimeoutCancellationException) {
+                            captureStage("now-playing-probe-timeout")
+                            throw failure
+                        }
+                        captureStage("now-playing-dark")
+                        if (stageEvidence) {
+                            recordWaveformResources("visible")
+                            for (choice in ThemeId.entries) {
+                                settings.selectTheme(choice)
+                                withTimeout(10_000) { settings.state.first { it.confirmed.theme == choice } }
+                                if (choice == ThemeId.Ivory || choice == ThemeId.Cyberpunk) {
+                                    captureStage("now-playing-${choice.id}")
+                                }
+                            }
+                        }
+                        shell("settings put global animator_duration_scale 0")
+                        awaitStaticWaveform(waveformBounds())
+                        captureStage("now-playing-reduced-motion")
+                        shell("settings put global animator_duration_scale 1")
+                        val previous = waveformSample(waveformBounds())
+                        awaitCondition { waveformSample(waveformBounds()) != previous }
+                        if (stageEvidence) {
+                            scenario.moveToState(Lifecycle.State.CREATED)
+                            recordWaveformResources("background")
+                            scenario.moveToState(Lifecycle.State.RESUMED)
+                            ui.text("Now Playing")
+                            verifyWaveformViewportChanges(scenario)
+                            repeat(20) {
+                                refreshPlayerViewport()
+                                ui.click(app.getString(R.string.close_now_playing))
+                                openNowPlaying(ui)
+                            }
+                            Log.i("TuneScapeUxProbe", "now_playing_cycles=20 engine_owners=${main { engines.size }}")
+                        }
+                        clickPlayerControl("Pause")
+                        awaitEngine(engines, station.id, PlaybackPhase.Paused)
+                        awaitStaticWaveform(waveformBounds())
+                        captureStage("now-playing-paused")
+                        repeat(if (stageEvidence) 3 else 1) {
+                            http.enqueue(toneResponse(false, title = "Synthetic studio session", copies = 64))
+                            clickPlayerControl("Resume")
+                            awaitEngine(engines, station.id, PlaybackPhase.Playing)
+                            val resumedBounds = waveformBounds()
+                            val resumedPattern = waveformSample(resumedBounds)
+                            awaitCondition { waveformSample(resumedBounds) != resumedPattern }
+                            clickPlayerControl("Pause")
+                            awaitEngine(engines, station.id, PlaybackPhase.Paused)
+                            awaitStaticWaveform(waveformBounds())
+                        }
+                        assertEquals(1, main { engines.size })
+                        clickPlayerControl("Stop")
+                        awaitCondition { notifications().isEmpty() }
+                    }
+                }
+            }
+        } finally {
+            if (originalScale == "null") shell("settings delete global animator_duration_scale")
+            else shell("settings put global animator_duration_scale $originalScale")
+        }
+    }
+
+    private suspend fun withStageSettings(action: suspend (SettingsRepository) -> Unit) {
+        val scope = CoroutineScope(SupervisorJob())
+        val name = "stage1i2a_${UUID.randomUUID()}"
+        val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, name), scope)
+        app.settingsRepositoryForTest = settings
+        try {
+            withTimeout(10_000) { settings.state.first { it.isRestored } }
+            action(settings)
+        } finally {
+            app.settingsRepositoryForTest = null
+            scope.cancel()
+            app.deleteSharedPreferences(name)
+        }
+    }
+
+    private val stageEvidence get() = InstrumentationRegistry.getArguments().getString("stage1i2aEvidence") == "true"
+
+    private fun captureStage(name: String) {
+        if (!stageEvidence) return
+        val directory = File(app.filesDir, "stage-1i2a").apply { check(isDirectory || mkdirs()) }
+        openScreenCapture().use { source ->
+            File(directory, "$name.png").outputStream().use { destination -> source.copyTo(destination) }
+        }
+    }
+
+    private fun clickTag(tag: String) = ui.await {
+        refreshPlayerViewport()
+        ui.nodes().firstOrNull { it.viewIdResourceName == tag }
+            ?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
+    }
+
+    private fun stationBounds(name: String): Rect {
+        val bounds = Rect()
+        ui.await {
+            refreshPlayerViewport()
+            ui.nodes().firstOrNull { it.text?.toString() == name }?.getBoundsInScreen(bounds)
+            !bounds.isEmpty
+        }
+        return bounds
+    }
+
+    private fun tapStation(name: String, artwork: Boolean = false) {
+        val bounds = stationBounds(name)
+        val x = if (artwork) bounds.left - (62 * app.resources.displayMetrics.density).toInt() / 2 else bounds.centerX()
+        tapAt(x, bounds.centerY())
+    }
+
+    private fun tapAt(x: Int, y: Int) = touchAt(x, y, android.view.MotionEvent.ACTION_UP)
+
+    private fun touchAt(x: Int, y: Int, finish: Int) {
+        val time = SystemClock.uptimeMillis()
+        for (action in intArrayOf(android.view.MotionEvent.ACTION_DOWN, finish)) {
+            val event = android.view.MotionEvent.obtain(time, SystemClock.uptimeMillis(), action, x.toFloat(), y.toFloat(), 0)
+            try {
+                event.source = android.view.InputDevice.SOURCE_TOUCHSCREEN
+                assertTrue(automation.injectInputEvent(event, true))
+            } finally {
+                event.recycle()
+            }
+        }
+    }
+
+    private fun waveformBounds(): Rect {
+        val bounds = Rect()
+        ui.await {
+            refreshPlayerViewport()
+            ui.nodes().firstOrNull { it.contentDescription in setOf("Pause", "Resume") && it.isEnabled }
+                ?.getBoundsInScreen(bounds)
+            !bounds.isEmpty
+        }
+        val density = app.resources.displayMetrics.density
+        val center = bounds.centerX()
+        val bottom = bounds.top - (Metrics.compact.value * density).toInt()
+        val halfWidth = (105 * density).toInt()
+        bounds.set(center - halfWidth, bottom - (26 * density).toInt(), center + halfWidth, bottom)
+        return bounds
+    }
+
+    private fun waveformSample(bounds: Rect): Int {
+        val image = openScreenCapture().use { checkNotNull(BitmapFactory.decodeStream(it)) }
+        return try {
+            var sample = 1
+            for (y in bounds.top until bounds.bottom step 4) {
+                for (x in bounds.left until bounds.right step 4) sample = 31 * sample + image.getPixel(x, y)
+            }
+            sample
+        } finally {
+            image.recycle()
+        }
+    }
+
+    // Sample the display compositor so that each pixel comparison sees a newly rendered frame.
+    private fun openScreenCapture() = ParcelFileDescriptor.AutoCloseInputStream(
+        automation.executeShellCommand("screencap -p"),
+    )
+
+    private suspend fun awaitStaticWaveform(bounds: Rect) {
+        awaitCondition {
+            val first = waveformSample(bounds)
+            delay(180)
+            val second = waveformSample(bounds)
+            delay(180)
+            first == second && second == waveformSample(bounds)
+        }
+    }
+
+    private suspend fun verifyWaveformViewportChanges(scenario: ActivityScenario<MainActivity>) {
+        val originalFont = shell("settings get system font_scale").trim()
+        try {
+            scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+            awaitCondition { orientation(scenario) == Configuration.ORIENTATION_LANDSCAPE }
+            captureStage("now-playing-landscape")
+            scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
+            awaitCondition { orientation(scenario) == Configuration.ORIENTATION_PORTRAIT }
+            shell("settings put system font_scale 1.35")
+            awaitCondition {
+                var resized = false
+                scenario.onActivity { resized = it.resources.configuration.fontScale >= 1.3f }
+                resized
+            }
+            captureStage("now-playing-large-font")
+        } finally {
+            if (originalFont == "null") shell("settings delete system font_scale")
+            else shell("settings put system font_scale $originalFont")
+        }
+        awaitCondition {
+            var restored = false
+            scenario.onActivity { restored = it.resources.configuration.fontScale < 1.3f }
+            restored
+        }
+        val power = app.getSystemService(android.os.PowerManager::class.java)
+        repeat(2) {
+            try {
+                shell("input keyevent KEYCODE_SLEEP")
+                awaitCondition { !power.isInteractive && scenario.state != Lifecycle.State.RESUMED }
+                recordWaveformResources("screen-off")
+            } finally {
+                shell("input keyevent KEYCODE_WAKEUP")
+                shell("wm dismiss-keyguard")
+            }
+            ui.text("Now Playing")
+        }
+    }
+
+    private suspend fun recordWaveformResources(phase: String) {
+        fun frames(): Int = shell("dumpsys gfxinfo ${app.packageName}").lineSequence()
+            .mapNotNull { it.trim().takeIf { line -> line.startsWith("Total frames rendered:") }
+                ?.substringAfter(':')?.trim()?.toIntOrNull() }.firstOrNull() ?: error("No frame total")
+        val initialFrames = frames()
+        val initialCpu = Process.getElapsedCpuTime()
+        val start = SystemClock.elapsedRealtime()
+        delay(3000)
+        Log.i("TuneScapeUxProbe", "waveform=$phase elapsed_ms=${SystemClock.elapsedRealtime() - start}" +
+            " frames=${frames() - initialFrames} process_cpu_ms=${Process.getElapsedCpuTime() - initialCpu} ${resources()}")
+    }
+
     private val ui = SearchUiDriver()
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val app = ui.app

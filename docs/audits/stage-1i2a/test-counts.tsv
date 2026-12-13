@@ -1,0 +1,4 @@
+Mode	Suite	Baseline cases	Baseline pass	Existing passed	New passed	Total	Pass	Failure	Error	Skipped
+online	JVM	265	265	265	7	272	272	0	0	0
+offline	JVM	265	265	265	7	272	272	0	0	0
+online	Android API 37	130	118	118	5	136	123	0	0	13

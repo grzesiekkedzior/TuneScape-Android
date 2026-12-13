@@ -53,6 +53,7 @@ import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesAvailability
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsState
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationInteraction
 import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
@@ -103,6 +104,9 @@ internal fun TuneScapeAppShell(
     onSaveCurrentFavorite: ((FavoriteSelection) -> Unit)? = null,
     settings: SettingsState = SettingsState(),
     onSelectTheme: ((ThemeId) -> Unit)? = null,
+    onSelectInteraction: ((StationInteraction) -> Unit)? = null,
+    onTapStation: ((RadioStation) -> Unit)? = null,
+    onTapFavorite: ((String) -> Unit)? = null,
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
@@ -165,8 +169,8 @@ internal fun TuneScapeAppShell(
     ) {
         TopBar(Modifier.widthIn(max = Metrics.contentWidth))
         Box(Modifier.weight(1f).widthIn(max = Metrics.contentWidth).fillMaxWidth()) {
-            val row: @Composable (PlaybackStation, Bitmap?, (() -> Unit)?, (() -> Unit)?) -> Unit =
-                { station, logo, favoriteAction, playAction ->
+            val row: @Composable (PlaybackStation, Bitmap?, (() -> Unit)?, (() -> Unit)?, (() -> Unit)?) -> Unit =
+                { station, logo, favoriteAction, playAction, tapAction ->
                 val selected = liveStation?.id == station.id
                 val status = playback?.status?.takeIf { selected }
                 val playing = selected && (status ?: player.status) == PlayerStatus.Playing
@@ -178,6 +182,10 @@ internal fun TuneScapeAppShell(
                     playbackStatus = status,
                     control = if (playback != null) playback.rowControl(station.id)
                     else if (playing) StationControl.Pause else StationControl.Play,
+                    onRowTap = tapAction.takeIf {
+                        settings.selectedInteraction == StationInteraction.EntireRow &&
+                            player.rowTapControl(station.id) != null
+                    },
                 )
             }
             val catalogRow: @Composable (RadioStation, Bitmap?) -> Unit = { station, logo ->
@@ -187,7 +195,8 @@ internal fun TuneScapeAppShell(
                     station.id in favoriteIds -> { { favorites.remove(station.id) } }
                     else -> { { favorites.add(station) } }
                 }
-                row(station.rowIdentity(), logo, favoriteAction, onStationPlayback?.let { { it(station) } })
+                row(station.rowIdentity(), logo, favoriteAction, onStationPlayback?.let { { it(station) } },
+                    onTapStation?.let { { it(station) } })
             }
             when {
                 inPlayer && statusText != null -> NowPlaying(
@@ -213,6 +222,7 @@ internal fun TuneScapeAppShell(
                     control = control,
                     toggle = onPlayerToggle,
                     stop = onPlayerStop.takeIf { player.canStop },
+                    animateWaveform = player.isActivelyPlaying,
                 )
                 inDiscovery -> discoverPosition.SaveableStateProvider("discover") {
                     DiscoverScreen(
@@ -237,10 +247,12 @@ internal fun TuneScapeAppShell(
                             { favorites.remove(station.id) }.takeIf { canChangeFavorite(station.id) },
                             onPlayFavorite?.let { play -> { play(station.id) } }
                                 .takeIf { favoritesAvailable || player.rowControl(station.id) != StationControl.Play },
+                            onTapFavorite?.let { play -> { play(station.id) } }
+                                .takeIf { favoritesAvailable || player.rowTapControl(station.id) != StationControl.Play },
                         )
                     }
                 }
-                else -> SettingsScreen(settings, onSelectTheme)
+                else -> SettingsScreen(settings, onSelectTheme, onSelectInteraction)
             }
             if (favorites != null) SnackbarHost(notices, Modifier.align(Alignment.BottomCenter))
         }
@@ -300,7 +312,7 @@ private fun TopBar(modifier: Modifier = Modifier) {
             append(brand.take(4))
             withStyle(SpanStyle(color = accent)) { append(brand.drop(4)) }
         }, style = UiType.brand, color = UiColors.text, modifier = Modifier.semantics { heading() })
-        Text(stringResource(R.string.radio_label), style = UiType.technical, color = UiColors.secondary)
+        UiIcon(Glyph.HeaderWave, UiColors.secondary, size = 25.dp)
     }
 }
 

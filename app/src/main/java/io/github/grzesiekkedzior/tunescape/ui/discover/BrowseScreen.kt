@@ -18,12 +18,10 @@ import androidx.compose.ui.res.stringResource
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.model.TAG_DIRECTORY_LIMIT
-import io.github.grzesiekkedzior.tunescape.ui.components.CountryListItem
 import io.github.grzesiekkedzior.tunescape.ui.components.DetailHeader
 import io.github.grzesiekkedzior.tunescape.ui.components.EmptyState
 import io.github.grzesiekkedzior.tunescape.ui.components.ErrorState
 import io.github.grzesiekkedzior.tunescape.ui.components.LoadingState
-import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
 import io.github.grzesiekkedzior.tunescape.ui.components.StationSearchField
 import io.github.grzesiekkedzior.tunescape.ui.components.TagListItem
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
@@ -46,12 +44,11 @@ internal fun BrowseScreen(
     val phase = snapshot.takeIf { it.route == route }?.phase ?: BrowsePhase.NotRequested
     val retry = { onRetry(snapshot) }
     when (route) {
-        BrowseRoute.Countries -> LazyColumn(state = list) {
-            item { ScreenSectionHeader(stringResource(R.string.countries)) }
+        BrowseRoute.Countries -> CountryDirectory(
+            (phase as? BrowsePhase.Countries)?.values.orEmpty(), list,
+            { navigation.open(Detail.CountryStations(it)) },
+        ) {
             browseStatus(phase, R.string.loading_countries, R.string.empty_countries, retry)
-            items((phase as? BrowsePhase.Countries)?.values.orEmpty(), key = { it.code }) { country ->
-                CountryListItem(country) { navigation.open(Detail.CountryStations(country)) }
-            }
         }
         BrowseRoute.Tags -> TagDirectory(phase, tagQuery, navigation, list, retry)
         else -> {

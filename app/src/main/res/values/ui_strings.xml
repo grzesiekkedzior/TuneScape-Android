@@ -1,5 +1,4 @@
 <resources>
-    <string name="radio_label">RADIO</string>
     <string name="discover">Discover</string>
     <string name="favorites">Favorites</string>
     <string name="settings">Settings</string>
@@ -94,6 +93,14 @@
     <string name="theme_expanded">Theme choices expanded</string>
     <string name="theme_collapsed">Theme choices collapsed</string>
     <string name="theme_saving">%1$s (saving…)</string>
+    <string name="playback_settings">Playback</string>
+    <string name="station_interaction">Station interaction</string>
+    <string name="interaction_entire_row">Tap station row to play</string>
+    <string name="interaction_play_button">Play button only</string>
+    <string name="station_interaction_save_failed">Couldn’t save station interaction. The previous mode was restored.</string>
+    <string name="station_row_play">Play station</string>
+    <string name="country_index">Country alphabetical index</string>
+    <string name="country_index_jump">Jump to %1$s</string>
     <string name="theme_save_failed">Couldn’t save the theme. The previous theme was restored.</string>
     <string name="about">About</string>
     <string name="license">License</string>

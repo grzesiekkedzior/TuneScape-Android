@@ -554,3 +554,7 @@ One application-scoped `SettingsRepository` exposes the immutable `AppSettings` 
 
 The Activity waits for the initial preference result before installing Compose. It resolves one immutable `TuneScapeColors` from the selected identity and current Android night configuration. The Compose root supplies both the semantic `CompositionLocal` and an aligned Material 3 color scheme. System bar appearance follows the resolved palette. Settings has no dependency on navigation, Favorites, catalog queries, artwork identities or the MediaSession. [Stage 1I.2](stages/STAGE-1I.2.md) · [Persistence decision](audits/stage-1i2/persistence-decision.md) · [Desktop palette mapping](audits/stage-1i1/theme-mapping.md)
 
+The same repository also owns the station interaction preference. Its bounded writer has an independent latest pending choice for each key. The Theme and Playback selectors preview and settle independently. Before a successful commit can include a different key, the Android adapter repairs any earlier unconfirmed cached value in the editor. [Stage 1I.2A](stages/STAGE-1I.2A.md#persistence)
+
+The Activity maps station content taps to eligible select, retry and resume operations using the existing authoritative playback presentation. The explicit station controls and Favorites hearts retain their own actions. Now Playing derives waveform activity from the connected, unsuppressed playback snapshot. UI lifecycle, focus, screen interactivity and motion scale control the draw loop. [Stage 1I.2A playback activity](stages/STAGE-1I.2A.md#playback-activity)
+

@@ -1,0 +1,80 @@
+Status	File	Screenshot SHA-256
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/PlaybackTestRunner.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsStorageAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/CatalogPlaybackAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/ThemeAndroidTest.kt	
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/CountryIndexAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/UiFoundationTest.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/TuneScapeApplication.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsRepository.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/settings/SharedPreferencesSettingsStorage.kt	
+Removed	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/settings/SharedPreferencesThemeStorage.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/model/AppSettings.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/model/StationInteraction.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationComponents.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/UiIcon.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/BrowseScreen.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/CountryDirectory.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverScreen.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/nowplaying/PlaybackWaveform.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/nowplaying/PlayerScreens.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/playback/PlaybackViewModel.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/settings/SettingsScreen.kt	
+Added	app/src/main/res/drawable-nodpi/tunescape_launcher_color.png	371634f2c1ec81eb9b3b6cdad66f1e8620063b756f14201dcdb6ec0444e44fcd
+Added	app/src/main/res/drawable-nodpi/tunescape_launcher_monochrome.png	18ff6ed0d1e1676640b28bdf3fcc7e9e3f7ea71233a6672c7657d7e932e3892b
+Modified	app/src/main/res/drawable/ic_launcher_background.xml	
+Removed	app/src/main/res/drawable/ic_launcher_foreground.xml	
+Modified	app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml	
+Modified	app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml	
+Modified	app/src/main/res/mipmap-hdpi/ic_launcher.webp	
+Removed	app/src/main/res/mipmap-hdpi/ic_launcher_round.webp	
+Modified	app/src/main/res/mipmap-mdpi/ic_launcher.webp	
+Removed	app/src/main/res/mipmap-mdpi/ic_launcher_round.webp	
+Modified	app/src/main/res/mipmap-xhdpi/ic_launcher.webp	
+Removed	app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp	
+Modified	app/src/main/res/mipmap-xxhdpi/ic_launcher.webp	
+Removed	app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp	
+Modified	app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp	
+Removed	app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp	
+Added	app/src/main/res/values/launcher_icons.xml	
+Modified	app/src/main/res/values/ui_strings.xml	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsRepositoryTest.kt	
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/discover/CountryDirectoryTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/playback/PlaybackViewModelTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemePalettesTest.kt	
+Modified	docs/ARCHITECTURE.md	
+Added	docs/audits/stage-1i2a/README.md	
+Added	docs/audits/stage-1i2a/android-tests.tsv	
+Added	docs/audits/stage-1i2a/build.tsv	
+Added	docs/audits/stage-1i2a/dependency-graphs.tsv	
+Added	docs/audits/stage-1i2a/files.tsv	
+Added	docs/audits/stage-1i2a/icon/google-play-512.png	876080b7dfa719e84ac23239e39e298f9e9ac4ba90aff21b6cc59c2f8a00e276
+Added	docs/audits/stage-1i2a/icon/owner-source-256.png	e360eb3a17b9ce7ac5d49eb36cfab35a15e7ba0ad82593ca0e68cc89217567c2
+Added	docs/audits/stage-1i2a/icon/provenance.md	
+Added	docs/audits/stage-1i2a/lint.tsv	
+Added	docs/audits/stage-1i2a/manual-verification.md	
+Added	docs/audits/stage-1i2a/merged-manifests.tsv	
+Added	docs/audits/stage-1i2a/package-sizes.tsv	
+Added	docs/audits/stage-1i2a/regression-attempts.tsv	
+Added	docs/audits/stage-1i2a/resources.tsv	
+Added	docs/audits/stage-1i2a/runtime-verification.tsv	
+Added	docs/audits/stage-1i2a/screenshots/country-index-hold.png	61eda1cb7ce278eee3a691e48ff3c9461910b6d067dea091c310ca4ac1fae1c4
+Added	docs/audits/stage-1i2a/screenshots/country-index-normal.png	aa38b046868d44803d75f01b8139312c35e0f7ad48c7ca2826eb0fa3f99876a4
+Added	docs/audits/stage-1i2a/screenshots/icon-app-drawer.png	c5f025ee55a1625434d07f94d6c6bed4132fd5733cab57dcfc76a473a5e7b0ce
+Added	docs/audits/stage-1i2a/screenshots/icon-app-info.png	a6333eb490ffcda76f9f1561d77453ff661bdc66db78564203c14ed1a1c97c6c
+Added	docs/audits/stage-1i2a/screenshots/icon-home.png	c1ffeb3f2f3e82197952a8f9c0f072c2573a0004874035899cbec994dd5b6b98
+Added	docs/audits/stage-1i2a/screenshots/now-playing-cyberpunk.png	d785435f2129dccd0d3ccfceb55e5bc96f3f677c66330cd2f16e51c186966f6c
+Added	docs/audits/stage-1i2a/screenshots/now-playing-dark.png	257396b4b8cac99626fdd25128ef7b24ea008b2e9c0986e979ef31d2b84423ec
+Added	docs/audits/stage-1i2a/screenshots/now-playing-ivory.png	66c793c7492bda37df72c5bbd78268757cbecb37daf951b4124cefb980686f96
+Added	docs/audits/stage-1i2a/screenshots/now-playing-landscape.png	10d2bbb32af9e970cd9d1a4e1675511c77f9813bc4ba93255e5d0c27abaed697
+Added	docs/audits/stage-1i2a/screenshots/now-playing-large-font.png	2d5bd2530fb6f06d2411ec8f2e2e7c6559e60796cea917330e3635f1c06f07ca
+Added	docs/audits/stage-1i2a/screenshots/now-playing-long-metadata.png	37d6b187670a8e66d60a902b3fccb411f9d226dffb8cb838bc9fa75d7634328e
+Added	docs/audits/stage-1i2a/screenshots/now-playing-paused.png	18c475b8010a07a006710bade18265a7ec260f7f27598da3d8145a18722d9d68
+Added	docs/audits/stage-1i2a/screenshots/now-playing-reduced-motion.png	2d5bd2530fb6f06d2411ec8f2e2e7c6559e60796cea917330e3635f1c06f07ca
+Added	docs/audits/stage-1i2a/screenshots/settings-entire-row.png	81edbb32f910bd5e8577084b21a390735adde366c151cc4c4282340a8528e50a
+Added	docs/audits/stage-1i2a/screenshots/settings-play-button.png	cb9ce9ca5d60968fc9de313688b1ab93e2547c145c86088eeb5906eabc94352f
+Added	docs/audits/stage-1i2a/test-counts.tsv	
+Modified	docs/design/UI-DESIGN-SPECIFICATION.md	
+Added	docs/stages/STAGE-1I.2A.md	

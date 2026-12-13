@@ -19,6 +19,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
+import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.StationInteraction
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverCatalogViewModel
 import io.github.grzesiekkedzior.tunescape.ui.discover.DiscoverViewModel
 import io.github.grzesiekkedzior.tunescape.ui.discover.StationListTarget
@@ -98,6 +100,34 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun showApp(settingsRepository: SettingsRepository) {
+        fun playCatalog(station: RadioStation, fromRow: Boolean) {
+            val player = playback.state.value
+            val control = if (fromRow) {
+                if (settingsRepository.state.value.selectedInteraction != StationInteraction.EntireRow) return
+                player.rowTapControl(station.id)
+            } else player.rowControl(station.id)
+            if (control != null) {
+                favorites.cancelPlayLookup()
+                playback.controlStation(station, control)
+            }
+        }
+
+        fun playFavorite(id: String, fromRow: Boolean) {
+            val player = playback.state.value
+            val control = if (fromRow) {
+                if (settingsRepository.state.value.selectedInteraction != StationInteraction.EntireRow) return
+                player.rowTapControl(id)
+            } else player.rowControl(id)
+            when (control) {
+                StationControl.Play -> favorites.playSaved(id, playback::play)
+                null -> Unit
+                else -> {
+                    favorites.cancelPlayLookup()
+                    playback.controlPlayer(control)
+                }
+            }
+        }
+
         setContent {
             val popular by discover.state.collectAsStateWithLifecycle()
             val search by discover.searchState.collectAsStateWithLifecycle()
@@ -112,25 +142,13 @@ class MainActivity : ComponentActivity() {
                     playback = player,
                     settings = settings,
                     onSelectTheme = settingsRepository::selectTheme,
+                    onSelectInteraction = settingsRepository::selectStationInteraction,
                     favorites = favorites,
-                    onPlayFavorite = { id ->
-                        val owner = playback
-                        when (val control = owner.state.value.rowControl(id)) {
-                            StationControl.Play -> favorites.playSaved(id, owner::play)
-                            null -> Unit
-                            else -> {
-                                favorites.cancelPlayLookup()
-                                owner.controlPlayer(control)
-                            }
-                        }
-                    },
+                    onPlayFavorite = { id -> playFavorite(id, fromRow = false) },
+                    onTapFavorite = { id -> playFavorite(id, fromRow = true) },
                     onSaveCurrentFavorite = { favorites.saveCurrent(it, playback::saveFavorite) },
-                    onStationPlayback = { station ->
-                        playback.state.value.rowControl(station.id)?.let {
-                            favorites.cancelPlayLookup()
-                            playback.controlStation(station, it)
-                        }
-                    },
+                    onStationPlayback = { station -> playCatalog(station, fromRow = false) },
+                    onTapStation = { station -> playCatalog(station, fromRow = true) },
                     onPlayerToggle = {
                         playback.state.value.control?.let {
                             favorites.cancelPlayLookup()

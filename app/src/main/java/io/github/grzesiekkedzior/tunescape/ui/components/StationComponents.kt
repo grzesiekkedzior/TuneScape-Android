@@ -3,6 +3,9 @@ package io.github.grzesiekkedzior.tunescape.ui.components
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,9 +25,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -42,6 +48,7 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.contrastingInk
 import io.github.grzesiekkedzior.tunescape.ui.theme.mix
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import kotlin.math.abs
 
 internal data class Artwork(val initials: String, val swatch: Int)
 
@@ -96,6 +103,7 @@ internal fun StationListItem(
     logo: Bitmap? = null,
     playbackStatus: PlayerStatus? = null,
     control: StationControl? = if (playing) StationControl.Pause else StationControl.Play,
+    onRowTap: (() -> Unit)? = null,
 ) {
     val technical = stationTechnical(station)
     val statusText = playbackStatus?.let { stringResource(it.title) }
@@ -113,23 +121,34 @@ internal fun StationListItem(
             Modifier.fillMaxWidth().heightIn(min = Metrics.row).padding(start = Metrics.compact),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            StationArtwork(station.id, station.name, artwork, Metrics.artwork, logo = logo)
-            Column(
-                Modifier.weight(1f).padding(start = 11.dp, end = 2.dp, top = Metrics.compact, bottom = Metrics.compact),
-                verticalArrangement = Arrangement.Center,
+            val rowAction = if (onRowTap == null) Modifier else Modifier
+                .cancelSwipedTap()
+                .clickable(
+                    onClickLabel = stringResource(if (control == StationControl.Resume) R.string.resume_playback else R.string.station_row_play),
+                    role = Role.Button,
+                    onClick = onRowTap,
+                )
+            Row(
+                Modifier.weight(1f).heightIn(min = Metrics.row).then(rowAction).testTag("station-content-${station.id}"),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(station.name, style = UiType.stationTitle,
-                    color = UiColors.text,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis)
-                val detail = statusText?.takeUnless { playbackStatus == PlayerStatus.Playing }
-                    ?: station.tags.take(2).joinToString(" · ")
-                if (detail.isNotEmpty()) {
-                    Text(detail, style = UiType.meta, color = metadataColor,
+                StationArtwork(station.id, station.name, artwork, Metrics.artwork, logo = logo)
+                Column(
+                    Modifier.weight(1f).padding(start = 11.dp, end = 2.dp, top = Metrics.compact, bottom = Metrics.compact),
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Text(station.name, style = UiType.stationTitle, color = UiColors.text,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    val detail = statusText?.takeUnless { playbackStatus == PlayerStatus.Playing }
+                        ?: station.tags.take(2).joinToString(" · ")
+                    if (detail.isNotEmpty()) {
+                        Text(detail, style = UiType.meta, color = metadataColor,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                if (technical.isNotEmpty()) {
-                    Text(technical, style = UiType.technical, color = metadataColor,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    if (technical.isNotEmpty()) {
+                        Text(technical, style = UiType.technical, color = metadataColor,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                 }
             }
             FavoriteAction(favorite, onFavorite, unselected = metadataColor)
@@ -137,6 +156,22 @@ internal fun StationListItem(
                 UiColors.action, onPlayback.takeIf { control != null }, iconSize = Metrics.rowIcon)
         }
         if (!selected) HorizontalDivider(color = UiColors.divider)
+    }
+}
+
+// Leave vertical movement to the list and reject the final tap even in a list that cannot scroll.
+private fun Modifier.cancelSwipedTap() = pointerInput(Unit) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        var horizontal = false
+        var movedBeyondSlop = false
+        do {
+            val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
+            val delta = change.position - down.position
+            movedBeyondSlop = movedBeyondSlop || delta.getDistance() > viewConfiguration.touchSlop
+            horizontal = horizontal || abs(delta.x) > viewConfiguration.touchSlop && abs(delta.x) > abs(delta.y)
+            if (horizontal || movedBeyondSlop && !change.pressed) change.consume()
+        } while (change.pressed)
     }
 }
 

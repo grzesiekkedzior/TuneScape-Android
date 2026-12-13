@@ -40,7 +40,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
-import io.github.grzesiekkedzior.tunescape.ui.components.CountryListItem
 import io.github.grzesiekkedzior.tunescape.ui.components.DetailHeader
 import io.github.grzesiekkedzior.tunescape.ui.components.DiscoverCategorySelector
 import io.github.grzesiekkedzior.tunescape.ui.components.EmptyState
@@ -122,12 +121,10 @@ internal fun DiscoverScreen(
                 state.category == Category.Genres -> Genres(genresList) { genre ->
                     navigation.open(if (genre == Genre.AllTags) Detail.Tags else Detail.GenreStations(genre))
                 }
-                state.category == Category.Countries -> LazyColumn {
-                    item { ScreenSectionHeader(stringResource(R.string.countries)) }
+                state.category == Category.Countries -> CountryDirectory(
+                    content.countries, countriesList, { navigation.open(Detail.CountryStations(it)) },
+                ) {
                     if (content.countries.isEmpty()) item { EmptyState(stringResource(R.string.catalog_unavailable)) }
-                    items(content.countries, key = { it.code }) { country ->
-                        CountryListItem(country) { navigation.open(Detail.CountryStations(country)) }
-                    }
                 }
                 popular != null -> PopularStations(popular, onPopularRetry, catalogRow, popularList) {
                     onStationPage(StationListTarget.Popular, it)

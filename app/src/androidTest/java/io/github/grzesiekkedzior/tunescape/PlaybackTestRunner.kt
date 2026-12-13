@@ -17,7 +17,7 @@ import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesState
 import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
-import io.github.grzesiekkedzior.tunescape.data.settings.ThemeSettingsStorage
+import io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorage
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
@@ -112,9 +112,11 @@ internal class PlaybackTestApplication : TuneScapeApplication() {
         engineForTest?.invoke() ?: super.createPlaybackEngine()
 }
 
-internal fun memorySettings(scope: CoroutineScope) = SettingsRepository(object : ThemeSettingsStorage {
+internal fun memorySettings(scope: CoroutineScope) = SettingsRepository(object : SettingsStorage {
     override fun readThemeValue() = null
     override fun commitTheme(id: String) = true
+    override fun readInteractionValue() = null
+    override fun commitInteraction(id: String) = true
 }, scope)
 
 private object EmptyFavorites : FavoritesRepository {

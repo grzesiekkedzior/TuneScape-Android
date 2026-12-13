@@ -150,6 +150,7 @@ class UiFoundationTest {
             click("open-player") { it.viewIdResourceName == "open-player" }
             text("Now Playing")
             node("Now Playing content") { it.viewIdResourceName == "now-playing-content" }
+            awaitLayoutFrame(scenario)
             refreshPlayerViewport()
             val nameTop = Rect().also(text(station.name)::getBoundsInScreen).top
             val stopBounds = Rect().also(node("Stop") { it.contentDescription == "Stop" }::getBoundsInScreen)
@@ -163,6 +164,8 @@ class UiFoundationTest {
                 scenario.onActivity { fixture.value = initial.copy(player = player.copy(liveTitle = title)) }
                 refreshPlayerViewport()
                 text(title)
+                awaitLayoutFrame(scenario)
+                refreshPlayerViewport()
                 val currentTop = Rect().also(text(station.name)::getBoundsInScreen).top
                 val removed = nameTop - currentTop
                 assertTrue("Removed $removed px with $lines lines, maximum $maximumSpacing px",
@@ -191,10 +194,26 @@ class UiFoundationTest {
             text(tag)
             val stop = node("Stop") { it.contentDescription == "Stop" }
             assertEquals(stopBounds, Rect().also(stop::getBoundsInScreen))
+            if (InstrumentationRegistry.getArguments().getString("stage1i2aEvidence") == "true") {
+                val captures = File(instrumentation.targetContext.filesDir, "stage-1i2a")
+                    .apply { check(isDirectory || mkdirs()) }
+                ParcelFileDescriptor.AutoCloseInputStream(accessibility.executeShellCommand("screencap -p")).use { source ->
+                    File(captures, "now-playing-long-metadata.png").outputStream().use { source.copyTo(it) }
+                }
+            }
             assertTrue(stop.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             instrumentation.waitForIdleSync()
             assertEquals(1, stops.get())
         }
+    }
+
+    private fun awaitLayoutFrame(scenario: ActivityScenario<ComponentActivity>) {
+        val drawn = CountDownLatch(1)
+        scenario.onActivity { activity ->
+            val view = activity.window.decorView
+            view.postOnAnimation { view.postOnAnimation { drawn.countDown() } }
+        }
+        assertTrue("The updated viewport did not receive a layout frame", drawn.await(5, TimeUnit.SECONDS))
     }
 
     @Test

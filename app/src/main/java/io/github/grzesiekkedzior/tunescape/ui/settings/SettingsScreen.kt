@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsState
+import io.github.grzesiekkedzior.tunescape.model.StationInteraction
 import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
@@ -46,8 +47,13 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 
 @Composable
 @OptIn(ExperimentalComposeUiApi::class)
-internal fun SettingsScreen(settings: SettingsState, onSelect: ((ThemeId) -> Unit)?) {
+internal fun SettingsScreen(
+    settings: SettingsState,
+    onSelect: ((ThemeId) -> Unit)?,
+    onInteraction: ((StationInteraction) -> Unit)?,
+) {
     var expanded by rememberSaveable { mutableStateOf(false) }
+    var interactionExpanded by rememberSaveable { mutableStateOf(false) }
     val selected = settings.selectedTheme
     val shownTheme = stringResource(selected.label)
     val themeValue = if (settings.pendingTheme != null) stringResource(R.string.theme_saving, shownTheme) else shownTheme
@@ -58,12 +64,16 @@ internal fun SettingsScreen(settings: SettingsState, onSelect: ((ThemeId) -> Uni
             .testTag("settings-screen").semantics { testTagsAsResourceId = true },
     ) {
         ScreenSectionHeader(stringResource(R.string.settings))
-        SettingsLine(stringResource(R.string.appearance), appearance, emphasized = true)
+        ScreenSectionHeader(stringResource(R.string.appearance))
         SettingsLine(stringResource(R.string.theme), themeValue, modifier = if (onSelect == null) Modifier else {
             Modifier.testTag("theme-selector").semantics(mergeDescendants = true) {
                 stateDescription = expansion
             }.clickable(role = Role.Button) { expanded = !expanded }
         })
+        if (selected == ThemeId.System) {
+            Text(appearance, Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = Metrics.compact),
+                style = UiType.technical, color = UiColors.secondary, textAlign = TextAlign.End)
+        }
         if (settings.saveFailed) {
             Text(
                 stringResource(R.string.theme_save_failed),
@@ -94,6 +104,46 @@ internal fun SettingsScreen(settings: SettingsState, onSelect: ((ThemeId) -> Uni
             HorizontalDivider(color = UiColors.divider)
         }
         Spacer(Modifier.height(12.dp))
+        ScreenSectionHeader(stringResource(R.string.playback_settings))
+        val mode = settings.selectedInteraction
+        val modeLabel = stringResource(mode.label)
+        SettingsLine(
+            stringResource(R.string.station_interaction),
+            if (settings.pendingInteraction != null) stringResource(R.string.theme_saving, modeLabel) else modeLabel,
+            modifier = if (onInteraction == null) Modifier else {
+                Modifier.testTag("station-interaction-selector").clickable(role = Role.Button) {
+                    interactionExpanded = !interactionExpanded
+                }
+            },
+        )
+        if (settings.interactionSaveFailed) {
+            Text(stringResource(R.string.station_interaction_save_failed),
+                Modifier.fillMaxWidth().padding(vertical = Metrics.gap)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+                style = UiType.body, color = UiColors.error)
+        }
+        if (interactionExpanded && onInteraction != null) {
+            Column(Modifier.selectableGroup()) {
+                for (choice in StationInteraction.entries) {
+                    val checked = choice == mode
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = Metrics.touch)
+                            .background(if (checked) UiColors.activeChip else UiColors.background)
+                            .selectable(checked, role = Role.RadioButton) {
+                                onInteraction(choice)
+                                interactionExpanded = false
+                            }.testTag("interaction-${choice.id}").padding(horizontal = Metrics.gap),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
+                    ) {
+                        RadioButton(selected = checked, onClick = null)
+                        Text(stringResource(choice.label), style = UiType.body, color = UiColors.text)
+                    }
+                }
+            }
+            HorizontalDivider(color = UiColors.divider)
+        }
+        Spacer(Modifier.height(12.dp))
         ScreenSectionHeader(stringResource(R.string.about))
         SettingsLine(stringResource(R.string.license), stringResource(R.string.license_value))
         SettingsLine(stringResource(R.string.station_directory), stringResource(R.string.station_directory_value))
@@ -103,6 +153,13 @@ internal fun SettingsScreen(settings: SettingsState, onSelect: ((ThemeId) -> Uni
             style = UiType.body, color = UiColors.secondary, textAlign = TextAlign.Center)
     }
 }
+
+@get:StringRes
+private val StationInteraction.label: Int
+    get() = when (this) {
+        StationInteraction.EntireRow -> R.string.interaction_entire_row
+        StationInteraction.PlayButtonOnly -> R.string.interaction_play_button
+    }
 
 @get:StringRes
 internal val ThemeId.label: Int
@@ -118,15 +175,15 @@ internal val ThemeId.label: Int
     }
 
 @Composable
-private fun SettingsLine(label: String, value: String, modifier: Modifier = Modifier, emphasized: Boolean = false) {
+private fun SettingsLine(label: String, value: String, modifier: Modifier = Modifier) {
     Row(
         modifier.fillMaxWidth().heightIn(min = Metrics.lineRow).padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, Modifier.weight(1f), style = UiType.body, color = UiColors.text)
-        Text(value, Modifier.weight(1f), style = if (emphasized) UiType.body else UiType.technical,
-            color = if (emphasized) UiColors.action else UiColors.secondary, textAlign = TextAlign.End)
+        Text(value, Modifier.weight(1f), style = UiType.technical,
+            color = UiColors.secondary, textAlign = TextAlign.End)
     }
     HorizontalDivider(color = UiColors.divider)
 }

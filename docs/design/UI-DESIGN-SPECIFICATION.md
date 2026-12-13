@@ -89,3 +89,9 @@ The original screenshots retain their historical approval. See [Stage 1F.2A visu
 ## Stage 1I.1 appearance selector
 
 Settings shows the effective light/dark appearance and the selected theme name in separate rows. The Theme row expands to eight accessible choices in the desktop order and collapses after selection. The new palette applies while the destination and current playback remain active. The mini and expanded players retain their existing sizes, spacing, and vertical alignment.
+
+## Stage 1I.2A interaction refinements
+
+Appearance is a section heading. Theme is the editable preference and shows supporting effective appearance text for System. Playback groups the station interaction selector. Station content can act as a playback target independently of the heart and the explicit playback control. The header uses a decorative waveform and Settings uses a gear drawn on the shared icon grid.
+
+The country directory reserves a rail for the available alphabetical groups. During touch, a separate enlarged letter appears beside the rail. In portrait Now Playing, a decorative waveform can occupy spare height above anchored controls. It yields to scrollable details and compact layout. [Stage 1I.2A](../stages/STAGE-1I.2A.md)

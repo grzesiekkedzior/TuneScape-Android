@@ -1,0 +1,27 @@
+Source	Mode	Severity	Issue	Count
+Stage 1I.2	online	Warning	AndroidGradlePluginVersion	1
+Stage 1I.2	online	Warning	CheckResult	3
+Stage 1I.2	online	Warning	GradleDependency	6
+Stage 1I.2	online	Warning	InsecureBaseConfiguration	1
+Stage 1I.2	online	Warning	NewerVersionAvailable	3
+Stage 1I.2	online	Warning	RedundantLabel	1
+Stage 1I.2	online	Warning	UnusedResources	7
+Stage 1I.2	online	Warning	UseKtx	1
+Stage 1I.2A	online	Warning	AndroidGradlePluginVersion	1
+Stage 1I.2A	online	Warning	CheckResult	3
+Stage 1I.2A	online	Warning	GradleDependency	6
+Stage 1I.2A	online	Warning	InsecureBaseConfiguration	1
+Stage 1I.2A	online	Warning	NewerVersionAvailable	3
+Stage 1I.2A	online	Warning	RedundantLabel	1
+Stage 1I.2A	online	Warning	UnusedResources	7
+Stage 1I.2	offline	Warning	CheckResult	3
+Stage 1I.2	offline	Warning	GradleDependency	2
+Stage 1I.2	offline	Warning	InsecureBaseConfiguration	1
+Stage 1I.2	offline	Warning	RedundantLabel	1
+Stage 1I.2	offline	Warning	UnusedResources	7
+Stage 1I.2	offline	Warning	UseKtx	1
+Stage 1I.2A	offline	Warning	CheckResult	3
+Stage 1I.2A	offline	Warning	GradleDependency	2
+Stage 1I.2A	offline	Warning	InsecureBaseConfiguration	1
+Stage 1I.2A	offline	Warning	RedundantLabel	1
+Stage 1I.2A	offline	Warning	UnusedResources	7

@@ -8,7 +8,7 @@ import io.github.grzesiekkedzior.tunescape.data.favorites.SqliteFavoritesReposit
 import io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsRepository
-import io.github.grzesiekkedzior.tunescape.data.settings.SharedPreferencesThemeStorage
+import io.github.grzesiekkedzior.tunescape.data.settings.SharedPreferencesSettingsStorage
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -28,7 +28,7 @@ internal open class TuneScapeApplication : Application() {
     open val favoritesRepository: FavoritesRepository by lazy { SqliteFavoritesRepository(this) }
 
     open val settingsRepository: SettingsRepository by lazy {
-        SettingsRepository(SharedPreferencesThemeStorage(this), CoroutineScope(SupervisorJob()))
+        SettingsRepository(SharedPreferencesSettingsStorage(this), CoroutineScope(SupervisorJob()))
     }
 
     open fun createPlaybackEngine(): ExoPlayerPlaybackEngine = ExoPlayerPlaybackEngine(this)

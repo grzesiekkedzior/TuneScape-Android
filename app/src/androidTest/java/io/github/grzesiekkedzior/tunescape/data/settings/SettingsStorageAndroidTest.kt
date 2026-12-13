@@ -7,6 +7,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.model.AppSettings
+import io.github.grzesiekkedzior.tunescape.model.StationInteraction
 import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver
 import java.io.File
@@ -41,9 +42,27 @@ class SettingsStorageAndroidTest {
     }
 
     @Test
+    fun bothPreferencesPersistInOneFileWithoutChangingUnrelatedValues() = runBlocking {
+        val settings = repository()
+        val preferences = app.getSharedPreferences(name, Context.MODE_PRIVATE)
+        assertTrue(preferences.edit().putString("fixture_unrelated", "keep").commit())
+        assertEquals(StationInteraction.EntireRow, settings.restored().selectedInteraction)
+        settings.selectStationInteraction(StationInteraction.PlayButtonOnly)
+        settings.selectTheme(ThemeId.Nordic)
+        withTimeout(10_000) {
+            settings.state.first { it.pendingTheme == null && it.pendingInteraction == null }
+        }
+        assertEquals(
+            mapOf(THEME_KEY to "nordic", STATION_INTERACTION_KEY to "play_button_only", "fixture_unrelated" to "keep"),
+            preferences.all,
+        )
+        assertEquals(AppSettings(ThemeId.Nordic, StationInteraction.PlayButtonOnly), repository().restored().confirmed)
+    }
+
+    @Test
     fun platformStorageCreatesPrivateFileAndReopensEveryId() = runBlocking {
         val settings = repository()
-        assertEquals(SettingsState(source = SettingsSource.Default), settings.restored())
+        assertEquals(SettingsState(source = SettingsSource.Default, interactionSource = SettingsSource.Default), settings.restored())
         assertFalse(file.exists())
         val preferences = app.getSharedPreferences(name, Context.MODE_PRIVATE)
         assertTrue(preferences.edit().putInt("fixture_unrelated", 37).commit())
@@ -66,7 +85,7 @@ class SettingsStorageAndroidTest {
         assertEquals(7, preferences.getInt(THEME_KEY, -1))
         assertTrue(preferences.edit().putString(THEME_KEY, "future-theme").commit())
         val reopened = repository()
-        assertEquals(SettingsState(source = SettingsSource.Invalid), reopened.restored())
+        assertEquals(SettingsState(source = SettingsSource.Invalid, interactionSource = SettingsSource.Default), reopened.restored())
         assertEquals("future-theme", preferences.getString(THEME_KEY, null))
         reopened.selectTheme(ThemeId.Nordic)
         assertEquals(ThemeId.Nordic, reopened.settled().confirmed.theme)
@@ -117,9 +136,20 @@ class SettingsStorageAndroidTest {
                 ui.click("Settings")
                 scenario.onActivity { settings.selectTheme(ThemeId.Ivory) }
                 assertEquals(ThemeId.Ivory, settings.settled().confirmed.theme)
+                scenario.onActivity { settings.selectStationInteraction(StationInteraction.PlayButtonOnly) }
+                withTimeout(10_000) {
+                    settings.state.first { it.confirmed.stationInteraction == StationInteraction.PlayButtonOnly }
+                }
                 scenario.recreate()
                 scenario.onActivity { assertSame(settings, app.settingsRepository) }
-                ui.text("Light")
+                ui.await {
+                    ui.nodes().any { node ->
+                        node.text?.toString() == "Ivory" ||
+                            node.viewIdResourceName == "theme-selector" && node.text?.toString()?.contains("Ivory") == true
+                    }
+                }
+                scenario.onActivity { assertTrue(androidx.core.view.WindowCompat.getInsetsController(it.window,
+                    it.window.decorView).isAppearanceLightStatusBars) }
             }
             instrumentation.waitForIdleSync()
             assertTrue("Main-looper settings disk I/O: $violations", violations.isEmpty())
@@ -129,7 +159,25 @@ class SettingsStorageAndroidTest {
         }
     }
 
-    private fun repository() = SettingsRepository(SharedPreferencesThemeStorage(app, name), scope)
+    @Test
+    fun processBoundaryProbeRestoresBothConfirmedSelections() = runBlocking {
+        val mode = InstrumentationRegistry.getArguments().getString("stage1i2aSettings")
+        assumeTrue(mode == "seed" || mode == "restore")
+        val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, "stage1i2a_device_fixture"), scope)
+        settings.restored()
+        if (mode == "seed") {
+            settings.selectTheme(ThemeId.Nordic)
+            settings.selectStationInteraction(StationInteraction.PlayButtonOnly)
+            withTimeout(10_000) {
+                settings.state.first { it.pendingTheme == null && it.pendingInteraction == null }
+            }
+        }
+        assertEquals(AppSettings(ThemeId.Nordic, StationInteraction.PlayButtonOnly), settings.state.value.confirmed)
+        assertEquals(SettingsSource.Stored, settings.state.value.source)
+        assertEquals(SettingsSource.Stored, settings.state.value.interactionSource)
+    }
+
+    private fun repository() = SettingsRepository(SharedPreferencesSettingsStorage(app, name), scope)
 }
 
 internal suspend fun SettingsRepository.restored() = withTimeout(10_000) { state.first { it.isRestored } }

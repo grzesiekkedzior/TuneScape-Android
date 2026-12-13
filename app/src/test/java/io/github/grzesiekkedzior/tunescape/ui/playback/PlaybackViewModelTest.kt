@@ -14,6 +14,7 @@ import io.github.grzesiekkedzior.tunescape.playback.PlaybackMetadata
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackPhase
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionConnection
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackState
+import io.github.grzesiekkedzior.tunescape.playback.PlaybackSuppression
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackStreamInfo
 import io.github.grzesiekkedzior.tunescape.playback.playbackIdentity
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
@@ -21,6 +22,7 @@ import io.github.grzesiekkedzior.tunescape.ui.navigation.Detail
 import io.github.grzesiekkedzior.tunescape.ui.navigation.Primary
 import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController.Connection
 import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
+import io.github.grzesiekkedzior.tunescape.ui.nowplaying.waveformMayAnimate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -33,6 +35,47 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class PlaybackViewModelTest {
+    @Test
+    fun waveformRequiresConfirmedPlaybackAndAnActiveInteractiveWindow() = controlled {
+        val owned = playReady()
+        val active = state(PlayerStatus.Playing)
+        assertTrue(active.isActivelyPlaying)
+        assertTrue(waveformMayAnimate(active.isActivelyPlaying, true, true, true))
+        assertFalse(waveformMayAnimate(true, false, true, true))
+        assertFalse(waveformMayAnimate(true, true, false, true))
+        assertFalse(waveformMayAnimate(true, true, true, false))
+
+        owned.publish("a", PlaybackPhase.Connecting)
+        assertFalse(state(PlayerStatus.Connecting).isActivelyPlaying)
+        owned.publish("a", PlaybackPhase.Buffering)
+        assertFalse(state(PlayerStatus.Buffering).isActivelyPlaying)
+        owned.publish("a", PlaybackPhase.Paused)
+        assertFalse(state(PlayerStatus.Paused).isActivelyPlaying)
+        owned.state.value = owned.state.value.copy(
+            phase = PlaybackPhase.Playing, playRequested = true, suppression = PlaybackSuppression.AudioFocus,
+        )
+        assertFalse(state(PlayerStatus.Playing).isActivelyPlaying)
+        owned.connection.value = Connection.Disconnected
+        assertFalse(state(PlayerStatus.Disconnected).isActivelyPlaying)
+    }
+
+    @Test
+    fun tappingActiveStationNeverMapsToPauseCancelOrAnotherConnection() = controlled {
+        val owned = playReady()
+        assertNull(model.state.value.rowTapControl("a"))
+        assertEquals(StationControl.Pause, model.state.value.rowControl("a"))
+        assertEquals(StationControl.Play, model.state.value.rowTapControl("b"))
+        owned.publish("a", PlaybackPhase.Buffering)
+        assertNull(state(PlayerStatus.Buffering).rowTapControl("a"))
+        owned.publish("a", PlaybackPhase.Paused)
+        assertEquals(StationControl.Resume, state(PlayerStatus.Paused).rowTapControl("a"))
+        assertEquals(listOf("play:a"), owned.calls)
+        owned.publish("a", PlaybackPhase.Error)
+        assertEquals(StationControl.Play, state(PlayerStatus.StreamFailed).rowTapControl("a"))
+        assertEquals(listOf("play:a", "close"), owned.calls)
+        assertSame(owned, sessions.single())
+    }
+
     @Test
     fun savingThemeLeavesTheActiveSessionAndIcyPresentationIntact() = controlled {
         val owned = playReady()
