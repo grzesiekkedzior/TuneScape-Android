@@ -1,0 +1,1580 @@
+{
+  "utc": "2026-12-13T19:15:48+00:00",
+  "mirror": "https://de1.api.radio-browser.info",
+  "owners": [
+    "f689bded-29d7-41f4-866d-55e0e18591db",
+    "80f3ff2f-3098-4471-b8a0-7e1bdd55ea13",
+    "08b873e3-b047-4239-9c21-f97827f87df7"
+  ],
+  "requested_sample": [
+    "002859e6-fa1c-4ad8-8f4c-f204c42e36ae",
+    "32d9b810-a41d-45c9-8129-f5c5ad0be618",
+    "d0eee5d9-70c0-4b66-adb7-835553021983",
+    "6ce8da92-859f-4f96-a5e4-503c1ddfbfbf",
+    "5a6946a2-f02f-4fd1-a16b-558c90150041",
+    "786d2939-00eb-479d-b3f0-f0f7673ea7e0",
+    "648b2abd-92a0-11e9-a605-52543be04c81",
+    "54340297-7ceb-4ac0-80db-79bf534303ff",
+    "159e4625-43d8-4cda-b98c-819edfad8667",
+    "960d9241-0601-11e8-ae97-52543be04c81",
+    "3453d39d-ddc7-4995-a1a3-a0668d6da794",
+    "b3e6320b-0ffc-4d4e-a999-2467897b17e6",
+    "78012206-1aa1-11e9-a80b-52543be04c81",
+    "bceb7e71-3564-4cf6-aec6-3ba8adbe7e8a",
+    "240d28b9-7858-48d2-a816-9cf8e1875fe8",
+    "51775b57-e11a-40ef-8894-38b07d80bb73",
+    "c4077677-dc2f-11e9-a8ba-52543be04c81",
+    "042d3140-227c-4fac-9387-4903b692d5f2",
+    "02b19b6c-e106-47ac-9628-39c5c5b591ac",
+    "6a1440b2-e6f0-11e9-a96c-52543be04c81",
+    "9617a958-0601-11e8-ae97-52543be04c81",
+    "4ad5bdc7-01e5-47c9-a1f9-751671b4707e",
+    "cc3e7596-3e86-4e70-88e6-12b18cf1f019",
+    "fe702991-5136-4db5-967a-aa406732de18",
+    "17edf96d-0b55-43da-bd72-79b45d0f0eb3",
+    "fb0909b1-8aa9-4b0f-9b9b-d2a7043a1595"
+  ],
+  "reports": [
+    {
+      "stationuuid": "f689bded-29d7-41f4-866d-55e0e18591db",
+      "name": "Onda Cero Madrid",
+      "countrycode": "ES",
+      "state": "Madrid",
+      "codec": "AAC",
+      "bitrate": 128,
+      "hls": 1,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T14:56:31Z",
+      "lastcheckoktime_iso8601": "2026-12-13T14:56:31Z",
+      "url": "https://atres-live.ondacero.es/live/ondacero/bitrate_1.m3u8",
+      "resolved": "https://atres-live.ondacero.es/live/ondacero/bitrate_1.m3u8",
+      "exchanges": [
+        {
+          "url": "https://atres-live.ondacero.es/live/ondacero/bitrate_1.m3u8",
+          "dns_ms": 31,
+          "peer": "140.248.137.89",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {
+            "content-length": "0",
+            "accept-ranges": "bytes",
+            "retry-after": "0",
+            "server": "Varnish"
+          },
+          "headers_ms": 593
+        },
+        {
+          "url": "https://radio-atres-live.ondacero.es/api/livestream-redirect/OCAAC.m3u8?[redacted]",
+          "dns_ms": 32,
+          "peer": "140.248.137.89",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {
+            "content-length": "0",
+            "accept-ranges": "bytes",
+            "retry-after": "0",
+            "server": "Varnish"
+          },
+          "headers_ms": 422
+        },
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/OCAAC.m3u8?[redacted]",
+          "dns_ms": 31,
+          "peer": "208.80.55.240",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {},
+          "headers_ms": 828
+        },
+        {
+          "url": "https://28553.live.streamtheworld.com:443/OCAAC/HLS/playlist.m3u8?[redacted]",
+          "dns_ms": 32,
+          "peer": "208.92.53.91",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "application/vnd.apple.mpegurl",
+            "content-length": "184",
+            "accept-ranges": "none"
+          },
+          "headers_ms": 1250,
+          "bytes": 184,
+          "total_ms": 1250
+        }
+      ],
+      "observed": {
+        "signature": "EXTM3U",
+        "kind": "HLS",
+        "hls_tags": [
+          "#EXT-X-STREAM-INF",
+          "#EXT-X-VERSION"
+        ]
+      },
+      "child_sample": [
+        {
+          "exchanges": [
+            {
+              "url": "https://28553.live.streamtheworld.com:443/OCAAC/HLS/[redacted]/0/playlist.m3u8",
+              "dns_ms": 0,
+              "peer": "208.92.53.91",
+              "phase": "body",
+              "tls": "TLSv1.3",
+              "status": 200,
+              "headers": {
+                "content-type": "application/vnd.apple.mpegurl",
+                "content-length": "208",
+                "accept-ranges": "none"
+              },
+              "headers_ms": 422,
+              "bytes": 208,
+              "total_ms": 422
+            }
+          ],
+          "observed": {
+            "signature": "EXTM3U",
+            "kind": "HLS",
+            "hls_tags": [
+              "#EXT-X-MEDIA-SEQUENCE",
+              "#EXT-X-PROGRAM-DATE-TIME",
+              "#EXT-X-TARGETDURATION",
+              "#EXT-X-VERSION"
+            ]
+          }
+        },
+        {
+          "exchanges": [
+            {
+              "url": "https://28553.live.streamtheworld.com:443/OCAAC/HLS/[redacted]/0/1.aac",
+              "dns_ms": 0,
+              "peer": "208.92.53.91",
+              "phase": "body",
+              "tls": "TLSv1.3",
+              "status": 200,
+              "headers": {
+                "content-type": "audio/aacp",
+                "content-length": "160826",
+                "accept-ranges": "none"
+              },
+              "headers_ms": 500,
+              "bytes": 32768,
+              "total_ms": 547
+            }
+          ],
+          "observed": {
+            "signature": "4944330400000000",
+            "ffprobe_exit": 0,
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_name": "aac",
+                "profile": "LC",
+                "codec_type": "audio",
+                "sample_rate": "48000",
+                "channels": 2,
+                "bit_rate": "127818"
+              }
+            ],
+            "format": {
+              "format_name": "aac"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "stationuuid": "80f3ff2f-3098-4471-b8a0-7e1bdd55ea13",
+      "name": "esRadio Madrid",
+      "countrycode": "ES",
+      "state": "",
+      "codec": "MP3",
+      "bitrate": 56,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-12T03:22:04Z",
+      "lastcheckoktime_iso8601": "2026-12-12T03:22:04Z",
+      "url": "http://livestreaming3.esradio.fm/stream64.mp3",
+      "resolved": "http://livestreaming3.esradio.fm/stream64.mp3",
+      "exchanges": [
+        {
+          "url": "http://livestreaming3.esradio.fm/stream64.mp3",
+          "dns_ms": 156,
+          "peer": "116.203.117.84",
+          "phase": "body",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/mpeg",
+            "icy-br": "56",
+            "icy-metaint": "0",
+            "server": "AIS Streaming Server 9.2.0"
+          },
+          "headers_ms": 265,
+          "bytes": 32768,
+          "total_ms": 718
+        }
+      ],
+      "observed": {
+        "signature": "fffb520400010153",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "64000"
+          }
+        ],
+        "format": {
+          "format_name": "mp3"
+        }
+      }
+    },
+    {
+      "stationuuid": "08b873e3-b047-4239-9c21-f97827f87df7",
+      "name": "esRadio Madrid",
+      "countrycode": "ES",
+      "state": "Madrid",
+      "codec": "AAC+",
+      "bitrate": 56,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T18:55:45Z",
+      "lastcheckoktime_iso8601": "2026-12-13T18:55:45Z",
+      "url": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-med.aac",
+      "resolved": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-med.aac",
+      "exchanges": [
+        {
+          "url": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-med.aac",
+          "dns_ms": 93,
+          "peer": "116.203.117.84",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/aacp",
+            "icy-br": "56",
+            "icy-metaint": "0",
+            "server": "AIS Streaming Server 9.2.0"
+          },
+          "headers_ms": 1062,
+          "bytes": 32768,
+          "total_ms": 1515
+        }
+      ],
+      "observed": {
+        "signature": "fff95c4022200001",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "HE-AACv2",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "49025"
+          }
+        ],
+        "format": {
+          "format_name": "aac"
+        }
+      }
+    },
+    {
+      "stationuuid": "002859e6-fa1c-4ad8-8f4c-f204c42e36ae",
+      "name": "Rondo Classic Klasu Pro",
+      "countrycode": "FI",
+      "state": "",
+      "codec": "FLAC",
+      "bitrate": 0,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-11T19:26:20Z",
+      "lastcheckoktime_iso8601": "2026-12-11T19:26:20Z",
+      "url": "https://iradio.fi/klasupro.flac",
+      "resolved": "https://iradio.fi/klasupro.flac",
+      "exchanges": [
+        {
+          "url": "https://iradio.fi/klasupro.flac",
+          "dns_ms": 62,
+          "peer": "178.16.177.104",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/flac",
+            "transfer-encoding": "chunked",
+            "server": "nginx/1.24.0 (Ubuntu)"
+          },
+          "headers_ms": 687,
+          "bytes": 32768,
+          "total_ms": 1171
+        }
+      ],
+      "observed": {
+        "signature": "664c614300000022",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "flac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "format_name": "flac"
+        }
+      }
+    },
+    {
+      "stationuuid": "32d9b810-a41d-45c9-8129-f5c5ad0be618",
+      "name": "Dave's Record Collection",
+      "countrycode": "US",
+      "state": "Michigan",
+      "codec": "FLAC",
+      "bitrate": 0,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-11T21:37:46Z",
+      "lastcheckoktime_iso8601": "2026-12-11T21:37:46Z",
+      "url": "http://music.daveking.com:8000/",
+      "resolved": "http://music.daveking.com:8000/",
+      "exchanges": [
+        {
+          "url": "http://music.daveking.com:8000/",
+          "dns_ms": 63,
+          "peer": "148.113.168.115",
+          "phase": "body",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/flac"
+          },
+          "headers_ms": 328,
+          "bytes": 32768,
+          "total_ms": 766
+        }
+      ],
+      "observed": {
+        "signature": "664c614300000022",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "flac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "format_name": "flac"
+        }
+      }
+    },
+    {
+      "stationuuid": "d0eee5d9-70c0-4b66-adb7-835553021983",
+      "name": "Żyrardio",
+      "countrycode": "PL",
+      "state": "mazowieckie",
+      "codec": "FLAC",
+      "bitrate": 0,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-11T18:55:19Z",
+      "lastcheckoktime_iso8601": "2026-12-02T02:12:53Z",
+      "url": "https://radio.hszyr.space/",
+      "resolved": "https://radio.hszyr.space/",
+      "exchanges": [
+        {
+          "url": "https://radio.hszyr.space/",
+          "dns_ms": 156,
+          "peer": "83.21.206.123",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 502,
+          "headers": {
+            "content-length": "0",
+            "server": "Caddy"
+          },
+          "headers_ms": 594,
+          "bytes": 0,
+          "total_ms": 594
+        }
+      ],
+      "observed": {
+        "signature": "empty"
+      }
+    },
+    {
+      "stationuuid": "6ce8da92-859f-4f96-a5e4-503c1ddfbfbf",
+      "name": "Classic Vinyl HD Opus",
+      "countrycode": "US",
+      "state": "New York",
+      "codec": "OGG",
+      "bitrate": 192,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T12:46:41Z",
+      "lastcheckoktime_iso8601": "2026-12-13T12:46:41Z",
+      "url": "https://icecast.walmradio.com:8443/classic_opus",
+      "resolved": "https://icecast.walmradio.com:8443/classic_opus",
+      "exchanges": [
+        {
+          "url": "https://icecast.walmradio.com:8443/classic_opus",
+          "dns_ms": 0,
+          "peer": "132.243.161.51",
+          "phase": "body",
+          "tls": "TLSv1.2",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/ogg",
+            "transfer-encoding": "chunked",
+            "icy-br": "192",
+            "server": "nginx"
+          },
+          "headers_ms": 438,
+          "bytes": 32768,
+          "total_ms": 594
+        }
+      ],
+      "observed": {
+        "signature": "4f67675300020000",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "opus",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "format_name": "ogg"
+        }
+      }
+    },
+    {
+      "stationuuid": "5a6946a2-f02f-4fd1-a16b-558c90150041",
+      "name": "Deutschlandfunk | DLF | OPUS 24k",
+      "countrycode": "DE",
+      "state": "Berlin",
+      "codec": "OGG",
+      "bitrate": 24,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T12:05:19Z",
+      "lastcheckoktime_iso8601": "2026-12-13T12:05:19Z",
+      "url": "https://st01.sslstream.dlf.de/dlf/01/low/opus/stream.opus?[redacted]",
+      "resolved": "https://st01.sslstream.dlf.de/dlf/01/low/opus/stream.opus?[redacted]",
+      "exchanges": [
+        {
+          "url": "https://st01.sslstream.dlf.de/dlf/01/low/opus/stream.opus?[redacted]",
+          "dns_ms": 156,
+          "peer": "3.122.84.80",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {
+            "content-length": "0"
+          },
+          "headers_ms": 547
+        },
+        {
+          "url": "https://f131.rndfnk.com/ard/dlf/01/opus/24/stream.opus?[redacted]",
+          "dns_ms": 31,
+          "peer": "45.94.249.131",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "application/ogg",
+            "accept-ranges": "none",
+            "icy-br": "24",
+            "server": "rocketstreamingserver"
+          },
+          "headers_ms": 390,
+          "bytes": 32768,
+          "total_ms": 422
+        }
+      ],
+      "observed": {
+        "signature": "4f67675300020000",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "opus",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1
+          }
+        ],
+        "format": {
+          "format_name": "ogg"
+        }
+      }
+    },
+    {
+      "stationuuid": "786d2939-00eb-479d-b3f0-f0f7673ea7e0",
+      "name": "Radio Paradise Rock Mix FLAC",
+      "countrycode": "US",
+      "state": "California",
+      "codec": "OGG",
+      "bitrate": 1441,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T13:58:05Z",
+      "lastcheckoktime_iso8601": "2026-12-13T13:58:05Z",
+      "url": "https://stream.radioparadise.com/rock-flac",
+      "resolved": "https://stream.radioparadise.com/rock-flac",
+      "exchanges": [
+        {
+          "url": "https://stream.radioparadise.com/rock-flac",
+          "dns_ms": 62,
+          "peer": "89.38.98.155",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "application/ogg",
+            "icy-br": "1441",
+            "server": "openresty/1.17.8.2"
+          },
+          "headers_ms": 484,
+          "bytes": 32768,
+          "total_ms": 531
+        }
+      ],
+      "observed": {
+        "signature": "4f67675300020000",
+        "ffprobe_exit": 1
+      }
+    },
+    {
+      "stationuuid": "648b2abd-92a0-11e9-a605-52543be04c81",
+      "name": "Dance Wave!",
+      "countrycode": "",
+      "state": "",
+      "codec": "OGG",
+      "bitrate": 160,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-11T21:16:17Z",
+      "lastcheckoktime_iso8601": "2026-12-11T21:16:17Z",
+      "url": "https://dancewave.online/dance.ogg",
+      "resolved": "https://dancewave.online/dance.ogg",
+      "exchanges": [
+        {
+          "url": "https://dancewave.online/dance.ogg",
+          "dns_ms": 31,
+          "peer": "188.114.96.0",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {
+            "content-type": "text/html; charset=UTF-8",
+            "transfer-encoding": "chunked",
+            "server": "cloudflare"
+          },
+          "headers_ms": 547,
+          "error": "ValueError",
+          "elapsed_ms": 547
+        }
+      ],
+      "observed": {
+        "signature": "empty"
+      }
+    },
+    {
+      "stationuuid": "54340297-7ceb-4ac0-80db-79bf534303ff",
+      "name": "BDPST ROCK Rádió (Hi-Fi / Lossless / FLAC)",
+      "countrycode": "HU",
+      "state": "",
+      "codec": "OGG",
+      "bitrate": 0,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-11T22:01:31Z",
+      "lastcheckoktime_iso8601": "2026-12-11T22:01:31Z",
+      "url": "http://s2.audiostream.hu:8091/bdpstrock_FLAC",
+      "resolved": "http://s2.audiostream.hu:8091/bdpstrock_FLAC",
+      "exchanges": [
+        {
+          "url": "http://s2.audiostream.hu:8091/bdpstrock_FLAC",
+          "dns_ms": 156,
+          "peer": "46.29.136.213",
+          "phase": "body",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/ogg",
+            "transfer-encoding": "chunked",
+            "server": "nginx"
+          },
+          "headers_ms": 265,
+          "bytes": 32768,
+          "total_ms": 312
+        }
+      ],
+      "observed": {
+        "signature": "4f67675300020000",
+        "ffprobe_exit": 1
+      }
+    },
+    {
+      "stationuuid": "159e4625-43d8-4cda-b98c-819edfad8667",
+      "name": "Süper FM",
+      "countrycode": "TR",
+      "state": "",
+      "codec": "AAC+",
+      "bitrate": 64,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T13:27:55Z",
+      "lastcheckoktime_iso8601": "2026-12-13T13:27:55Z",
+      "url": "http://provisioning.streamtheworld.com/pls/SUPER_FMAAC.pls",
+      "resolved": "http://22353.live.streamtheworld.com/SUPER_FMAAC_SC",
+      "exchanges": [
+        {
+          "url": "http://22353.live.streamtheworld.com/SUPER_FMAAC_SC",
+          "dns_ms": 32,
+          "peer": "89.187.174.115",
+          "phase": "body",
+          "status": 503,
+          "headers": {
+            "content-type": "text/html",
+            "content-length": "137"
+          },
+          "headers_ms": 94,
+          "bytes": 137,
+          "total_ms": 94
+        }
+      ],
+      "observed": {
+        "signature": "document",
+        "kind": "text"
+      }
+    },
+    {
+      "stationuuid": "960d9241-0601-11e8-ae97-52543be04c81",
+      "name": "RMF FM",
+      "countrycode": "PL",
+      "state": "Małopolskie",
+      "codec": "AAC+",
+      "bitrate": 48,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-12T03:37:49Z",
+      "lastcheckoktime_iso8601": "2026-12-12T03:37:49Z",
+      "url": "http://195.150.20.9/RMFFM48",
+      "resolved": "http://195.150.20.9/RMFFM48",
+      "exchanges": [
+        {
+          "url": "http://195.150.20.9/RMFFM48",
+          "dns_ms": 0,
+          "peer": "195.150.20.9",
+          "phase": "body",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/aacp",
+            "icy-br": "48",
+            "icy-metaint": "0"
+          },
+          "headers_ms": 516,
+          "bytes": 32768,
+          "total_ms": 969
+        }
+      ],
+      "observed": {
+        "signature": "fff15c402b615401",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "HE-AACv2",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "48701"
+          }
+        ],
+        "format": {
+          "format_name": "aac"
+        }
+      }
+    },
+    {
+      "stationuuid": "3453d39d-ddc7-4995-a1a3-a0668d6da794",
+      "name": "Rádio Mix 106.3 FM",
+      "countrycode": "BR",
+      "state": "São Paulo",
+      "codec": "AAC+",
+      "bitrate": 64,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-11T22:58:53Z",
+      "lastcheckoktime_iso8601": "2026-12-11T22:58:53Z",
+      "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac",
+      "resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac",
+      "exchanges": [
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac",
+          "dns_ms": 0,
+          "peer": "208.80.55.240",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {},
+          "headers_ms": 891
+        },
+        {
+          "url": "https://24283.live.streamtheworld.com:443/MIXFM_SAOPAULOAAC.aac",
+          "dns_ms": 47,
+          "peer": "107.155.101.92",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/aacp",
+            "icy-br": "64",
+            "server": "MediaGateway 6.17.0-521.el9"
+          },
+          "headers_ms": 1938,
+          "bytes": 32768,
+          "total_ms": 2047
+        }
+      ],
+      "observed": {
+        "signature": "fff15e80305ffc21",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "HE-AAC",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "63915"
+          }
+        ],
+        "format": {
+          "format_name": "aac"
+        }
+      }
+    },
+    {
+      "stationuuid": "b3e6320b-0ffc-4d4e-a999-2467897b17e6",
+      "name": "Radyo Fenomen",
+      "countrycode": "TR",
+      "state": "",
+      "codec": "AAC+",
+      "bitrate": 56,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T18:00:17Z",
+      "lastcheckoktime_iso8601": "2026-12-13T18:00:17Z",
+      "url": "https://live.radyofenomen.com/fenomen/128/icecast.audio",
+      "resolved": "https://live.radyofenomen.com/fenomen/128/icecast.audio",
+      "exchanges": [
+        {
+          "url": "https://live.radyofenomen.com/fenomen/128/icecast.audio",
+          "dns_ms": 110,
+          "peer": "195.142.3.105",
+          "phase": "body",
+          "tls": "TLSv1.2",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/aacp",
+            "icy-br": "56",
+            "server": "Nimble/4.3.4-6"
+          },
+          "headers_ms": 688,
+          "bytes": 32768,
+          "total_ms": 766
+        }
+      ],
+      "observed": {
+        "signature": "fff14c802b3ffc21",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bit_rate": "130876"
+          }
+        ],
+        "format": {
+          "format_name": "aac"
+        }
+      }
+    },
+    {
+      "stationuuid": "78012206-1aa1-11e9-a80b-52543be04c81",
+      "name": "MANGORADIO",
+      "countrycode": "DE",
+      "state": "Rheinland-Pfalz",
+      "codec": "MP3",
+      "bitrate": 128,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T11:13:06Z",
+      "lastcheckoktime_iso8601": "2026-12-13T11:13:06Z",
+      "url": "https://mangoradio.stream.laut.fm/mangoradio",
+      "resolved": "https://mangoradio.stream.laut.fm/mangoradio",
+      "exchanges": [
+        {
+          "url": "https://mangoradio.stream.laut.fm/mangoradio",
+          "dns_ms": 94,
+          "peer": "80.255.8.198",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/mpeg",
+            "icy-br": "128",
+            "server": "lautcast/2.39.1"
+          },
+          "headers_ms": 3625,
+          "bytes": 32768,
+          "total_ms": 3672
+        }
+      ],
+      "observed": {
+        "signature": "fffb9264db811439",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "128000"
+          }
+        ],
+        "format": {
+          "format_name": "mp3"
+        }
+      }
+    },
+    {
+      "stationuuid": "bceb7e71-3564-4cf6-aec6-3ba8adbe7e8a",
+      "name": "REGGAE CHILL CAFE",
+      "countrycode": "CA",
+      "state": "",
+      "codec": "MP3",
+      "bitrate": 128,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T18:55:42Z",
+      "lastcheckoktime_iso8601": "2026-12-13T18:55:42Z",
+      "url": "https://maggie.torontocast.com:2020/stream/reggaechillcafe",
+      "resolved": "https://maggie.torontocast.com:2020/stream/reggaechillcafe",
+      "exchanges": [
+        {
+          "url": "https://maggie.torontocast.com:2020/stream/reggaechillcafe",
+          "dns_ms": 47,
+          "peer": "162.19.169.213",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/mpeg; charset=UTF-8",
+            "accept-ranges": "none",
+            "transfer-encoding": "chunked",
+            "icy-br": "128",
+            "server": "nginx/1.22.1"
+          },
+          "headers_ms": 687,
+          "bytes": 32768,
+          "total_ms": 750
+        }
+      ],
+      "observed": {
+        "signature": "fffb92643c000336",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "128000"
+          }
+        ],
+        "format": {
+          "format_name": "mp3"
+        }
+      }
+    },
+    {
+      "stationuuid": "240d28b9-7858-48d2-a816-9cf8e1875fe8",
+      "name": "SWR3",
+      "countrycode": "DE",
+      "state": "Baden-Württemberg",
+      "codec": "MP3",
+      "bitrate": 128,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T17:04:37Z",
+      "lastcheckoktime_iso8601": "2026-12-13T17:04:37Z",
+      "url": "https://liveradio.swr.de/sw282p3/swr3/play.mp3",
+      "resolved": "https://liveradio.swr.de/sw282p3/swr3/play.mp3",
+      "exchanges": [
+        {
+          "url": "https://liveradio.swr.de/sw282p3/swr3/play.mp3",
+          "dns_ms": 62,
+          "peer": "34.149.96.185",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {
+            "content-length": "0"
+          },
+          "headers_ms": 484
+        },
+        {
+          "url": "https://dispatcher.rndfnk.com/swr/swr3/live/mp3/128/stream.mp3?[redacted]",
+          "dns_ms": 47,
+          "peer": "3.122.84.80",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {
+            "content-length": "0"
+          },
+          "headers_ms": 391
+        },
+        {
+          "url": "https://d121.rndfnk.com/ard/swr/swr3/live/mp3/128/stream.mp3?[redacted]",
+          "dns_ms": 31,
+          "peer": "195.243.98.121",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/mpeg",
+            "accept-ranges": "none",
+            "icy-br": "128",
+            "server": "rocketstreamingserver"
+          },
+          "headers_ms": 562,
+          "bytes": 32768,
+          "total_ms": 672
+        }
+      ],
+      "observed": {
+        "signature": "fffb9460bd000302",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bit_rate": "128000"
+          }
+        ],
+        "format": {
+          "format_name": "mp3"
+        }
+      }
+    },
+    {
+      "stationuuid": "51775b57-e11a-40ef-8894-38b07d80bb73",
+      "name": "Europe 1",
+      "countrycode": "FR",
+      "state": "",
+      "codec": "MP3",
+      "bitrate": 128,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T11:37:56Z",
+      "lastcheckoktime_iso8601": "2026-12-13T11:37:56Z",
+      "url": "https://europe1.lmn.fm/europe1.mp3",
+      "resolved": "https://europe1.lmn.fm/europe1.mp3",
+      "exchanges": [
+        {
+          "url": "https://europe1.lmn.fm/europe1.mp3",
+          "dns_ms": 62,
+          "peer": "13.224.230.128",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/mpeg",
+            "transfer-encoding": "chunked",
+            "icy-br": "128",
+            "icy-metaint": "0",
+            "server": "FLV-ICY Edge Streaming Server 9.3.3"
+          },
+          "headers_ms": 656,
+          "bytes": 32768,
+          "total_ms": 1109
+        }
+      ],
+      "observed": {
+        "signature": "fffb9460000ff2aa",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bit_rate": "128000"
+          }
+        ],
+        "format": {
+          "format_name": "mp3"
+        }
+      }
+    },
+    {
+      "stationuuid": "c4077677-dc2f-11e9-a8ba-52543be04c81",
+      "name": "Heart 80s",
+      "countrycode": "GB",
+      "state": "",
+      "codec": "MP3",
+      "bitrate": 128,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T17:32:47Z",
+      "lastcheckoktime_iso8601": "2026-12-13T17:32:47Z",
+      "url": "https://media-ssl.musicradio.com/Heart80sMP3",
+      "resolved": "https://media-ssl.musicradio.com/Heart80sMP3",
+      "exchanges": [
+        {
+          "url": "https://media-ssl.musicradio.com/Heart80sMP3",
+          "dns_ms": 31,
+          "peer": "81.20.49.120",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/mpeg",
+            "accept-ranges": "none",
+            "icy-br": "128"
+          },
+          "headers_ms": 406,
+          "bytes": 32768,
+          "total_ms": 453
+        }
+      ],
+      "observed": {
+        "signature": "fffb9264c40002da",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "128000"
+          }
+        ],
+        "format": {
+          "format_name": "mp3"
+        }
+      }
+    },
+    {
+      "stationuuid": "042d3140-227c-4fac-9387-4903b692d5f2",
+      "name": "RTL",
+      "countrycode": "FR",
+      "state": "",
+      "codec": "AAC",
+      "bitrate": 64,
+      "hls": 1,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T10:20:37Z",
+      "lastcheckoktime_iso8601": "2026-12-13T10:20:37Z",
+      "url": "https://live.m6radio.quortex.io/[redacted]/grouprtl/national/short/audio-64000/index.m3u8",
+      "resolved": "https://live.m6radio.quortex.io/[redacted]/grouprtl/national/short/audio-64000/index.m3u8",
+      "exchanges": [
+        {
+          "url": "https://live.m6radio.quortex.io/[redacted]/grouprtl/national/short/audio-64000/index.m3u8",
+          "dns_ms": 62,
+          "peer": "13.224.230.116",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "0"
+          },
+          "headers_ms": 422
+        },
+        {
+          "url": "https://hls.rtl.fr/NjA4NmM4ZDU0ZjUyMmE4MTFhODgzMzFlZGJiMzQyMWYuMTc5NzIyMTE0Ng~~/radio/[redacted]/national/rtl/short/index.m3u8",
+          "dns_ms": 109,
+          "peer": "13.224.230.104",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "application/vnd.apple.mpegurl",
+            "content-length": "544"
+          },
+          "headers_ms": 484,
+          "bytes": 544,
+          "total_ms": 484
+        }
+      ],
+      "observed": {
+        "signature": "EXTM3U",
+        "kind": "HLS",
+        "hls_tags": [
+          "#EXT-X-INDEPENDENT-SEGMENTS",
+          "#EXT-X-SESSION-DATA",
+          "#EXT-X-STREAM-INF",
+          "#EXT-X-VERSION"
+        ]
+      }
+    },
+    {
+      "stationuuid": "02b19b6c-e106-47ac-9628-39c5c5b591ac",
+      "name": "KRAL FM",
+      "countrycode": "TR",
+      "state": "",
+      "codec": "AAC",
+      "bitrate": 128,
+      "hls": 1,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-11T20:10:29Z",
+      "lastcheckoktime_iso8601": "2026-12-11T20:10:29Z",
+      "url": "https://dygedge2.radyotvonline.net/kralfm/playlist.m3u8",
+      "resolved": "https://dygedge2.radyotvonline.net/kralfm/playlist.m3u8",
+      "exchanges": [
+        {
+          "url": "https://dygedge2.radyotvonline.net/kralfm/playlist.m3u8",
+          "dns_ms": 47,
+          "peer": "31.210.158.22",
+          "phase": "body",
+          "tls": "TLSv1.2",
+          "status": 200,
+          "headers": {
+            "content-type": "application/vnd.apple.mpegurl",
+            "content-length": "211",
+            "accept-ranges": "bytes",
+            "server": "AIS Streaming Server 8.6.7"
+          },
+          "headers_ms": 1484,
+          "bytes": 211,
+          "total_ms": 1484
+        }
+      ],
+      "observed": {
+        "signature": "EXTM3U",
+        "kind": "HLS",
+        "hls_tags": [
+          "#EXT-X-STREAM-INF"
+        ]
+      }
+    },
+    {
+      "stationuuid": "6a1440b2-e6f0-11e9-a96c-52543be04c81",
+      "name": "France Culture",
+      "countrycode": "FR",
+      "state": "",
+      "codec": "AAC",
+      "bitrate": 192,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-12T00:13:51Z",
+      "lastcheckoktime_iso8601": "2026-12-12T00:13:51Z",
+      "url": "http://icecast.radiofrance.fr/franceculture-hifi.aac",
+      "resolved": "http://icecast.radiofrance.fr/franceculture-hifi.aac",
+      "exchanges": [
+        {
+          "url": "http://icecast.radiofrance.fr/franceculture-hifi.aac",
+          "dns_ms": 62,
+          "peer": "163.172.166.148",
+          "phase": "body",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/aac",
+            "accept-ranges": "none",
+            "transfer-encoding": "chunked",
+            "icy-br": "192",
+            "server": "nginx"
+          },
+          "headers_ms": 484,
+          "bytes": 32768,
+          "total_ms": 531
+        }
+      ],
+      "observed": {
+        "signature": "fff14c8040bffc21",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "bit_rate": "194179"
+          }
+        ],
+        "format": {
+          "format_name": "aac"
+        }
+      }
+    },
+    {
+      "stationuuid": "9617a958-0601-11e8-ae97-52543be04c81",
+      "name": "Radio Paradise Main Mix (EU) 320k AAC",
+      "countrycode": "US",
+      "state": "California",
+      "codec": "AAC",
+      "bitrate": 320,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T17:44:46Z",
+      "lastcheckoktime_iso8601": "2026-12-13T17:44:46Z",
+      "url": "http://stream-uk1.radioparadise.com/aac-320",
+      "resolved": "http://stream-uk1.radioparadise.com/aac-320",
+      "exchanges": [
+        {
+          "url": "http://stream-uk1.radioparadise.com/aac-320",
+          "dns_ms": 62,
+          "peer": "89.38.98.155",
+          "phase": "body",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/aac",
+            "icy-br": "320",
+            "server": "openresty/1.17.8.2"
+          },
+          "headers_ms": 125,
+          "bytes": 32768,
+          "total_ms": 187
+        }
+      ],
+      "observed": {
+        "signature": "fff1508072412c21",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "320176"
+          }
+        ],
+        "format": {
+          "format_name": "aac"
+        }
+      }
+    },
+    {
+      "stationuuid": "4ad5bdc7-01e5-47c9-a1f9-751671b4707e",
+      "name": " CAPITAL - The UK's No.1 Hit Music Station",
+      "countrycode": "GB",
+      "state": "England",
+      "codec": "AAC",
+      "bitrate": 48,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T10:13:22Z",
+      "lastcheckoktime_iso8601": "2026-12-13T10:13:22Z",
+      "url": "https://media-ssl.musicradio.com/CapitalUK",
+      "resolved": "https://media-ssl.musicradio.com/CapitalUK",
+      "exchanges": [
+        {
+          "url": "https://media-ssl.musicradio.com/CapitalUK",
+          "dns_ms": 0,
+          "peer": "81.20.49.120",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/aac",
+            "accept-ranges": "none",
+            "icy-br": "48"
+          },
+          "headers_ms": 672,
+          "bytes": 32768,
+          "total_ms": 719
+        }
+      ],
+      "observed": {
+        "signature": "fff15c8020217021",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "HE-AAC",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "48005"
+          }
+        ],
+        "format": {
+          "format_name": "aac"
+        }
+      }
+    },
+    {
+      "stationuuid": "cc3e7596-3e86-4e70-88e6-12b18cf1f019",
+      "name": "EsRadio (AAC HQ)",
+      "countrycode": "ES",
+      "state": "Madrid",
+      "codec": "AAC+",
+      "bitrate": 56,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T16:19:33Z",
+      "lastcheckoktime_iso8601": "2026-12-13T16:19:33Z",
+      "url": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-high.aac",
+      "resolved": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-high.aac",
+      "exchanges": [
+        {
+          "url": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-high.aac",
+          "dns_ms": 16,
+          "peer": "116.203.117.84",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/aacp",
+            "icy-br": "56",
+            "icy-metaint": "0",
+            "server": "AIS Streaming Server 9.2.0"
+          },
+          "headers_ms": 1047,
+          "bytes": 32768,
+          "total_ms": 1484
+        }
+      ],
+      "observed": {
+        "signature": "fff95c4046c00001",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "HE-AACv2",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "97431"
+          }
+        ],
+        "format": {
+          "format_name": "aac"
+        }
+      }
+    },
+    {
+      "stationuuid": "fe702991-5136-4db5-967a-aa406732de18",
+      "name": "esRadio",
+      "countrycode": "ES",
+      "state": "Madrid",
+      "codec": "MP3",
+      "bitrate": 56,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T14:50:12Z",
+      "lastcheckoktime_iso8601": "2026-12-13T14:50:12Z",
+      "url": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-high.mp3",
+      "resolved": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-high.mp3",
+      "exchanges": [
+        {
+          "url": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-high.mp3",
+          "dns_ms": 0,
+          "peer": "116.203.117.84",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/mpeg",
+            "icy-br": "56",
+            "icy-metaint": "0",
+            "server": "AIS Streaming Server 9.2.0"
+          },
+          "headers_ms": 1110,
+          "bytes": 32768,
+          "total_ms": 1547
+        }
+      ],
+      "observed": {
+        "signature": "fffb9204000002e8",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "128000"
+          }
+        ],
+        "format": {
+          "format_name": "mp3"
+        }
+      }
+    },
+    {
+      "stationuuid": "17edf96d-0b55-43da-bd72-79b45d0f0eb3",
+      "name": "EsRadio",
+      "countrycode": "ES",
+      "state": "Madrid",
+      "codec": "MP3",
+      "bitrate": 56,
+      "hls": 0,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-13T16:09:05Z",
+      "lastcheckoktime_iso8601": "2026-12-13T16:09:05Z",
+      "url": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-low.mp3",
+      "resolved": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-low.mp3",
+      "exchanges": [
+        {
+          "url": "https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-low.mp3",
+          "dns_ms": 0,
+          "peer": "116.203.117.84",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "audio/mpeg",
+            "icy-br": "56",
+            "icy-metaint": "0",
+            "server": "AIS Streaming Server 9.2.0"
+          },
+          "headers_ms": 969,
+          "bytes": 32768,
+          "total_ms": 1406
+        }
+      ],
+      "observed": {
+        "signature": "fffb52040002014a",
+        "ffprobe_exit": 0,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "bit_rate": "64000"
+          }
+        ],
+        "format": {
+          "format_name": "mp3"
+        }
+      }
+    },
+    {
+      "stationuuid": "fb0909b1-8aa9-4b0f-9b9b-d2a7043a1595",
+      "name": "Onda Cero Madrid Sur",
+      "countrycode": "ES",
+      "state": "Madrid, Comunidad de",
+      "codec": "AAC",
+      "bitrate": 128,
+      "hls": 1,
+      "lastcheckok": 1,
+      "lastchecktime_iso8601": "2026-12-11T19:35:43Z",
+      "lastcheckoktime_iso8601": "2026-12-11T19:35:43Z",
+      "url": "https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MADRID_SURAAC.m3u8",
+      "resolved": "https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MADRID_SURAAC.m3u8",
+      "exchanges": [
+        {
+          "url": "https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MADRID_SURAAC.m3u8",
+          "dns_ms": 0,
+          "peer": "140.248.137.89",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {
+            "content-length": "0",
+            "accept-ranges": "bytes",
+            "retry-after": "0",
+            "server": "Varnish"
+          },
+          "headers_ms": 547
+        },
+        {
+          "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/OC_MADRID_SURAAC.m3u8?[redacted]",
+          "dns_ms": 0,
+          "peer": "208.80.55.240",
+          "phase": "headers",
+          "tls": "TLSv1.3",
+          "status": 302,
+          "headers": {},
+          "headers_ms": 906
+        },
+        {
+          "url": "https://22183.live.streamtheworld.com:443/OC_MADRID_SURAAC/HLS/playlist.m3u8?[redacted]",
+          "dns_ms": 203,
+          "peer": "208.92.53.78",
+          "phase": "body",
+          "tls": "TLSv1.3",
+          "status": 200,
+          "headers": {
+            "content-type": "application/vnd.apple.mpegurl",
+            "content-length": "195",
+            "accept-ranges": "none"
+          },
+          "headers_ms": 1688,
+          "bytes": 195,
+          "total_ms": 1688
+        }
+      ],
+      "observed": {
+        "signature": "EXTM3U",
+        "kind": "HLS",
+        "hls_tags": [
+          "#EXT-X-STREAM-INF",
+          "#EXT-X-VERSION"
+        ]
+      }
+    }
+  ]
+}
