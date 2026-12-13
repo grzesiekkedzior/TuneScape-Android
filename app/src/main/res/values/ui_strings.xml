@@ -139,4 +139,22 @@
     <string name="codec_mp3">MP3</string>
     <string name="codec_aac">AAC</string>
     <string name="playback_reconnect_exhausted">Could not reconnect to this station</string>
+    <string name="artwork_storage">Artwork &amp; Storage</string>
+    <string name="station_artwork">Station artwork</string>
+    <string name="station_artwork_description">Download and display station logos.</string>
+    <string name="artwork_saving">Saving artwork preference…</string>
+    <string name="artwork_save_failed">Could not save artwork preference. The previous setting was restored.</string>
+    <string name="artwork_cache">Artwork cache</string>
+    <string name="artwork_usage_kib">%1$.2f KiB / %2$d MiB</string>
+    <string name="artwork_usage_mib">%1$.2f MiB / %2$d MiB</string>
+    <string name="artwork_usage_loading">Measuring… / %1$d MiB</string>
+    <string name="artwork_usage_unavailable">Usage unavailable / %1$d MiB</string>
+    <string name="artwork_clear">Clear artwork cache</string>
+    <string name="artwork_clear_description">Your favorite stations and settings will not be affected.</string>
+    <string name="artwork_clearing">Clearing artwork cache…</string>
+    <string name="artwork_cleared">Artwork cache cleared.</string>
+    <string name="artwork_clear_failed">Could not clear all cached artwork.</string>
+    <string name="artwork_clear_confirm">Clear artwork cache?</string>
+    <string name="artwork_clear_action">Clear cache</string>
+    <string name="artwork_clear_cancel">Cancel</string>
 </resources>

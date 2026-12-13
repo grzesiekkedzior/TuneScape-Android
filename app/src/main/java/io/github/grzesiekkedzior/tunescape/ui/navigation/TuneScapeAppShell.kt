@@ -105,6 +105,7 @@ internal fun TuneScapeAppShell(
     settings: SettingsState = SettingsState(),
     onSelectTheme: ((ThemeId) -> Unit)? = null,
     onSelectInteraction: ((StationInteraction) -> Unit)? = null,
+    onSelectArtwork: ((Boolean) -> Unit)? = null,
     onTapStation: ((RadioStation) -> Unit)? = null,
     onTapFavorite: ((String) -> Unit)? = null,
 ) {
@@ -252,7 +253,7 @@ internal fun TuneScapeAppShell(
                         )
                     }
                 }
-                else -> SettingsScreen(settings, onSelectTheme, onSelectInteraction)
+                else -> SettingsScreen(settings, onSelectTheme, onSelectInteraction, stationArtwork, onSelectArtwork)
             }
             if (favorites != null) SnackbarHost(notices, Modifier.align(Alignment.BottomCenter))
         }

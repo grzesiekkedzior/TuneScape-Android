@@ -117,6 +117,8 @@ internal fun memorySettings(scope: CoroutineScope) = SettingsRepository(object :
     override fun commitTheme(id: String) = true
     override fun readInteractionValue() = null
     override fun commitInteraction(id: String) = true
+    override fun readArtworkValue() = null
+    override fun commitArtwork(enabled: Boolean) = true
 }, scope)
 
 private object EmptyFavorites : FavoritesRepository {

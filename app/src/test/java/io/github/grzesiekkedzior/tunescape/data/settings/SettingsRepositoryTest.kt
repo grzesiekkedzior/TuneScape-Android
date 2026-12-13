@@ -28,6 +28,86 @@ class SettingsRepositoryTest {
     fun stopWorker() = worker.cancel()
 
     @Test
+    fun artworkDefaultsToEnabledAndInvalidTypesAreUntouchedUntilAnExplicitSave() = runBlocking {
+        for (original in listOf(null, "false", 0, false)) {
+            val storage = MemoryThemeStorage().apply { artwork = original }
+            val admission = CopyOnWriteArrayList<Boolean>()
+            val settings = SettingsRepository(storage, worker) { admission += it }
+            val restored = settings.restored()
+            assertEquals(original != false, restored.selectedArtwork)
+            assertEquals(when (original) {
+                null -> SettingsSource.Default
+                false -> SettingsSource.Stored
+                else -> SettingsSource.Invalid
+            }, restored.artworkSource)
+            assertEquals(listOf(original != false), admission)
+            assertEquals(original, storage.artwork)
+            if (original != false) {
+                settings.selectArtwork(false)
+                assertFalse(settings.allSettled().confirmed.artworkEnabled)
+                assertEquals(false, storage.artwork)
+                assertEquals(listOf(false), storage.artworkCommits)
+            }
+            assertFalse(SettingsRepository(storage, worker).restored().selectedArtwork)
+        }
+    }
+
+    @Test
+    fun failedArtworkMutationClosesThenRestoresAdmissionAndOtherSettingsStillCommit() = runBlocking {
+        val gate = CommitGate()
+        val storage = MemoryThemeStorage("dark").apply {
+            artwork = true
+            writeArtwork = { gate.waitForRelease(); false }
+        }
+        val admission = CopyOnWriteArrayList<Boolean>()
+        val settings = SettingsRepository(storage, worker) { admission += it }
+        settings.restored()
+        try {
+            settings.selectArtwork(false)
+            gate.awaitEntry()
+            assertFalse(settings.state.value.selectedArtwork)
+            assertTrue(settings.state.value.confirmed.artworkEnabled)
+            settings.selectStationInteraction(StationInteraction.PlayButtonOnly)
+            settings.selectTheme(ThemeId.Ivory)
+        } finally {
+            gate.release()
+        }
+        val settled = settings.allSettled()
+        assertTrue(settled.artworkSaveFailed)
+        assertEquals(listOf(true, false, true), admission)
+        assertEquals(AppSettings(ThemeId.Ivory, StationInteraction.PlayButtonOnly, true), settled.confirmed)
+        assertEquals(settled.confirmed, SettingsRepository(storage, worker).restored().confirmed)
+    }
+
+    @Test
+    fun threeSimultaneousKeysRetainOneLatestPendingValueEach() = runBlocking {
+        val gate = CommitGate()
+        val storage = MemoryThemeStorage("dark").apply {
+            artwork = true
+            write = { if (it == "classic") gate.waitForRelease(); true }
+        }
+        val settings = SettingsRepository(storage, worker)
+        settings.restored()
+        try {
+            settings.selectTheme(ThemeId.Classic)
+            gate.awaitEntry()
+            repeat(30) { index ->
+                settings.selectArtwork(index % 2 == 0)
+                settings.selectTheme(ThemeId.entries[index % ThemeId.entries.size])
+                settings.selectStationInteraction(StationInteraction.entries[index % 2])
+            }
+            assertEquals(false, settings.state.value.pendingArtwork)
+            assertTrue(storage.artworkCommits.isEmpty())
+        } finally {
+            gate.release()
+        }
+        val confirmed = settings.allSettled().confirmed
+        assertEquals(AppSettings(ThemeId.entries[29 % ThemeId.entries.size], StationInteraction.PlayButtonOnly, false), confirmed)
+        assertEquals(listOf(false), storage.artworkCommits)
+        assertEquals(confirmed, SettingsRepository(storage, worker).restored().confirmed)
+    }
+
+    @Test
     fun interactionIdsRoundTripAndUnsupportedDataRemainsUntilSelection() = runBlocking {
         assertEquals(listOf("entire_row", "play_button_only"), StationInteraction.entries.map { it.id })
         val storage = MemoryThemeStorage()
@@ -114,7 +194,7 @@ class SettingsRepositoryTest {
     fun missingPreferenceUsesDarkAndAUserCanExplicitlySaveTheDefault() = runBlocking {
         val storage = MemoryThemeStorage()
         val settings = SettingsRepository(storage, worker)
-        assertEquals(SettingsState(source = SettingsSource.Default, interactionSource = SettingsSource.Default), settings.restored())
+        assertEquals(SettingsState(source = SettingsSource.Default, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default), settings.restored())
         assertTrue(storage.commits.isEmpty())
         settings.selectTheme(ThemeId.Dark)
         assertEquals(SettingsSource.Stored, settings.settled().source)
@@ -147,7 +227,7 @@ class SettingsRepositoryTest {
         for (raw in listOf("future-theme", "System", " ivory ", 2, true, setOf("dark"))) {
             val storage = MemoryThemeStorage(raw)
             val settings = SettingsRepository(storage, worker)
-            assertEquals(SettingsState(source = SettingsSource.Invalid, interactionSource = SettingsSource.Default), settings.restored())
+            assertEquals(SettingsState(source = SettingsSource.Invalid, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default), settings.restored())
             assertEquals(raw, storage.raw)
             assertTrue(storage.commits.isEmpty())
             settings.selectTheme(ThemeId.Ivory)
@@ -160,10 +240,10 @@ class SettingsRepositoryTest {
     fun readExceptionFallsBackWithoutWritingAndAnExplicitRetryCanRecover() = runBlocking {
         val storage = MemoryThemeStorage().apply { failRead = true }
         val settings = SettingsRepository(storage, worker)
-        assertEquals(SettingsState(source = SettingsSource.Unavailable, interactionSource = SettingsSource.Default), settings.restored())
+        assertEquals(SettingsState(source = SettingsSource.Unavailable, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default), settings.restored())
         assertTrue(storage.commits.isEmpty())
         settings.selectTheme(ThemeId.Nordic)
-        assertEquals(SettingsState(AppSettings(ThemeId.Nordic), SettingsSource.Stored, interactionSource = SettingsSource.Default), settings.settled())
+        assertEquals(SettingsState(AppSettings(ThemeId.Nordic), SettingsSource.Stored, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default), settings.settled())
     }
 
     @Test
@@ -182,11 +262,11 @@ class SettingsRepositoryTest {
         } finally {
             block.release()
         }
-        assertEquals(SettingsState(AppSettings(ThemeId.Classic), SettingsSource.Stored, saveFailed = true, interactionSource = SettingsSource.Default),
+        assertEquals(SettingsState(AppSettings(ThemeId.Classic), SettingsSource.Stored, saveFailed = true, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default),
             settings.settled())
         storage.write = { true }
         settings.selectTheme(ThemeId.Ivory)
-        assertEquals(SettingsState(AppSettings(ThemeId.Ivory), SettingsSource.Stored, interactionSource = SettingsSource.Default), settings.settled())
+        assertEquals(SettingsState(AppSettings(ThemeId.Ivory), SettingsSource.Stored, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default), settings.settled())
     }
 
     @Test
@@ -237,7 +317,7 @@ class SettingsRepositoryTest {
         } finally {
             block.release()
         }
-        assertEquals(SettingsState(AppSettings(ThemeId.Dark), SettingsSource.Stored, interactionSource = SettingsSource.Default), settings.settled())
+        assertEquals(SettingsState(AppSettings(ThemeId.Dark), SettingsSource.Stored, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default), settings.settled())
         assertEquals(listOf("nordic", "dark"), storage.commits)
         assertEquals("dark", storage.raw)
     }
@@ -281,7 +361,7 @@ class SettingsRepositoryTest {
     private suspend fun SettingsRepository.settled() = withTimeout(5_000) { state.first { it.pendingTheme == null } }
 
     private suspend fun SettingsRepository.allSettled() = withTimeout(5_000) {
-        state.first { it.pendingTheme == null && it.pendingInteraction == null }
+        state.first { it.pendingTheme == null && it.pendingInteraction == null && it.pendingArtwork == null }
     }
 
     private class CommitGate {
@@ -316,6 +396,15 @@ private class MemoryThemeStorage(@Volatile var raw: Any? = null) : SettingsStora
     @Volatile var write: (String) -> Boolean = { true }
     @Volatile var interaction: Any? = null
     @Volatile var writeInteraction: (String) -> Boolean = { true }
+    @Volatile var artwork: Any? = null
+    @Volatile var writeArtwork: (Boolean) -> Boolean = { true }
+    val artworkCommits = CopyOnWriteArrayList<Boolean>()
+
+    override fun readArtworkValue(): Any? = artwork
+    override fun commitArtwork(enabled: Boolean): Boolean {
+        artworkCommits += enabled
+        return writeArtwork(enabled).also { if (it) artwork = enabled }
+    }
 
     override fun readInteractionValue(): Any? = interaction
     override fun commitInteraction(id: String): Boolean {

@@ -1,6 +1,7 @@
 package io.github.grzesiekkedzior.tunescape.data.artwork
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -9,10 +10,55 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withContext
 import org.junit.Assert.*
 import org.junit.Test
 
 class ArtworkRequestsTest {
+    @Test
+    fun retirementDropsSharedAndPendingResultsButKeepsAnActivePermitUntilCleanup() = runBlocking {
+        withTimeout(3_000) {
+            val queue = ArtworkRequests<String>(this, activeLimit = 1, pendingLimit = 2)
+            val started = CompletableDeferred<Unit>()
+            val cleaning = CompletableDeferred<Unit>()
+            val finishCleanup = CompletableDeferred<Unit>()
+            val one = async(start = CoroutineStart.UNDISPATCHED) {
+                queue.obtain("same") {
+                    started.complete(Unit)
+                    try {
+                        awaitCancellation()
+                    } finally {
+                        withContext(NonCancellable) {
+                            cleaning.complete(Unit)
+                            finishCleanup.await()
+                        }
+                    }
+                }
+            }
+            started.await()
+            val shared = async(start = CoroutineStart.UNDISPATCHED) {
+                queue.obtain("same") { error("Duplicate artwork ran") }
+            }
+            val pending = async(start = CoroutineStart.UNDISPATCHED) {
+                queue.obtain("pending") { error("Retired pending artwork ran") }
+            }
+            queue.retireAll()
+            try {
+                assertEquals(listOf(null, null, null), listOf(one, shared, pending).awaitAll())
+                cleaning.await()
+                assertNull(queue.obtain("blocked", admit = { false }) { error("Disabled artwork ran") })
+                val next = async(start = CoroutineStart.UNDISPATCHED) { queue.obtain("same") { "fresh" } }
+                assertEquals(1, queue.stats().active)
+                assertEquals(1, queue.stats().pending)
+                assertFalse(next.isCompleted)
+                finishCleanup.complete(Unit)
+                assertEquals("fresh", next.await())
+                assertEquals(1, queue.stats().peakActive)
+            } finally {
+                finishCleanup.complete(Unit)
+            }
+        }
+    }
     @Test
     fun lastConsumerCancelsWorkButOtherConsumerKeepsSharedWorkAlive() = runBlocking {
         withTimeout(3_000) {

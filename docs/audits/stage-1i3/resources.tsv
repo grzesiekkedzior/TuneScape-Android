@@ -1,0 +1,12 @@
+Probe	Observation	Value
+Focused 5 settings UI	Artwork switch to confirmed off (ms)	19
+Focused 5 playback	Open-close cycles in Now Playing	20
+Focused 5 playback	Playback owners / audio connections / catalog calls / artwork requests	1 / 1 / 1 / 1
+Focused 5 playback	PSS KiB / file descriptors / threads	181124 / 205 / 54
+Focused 5 artwork	Unique candidates / network calls during enabled demand	100 / 100
+Focused 5 artwork	Peak active / pending artwork operations	4 / 20
+Focused 5 artwork	Logical disk bytes / files / memory allocation bytes	14100 / 100 / 307200
+Focused 5 artwork	Measured cache hits after the batch	1
+Focused 5 artwork	Additional requests with artwork disabled	0
+Focused 5 artwork	Twenty confirmed clear durations in ms	8,4,1,1,1,1,1,1,2,0,1,0,1,1,1,0,1,1,0,2
+Focused 5 artwork	PSS KiB / file descriptors / threads	160797 / 144 / 50

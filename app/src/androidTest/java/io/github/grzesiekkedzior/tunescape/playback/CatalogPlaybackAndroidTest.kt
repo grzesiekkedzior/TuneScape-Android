@@ -80,6 +80,87 @@ import org.junit.Test
 @OptIn(markerClass = [UnstableApi::class])
 class CatalogPlaybackAndroidTest {
     @Test
+    fun artworkMaintenanceKeepsLiveAudioMetadataSavedStationAndCatalogOwners() = withCache { directory ->
+        runBlocking {
+            val png = artworkFixture(64, 64, Color.MAGENTA)
+            val store = StationArtworkStore(directory, initiallyEnabled = false, fetch = { _, request, _ ->
+                request()
+                EncodedArtwork(png, "image/png")
+            })
+            withStageSettings(store::setEnabled) { settings ->
+                ControlledRadio().use { radio ->
+                    val server = radio.server()
+                    server.enqueue(toneResponse(false, title = "Artwork isolation title", copies = 128))
+                    val station = RadioStation("art-live", "Artwork Live Radio", radio.url(server, "one"),
+                        faviconUrl = "https://fixture.example/active-artwork")
+                    val catalog = CatalogFixture(listOf(station), listOf(station))
+                    val database = File(directory, FAVORITES_DATABASE_NAME)
+                    val favorites = SqliteFavoritesRepository(app, databaseFile = { database })
+                    try {
+                        favorites.load()
+                        favorites.add(station)
+                        val saved = favorites.state.value.collection
+                        withPlayback(radio, catalog, PlaybackOutputEvidence(), store, favorites) { _, engines ->
+                            ui.text(station.name)
+                            awaitCondition { store.stats().diskBytes > 0 }
+                            clickRowControl(station.name, "Play")
+                            awaitEngine(engines, station.id, PlaybackPhase.Playing)
+                            ui.text("Now playing · LIVE · Artwork isolation title")
+                            val owner = main { engines.single() }
+                            val revision = main { owner.state.value.selectionRevision }
+                            val catalogCalls = catalog.popularOffsets.toList()
+                            val preferences = settings.state.value.confirmed
+                            main { settings.selectArtwork(false) }
+                            withTimeout(10_000) { settings.state.first { it.pendingArtwork == null && !it.confirmed.artworkEnabled } }
+                            val artworkRequests = store.stats().requests
+                            ui.click("Favorites")
+                            ui.text(station.name)
+                            captureArtworkEvidence("artwork-disabled-favorites-and-mini")
+                            openNowPlaying(ui)
+                            ui.text("Artwork isolation title")
+                            assertFalse(hasArtworkColor(Color.MAGENTA))
+                            captureArtworkEvidence("artwork-disabled-now-playing")
+                            ui.click(app.getString(R.string.close_now_playing))
+                            ui.click("Settings")
+                            main { store.clearCache() }
+                            withTimeout(10_000) { store.state.first {
+                                it.clearResult == io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkClearResult.Cleared
+                            } }
+                            assertEquals(0L, store.stats().diskBytes)
+                            assertEquals(artworkRequests, store.stats().requests)
+                            assertEquals(1, server.requestCount)
+                            assertEquals(1, main { engines.size })
+                            assertSame(owner, main { engines.single() })
+                            assertEquals(revision, main { owner.state.value.selectionRevision })
+                            awaitEngine(engines, station.id, PlaybackPhase.Playing)
+                            ui.text("Now playing · LIVE · Artwork isolation title")
+                            assertEquals(saved, favorites.state.value.collection)
+                            assertEquals(preferences.copy(artworkEnabled = false), settings.state.value.confirmed)
+                            assertEquals(catalogCalls, catalog.popularOffsets.toList())
+                            if (InstrumentationRegistry.getArguments().getString("stage1i3Evidence") == "true") {
+                                repeat(20) {
+                                    openNowPlaying(ui)
+                                    ui.text("Artwork isolation title")
+                                    refreshPlayerViewport()
+                                    ui.click(app.getString(R.string.close_now_playing))
+                                }
+                                assertEquals(artworkRequests, store.stats().requests)
+                                assertEquals(1, server.requestCount)
+                                awaitEngine(engines, station.id, PlaybackPhase.Playing)
+                                Log.i("TuneScapeArtworkSettings", "now_playing_cycles=20 playback_owners=${main { engines.size }}" +
+                                    " audio_connections=${server.requestCount} catalog_calls=${catalog.popularOffsets.size}" +
+                                    " artwork_requests=$artworkRequests ${resources()}")
+                            }
+                        }
+                    } finally {
+                        favorites.close()
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     fun rowAndArtworkPlayWhileNestedHeartAndButtonOnlyGesturesStayIndependent() = runBlocking {
         withStageSettings { settings ->
             ControlledRadio().use { radio ->
@@ -296,10 +377,12 @@ class CatalogPlaybackAndroidTest {
         }
     }
 
-    private suspend fun withStageSettings(action: suspend (SettingsRepository) -> Unit) {
+    private suspend fun withStageSettings(
+        setArtwork: (Boolean) -> Unit = {}, action: suspend (SettingsRepository) -> Unit,
+    ) {
         val scope = CoroutineScope(SupervisorJob())
         val name = "stage1i2a_${UUID.randomUUID()}"
-        val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, name), scope)
+        val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, name), scope, setArtwork)
         app.settingsRepositoryForTest = settings
         try {
             withTimeout(10_000) { settings.state.first { it.isRestored } }
@@ -316,6 +399,14 @@ class CatalogPlaybackAndroidTest {
     private fun captureStage(name: String) {
         if (!stageEvidence) return
         val directory = File(app.filesDir, "stage-1i2a").apply { check(isDirectory || mkdirs()) }
+        openScreenCapture().use { source ->
+            File(directory, "$name.png").outputStream().use { destination -> source.copyTo(destination) }
+        }
+    }
+
+    private fun captureArtworkEvidence(name: String) {
+        if (InstrumentationRegistry.getArguments().getString("stage1i3Evidence") != "true") return
+        val directory = File(app.filesDir, "stage-1i3").apply { check(isDirectory || mkdirs()) }
         openScreenCapture().use { source ->
             File(directory, "$name.png").outputStream().use { destination -> source.copyTo(destination) }
         }
@@ -666,6 +757,11 @@ class CatalogPlaybackAndroidTest {
                         ui.text("Now Playing")
                         assertEquals(1, http.requestCount)
                         assertTrue(automation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK))
+                        ui.await {
+                            refreshPlayerViewport()
+                            ui.visible("Appearance") || ui.visible("Artwork & Storage")
+                        }
+                        if (!ui.visible("GPL-3.0-only")) ui.scrollForward()
                         ui.text("GPL-3.0-only")
                         captureNow("12-returned-origin")
                         openNowPlaying(ui)

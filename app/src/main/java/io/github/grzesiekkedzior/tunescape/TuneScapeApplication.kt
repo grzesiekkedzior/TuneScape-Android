@@ -18,7 +18,7 @@ internal open class TuneScapeApplication : Application() {
     // Both the unexported service and the Activity run on this process's main looper.
     var hasRetainedPlaybackSession = false
 
-    private val artwork = lazy { StationArtworkStore(cache = { cacheDir }) }
+    private val artwork = lazy { StationArtworkStore(cache = { cacheDir }, initiallyEnabled = false) }
     open val stationArtwork: StationArtworkStore? get() = artwork.value
 
     open val stationRepository: StationRepository by lazy {
@@ -28,7 +28,9 @@ internal open class TuneScapeApplication : Application() {
     open val favoritesRepository: FavoritesRepository by lazy { SqliteFavoritesRepository(this) }
 
     open val settingsRepository: SettingsRepository by lazy {
-        SettingsRepository(SharedPreferencesSettingsStorage(this), CoroutineScope(SupervisorJob()))
+        SettingsRepository(SharedPreferencesSettingsStorage(this), CoroutineScope(SupervisorJob())) {
+            artwork.value.setEnabled(it)
+        }
     }
 
     open fun createPlaybackEngine(): ExoPlayerPlaybackEngine = ExoPlayerPlaybackEngine(this)

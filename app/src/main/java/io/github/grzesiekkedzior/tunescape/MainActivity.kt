@@ -143,6 +143,7 @@ class MainActivity : ComponentActivity() {
                     settings = settings,
                     onSelectTheme = settingsRepository::selectTheme,
                     onSelectInteraction = settingsRepository::selectStationInteraction,
+                    onSelectArtwork = settingsRepository::selectArtwork,
                     favorites = favorites,
                     onPlayFavorite = { id -> playFavorite(id, fromRow = false) },
                     onTapFavorite = { id -> playFavorite(id, fromRow = true) },

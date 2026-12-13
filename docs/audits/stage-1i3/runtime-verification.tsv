@@ -1,0 +1,17 @@
+Attempt	Scope	Result	Observation
+Initial compile	Offline Debug, JVM and test APK	Passed	The previous 272 JVM cases passed before additions.
+Focused 1	Controlled Android cases	Failed	Seven passed. The new switch test expected an Android widget class that Compose did not expose. It now verifies the actual checkable and clickable semantics.
+Focused 2 build	Synchronization of the Popular fixture	Failed	The replacement wait referenced a helper absent in the existing fixture. It was replaced with the resumed Activity callback and a bounded latch.
+Focused 3	Isolated API 37	Passed	Twelve Android cases passed in 44.059 s, including DNS cancellation, shared in-flight cancellation, decoding, atomic rename, Favorites and playback isolation.
+Focused 4	Isolated API 37	Passed	Twelve Android cases passed in 34.471 s, including the eight theme selections, System light and dark, 1.35 font scaling and landscape.
+Process seed 4	Dedicated Boolean fixture	Passed	The disabled preference was confirmed in 3.917 s with catalog rows visible and zero admitted artwork operations.
+Process restore 4	Fresh process after force-stop	Passed	The saved disabled preference restored in 3.913 s with catalog rows visible and zero admitted artwork operations.
+Connected 1	Full API 37 regression	Failed	132 passed and 14 opt-ins skipped. The added Settings section moved the earlier license assertion below the viewport, and the pending-catalog test missed the loading state before observing its stalled call. Build time was 10m 35s.
+Focused 5	Isolated API 37	Passed	Fourteen cases passed in 63.240 s, including replays of both failed cases, all theme choices, 20 Now Playing cycles during audio, disabled artwork and maintenance stress.
+Process seed and restore 5	Fresh-process artwork admission	Passed	Seed took 3.978 s and restore took 3.707 s. Disabled catalog rows admitted zero artwork work.
+Connected 2	Full API 37 regression	Failed	133 passed and 14 opt-ins skipped. Both prior failures passed. The Theme test scrolled past all radio options into the new Artwork section. Build time was 9m 16s.
+Replacement 1	Debug package replacement	Failed	Gradle removed the test APK during connected-suite cleanup and the initial restore command could not start instrumentation.
+Replacement 2	Debug package replacement	Failed	The test APK was installed again, but the dedicated test preference had also been removed by the preceding Gradle cleanup. The replacement fixture needed to be seeded after that cleanup.
+Replacement 3	Stage 1I.2A and Stage 1I.3 APK replacement	Passed	Seeded dedicated storage after Gradle cleanup, installed both signed APKs in order, and restored the disabled flag in 4.195 s with no admitted startup artwork work.
+Theme replay	Theme choices, durable theme updates and pending catalog cancellation	Passed	Three regular Android cases passed in 57.221 s with the latest test driver on the isolated API 37 emulator.
+Connected 3	Final full API 37 regression	Passed	134 passed and 14 opt-ins skipped. All prior failures passed. Build time was 10m 26s.

@@ -20,6 +20,7 @@ internal class ArtworkRequests<T>(
     private val scope: CoroutineScope,
     private val activeLimit: Int = MAX_ACTIVE_ARTWORK,
     private val pendingLimit: Int = MAX_PENDING_ARTWORK,
+    private val lock: Any = Any(),
 ) {
     private class Work<T>(val key: String, val load: suspend () -> T?) {
         val result = CompletableDeferred<T?>()
@@ -27,15 +28,15 @@ internal class ArtworkRequests<T>(
         var job: Job? = null
     }
 
-    private val lock = Any()
     private val byKey = mutableMapOf<String, Work<T>>()
     private val pending = ArrayDeque<Work<T>>()
     private var stats = ArtworkQueueStats()
 
     fun stats(): ArtworkQueueStats = synchronized(lock) { stats }
 
-    suspend fun obtain(key: String, load: suspend () -> T?): T? {
+    suspend fun obtain(key: String, admit: () -> Boolean = { true }, load: suspend () -> T?): T? {
         val work = synchronized(lock) {
+            if (!admit()) return null
             val existing = byKey[key]
             if (existing != null) {
                 existing.users++
@@ -70,6 +71,20 @@ internal class ArtworkRequests<T>(
             }
             job?.cancel()
         }
+    }
+
+    fun retireAll() {
+        val activeJobs = synchronized(lock) {
+            val retired = byKey.values.toList()
+            byKey.clear()
+            pending.clear()
+            stats = stats.copy(pending = 0, cancelled = stats.cancelled + retired.size)
+            retired.mapNotNull { work ->
+                work.result.complete(null)
+                work.job
+            }
+        }
+        if (activeJobs.isNotEmpty()) scope.launch { activeJobs.forEach { it.cancel() } }
     }
 
     // Called with lock held. Lazy creation ensures the job is published before its completion callback.

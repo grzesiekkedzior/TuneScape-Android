@@ -558,3 +558,8 @@ The same repository also owns the station interaction preference. Its bounded wr
 
 The Activity maps station content taps to eligible select, retry and resume operations using the existing authoritative playback presentation. The explicit station controls and Favorites hearts retain their own actions. Now Playing derives waveform activity from the connected, unsuppressed playback snapshot. UI lifecycle, focus, screen interactivity and motion scale control the draw loop. [Stage 1I.2A playback activity](stages/STAGE-1I.2A.md#playback-activity)
 
+## Station artwork preference and maintenance
+
+Stage 1I.3 adds the Boolean `artwork_enabled_v1` setting to the existing private `tunescape_settings` file. The settings worker serializes its writes with theme and interaction writes. Its synchronous in-process admission callback applies restoration, optimistic changes and rollback to the application-owned artwork store. The store starts with admission closed while the setting is restored independently of station discovery and the playback service.
+
+The store owns artwork generations, admission and cache maintenance. Disabling or clearing retires queued and shared results, invalidates the artwork shown by Compose, and keeps active worker slots until their jobs finish. Disk mutation and clearing use one cache monitor on IO workers. The generation is checked at disk entry and around rename. The cache-size view measures owned regular files in `station-artwork-v1` while Settings is visible. [Stage 1I.3](stages/STAGE-1I.3.md)

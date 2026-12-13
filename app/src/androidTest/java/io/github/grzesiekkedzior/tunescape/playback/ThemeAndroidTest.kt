@@ -220,6 +220,8 @@ class ThemeAndroidTest {
             override fun commitTheme(id: String) = false
             override fun readInteractionValue() = null
             override fun commitInteraction(id: String) = false
+            override fun readArtworkValue() = null
+            override fun commitArtwork(enabled: Boolean) = false
         }, settingsScope)
         app.settingsRepositoryForTest = settings
         ActivityScenario.launch(MainActivity::class.java).use {
@@ -330,6 +332,8 @@ class ThemeAndroidTest {
     private class TimedThemeStorage(private val delegate: SettingsStorage) : SettingsStorage {
         override fun readInteractionValue(): Any? = delegate.readInteractionValue()
         override fun commitInteraction(id: String) = delegate.commitInteraction(id)
+        override fun readArtworkValue() = delegate.readArtworkValue()
+        override fun commitArtwork(enabled: Boolean) = delegate.commitArtwork(enabled)
         val peak = AtomicInteger()
         val durations = CopyOnWriteArrayList<Long>()
         private val active = AtomicInteger()
@@ -726,7 +730,10 @@ class ThemeAndroidTest {
     private fun themeOption(choice: ThemeId, clickable: Boolean = true): AccessibilityNodeInfo? {
         refreshPlayerViewport()
         val nodes = ui.nodes().toList()
-        fun matches(node: AccessibilityNodeInfo) = node.isCheckable && (!clickable || node.isClickable)
+        val selector = nodes.firstOrNull { it.viewIdResourceName == "theme-selector" }
+        if (selector?.stateDescription?.toString() == "Theme choices collapsed") return null
+        fun matches(node: AccessibilityNodeInfo) = node.isCheckable && (!clickable || node.isClickable) &&
+            node.viewIdResourceName != "station-artwork-switch"
         nodes.firstOrNull { it.viewIdResourceName == "theme-${choice.id}" && matches(it) }?.let { return it }
         val name = app.getString(choice.label)
         val labels = nodes.filter { it.text?.toString() == name }
@@ -741,7 +748,10 @@ class ThemeAndroidTest {
             .filter { it.isCheckable }
             .mapNotNull { node -> ThemeId.entries.firstOrNull { "theme-${it.id}" == node.viewIdResourceName } }
             .minOfOrNull { it.ordinal }
-        val direction = if (firstVisible != null && choice.ordinal < firstVisible) {
+        // A fast accessibility scroll can land below all choices in the following Settings sections.
+        val direction = if ((firstVisible != null && choice.ordinal < firstVisible) ||
+            (firstVisible == null && selector == null)
+        ) {
             AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
         } else AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
         scrollSettings(nodes, direction)

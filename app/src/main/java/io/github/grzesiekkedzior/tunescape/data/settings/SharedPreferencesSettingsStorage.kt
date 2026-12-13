@@ -7,6 +7,7 @@ import androidx.annotation.WorkerThread
 internal const val SETTINGS_FILE = "tunescape_settings"
 internal const val THEME_KEY = "theme_id_v1"
 internal const val STATION_INTERACTION_KEY = "station_interaction_v1"
+internal const val ARTWORK_ENABLED_KEY = "artwork_enabled_v1"
 
 internal class SharedPreferencesSettingsStorage(
     context: Context,
@@ -27,14 +28,21 @@ internal class SharedPreferencesSettingsStorage(
     @WorkerThread
     override fun commitInteraction(id: String): Boolean = commitValue(STATION_INTERACTION_KEY, id)
 
-    private fun commitValue(key: String, id: String): Boolean {
+    @WorkerThread
+    override fun readArtworkValue(): Any? = preferences.all[ARTWORK_ENABLED_KEY]
+
+    @WorkerThread
+    override fun commitArtwork(enabled: Boolean): Boolean = commitValue(ARTWORK_ENABLED_KEY, enabled)
+
+    private fun commitValue(key: String, value: Any): Boolean {
         val editor = preferences.edit()
         // SharedPreferences can retain a failed edit in memory and include it in a later disk write.
         for ((dirtyKey, confirmedValue) in unconfirmed) {
             if (dirtyKey != key) editor.restore(dirtyKey, confirmedValue)
         }
         if (key !in unconfirmed) unconfirmed[key] = preferences.all[key]
-        val saved = editor.putString(key, id).commit()
+        editor.restore(key, value)
+        val saved = editor.commit()
         if (saved) unconfirmed.clear()
         return saved
     }

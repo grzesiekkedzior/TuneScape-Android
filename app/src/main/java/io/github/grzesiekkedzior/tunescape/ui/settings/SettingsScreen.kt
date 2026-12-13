@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.data.settings.SettingsState
+import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.model.StationInteraction
 import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
@@ -51,6 +52,8 @@ internal fun SettingsScreen(
     settings: SettingsState,
     onSelect: ((ThemeId) -> Unit)?,
     onInteraction: ((StationInteraction) -> Unit)?,
+    artwork: StationArtworkStore? = null,
+    onArtwork: ((Boolean) -> Unit)? = null,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     var interactionExpanded by rememberSaveable { mutableStateOf(false) }
@@ -144,6 +147,10 @@ internal fun SettingsScreen(
             HorizontalDivider(color = UiColors.divider)
         }
         Spacer(Modifier.height(12.dp))
+        if (artwork != null && onArtwork != null) {
+            ArtworkSettings(settings, artwork, onArtwork)
+            Spacer(Modifier.height(12.dp))
+        }
         ScreenSectionHeader(stringResource(R.string.about))
         SettingsLine(stringResource(R.string.license), stringResource(R.string.license_value))
         SettingsLine(stringResource(R.string.station_directory), stringResource(R.string.station_directory_value))
@@ -175,7 +182,7 @@ internal val ThemeId.label: Int
     }
 
 @Composable
-private fun SettingsLine(label: String, value: String, modifier: Modifier = Modifier) {
+internal fun SettingsLine(label: String, value: String, modifier: Modifier = Modifier) {
     Row(
         modifier.fillMaxWidth().heightIn(min = Metrics.lineRow).padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),

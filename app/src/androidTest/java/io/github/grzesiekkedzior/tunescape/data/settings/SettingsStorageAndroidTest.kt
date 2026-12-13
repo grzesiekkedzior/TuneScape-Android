@@ -60,9 +60,27 @@ class SettingsStorageAndroidTest {
     }
 
     @Test
+    fun artworkUsesNativeBooleanAndPreservesEarlierValuesEvenAfterRepairingAWrongType() = runBlocking {
+        val preferences = app.getSharedPreferences(name, Context.MODE_PRIVATE)
+        assertTrue(preferences.edit().putString(ARTWORK_ENABLED_KEY, "false").putInt("unrelated", 31)
+            .putString(THEME_KEY, "nordic").putString(STATION_INTERACTION_KEY, "play_button_only").commit())
+        val settings = repository()
+        assertTrue(settings.restored().selectedArtwork)
+        assertEquals(SettingsSource.Invalid, settings.state.value.artworkSource)
+        assertEquals("false", preferences.all[ARTWORK_ENABLED_KEY])
+        settings.selectArtwork(false)
+        val saved = withTimeout(10_000) { settings.state.first { it.pendingArtwork == null } }
+        assertFalse(saved.confirmed.artworkEnabled)
+        assertEquals(false, preferences.all[ARTWORK_ENABLED_KEY])
+        assertTrue(file.readText().contains("<boolean name=\"$ARTWORK_ENABLED_KEY\" value=\"false\""))
+        assertEquals(AppSettings(ThemeId.Nordic, StationInteraction.PlayButtonOnly, false), repository().restored().confirmed)
+        assertEquals(31, preferences.getInt("unrelated", 0))
+    }
+
+    @Test
     fun platformStorageCreatesPrivateFileAndReopensEveryId() = runBlocking {
         val settings = repository()
-        assertEquals(SettingsState(source = SettingsSource.Default, interactionSource = SettingsSource.Default), settings.restored())
+        assertEquals(SettingsState(source = SettingsSource.Default, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default), settings.restored())
         assertFalse(file.exists())
         val preferences = app.getSharedPreferences(name, Context.MODE_PRIVATE)
         assertTrue(preferences.edit().putInt("fixture_unrelated", 37).commit())
@@ -85,7 +103,7 @@ class SettingsStorageAndroidTest {
         assertEquals(7, preferences.getInt(THEME_KEY, -1))
         assertTrue(preferences.edit().putString(THEME_KEY, "future-theme").commit())
         val reopened = repository()
-        assertEquals(SettingsState(source = SettingsSource.Invalid, interactionSource = SettingsSource.Default), reopened.restored())
+        assertEquals(SettingsState(source = SettingsSource.Invalid, interactionSource = SettingsSource.Default, artworkSource = SettingsSource.Default), reopened.restored())
         assertEquals("future-theme", preferences.getString(THEME_KEY, null))
         reopened.selectTheme(ThemeId.Nordic)
         assertEquals(ThemeId.Nordic, reopened.settled().confirmed.theme)

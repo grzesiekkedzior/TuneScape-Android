@@ -27,6 +27,8 @@ class ThemePalettesTest {
             override fun commitTheme(id: String) = true
             override fun readInteractionValue() = null
             override fun commitInteraction(id: String) = true
+            override fun readArtworkValue() = null
+            override fun commitArtwork(enabled: Boolean) = true
         }
         try {
             withTimeout(5_000) {

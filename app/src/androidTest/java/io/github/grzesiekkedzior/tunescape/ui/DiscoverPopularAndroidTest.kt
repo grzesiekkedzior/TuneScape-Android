@@ -6,6 +6,9 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleCallback
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.PlaybackTestApplication
 import io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketFixture
@@ -18,6 +21,7 @@ import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.model.StationPage
 import io.github.grzesiekkedzior.tunescape.model.StationQuery
 import java.io.File
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CompletableDeferred
@@ -58,7 +62,7 @@ class DiscoverPopularAndroidTest {
             assertEquals("true", url.queryParameter("reverse"))
             assertEquals("true", url.queryParameter("hidebroken"))
 
-            scenario.recreate()
+            recreateWhileLoading()
             text("Loading popular stations…")
             assertEquals(1, mirror.requestCount)
             assertTrue(showPage.complete(Unit))
@@ -95,6 +99,26 @@ class DiscoverPopularAndroidTest {
             click("Popular")
             text("Fixture Radio")
             assertEquals(2, mirror.requestCount)
+        }
+    }
+
+    private fun recreateWhileLoading() {
+        val monitor = ActivityLifecycleMonitorRegistry.getInstance()
+        val resumed = CountDownLatch(1)
+        lateinit var previous: MainActivity
+        val callback = ActivityLifecycleCallback { activity, stage ->
+            if (stage == Stage.RESUMED && activity is MainActivity && activity !== previous) resumed.countDown()
+        }
+        // The spinner can keep the main queue busy while ActivityScenario waits for global idleness.
+        instrumentation.runOnMainSync {
+            previous = monitor.getActivitiesInStage(Stage.RESUMED).filterIsInstance<MainActivity>().single()
+            monitor.addLifecycleCallback(callback)
+            previous.recreate()
+        }
+        try {
+            assertTrue("Recreated Popular Activity never resumed", resumed.await(10, TimeUnit.SECONDS))
+        } finally {
+            instrumentation.runOnMainSync { monitor.removeLifecycleCallback(callback) }
         }
     }
 
@@ -137,8 +161,17 @@ class DiscoverPopularAndroidTest {
         val mirror = fixture.server(MIRROR_A)
         mirror.enqueue(MockResponse.Builder().onResponseStart(SocketEffect.Stall).build())
         mirror.enqueueJson(POPULATED)
-        withActivity(fixture.repository(fixture.api(MIRROR_A))) {
+        val allowRequest = CompletableDeferred<Unit>()
+        val real = fixture.repository(fixture.api(MIRROR_A))
+        val repository = object : StationRepository by real {
+            override suspend fun getStationPage(query: StationQuery, limit: Int, offset: Int): StationPage {
+                if (query == StationQuery.Popular) allowRequest.await()
+                return real.getStationPage(query, limit, offset)
+            }
+        }
+        withActivity(repository) {
             text("Loading popular stations…")
+            assertTrue(allowRequest.complete(Unit))
             mirror.recorded()
             click("Settings")
             text("GPL-3.0-only")
@@ -164,8 +197,12 @@ class DiscoverPopularAndroidTest {
         }
     }
 
-    private fun nodes(): Sequence<AccessibilityNodeInfo> =
-        accessibility.rootInActiveWindow?.let(::tree) ?: emptySequence()
+    private fun nodes(): Sequence<AccessibilityNodeInfo> {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            accessibility.clearCache()
+        }
+        return accessibility.rootInActiveWindow?.let(::tree) ?: emptySequence()
+    }
 
     private fun tree(node: AccessibilityNodeInfo): Sequence<AccessibilityNodeInfo> = sequence {
         yield(node)
