@@ -1,0 +1,28 @@
+generator=he-v1 encoder=c2.android.aac.encoder requested_aot=5 csd=2b920800
+generator=he-v2 encoder=c2.android.aac.encoder requested_aot=29 csd=eb8a0800
+case=slow-adts-zero-icy decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=1284 pos_ms=220 input=41 output=34
+case=flac.ogg-https decoder=c2.android.flac.decoder mime=audio/flac container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=367 pos_ms=279 input=12 output=8
+case=opus.ogg-http decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=270 pos_ms=334 input=53 output=46
+case=vorbis.ogg-https decoder=c2.android.vorbis.decoder mime=audio/vorbis container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=364 pos_ms=290 input=49 output=41
+case=native.flac-https decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=427 pos_ms=277 input=12 output=8
+case=opus.ogg-https decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=334 pos_ms=313 input=45 output=41
+case=native.flac-http decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=369 pos_ms=289 input=12 output=8
+case=vorbis.ogg-http decoder=c2.android.vorbis.decoder mime=audio/vorbis container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=280 pos_ms=293 input=48 output=41
+case=slow-adts-zero-icy decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=1238 pos_ms=216 input=41 output=34
+case=flac.ogg-https decoder=c2.android.flac.decoder mime=audio/flac container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=355 pos_ms=292 input=15 output=8
+case=opus.ogg-http decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=322 pos_ms=334 input=52 output=46
+case=icy-absent decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=504 pos_ms=225 input=42 output=34
+case=icy-negative decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=436 pos_ms=204 input=44 output=33
+case=icy-malformed decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=457 pos_ms=213 input=42 output=34
+case=icy-empty decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=455 pos_ms=220 input=42 output=34
+case=icy-oversized-title decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=452 pos_ms=205 input=42 output=33
+case=icy-malformed-title decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=445 pos_ms=214 input=46 output=34
+case=he-v1.aac-https decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=2 codecs=mp4a.40.2 startup_ms=1071 pos_ms=217 input=23 output=17
+case=vorbis.ogg-https decoder=c2.android.vorbis.decoder mime=audio/vorbis container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=344 pos_ms=281 input=48 output=40
+case=native.flac-https decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=397 pos_ms=277 input=12 output=8
+case=he-v2.aac-https decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=1 codecs=mp4a.40.2 startup_ms=738 pos_ms=207 input=23 output=17
+case=opus.ogg-https decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=362 pos_ms=289 input=40 output=36
+case=native.flac-http decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=331 pos_ms=276 input=12 output=8
+case=he-v2-sniff legacy_bytes=131076 current_bytes=618
+case=reconnection-pause-resume-switch decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=0 pos_ms=276 input=12 output=8
+case=vorbis.ogg-http decoder=c2.android.vorbis.decoder mime=audio/vorbis container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=289 pos_ms=289 input=44 output=40

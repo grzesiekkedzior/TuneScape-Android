@@ -35,6 +35,7 @@ internal data class PlaybackPresentation(
     val liveTitle: String? = null,
     val streamInfo: PlaybackStreamInfo? = null,
     val failure: PlaybackFailure.Kind? = null,
+    val lastFailure: PlaybackFailure.Kind? = null,
     val commandFailed: Boolean = false,
     val favoriteSelection: FavoriteSelection? = null,
     val isActivelyPlaying: Boolean = false,
@@ -271,6 +272,7 @@ internal class PlaybackViewModel(
                     (status == PlayerStatus.Playing || status == PlayerStatus.Buffering || status == PlayerStatus.Interrupted)
             },
             failure = snapshot?.failure?.kind.takeIf { status == PlayerStatus.StreamFailed },
+            lastFailure = snapshot?.failure?.lastFailure.takeIf { status == PlayerStatus.StreamFailed },
             commandFailed = commandFailed && status != PlayerStatus.ControllerFailed,
             favoriteSelection = selected?.id?.let { id ->
                 snapshot?.selectionRevision?.takeIf { connection == Connection.Connected && pending == null && !stopping }

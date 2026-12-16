@@ -274,7 +274,8 @@ internal class PlaybackOperations(
     }
 
     private fun retryDelay(failure: PlaybackFailure): Long? = when (failure.kind) {
-        Kind.DnsFailure, Kind.ConnectionFailure, Kind.ReadInactivity, Kind.StreamEnded, Kind.PreparationTimeout -> 0
+        Kind.DnsFailure, Kind.ConnectionFailure, Kind.ConnectionTimeout, Kind.ReadInactivity,
+        Kind.StreamEnded, Kind.PreparationTimeout -> 0
         Kind.HttpFailure -> when (failure.httpStatus) {
             500, 502, 504 -> 0
             503 -> (failure.retryAfterMillis ?: 0).takeIf { it <= retryDelays.last() }

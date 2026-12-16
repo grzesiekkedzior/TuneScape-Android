@@ -14,7 +14,6 @@ import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
@@ -23,23 +22,14 @@ import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
-import androidx.media3.extractor.ExtractorsFactory
-import androidx.media3.extractor.mp3.Mp3Extractor
 import androidx.media3.extractor.metadata.icy.IcyHeaders
-import androidx.media3.extractor.ts.AdtsExtractor
 import io.github.grzesiekkedzior.tunescape.BuildConfig
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure.Kind
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamCalls
-import io.github.grzesiekkedzior.tunescape.playback.stream.StreamDnsException
-import io.github.grzesiekkedzior.tunescape.playback.stream.StreamException
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamHttpClient
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
-import java.net.SocketTimeoutException
-import java.net.UnknownHostException
 import java.util.concurrent.atomic.AtomicReference
-import javax.net.ssl.SSLException
-import javax.net.ssl.SSLPeerUnverifiedException
 import okhttp3.HttpUrl
 
 /** The playback owner constructs, commands and releases this engine on the main looper. */
@@ -133,10 +123,7 @@ internal class ExoPlayerPlaybackEngine(
         calls = owned
         val source = ProgressiveMediaSource.Factory(
             OkHttpDataSource.Factory(owned).setUserAgent("TuneScape/${BuildConfig.VERSION_NAME}"),
-            ExtractorsFactory {
-                arrayOf(Mp3Extractor(Mp3Extractor.FLAG_DISABLE_ID3_METADATA or Mp3Extractor.FLAG_DISABLE_ARTWORK_METADATA),
-                    AdtsExtractor())
-            },
+            ProgressiveStreamExtractors,
         ).setLoadErrorHandlingPolicy(object : DefaultLoadErrorHandlingPolicy(0) {
             override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
                 val failure = classifyPlaybackFailure(info.exception)
@@ -175,6 +162,9 @@ internal class ExoPlayerPlaybackEngine(
             val codec = when (format.sampleMimeType) {
                 MimeTypes.AUDIO_MPEG -> DecoderCodec.Mp3
                 MimeTypes.AUDIO_AAC -> DecoderCodec.Aac
+                MimeTypes.AUDIO_VORBIS -> DecoderCodec.Vorbis
+                MimeTypes.AUDIO_OPUS -> DecoderCodec.Opus
+                MimeTypes.AUDIO_FLAC -> DecoderCodec.Flac
                 else -> null
             }
             val bitrate = format.averageBitrate.takeUnless { it == format.icyHeaders()?.bitrate }
@@ -184,9 +174,14 @@ internal class ExoPlayerPlaybackEngine(
         override fun onTracksChanged(time: AnalyticsListener.EventTime, tracks: Tracks) {
             if (time.mediaPeriodId == null) return
             val generation = time.generation() ?: return
+            val audioGroups = tracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO }
+            if (audioGroups.isNotEmpty() && audioGroups.none { it.isSupported }) {
+                handler.post { operations.failed(generation, PlaybackFailure(Kind.DecoderFailure)) }
+                return
+            }
             // ProgressiveMediaPeriod enriches the track description with ICY response headers.
-            val icy = tracks.groups.firstNotNullOfOrNull { group ->
-                if (group.type != C.TRACK_TYPE_AUDIO || !group.isSelected) null else {
+            val icy = audioGroups.firstNotNullOfOrNull { group ->
+                if (!group.isSelected) null else {
                     (0 until group.length).firstNotNullOfOrNull { index ->
                         if (group.isTrackSelected(index)) group.getTrackFormat(index).icyHeaders() else null
                     }
@@ -262,28 +257,4 @@ internal class ExoPlayerPlaybackEngine(
     private fun requireMainThread(): Looper = Looper.getMainLooper().also {
         check(Looper.myLooper() == it) { "Playback commands require the main looper." }
     }
-}
-
-@OptIn(markerClass = [UnstableApi::class])
-private fun classifyPlaybackFailure(error: Throwable): PlaybackFailure {
-    val causes = generateSequence(error) { it.cause?.takeUnless { cause -> cause === it } }.take(12).toList()
-    for (cause in causes) {
-        when (cause) {
-            is StreamException -> return cause.failure
-            is StreamDnsException -> return cause.failure
-        }
-    }
-    val kind = when {
-        causes.any { it is SSLPeerUnverifiedException } -> Kind.TlsHostname
-        causes.any { it is SSLException } -> Kind.TlsTrust
-        causes.any { it is UnknownHostException } -> Kind.DnsFailure
-        causes.any { it is SocketTimeoutException } &&
-            causes.any { it is HttpDataSource.HttpDataSourceException && it.type == HttpDataSource.HttpDataSourceException.TYPE_READ } ->
-            Kind.ReadInactivity
-        error is androidx.media3.common.ParserException ||
-            error is PlaybackException && error.errorCode in 3000..3999 -> Kind.UnsupportedMedia
-        error is PlaybackException && error.errorCode in 4000..4999 -> Kind.DecoderFailure
-        else -> Kind.ConnectionFailure
-    }
-    return PlaybackFailure(kind)
 }

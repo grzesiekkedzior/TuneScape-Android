@@ -152,6 +152,9 @@ internal fun TuneScapeAppShell(
     }
     val statusText = if (liveStatus == null) null else when {
         player.commandFailed -> stringResource(R.string.player_command_failed)
+        player.failure == Kind.RetryExhausted && player.lastFailure != null ->
+            stringResource(R.string.playback_reconnect_exhausted_with_reason,
+                stringResource(player.lastFailure.playbackMessage))
         player.failure != null -> stringResource(player.failure.playbackMessage)
         inPlayer && liveStatus == PlayerStatus.Playing -> stringResource(R.string.live_radio)
         else -> stringResource(liveStatus.title)
@@ -290,14 +293,21 @@ private val FavoriteResult.message: Int get() = when (this) {
 }
 
 private val Kind.playbackMessage: Int get() = when (this) {
-    Kind.InvalidUrl, Kind.UnsupportedScheme, Kind.ProhibitedDestination, Kind.RedirectPolicy ->
+    Kind.InvalidUrl, Kind.ProhibitedDestination, Kind.RedirectPolicy ->
         R.string.playback_address_rejected
+    Kind.UnsupportedScheme, Kind.UnsupportedProtocol -> R.string.playback_protocol_unavailable
+    Kind.InvalidPlaylist -> R.string.playback_playlist_invalid
     Kind.TlsTrust, Kind.TlsHostname -> R.string.playback_secure_connection_failed
-    Kind.UnsupportedMedia, Kind.DecoderFailure -> R.string.playback_format_unavailable
-    Kind.PreparationTimeout, Kind.ReadInactivity -> R.string.playback_stream_timeout
+    Kind.UnsupportedMedia, Kind.InvalidMedia -> R.string.playback_format_unavailable
+    Kind.DecoderFailure -> R.string.playback_decoder_unavailable
+    Kind.DnsFailure -> R.string.playback_dns_failed
+    Kind.ConnectionFailure -> R.string.playback_connection_failed
+    Kind.StationUnavailable -> R.string.playback_station_unavailable
+    Kind.HttpFailure, Kind.RateLimited -> R.string.playback_http_failed
+    Kind.ConnectionTimeout, Kind.PreparationTimeout, Kind.ReadInactivity -> R.string.playback_stream_timeout
     Kind.RetryExhausted -> R.string.playback_reconnect_exhausted
     Kind.StreamEnded -> R.string.playback_stream_interrupted
-    else -> R.string.playback_failed
+    Kind.Released -> R.string.playback_failed
 }
 
 @Composable

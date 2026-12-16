@@ -89,7 +89,8 @@ internal fun MiniPlayer(
                 Text(station.name, style = UiType.stationTitle, color = UiColors.text,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(listOfNotNull(statusText, liveTitle).joinToString(" · "),
-                    style = UiType.meta, color = UiColors.miniSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    style = UiType.meta, color = UiColors.miniSecondary,
+                    maxLines = if ('\n' in statusText) 2 else 1, overflow = TextOverflow.Ellipsis)
             }
         }
         IconAction(control.glyph, stringResource(control.label), UiColors.text, toggle.takeIf { control != null })
@@ -225,6 +226,9 @@ private fun StreamDetails(station: PlaybackStation, country: String?, info: Play
     val decoder = when (info.decoderCodec) {
         DecoderCodec.Mp3 -> stringResource(R.string.codec_mp3)
         DecoderCodec.Aac -> stringResource(R.string.codec_aac)
+        DecoderCodec.Vorbis -> stringResource(R.string.codec_vorbis)
+        DecoderCodec.Opus -> stringResource(R.string.codec_opus)
+        DecoderCodec.Flac -> stringResource(R.string.codec_flac)
         null -> null
     }
     val format = listOfNotNull(decoder, info.decoderBitrateKbps?.let { stringResource(R.string.bitrate, it) })

@@ -1,0 +1,191 @@
+case=onda-madrid elapsed_ms=45 platform_dns=answers=1 v6=0 public=1
+case=onda-madrid elapsed_ms=3192 phase=dns
+case=onda-madrid elapsed_ms=3197 dns_answers=1 v6=0
+case=onda-madrid elapsed_ms=3199 phase=tcp
+case=onda-madrid elapsed_ms=3247 phase=tls
+case=onda-madrid elapsed_ms=3780 tls=TLS_1_3
+case=onda-madrid elapsed_ms=3852 http=302 mime=other icy_interval=null
+case=onda-madrid elapsed_ms=3860 phase=dns
+case=onda-madrid elapsed_ms=3908 dns_answers=1 v6=0
+case=onda-madrid elapsed_ms=3908 phase=tcp
+case=onda-madrid elapsed_ms=3948 phase=tls
+case=onda-madrid elapsed_ms=4465 tls=TLS_1_3
+case=onda-madrid elapsed_ms=4504 http=302 mime=other icy_interval=null
+case=onda-madrid elapsed_ms=4509 phase=dns
+case=onda-madrid elapsed_ms=4552 dns_answers=1 v6=0
+case=onda-madrid elapsed_ms=4552 phase=tcp
+case=onda-madrid elapsed_ms=4590 phase=tls
+case=onda-madrid elapsed_ms=5100 tls=TLS_1_3
+case=onda-madrid elapsed_ms=5221 http=302 mime=other icy_interval=null
+case=onda-madrid elapsed_ms=5225 phase=dns
+case=onda-madrid elapsed_ms=5506 dns_answers=1 v6=0
+case=onda-madrid elapsed_ms=5506 phase=tcp
+case=onda-madrid elapsed_ms=5544 phase=tls
+case=onda-madrid elapsed_ms=6060 tls=TLS_1_3
+case=onda-madrid elapsed_ms=6872 http=200 mime=application/vnd.apple.mpegurl icy_interval=null
+case=onda-madrid elapsed_ms=6891 first_body_bytes=184
+case=onda-madrid elapsed_ms=6901 phase=Error failure=PlaybackFailure(kind=UnsupportedProtocol, httpStatus=null, retryAfterMillis=null, lastFailure=null, media3ErrorCode=null, resolverFailure=null) bytes=184 track=null decoder=null comparative=false
+case=esradio-mp3 elapsed_ms=581 platform_dns=answers=24 v6=0 public=24
+case=esradio-mp3 elapsed_ms=3940 phase=dns
+case=esradio-mp3 elapsed_ms=3951 call_failure=StreamDnsException dns_reason=UnusableAnswer
+case=esradio-mp3 elapsed_ms=3960 phase=Connecting failure=PlaybackFailure(kind=DnsFailure, httpStatus=null, retryAfterMillis=null, lastFailure=null, media3ErrorCode=2001, resolverFailure=UnusableAnswer) bytes=0 track=null decoder=null comparative=false
+case=esradio-aac elapsed_ms=50 platform_dns=answers=24 v6=0 public=24
+case=esradio-aac elapsed_ms=3227 phase=dns
+case=esradio-aac elapsed_ms=3237 call_failure=StreamDnsException dns_reason=UnusableAnswer
+case=esradio-aac elapsed_ms=3245 phase=Connecting failure=PlaybackFailure(kind=DnsFailure, httpStatus=null, retryAfterMillis=null, lastFailure=null, media3ErrorCode=2001, resolverFailure=UnusableAnswer) bytes=0 track=null decoder=null comparative=false
+case=esradio-mp3-comparison elapsed_ms=5 platform_dns=answers=24 v6=0 public=24
+case=esradio-mp3-comparison elapsed_ms=3244 phase=dns
+case=esradio-mp3-comparison elapsed_ms=3249 dns_answers=1 v6=0
+case=esradio-mp3-comparison elapsed_ms=3251 phase=tcp
+case=esradio-mp3-comparison elapsed_ms=3810 http=200 mime=audio/mpeg icy_interval=1024
+case=esradio-mp3-comparison elapsed_ms=3907 first_body_bytes=1440
+case=esradio-mp3-comparison elapsed_ms=4454 call_failure=SocketException dns_reason=null
+case=esradio-mp3-comparison decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=2 codecs=null startup_ms=1162 pos_ms=205 input=34 output=30
+case=esradio-mp3-comparison elapsed_ms=4484 phase=Playing failure=null bytes=80118 track=audio/mpeg decoder=c2.android.mp3.decoder comparative=true
+case=esradio-aac-comparison elapsed_ms=4 platform_dns=answers=24 v6=0 public=24
+case=esradio-aac-comparison elapsed_ms=3268 phase=dns
+case=esradio-aac-comparison elapsed_ms=3272 dns_answers=1 v6=0
+case=esradio-aac-comparison elapsed_ms=3275 phase=tcp
+case=esradio-aac-comparison elapsed_ms=3324 phase=tls
+case=esradio-aac-comparison elapsed_ms=3860 tls=TLS_1_3
+case=esradio-aac-comparison elapsed_ms=4135 http=200 mime=audio/aacp icy_interval=1024
+case=esradio-aac-comparison elapsed_ms=4542 first_body_bytes=8192
+case=esradio-aac-comparison elapsed_ms=5044 call_failure=SocketException dns_reason=null
+case=esradio-aac-comparison decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=1 codecs=mp4a.40.2 startup_ms=1741 pos_ms=201 input=27 output=17
+case=esradio-aac-comparison elapsed_ms=5076 phase=Playing failure=null bytes=64090 track=audio/mp4a-latm decoder=c2.android.aac.decoder comparative=true
+case=sample-mp3 elapsed_ms=107 platform_dns=answers=1 v6=0 public=1
+case=sample-mp3 elapsed_ms=3288 phase=dns
+case=sample-mp3 elapsed_ms=3294 dns_answers=1 v6=0
+case=sample-mp3 elapsed_ms=3297 phase=tcp
+case=sample-mp3 elapsed_ms=3351 phase=tls
+case=sample-mp3 elapsed_ms=3890 tls=TLS_1_3
+case=sample-mp3 elapsed_ms=4512 http=200 mime=audio/mpeg icy_interval=16000
+case=sample-mp3 elapsed_ms=4544 first_body_bytes=7534
+case=sample-mp3 elapsed_ms=5131 call_failure=SocketException dns_reason=null
+case=sample-mp3 decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=2 codecs=null startup_ms=1779 pos_ms=212 input=34 output=30
+case=sample-mp3 elapsed_ms=5159 phase=Playing failure=null bytes=240260 track=audio/mpeg decoder=c2.android.mp3.decoder comparative=false
+case=sample-aac-lc elapsed_ms=79 platform_dns=answers=5 v6=0 public=5
+case=sample-aac-lc elapsed_ms=3330 phase=dns
+case=sample-aac-lc elapsed_ms=3383 dns_answers=5 v6=0
+case=sample-aac-lc elapsed_ms=3386 phase=tcp
+case=sample-aac-lc elapsed_ms=3948 http=200 mime=audio/aac icy_interval=null
+case=sample-aac-lc elapsed_ms=3975 first_body_bytes=2308
+case=sample-aac-lc elapsed_ms=4544 call_failure=SocketException dns_reason=null
+case=sample-aac-lc decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=48000 channels=2 codecs=mp4a.40.2 startup_ms=1195 pos_ms=207 input=45 output=37
+case=sample-aac-lc elapsed_ms=4575 phase=Playing failure=null bytes=92847 track=audio/mp4a-latm decoder=c2.android.aac.decoder comparative=false
+case=sample-he-v1 elapsed_ms=72 platform_dns=answers=1 v6=0 public=1
+case=sample-he-v1 elapsed_ms=3246 phase=dns
+case=sample-he-v1 elapsed_ms=3253 dns_answers=1 v6=0
+case=sample-he-v1 elapsed_ms=3256 phase=tcp
+case=sample-he-v1 elapsed_ms=3304 phase=tls
+case=sample-he-v1 elapsed_ms=3839 tls=TLS_1_3
+case=sample-he-v1 elapsed_ms=3912 http=200 mime=audio/aac icy_interval=8000
+case=sample-he-v1 elapsed_ms=3949 first_body_bytes=7597
+case=sample-he-v1 elapsed_ms=4527 call_failure=SocketException dns_reason=null
+case=sample-he-v1 decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=2 codecs=mp4a.40.2 startup_ms=1222 pos_ms=211 input=26 output=17
+case=sample-he-v1 elapsed_ms=4556 phase=Playing failure=null bytes=89558 track=audio/mp4a-latm decoder=c2.android.aac.decoder comparative=false
+case=sample-he-v2 elapsed_ms=2 platform_dns=answers=1 v6=0 public=1
+case=sample-he-v2 elapsed_ms=3304 phase=tcp
+case=sample-he-v2 elapsed_ms=3860 http=200 mime=audio/aacp icy_interval=1024
+case=sample-he-v2 elapsed_ms=4199 first_body_bytes=2880
+case=sample-he-v2 elapsed_ms=4705 call_failure=SocketException dns_reason=null
+case=sample-he-v2 decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=1 codecs=mp4a.40.2 startup_ms=1350 pos_ms=215 input=27 output=17
+case=sample-he-v2 elapsed_ms=4735 phase=Playing failure=null bytes=62475 track=audio/mp4a-latm decoder=c2.android.aac.decoder comparative=false
+case=sample-opus elapsed_ms=45 platform_dns=answers=3 v6=0 public=3
+case=sample-opus elapsed_ms=3323 phase=dns
+case=sample-opus elapsed_ms=3330 dns_answers=3 v6=0
+case=sample-opus elapsed_ms=3333 phase=tcp
+case=sample-opus elapsed_ms=3396 phase=tls
+case=sample-opus elapsed_ms=3994 tls=TLS_1_2
+case=sample-opus elapsed_ms=4100 http=200 mime=audio/ogg icy_interval=null
+case=sample-opus elapsed_ms=4156 first_body_bytes=127
+case=sample-opus elapsed_ms=4966 call_failure=SocketException dns_reason=null
+case=sample-opus decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=1531 pos_ms=291 input=50 output=44
+case=sample-opus elapsed_ms=4999 phase=Playing failure=null bytes=368941 track=audio/opus decoder=c2.android.opus.decoder comparative=false
+case=sample-ogg elapsed_ms=66 platform_dns=answers=4 v6=2 public=4
+case=sample-ogg elapsed_ms=3405 phase=dns
+case=sample-ogg elapsed_ms=3411 dns_answers=4 v6=2
+case=sample-ogg elapsed_ms=3415 phase=tcp
+case=sample-ogg elapsed_ms=3461 phase=tls
+case=sample-ogg elapsed_ms=3993 tls=TLS_1_3
+case=sample-ogg elapsed_ms=4080 http=302 mime=other icy_interval=null
+case=sample-ogg elapsed_ms=4091 call_failure=StreamException dns_reason=null
+case=sample-ogg elapsed_ms=4099 phase=Error failure=PlaybackFailure(kind=RedirectPolicy, httpStatus=null, retryAfterMillis=null, lastFailure=null, media3ErrorCode=2001, resolverFailure=null) bytes=0 track=null decoder=null comparative=false
+case=sample-flac elapsed_ms=91 platform_dns=answers=1 v6=0 public=1
+case=sample-flac elapsed_ms=5207 phase=dns
+case=sample-flac elapsed_ms=5218 dns_answers=1 v6=0
+case=sample-flac elapsed_ms=5224 phase=tcp
+case=sample-flac elapsed_ms=5308 phase=tls
+case=sample-flac elapsed_ms=5860 tls=TLS_1_3
+case=sample-flac elapsed_ms=5971 http=200 mime=audio/flac icy_interval=null
+case=sample-flac elapsed_ms=6034 first_body_bytes=86
+case=sample-flac elapsed_ms=7337 call_failure=SocketException dns_reason=null
+case=sample-flac decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=44100 channels=2 codecs=null startup_ms=2084 pos_ms=292 input=11 output=9
+case=sample-flac elapsed_ms=7376 phase=Playing failure=null bytes=53592 track=audio/flac decoder=c2.android.flac.decoder comparative=false
+case=onda-final elapsed_ms=55 platform_dns=answers=1 unique=1 v6=0 public=1
+case=onda-final elapsed_ms=3109 phase=dns
+case=onda-final elapsed_ms=3115 dns_answers=1 v6=0
+case=onda-final elapsed_ms=3118 phase=tcp
+case=onda-final elapsed_ms=3165 phase=tls
+case=onda-final elapsed_ms=3704 tls=TLS_1_3
+case=onda-final elapsed_ms=3760 http=302 mime=other icy_interval=null
+case=onda-final elapsed_ms=3768 phase=dns
+case=onda-final elapsed_ms=3813 dns_answers=1 v6=0
+case=onda-final elapsed_ms=3813 phase=tcp
+case=onda-final elapsed_ms=3849 phase=tls
+case=onda-final elapsed_ms=4359 tls=TLS_1_3
+case=onda-final elapsed_ms=4593 http=302 mime=other icy_interval=null
+case=onda-final elapsed_ms=4598 phase=dns
+case=onda-final elapsed_ms=4645 dns_answers=1 v6=0
+case=onda-final elapsed_ms=4645 phase=tcp
+case=onda-final elapsed_ms=4688 phase=tls
+case=onda-final elapsed_ms=5198 tls=TLS_1_3
+case=onda-final elapsed_ms=5393 http=302 mime=other icy_interval=null
+case=onda-final elapsed_ms=5398 phase=dns
+case=onda-final elapsed_ms=5622 dns_answers=1 v6=0
+case=onda-final elapsed_ms=5623 phase=tcp
+case=onda-final elapsed_ms=5660 phase=tls
+case=onda-final elapsed_ms=6177 tls=TLS_1_3
+case=onda-final elapsed_ms=7015 http=200 mime=application/vnd.apple.mpegurl icy_interval=null
+case=onda-final elapsed_ms=7035 first_body_bytes=184
+case=onda-final elapsed_ms=7045 phase=Error failure=PlaybackFailure(kind=UnsupportedProtocol, httpStatus=null, retryAfterMillis=null, lastFailure=null, media3ErrorCode=null, resolverFailure=null) bytes=184 track=null decoder=null comparative=false
+case=esradio-mp3-final elapsed_ms=600 platform_dns=answers=24 unique=24 v6=0 public=24
+case=esradio-mp3-final elapsed_ms=4039 phase=dns
+case=esradio-mp3-final elapsed_ms=4049 dns_answers=16 v6=0
+case=esradio-mp3-final elapsed_ms=4054 phase=tcp
+case=esradio-mp3-final elapsed_ms=4602 http=200 mime=audio/mpeg icy_interval=1024
+case=esradio-mp3-final elapsed_ms=4809 first_body_bytes=2880
+case=esradio-mp3-final elapsed_ms=5365 call_failure=SocketException dns_reason=null
+case=esradio-mp3-final decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=2 codecs=null startup_ms=1317 pos_ms=204 input=36 output=30
+case=esradio-mp3-final elapsed_ms=5397 phase=Playing failure=null bytes=80117 track=audio/mpeg decoder=c2.android.mp3.decoder comparative=false
+case=esradio-aac-final elapsed_ms=19 platform_dns=answers=24 unique=24 v6=0 public=24
+case=esradio-aac-final elapsed_ms=3218 phase=dns
+case=esradio-aac-final elapsed_ms=3226 dns_answers=16 v6=0
+case=esradio-aac-final elapsed_ms=3230 phase=tcp
+case=esradio-aac-final elapsed_ms=3277 phase=tls
+case=esradio-aac-final elapsed_ms=3801 tls=TLS_1_3
+case=esradio-aac-final elapsed_ms=4013 http=200 mime=audio/aacp icy_interval=1024
+case=esradio-aac-final elapsed_ms=4414 first_body_bytes=8192
+case=esradio-aac-final elapsed_ms=4902 call_failure=SocketException dns_reason=null
+case=esradio-aac-final decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=1 codecs=mp4a.40.2 startup_ms=1630 pos_ms=219 input=26 output=17
+case=esradio-aac-final elapsed_ms=4933 phase=Playing failure=null bytes=64022 track=audio/mp4a-latm decoder=c2.android.aac.decoder comparative=false
+case=esradio-mp3-resumed elapsed_ms=1267 platform_dns=answers=24 unique=24 v6=0 public=24
+case=esradio-mp3-resumed elapsed_ms=7074 phase=dns
+case=esradio-mp3-resumed elapsed_ms=7087 dns_answers=16 v6=0
+case=esradio-mp3-resumed elapsed_ms=7091 phase=tcp
+case=esradio-mp3-resumed elapsed_ms=7631 http=200 mime=audio/mpeg icy_interval=1024
+case=esradio-mp3-resumed elapsed_ms=7703 first_body_bytes=1440
+case=esradio-mp3-resumed elapsed_ms=8770 call_failure=SocketException dns_reason=null
+case=esradio-mp3-resumed decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=2 codecs=null startup_ms=1735 pos_ms=229 input=35 output=31
+case=esradio-mp3-resumed elapsed_ms=8806 phase=Playing failure=null bytes=86602 track=audio/mpeg decoder=c2.android.mp3.decoder comparative=false
+case=esradio-aac-resumed elapsed_ms=53 platform_dns=answers=24 unique=24 v6=0 public=24
+case=esradio-aac-resumed elapsed_ms=7189 phase=dns
+case=esradio-aac-resumed elapsed_ms=7289 dns_answers=16 v6=0
+case=esradio-aac-resumed elapsed_ms=7294 phase=tcp
+case=esradio-aac-resumed elapsed_ms=7362 phase=tls
+case=esradio-aac-resumed elapsed_ms=8082 tls=TLS_1_3
+case=esradio-aac-resumed elapsed_ms=8495 http=200 mime=audio/aacp icy_interval=1024
+case=esradio-aac-resumed elapsed_ms=9043 first_body_bytes=8192
+case=esradio-aac-resumed elapsed_ms=10264 call_failure=SocketException dns_reason=null
+case=esradio-aac-resumed decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=1 codecs=mp4a.40.2 startup_ms=3369 pos_ms=206 input=27 output=17
+case=esradio-aac-resumed elapsed_ms=10304 phase=Playing failure=null bytes=69172 track=audio/mp4a-latm decoder=c2.android.aac.decoder comparative=false

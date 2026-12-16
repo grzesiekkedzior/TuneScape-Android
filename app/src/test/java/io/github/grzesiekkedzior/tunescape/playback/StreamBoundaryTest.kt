@@ -351,6 +351,7 @@ class StreamBoundaryTest {
                         open(attempt, "http://radio.audit.test:8000/live")
                     }
                     assertEquals(Kind.DnsFailure, failure.failure.kind)
+                    assertEquals(PlaybackFailure.ResolverFailure.Timeout, failure.failure.resolverFailure)
                     assertEquals(0L, waiting.count)
                     assertTrue(interrupted.await(5, TimeUnit.SECONDS))
                 }

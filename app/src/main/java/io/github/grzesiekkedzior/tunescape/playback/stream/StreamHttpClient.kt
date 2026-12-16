@@ -4,8 +4,11 @@ import io.github.grzesiekkedzior.tunescape.data.remote.parseRetryAfter
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure.Kind
 import io.github.grzesiekkedzior.tunescape.playback.StreamTransport
+import io.github.grzesiekkedzior.tunescape.playback.httpFailureKind
 import java.io.Closeable
 import java.io.IOException
+import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.net.Proxy
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.ScheduledThreadPoolExecutor
@@ -18,10 +21,14 @@ import okhttp3.CookieJar
 import okhttp3.Dispatcher
 import okhttp3.Dns
 import okhttp3.EventListener
+import okhttp3.Handshake
+import okhttp3.Headers
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
+
+internal const val STREAM_DNS_ANSWER_LIMIT = 64
 
 /** Foreground owner resources. Each attempt receives a disposable DNS view and pool. */
 internal class StreamHttpClient(
@@ -41,7 +48,7 @@ internal class StreamHttpClient(
     }.apply { removeOnCancelPolicy = true }
 
     fun openAttempt(transport: (StreamTransport) -> Unit): StreamCalls {
-        val dns = ValidatingDns(dnsWorkers, lookup, policy.dnsMillis)
+        val dns = ValidatingDns(dnsWorkers, lookup, policy.dnsMillis, answerLimit = STREAM_DNS_ANSWER_LIMIT)
         val pool = ConnectionPool(0, 1, TimeUnit.MINUTES)
         val client = OkHttpClient.Builder()
             .dispatcher(dispatcher)
@@ -64,10 +71,20 @@ internal class StreamHttpClient(
                 val listener = observe(call)
                 object : EventListener() {
                     override fun callStart(call: Call) = listener.callStart(call)
+                    override fun dnsStart(call: Call, domainName: String) = listener.dnsStart(call, domainName)
+                    override fun dnsEnd(call: Call, domainName: String, inetAddressList: List<InetAddress>) =
+                        listener.dnsEnd(call, domainName, inetAddressList)
+                    override fun connectStart(call: Call, inetSocketAddress: InetSocketAddress, proxy: Proxy) =
+                        listener.connectStart(call, inetSocketAddress, proxy)
                     override fun responseBodyStart(call: Call) = listener.responseBodyStart(call)
                     override fun responseBodyEnd(call: Call, byteCount: Long) = listener.responseBodyEnd(call, byteCount)
                     override fun canceled(call: Call) = listener.canceled(call)
-                    override fun secureConnectStart(call: Call) { phase?.arm(call) }
+                    override fun secureConnectStart(call: Call) {
+                        phase?.arm(call)
+                        listener.secureConnectStart(call)
+                    }
+                    override fun secureConnectEnd(call: Call, handshake: Handshake?) =
+                        listener.secureConnectEnd(call, handshake)
                     override fun requestHeadersStart(call: Call) { phase?.arm(call) }
                     override fun responseHeadersEnd(call: Call, response: Response) {
                         phase?.disarm()
@@ -122,19 +139,23 @@ internal class StreamHttpClient(
     private fun responseFailure(response: Response): StreamException {
         val retryAfter = parseRetryAfter(response.header("Retry-After"), System.currentTimeMillis())
             ?.inWholeMilliseconds?.coerceAtMost(60_000)
-        val kind = if (response.code == 429) Kind.RateLimited else Kind.HttpFailure
-        return StreamException(PlaybackFailure(kind, response.code, retryAfter))
+        return StreamException(PlaybackFailure(httpFailureKind(response.code), response.code, retryAfter))
     }
 
     private fun Response.withCheckedIcyHeaders(): Response {
         // Media3 logs malformed numeric fields as received and converts icy-br from kbps to bps.
-        val validBitrate = headers.values("icy-br").all { (it.toIntOrNull() ?: 0) in 1..Int.MAX_VALUE / 1_000 }
-        val validInterval = headers.values("icy-metaint").all { (it.toIntOrNull() ?: 0) > 0 }
+        val validBitrate = headers.hasOptionalIcyInteger("icy-br", Int.MAX_VALUE / 1_000)
+        val validInterval = headers.hasOptionalIcyInteger("icy-metaint", Int.MAX_VALUE)
         if (validBitrate && validInterval) return this
         val builder = newBuilder()
         if (!validBitrate) builder.removeHeader("icy-br")
         if (!validInterval) builder.removeHeader("icy-metaint")
         return builder.build()
+    }
+
+    private fun Headers.hasOptionalIcyInteger(name: String, maximum: Int): Boolean {
+        val values = values(name)
+        return values.isEmpty() || (values.singleOrNull()?.toIntOrNull() ?: 0) in 1..maximum
     }
 }
 

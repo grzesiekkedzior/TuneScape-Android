@@ -70,6 +70,8 @@ internal object PlaybackSessionProtocol {
             failure.httpStatus?.let { putInt("httpStatus", it) }
             failure.retryAfterMillis?.let { putLong("retryAfterMillis", it) }
             putString("lastFailure", failure.lastFailure?.name)
+            failure.media3ErrorCode?.let { putInt("media3ErrorCode", it) }
+            putString("resolverFailure", failure.resolverFailure?.name)
         }
     }
 
@@ -96,6 +98,8 @@ internal object PlaybackSessionProtocol {
                     httpStatus = extras.getInt("httpStatus").takeIf { extras.containsKey("httpStatus") },
                     retryAfterMillis = extras.getLong("retryAfterMillis").takeIf { extras.containsKey("retryAfterMillis") },
                     lastFailure = extras.enum<PlaybackFailure.Kind>("lastFailure"),
+                    media3ErrorCode = extras.getInt("media3ErrorCode").takeIf { extras.containsKey("media3ErrorCode") },
+                    resolverFailure = extras.enum<PlaybackFailure.ResolverFailure>("resolverFailure"),
                 )
             },
         )

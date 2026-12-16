@@ -24,6 +24,9 @@ import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleCallback
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
@@ -58,6 +61,7 @@ import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -753,7 +757,7 @@ class CatalogPlaybackAndroidTest {
                                 else shell("settings put system font_scale $originalScale")
                             }
                         }
-                        scenario.recreate()
+                        recreateWhilePlaying()
                         ui.text("Now Playing")
                         assertEquals(1, http.requestCount)
                         assertTrue(automation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK))
@@ -927,7 +931,11 @@ class CatalogPlaybackAndroidTest {
                 ui.replace("failure")
                 ui.text(rejected.name)
                 clickRowControl(rejected.name, "Play")
-                ui.text("Stream address rejected")
+                ui.await {
+                    // This selection can fail immediately after the previous session disconnects.
+                    refreshPlayerViewport()
+                    ui.visible("Stream address rejected")
+                }
                 capture("09-playback-failure")
                 ui.click("Stop")
                 ui.text(rejected.name)
@@ -1144,6 +1152,26 @@ class CatalogPlaybackAndroidTest {
 
     private suspend fun awaitEngine(engines: List<ExoPlayerPlaybackEngine>, id: String, phase: PlaybackPhase) {
         awaitCondition { main { engines.lastOrNull()?.state?.value?.let { it.station?.id == id && it.phase == phase } == true } }
+    }
+
+    private suspend fun recreateWhilePlaying() {
+        val monitor = ActivityLifecycleMonitorRegistry.getInstance()
+        val resumed = CompletableDeferred<Unit>()
+        val callback = main {
+            val previous = monitor.getActivitiesInStage(Stage.RESUMED).filterIsInstance<MainActivity>().single()
+            ActivityLifecycleCallback { activity, stage ->
+                if (stage == Stage.RESUMED && activity is MainActivity && activity !== previous) resumed.complete(Unit)
+            }.also {
+                monitor.addLifecycleCallback(it)
+                previous.recreate()
+            }
+        }
+        try {
+            // The animated waveform can keep the main queue busy during ActivityScenario.recreate().
+            withTimeout(12_000) { resumed.await() }
+        } finally {
+            main { monitor.removeLifecycleCallback(callback) }
+        }
     }
 
     private fun notifications() = app.getSystemService(NotificationManager::class.java).activeNotifications

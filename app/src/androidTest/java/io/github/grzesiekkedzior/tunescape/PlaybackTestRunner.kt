@@ -21,8 +21,11 @@ import io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorage
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
+import io.github.grzesiekkedzior.tunescape.playback.generateSyntheticAacFixtures
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackLifecycleProbe
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackStressProbe
+import io.github.grzesiekkedzior.tunescape.playback.runProgressivePublicProbe
+import io.github.grzesiekkedzior.tunescape.playback.runProgressiveStressProbe
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,6 +46,9 @@ class PlaybackTestRunner : AndroidJUnitRunner() {
             when (mode) {
                 "Stress" -> runPlaybackStressProbe(this)
                 "ColdInitialization" -> observeColdInitialization()
+                "SyntheticAac" -> generateSyntheticAacFixtures(targetContext)
+                "ProgressivePublic" -> runProgressivePublicProbe(this)
+                "ProgressiveStress" -> runProgressiveStressProbe()
                 else -> runPlaybackLifecycleProbe(this, mode)
             }
             result.putString("playbackLifecycleProbe", "PASS")

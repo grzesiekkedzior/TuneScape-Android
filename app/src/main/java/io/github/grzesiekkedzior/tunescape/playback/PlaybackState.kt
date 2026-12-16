@@ -44,7 +44,7 @@ data class PlaybackMetadata(val title: String)
 
 internal data class FavoriteSelection(val stationId: String, val revision: Long)
 
-enum class DecoderCodec { Mp3, Aac }
+enum class DecoderCodec { Mp3, Aac, Vorbis, Opus, Flac }
 
 /** Values from the current Media3 audio input format and its ICY headers. */
 data class PlaybackStreamInfo(
@@ -60,11 +60,16 @@ data class PlaybackFailure(
     val httpStatus: Int? = null,
     val retryAfterMillis: Long? = null,
     val lastFailure: Kind? = null,
+    val media3ErrorCode: Int? = null,
+    val resolverFailure: ResolverFailure? = null,
 ) {
+    enum class ResolverFailure { UnknownHost, Timeout, Failed, Saturated, Cancelled, UnusableAnswer, RejectedAddress }
+
     enum class Kind {
         InvalidUrl, UnsupportedScheme, ProhibitedDestination, DnsFailure, ConnectionFailure,
         TlsTrust, TlsHostname, RedirectPolicy, RateLimited, HttpFailure, PreparationTimeout,
         ReadInactivity, StreamEnded, UnsupportedMedia, DecoderFailure, RetryExhausted, Released,
+        UnsupportedProtocol, InvalidPlaylist, InvalidMedia, StationUnavailable, ConnectionTimeout,
     }
 }
 
