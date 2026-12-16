@@ -14,6 +14,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.Call
@@ -43,6 +44,7 @@ internal class ControlledRadio : Closeable {
     val bodyReads = LinkedBlockingQueue<Call>()
     val canceled = LinkedBlockingQueue<Call>()
     val finished = LinkedBlockingQueue<Call>()
+    val receivedBytes = AtomicLong()
 
     fun server(tls: Boolean = false, names: List<String> = listOf(RADIO, EDGE)): MockWebServer =
         MockWebServer().apply {
@@ -94,6 +96,7 @@ internal class ControlledRadio : Closeable {
                 override fun callStart(call: Call) { started.add(call) }
                 override fun responseHeadersEnd(call: Call, response: Response) { headers.add(call) }
                 override fun responseBodyStart(call: Call) { bodyReads.add(call) }
+                    override fun responseBodyEnd(call: Call, byteCount: Long) { receivedBytes.addAndGet(byteCount) }
                 override fun canceled(call: Call) { canceled.add(call) }
                 override fun callEnd(call: Call) { finished.add(call) }
                 override fun callFailed(call: Call, ioe: IOException) { finished.add(call) }

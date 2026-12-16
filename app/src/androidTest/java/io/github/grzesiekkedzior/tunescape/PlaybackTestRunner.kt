@@ -22,6 +22,9 @@ import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 import io.github.grzesiekkedzior.tunescape.playback.generateSyntheticAacFixtures
+import io.github.grzesiekkedzior.tunescape.playback.runHlsBackgroundProbe
+import io.github.grzesiekkedzior.tunescape.playback.runHlsPublicCatalogProbe
+import io.github.grzesiekkedzior.tunescape.playback.runHlsStressProbe
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackLifecycleProbe
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackStressProbe
 import io.github.grzesiekkedzior.tunescape.playback.runProgressivePublicProbe
@@ -49,6 +52,9 @@ class PlaybackTestRunner : AndroidJUnitRunner() {
                 "SyntheticAac" -> generateSyntheticAacFixtures(targetContext)
                 "ProgressivePublic" -> runProgressivePublicProbe(this)
                 "ProgressiveStress" -> runProgressiveStressProbe()
+                "HlsPublicCatalog" -> runHlsPublicCatalogProbe(this)
+                "HlsStress" -> runHlsStressProbe()
+                "HlsBackground" -> runHlsBackgroundProbe(this)
                 else -> runPlaybackLifecycleProbe(this, mode)
             }
             result.putString("playbackLifecycleProbe", "PASS")

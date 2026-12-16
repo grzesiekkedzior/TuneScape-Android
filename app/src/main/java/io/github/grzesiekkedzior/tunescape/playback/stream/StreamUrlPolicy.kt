@@ -41,13 +41,17 @@ internal object StreamUrlPolicy {
         return url
     }
 
-    fun redirect(source: HttpUrl, location: String?): HttpUrl {
+    fun redirect(source: HttpUrl, location: String?): HttpUrl = resolve(source, location, Kind.RedirectPolicy)
+
+    fun reference(source: HttpUrl, location: String): HttpUrl = resolve(source, location, Kind.InvalidPlaylist)
+
+    private fun resolve(source: HttpUrl, location: String?, invalid: Kind): HttpUrl {
         if (location.isNullOrEmpty() || location.length > MAX_LOCATION_LENGTH) {
-            throw StreamException(Kind.RedirectPolicy)
+            throw StreamException(invalid)
         }
-        val relative = uri(location) ?: throw StreamException(Kind.RedirectPolicy)
+        val relative = uri(location) ?: throw StreamException(invalid)
         if ((location.startsWith("//") && relative.rawAuthority == null) || relative.rawUserInfo != null) {
-            throw StreamException(Kind.RedirectPolicy)
+            throw StreamException(invalid)
         }
         // URI.resolve resolves query-only references against the containing directory on Java.
         val resolved = if (location.startsWith('?')) {
@@ -59,7 +63,8 @@ internal object StreamUrlPolicy {
             parse(resolved)
         } catch (failure: StreamException) {
             if (failure.failure.kind == Kind.ProhibitedDestination) throw failure
-            throw StreamException(Kind.RedirectPolicy)
+            if (invalid == Kind.InvalidPlaylist && failure.failure.kind == Kind.UnsupportedScheme) throw failure
+            throw StreamException(invalid)
         }
         if (source.isHttps && !target.isHttps) throw StreamException(Kind.RedirectPolicy)
         return target

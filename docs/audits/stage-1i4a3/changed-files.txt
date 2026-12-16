@@ -1,0 +1,42 @@
+Stage 1I.4A.3 workspace changes relative to e6460a1.
+ M THIRD_PARTY_LICENSES.md
+ M app/build.gradle.kts
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/PlaybackTestRunner.kt
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackLifecycleProbe.kt
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/ProgressiveFormatsAndroidTest.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/ExoPlayerPlaybackEngine.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackState.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/StreamHttpClient.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/StreamUrlPolicy.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt
+ M app/src/main/res/values/ui_strings.xml
+ M app/src/sharedTest/kotlin/io/github/grzesiekkedzior/tunescape/playback/ControlledRadio.kt
+ M docs/ARCHITECTURE.md
+ M docs/dependencies-release.txt
+ M gradle/libs.versions.toml
+?? app/src/androidTest/assets/hls/audio-init.mp4
+?? app/src/androidTest/assets/hls/audio-mp4-0.m4s
+?? app/src/androidTest/assets/hls/audio-mp4-1.m4s
+?? app/src/androidTest/assets/hls/audio-mp4-2.m4s
+?? app/src/androidTest/assets/hls/audio-mp4.m3u8
+?? app/src/androidTest/assets/hls/audio-ts-0.ts
+?? app/src/androidTest/assets/hls/audio-ts-1.ts
+?? app/src/androidTest/assets/hls/audio-ts-2.ts
+?? app/src/androidTest/assets/hls/audio-ts.m3u8
+?? app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/GuardedPlaylistAndroidTest.kt
+?? app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/HlsBackgroundProbe.kt
+?? app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/HlsPublicCatalogProbe.kt
+?? app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/HlsStressProbe.kt
+?? app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/AudioHlsExtractors.kt
+?? app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/GuardedHlsDataSource.kt
+?? app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/GuardedHlsPlaylists.kt
+?? app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/HlsPayloadPolicy.kt
+?? app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/PlaybackSourceResolver.kt
+?? app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/PlaylistText.kt
+?? app/src/test/java/io/github/grzesiekkedzior/tunescape/playback/PlaylistPolicyTest.kt
+?? docs/audits/stage-1i4a3/README.md
+?? docs/audits/stage-1i4a3/android-results.tsv
+?? docs/audits/stage-1i4a3/build-evidence.txt
+?? docs/audits/stage-1i4a3/changed-files.txt
+?? docs/audits/stage-1i4a3/runtime-evidence.txt
+?? docs/stages/STAGE-1I.4A.3.md

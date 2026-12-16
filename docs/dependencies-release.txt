@@ -1,5 +1,5 @@
 TuneScape Android release runtime dependency inventory
-Gradle 9.9.3 | Stage 1D.3 | :app:dependencies --configuration releaseRuntimeClasspath
+Gradle 9.9.3 | Stage 1I.4A.3 | :app:dependencies --configuration releaseRuntimeClasspath
 
 releaseRuntimeClasspath - Runtime classpath of '/release'.
 +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21
@@ -669,6 +669,7 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    +--- androidx.media3:media3-datasource-okhttp:1.11.1 (c)
 |    |    +--- androidx.media3:media3-decoder:1.11.1 (c)
 |    |    +--- androidx.media3:media3-exoplayer:1.11.1 (c)
+|    |    +--- androidx.media3:media3-exoplayer-hls:1.11.1 (c)
 |    |    +--- androidx.media3:media3-extractor:1.11.1 (c)
 |    |    \--- androidx.media3:media3-session:1.11.1 (c)
 |    +--- androidx.media3:media3-container:1.11.1
@@ -690,6 +691,10 @@ releaseRuntimeClasspath - Runtime classpath of '/release'.
 |    |    +--- androidx.media3:media3-common:1.11.1 (*)
 |    |    \--- androidx.media3:media3-container:1.11.1 (*)
 |    \--- androidx.media3:media3-database:1.11.1 (*)
++--- androidx.media3:media3-exoplayer-hls:1.11.1
+|    +--- androidx.annotation:annotation:1.6.0 -> 1.10.0 (*)
+|    +--- androidx.concurrent:concurrent-futures:1.2.0 (*)
+|    \--- androidx.media3:media3-exoplayer:1.11.1 (*)
 +--- androidx.media3:media3-datasource-okhttp:1.11.1
 |    +--- androidx.annotation:annotation:1.6.0 -> 1.10.0 (*)
 |    +--- androidx.media3:media3-common:1.11.1 (*)

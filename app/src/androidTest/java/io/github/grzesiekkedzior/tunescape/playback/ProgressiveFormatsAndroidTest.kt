@@ -75,11 +75,12 @@ class ProgressiveFormatsAndroidTest {
         ControlledRadio().use { radio ->
             val server = radio.server(true)
             server.enqueue(MockResponse.Builder().addHeader("Content-Type", "audio/aacp")
-                .body("#EXTM3U\n#EXT-X-TARGETDURATION:5\n#EXTINF:5,\nsecret-segment.aac\n").build())
+                .body("#EXTM3U\n#EXT-X-TARGETDURATION:5\n#EXT-X-KEY:METHOD=AES-128,URI=\"key\"\n" +
+                    "#EXTINF:5,\nsecret-segment.aac\n").build())
             withProgressiveEngine(radio) { engine, _ ->
                 onProgressiveMain { engine.play(station("hls", radio.url(server, "extensionless"))) }
                 val result = engine.awaitProgressive { it.phase == PlaybackPhase.Error }
-                assertEquals(Kind.UnsupportedProtocol, result.failure?.kind)
+                assertEquals(Kind.EncryptedStream, result.failure?.kind)
                 assertEquals(1, server.requestCount)
             }
         }

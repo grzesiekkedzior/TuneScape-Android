@@ -273,7 +273,7 @@ internal fun logPlaybackProbeResources(sample: String, owners: Int, activeCalls:
             " javaBytes=$javaBytes cpuMs=${Process.getElapsedCpuTime()} graphicsKb=$graphicsKb threadTypes=$threadTypes")
 }
 
-private fun runProbeShell(instrumentation: Instrumentation, command: String) {
+internal fun runProbeShell(instrumentation: Instrumentation, command: String) {
     ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(command))
         .bufferedReader().use { it.readText() }
 }

@@ -51,6 +51,8 @@
     <string name="playback_stream_timeout">Station connection timed out</string>
     <string name="playback_protocol_unavailable">Streaming protocol not supported</string>
     <string name="playback_playlist_invalid">Invalid station playlist</string>
+    <string name="playback_hls_feature_unavailable">HLS feature not supported</string>
+    <string name="playback_encrypted_stream">Encrypted stream not supported</string>
     <string name="playback_decoder_unavailable">Audio decoder unavailable</string>
     <string name="playback_dns_failed">Could not find the station server</string>
     <string name="playback_connection_failed">Could not connect to the station</string>

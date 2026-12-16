@@ -14,21 +14,34 @@ import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.DecoderReuseEvaluation
+import androidx.media3.exoplayer.drm.DrmSessionManager
+import androidx.media3.exoplayer.hls.HlsMediaSource
+import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import androidx.media3.extractor.metadata.icy.IcyHeaders
-import io.github.grzesiekkedzior.tunescape.BuildConfig
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackFailure.Kind
+import io.github.grzesiekkedzior.tunescape.playback.stream.AudioHlsExtractors
+import io.github.grzesiekkedzior.tunescape.playback.stream.GuardedHlsDataSources
+import io.github.grzesiekkedzior.tunescape.playback.stream.GuardedHlsPlaylists
+import io.github.grzesiekkedzior.tunescape.playback.stream.HlsAdmission
+import io.github.grzesiekkedzior.tunescape.playback.stream.PlaybackSourceResolver
+import io.github.grzesiekkedzior.tunescape.playback.stream.ResolvedStream
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamCalls
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamHttpClient
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
+import java.io.IOException
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.FutureTask
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 import okhttp3.HttpUrl
 
@@ -41,6 +54,10 @@ internal class ExoPlayerPlaybackEngine(
 ) : PlaybackController {
     private val handler = Handler(requireMainThread())
     private var calls: StreamCalls? = null
+    private val sourceWorker = ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, ArrayBlockingQueue(1)) { work ->
+        Thread(work, "TuneScape source resolver").apply { isDaemon = true }
+    }
+    private var opening: FutureTask<Unit>? = null
     private data class TitleUpdate(val generation: Long, val metadata: PlaybackMetadata?)
     private val pendingTitle = AtomicReference<TitleUpdate?>()
 
@@ -65,6 +82,7 @@ internal class ExoPlayerPlaybackEngine(
         context.applicationContext,
         IcyRenderersFactory(context.applicationContext, ::postTitle),
     ).setLooper(handler.looper)
+        .setMediaSourceFactory(MediaSource.Factory.UNSUPPORTED)
         .setLoadControl(DefaultLoadControl.Builder()
             // Media3 requires the minimum to cover the rebuffer start threshold.
             .setBufferDurationsMsForStreaming(1_500, 8_000, 750, 1_500)
@@ -121,16 +139,51 @@ internal class ExoPlayerPlaybackEngine(
     private fun startMedia(generation: Long, url: HttpUrl) {
         val owned = network.openAttempt { transport -> handler.post { operations.opened(generation, transport) } }
         calls = owned
-        val source = ProgressiveMediaSource.Factory(
-            OkHttpDataSource.Factory(owned).setUserAgent("TuneScape/${BuildConfig.VERSION_NAME}"),
-            ProgressiveStreamExtractors,
-        ).setLoadErrorHandlingPolicy(object : DefaultLoadErrorHandlingPolicy(0) {
+        val task = FutureTask<Unit> {
+            try {
+                val resolved = PlaybackSourceResolver(owned).resolve(url)
+                handler.post {
+                    if (calls === owned) prepareMedia(generation, owned, resolved)
+                }
+            } catch (failure: IOException) {
+                val typed = classifyPlaybackFailure(failure)
+                handler.post { operations.failed(generation, typed) }
+            }
+        }
+        opening = task
+        try {
+            sourceWorker.execute(task)
+        } catch (_: RejectedExecutionException) {
+            handler.post { operations.failed(generation, PlaybackFailure(Kind.ConnectionFailure)) }
+        }
+    }
+
+    private fun prepareMedia(generation: Long, owned: StreamCalls, resolved: ResolvedStream) {
+        opening = null
+        val errors = object : DefaultLoadErrorHandlingPolicy(0) {
             override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
                 val failure = classifyPlaybackFailure(info.exception)
                 handler.post { operations.failed(generation, failure) }
                 return C.TIME_UNSET
             }
-        }).createMediaSource(MediaItem.Builder().setMediaId(generation.toString()).setUri(url.toString()).build())
+            override fun getFallbackSelectionFor(
+                fallbackOptions: LoadErrorHandlingPolicy.FallbackOptions,
+                loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo,
+            ): LoadErrorHandlingPolicy.FallbackSelection? = null
+        }
+        val factory = when (resolved) {
+            is ResolvedStream.Progressive -> ProgressiveMediaSource.Factory(resolved.factory, ProgressiveStreamExtractors)
+            is ResolvedStream.Hls -> {
+                val admission = HlsAdmission(resolved.url)
+                HlsMediaSource.Factory(GuardedHlsDataSources(owned, admission, resolved.url, resolved.manifest))
+                    .setPlaylistParserFactory(GuardedHlsPlaylists(admission))
+                    .setExtractorFactory(AudioHlsExtractors())
+                    .setAllowChunklessPreparation(false)
+                    .setDrmSessionManagerProvider { DrmSessionManager.DRM_UNSUPPORTED }
+            }
+        }
+        val item = MediaItem.Builder().setMediaId(generation.toString()).setUri(resolved.url.toString()).build()
+        val source = factory.setLoadErrorHandlingPolicy(errors).createMediaSource(item)
         player.setMediaSource(source)
         player.prepare()
         player.play()
@@ -139,6 +192,11 @@ internal class ExoPlayerPlaybackEngine(
     private fun stopMedia() {
         calls?.close()
         calls = null
+        opening?.let { task ->
+            task.cancel(false)
+            sourceWorker.remove(task)
+        }
+        opening = null
         player.stop()
         player.clearMediaItems()
     }
@@ -147,6 +205,7 @@ internal class ExoPlayerPlaybackEngine(
         player.removeAnalyticsListener(events)
         player.release()
         pendingTitle.set(null)
+        sourceWorker.shutdownNow()
         network.close()
         handler.removeCallbacksAndMessages(null)
     }

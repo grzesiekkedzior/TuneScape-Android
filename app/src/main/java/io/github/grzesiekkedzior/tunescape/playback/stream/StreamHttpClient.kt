@@ -123,7 +123,17 @@ internal class StreamHttpClient(
             }
             .also(configureTls)
             .build()
-        return StreamCalls(client, dns, { poolCleanup.execute(pool::evictAll) }) { complete ->
+        return StreamCalls(client, dns, { unclaimed ->
+            poolCleanup.execute {
+                try {
+                    unclaimed?.close()
+                } catch (_: IOException) {
+                    // This response has already been canceled by its owner.
+                } finally {
+                    pool.evictAll()
+                }
+            }
+        }) { complete ->
             HeaderDeadline(timers, policy.headersMillis, complete)
         }
     }
@@ -163,12 +173,26 @@ internal class StreamHttpClient(
 internal class StreamCalls(
     private val client: OkHttpClient,
     private val dns: ValidatingDns,
-    private val retirePool: () -> Unit,
+    private val retirePool: (Closeable?) -> Unit,
     private val newDeadline: ((Call) -> Unit) -> HeaderDeadline,
 ) : Call.Factory, Closeable {
     private val lock = Any()
     private val calls = mutableSetOf<Call>()
     private var closed = false
+    private var prepared: Closeable? = null
+
+    fun retainPrepared(response: Closeable): Boolean = synchronized(lock) {
+        if (closed) return@synchronized false
+        check(prepared == null)
+        prepared = response
+        true
+    }
+
+    fun claimPrepared(response: Closeable): Boolean = synchronized(lock) {
+        if (prepared !== response) return@synchronized false
+        prepared = null
+        true
+    }
 
     override fun newCall(request: Request): Call = synchronized(lock) {
         val tagged = request.newBuilder().tag(HeaderDeadline::class.java, newDeadline(::forget)).build()
@@ -182,15 +206,18 @@ internal class StreamCalls(
     }
 
     override fun close() {
-        val active = synchronized(lock) {
+        val (active, unclaimed) = synchronized(lock) {
             if (closed) return
             closed = true
-            calls.toList().also { calls.clear() }
+            (calls.toList() to prepared).also {
+                calls.clear()
+                prepared = null
+            }
         }
         active.forEach { it.cancel() }
         dns.close()
         // Android TLS close can write a close-notify record even on an idle socket.
-        retirePool()
+        retirePool(unclaimed)
     }
 }
 

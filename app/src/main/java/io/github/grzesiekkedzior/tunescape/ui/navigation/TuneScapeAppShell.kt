@@ -297,6 +297,8 @@ private val Kind.playbackMessage: Int get() = when (this) {
         R.string.playback_address_rejected
     Kind.UnsupportedScheme, Kind.UnsupportedProtocol -> R.string.playback_protocol_unavailable
     Kind.InvalidPlaylist -> R.string.playback_playlist_invalid
+    Kind.UnsupportedHlsFeature -> R.string.playback_hls_feature_unavailable
+    Kind.EncryptedStream -> R.string.playback_encrypted_stream
     Kind.TlsTrust, Kind.TlsHostname -> R.string.playback_secure_connection_failed
     Kind.UnsupportedMedia, Kind.InvalidMedia -> R.string.playback_format_unavailable
     Kind.DecoderFailure -> R.string.playback_decoder_unavailable

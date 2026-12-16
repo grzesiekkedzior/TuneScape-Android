@@ -70,6 +70,7 @@ data class PlaybackFailure(
         TlsTrust, TlsHostname, RedirectPolicy, RateLimited, HttpFailure, PreparationTimeout,
         ReadInactivity, StreamEnded, UnsupportedMedia, DecoderFailure, RetryExhausted, Released,
         UnsupportedProtocol, InvalidPlaylist, InvalidMedia, StationUnavailable, ConnectionTimeout,
+        UnsupportedHlsFeature, EncryptedStream,
     }
 }
 
