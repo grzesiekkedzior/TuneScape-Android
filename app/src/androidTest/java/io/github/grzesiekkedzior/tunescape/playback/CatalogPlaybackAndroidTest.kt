@@ -1026,6 +1026,78 @@ class CatalogPlaybackAndroidTest {
     }
 
     @Test
+    fun repeatedStationFlingsKeepProgressiveAndHlsAudioOnOneOwner() = runBlocking {
+        for (hls in listOf(false, true)) {
+            ControlledRadio().use { radio ->
+                val server = radio.server(true)
+                val manifests = AtomicInteger()
+                val segments = AtomicInteger()
+                val progressive = AtomicInteger()
+                val unexpected = AtomicInteger()
+                val tone = progressiveAsset("radio-tone.aac")
+                server.dispatcher = object : mockwebserver3.Dispatcher() {
+                    override fun dispatch(request: mockwebserver3.RecordedRequest): MockResponse =
+                        when (request.url.encodedPath) {
+                            "/progressive" -> {
+                                progressive.incrementAndGet()
+                                toneResponse(false, copies = 64)
+                            }
+                            "/hls" -> {
+                                val sequence = manifests.getAndIncrement()
+                                MockResponse.Builder().body(buildString {
+                                    append("#EXTM3U\n#EXT-X-TARGETDURATION:3\n#EXT-X-MEDIA-SEQUENCE:$sequence\n")
+                                    repeat(4) { append("#EXTINF:3,\npart-${sequence + it}.aac\n") }
+                                }).build()
+                            }
+                            else -> if (request.url.encodedPath.startsWith("/part-")) {
+                                segments.incrementAndGet()
+                                MockResponse.Builder().body(Buffer().write(tone)).build()
+                            } else MockResponse(code = 404).also { unexpected.incrementAndGet() }
+                        }
+                }
+                val rows = List(48) { index ->
+                    val path = if (index != 0) "unselected-$index" else if (hls) "hls" else "progressive"
+                    RadioStation("fling-$index", "Fling fixture $index", radio.url(server, path))
+                }
+                val diagnostics = PlaybackOutputEvidence()
+                withPlayback(radio, CatalogFixture(rows, emptyList()), diagnostics) { _, engines ->
+                    ui.text(rows.first().name)
+                    tapStation(rows.first().name)
+                    awaitEngine(engines, rows.first().id, PlaybackPhase.Playing)
+                    awaitCondition { diagnostics.currentRendered >= 10 }
+                    val initial = diagnostics.currentRendered
+                    val revision = main { engines.single().state.value.selectionRevision }
+                    repeat(5) {
+                        refreshPlayerViewport()
+                        val viewport = checkNotNull(ui.nodes().filter(AccessibilityNodeInfo::isScrollable)
+                            .map { Rect().also(it::getBoundsInScreen) }.maxByOrNull(Rect::height))
+                        val x = viewport.left + viewport.width() / 3
+                        val from = viewport.bottom - viewport.height() / 5
+                        val to = viewport.top + viewport.height() / 5
+                        shell("input swipe $x $from $x $to 145")
+                    }
+                    awaitCondition {
+                        refreshPlayerViewport()
+                        ui.nodes().any { node ->
+                            node.text?.toString()?.removePrefix("Fling fixture ")?.toIntOrNull()?.let { it >= 12 } == true
+                        } && diagnostics.currentRendered > initial + 25
+                    }
+                    awaitEngine(engines, rows.first().id, PlaybackPhase.Playing)
+                    assertEquals(1, main { engines.size })
+                    assertEquals(revision, main { engines.single().state.value.selectionRevision })
+                    assertEquals(0, unexpected.get())
+                    if (hls) {
+                        assertTrue(manifests.get() >= 1 && segments.get() >= 1)
+                    } else {
+                        assertEquals(1, progressive.get())
+                        assertEquals(1, server.requestCount)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     fun playbackSurvivesScrollingPastTheStationWindowAndEvictingTheSelectedRow() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("catalogEviction") == "true")
         val directory = File(app.noBackupFilesDir, "favorites-eviction-${UUID.randomUUID()}").apply { check(mkdir()) }

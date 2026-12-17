@@ -4,8 +4,6 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,11 +21,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.PointerInputModifierNode
+import androidx.compose.ui.node.currentValueOf
+import androidx.compose.ui.platform.InspectorInfo
+import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.Role
@@ -37,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
@@ -48,7 +55,6 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.contrastingInk
 import io.github.grzesiekkedzior.tunescape.ui.theme.mix
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
-import kotlin.math.abs
 
 internal data class Artwork(val initials: String, val swatch: Int)
 
@@ -122,7 +128,7 @@ internal fun StationListItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val rowAction = if (onRowTap == null) Modifier else Modifier
-                .cancelSwipedTap()
+                .then(StationTapSlop)
                 .clickable(
                     onClickLabel = stringResource(if (control == StationControl.Resume) R.string.resume_playback else R.string.station_row_play),
                     role = Role.Button,
@@ -159,20 +165,58 @@ internal fun StationListItem(
     }
 }
 
-// Leave vertical movement to the list and reject the final tap even in a list that cannot scroll.
-private fun Modifier.cancelSwipedTap() = pointerInput(Unit) {
-    awaitEachGesture {
-        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-        var horizontal = false
-        var movedBeyondSlop = false
-        do {
-            val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
-            val delta = change.position - down.position
-            movedBeyondSlop = movedBeyondSlop || delta.getDistance() > viewConfiguration.touchSlop
-            horizontal = horizontal || abs(delta.x) > viewConfiguration.touchSlop && abs(delta.x) > abs(delta.y)
-            if (horizontal || movedBeyondSlop && !change.pressed) change.consume()
-        } while (change.pressed)
+private data object StationTapSlop : ModifierNodeElement<StationTapSlopNode>() {
+    override fun create() = StationTapSlopNode()
+    override fun update(node: StationTapSlopNode) = Unit
+    override fun InspectorInfo.inspectableProperties() {
+        name = "stationTapSlop"
     }
+}
+
+/** Leave movement and fling to the list, including gestures that change direction after touch slop. */
+private class StationTapSlopNode : Modifier.Node(), PointerInputModifierNode, CompositionLocalConsumerModifierNode {
+    private var pointer: PointerId? = null
+    private var origin = Offset.Zero
+    private var slopSquared = 0f
+    private var beyondSlop = false
+    private var scrollClaimed = false
+
+    override fun onPointerEvent(pointerEvent: PointerEvent, pass: PointerEventPass, bounds: IntSize) {
+        if (pass == PointerEventPass.Main) return
+        val tracked = pointer
+        if (tracked == null) {
+            if (pass != PointerEventPass.Initial) return
+            val down = pointerEvent.changes.firstOrNull { it.pressed && !it.previousPressed } ?: return
+            pointer = down.id
+            origin = down.position
+            val slop = currentValueOf(LocalViewConfiguration).touchSlop
+            slopSquared = slop * slop
+            return
+        }
+        val change = pointerEvent.changes.firstOrNull { it.id == tracked } ?: return
+        if (pass == PointerEventPass.Final) {
+            if (!scrollClaimed && change.pressed && change.isConsumed && change.position != change.previousPosition) {
+                scrollClaimed = true
+            }
+            return
+        }
+        if (!scrollClaimed && !beyondSlop) {
+            beyondSlop = (change.position - origin).getDistanceSquared() > slopSquared
+        }
+        if (!change.pressed) {
+            // A non-scrolling row still rejects release after a swipe. A scrolling list owns its release.
+            if (beyondSlop && !scrollClaimed) change.consume()
+            onCancelPointerInput()
+        }
+    }
+
+    override fun onCancelPointerInput() {
+        pointer = null
+        beyondSlop = false
+        scrollClaimed = false
+    }
+
+    override fun onReset() = onCancelPointerInput()
 }
 
 internal val StationControl?.glyph: Glyph get() = when (this) {

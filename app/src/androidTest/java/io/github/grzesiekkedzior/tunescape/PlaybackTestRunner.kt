@@ -29,6 +29,7 @@ import io.github.grzesiekkedzior.tunescape.playback.runPlaybackLifecycleProbe
 import io.github.grzesiekkedzior.tunescape.playback.runPlaybackStressProbe
 import io.github.grzesiekkedzior.tunescape.playback.runProgressivePublicProbe
 import io.github.grzesiekkedzior.tunescape.playback.runProgressiveStressProbe
+import io.github.grzesiekkedzior.tunescape.ui.runStationScrollProbe
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -55,6 +56,7 @@ class PlaybackTestRunner : AndroidJUnitRunner() {
                 "HlsPublicCatalog" -> runHlsPublicCatalogProbe(this)
                 "HlsStress" -> runHlsStressProbe()
                 "HlsBackground" -> runHlsBackgroundProbe(this)
+                "StationScroll" -> runStationScrollProbe(this)
                 else -> runPlaybackLifecycleProbe(this, mode)
             }
             result.putString("playbackLifecycleProbe", "PASS")

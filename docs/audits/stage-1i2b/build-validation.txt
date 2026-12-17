@@ -1,0 +1,39 @@
+Stage 1I.2B build and package evidence
+offline clean=0 validation=0
+offline JVM {'tests': 290, 'errors': 0, 'failures': 0, 'skipped': 0} baseline 290 missing 0 added 0
+offline Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'GradleDependency'): 2, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+offline debug-manifest.xml same True
+offline release-manifest.xml same True
+offline app-debug.apk bytes 17089128 baseline 17089128 delta 0 sha256 ff94c4607a13e4d6995b8d89e778c0b6a68892953589ed0d7e7b6d9d6c77d0f1 native and licenses identical True
+ added [] removed [] changed ['classes10.dex']
+offline app-release-unsigned.apk bytes 4382181 baseline 4382181 delta 0 sha256 db6062e908b22929cf8e02c976fa7f8bb1c40bdc9a88bd7b6a8a82448bbf3253 native and licenses identical True
+ added ['META-INF/services/ow'] removed ['META-INF/services/kw'] changed ['META-INF/version-control-info.textproto', 'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm', 'classes.dex']
+offline app-release.aab bytes 7486186 baseline 7478957 delta 7229 sha256 4a320a5bd2019da2567fb777636c829b18094062effdf58c957ba1a9324a2553 native and licenses identical True
+ added ['base/root/META-INF/services/ow'] removed ['base/root/META-INF/services/kw'] changed ['BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm', 'BUNDLE-METADATA/com.android.tools/r8.json', 'base/dex/classes.dex', 'base/root/META-INF/version-control-info.textproto']
+online clean=0 validation=1 auditResolved=0
+online JVM {'tests': 290, 'errors': 0, 'failures': 1, 'skipped': 0} baseline 290 missing 0 added 0
+online Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'AndroidGradlePluginVersion'): 1, ('Warning', 'GradleDependency'): 6, ('Warning', 'NewerVersionAvailable'): 3, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+online debug-manifest.xml same True
+online release-manifest.xml same True
+online app-debug.apk bytes 17089128 baseline 17089128 delta 0 sha256 ff94c4607a13e4d6995b8d89e778c0b6a68892953589ed0d7e7b6d9d6c77d0f1 native and licenses identical True
+ added [] removed [] changed ['classes10.dex']
+online app-release-unsigned.apk bytes 4382181 baseline 4382181 delta 0 sha256 db6062e908b22929cf8e02c976fa7f8bb1c40bdc9a88bd7b6a8a82448bbf3253 native and licenses identical True
+ added ['META-INF/services/ow'] removed ['META-INF/services/kw'] changed ['META-INF/version-control-info.textproto', 'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm', 'classes.dex']
+online app-release.aab bytes 7486186 baseline 7478957 delta 7229 sha256 4a320a5bd2019da2567fb777636c829b18094062effdf58c957ba1a9324a2553 native and licenses identical True
+ added ['base/root/META-INF/services/ow'] removed ['base/root/META-INF/services/kw'] changed ['BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm', 'BUNDLE-METADATA/com.android.tools/r8.json', 'base/dex/classes.dex', 'base/root/META-INF/version-control-info.textproto']
+graphs 21 changed []
+
+R8 service mapping and measurement archive comparison
+stage-1i4a3 kw ['kotlinx.coroutines.CoroutineExceptionHandler'] [('y6', ['kotlinx.coroutines.android.AndroidExceptionPreHandler'])]
+stage-1i4a3 q6 ['kotlinx.coroutines.android.AndroidDispatcherFactory'] [('q6', ['kotlinx.coroutines.android.AndroidDispatcherFactory'])]
+stage-1i2b ow ['kotlinx.coroutines.CoroutineExceptionHandler'] [('y6', ['kotlinx.coroutines.android.AndroidExceptionPreHandler'])]
+stage-1i2b q6 ['kotlinx.coroutines.android.AndroidDispatcherFactory'] [('q6', ['kotlinx.coroutines.android.AndroidDispatcherFactory'])]
+Measurement versus clean Debug, added entries [] removed [] changed []
+Measured corrected Debug archive entry contents match the clean offline Debug APK.
+app-debug.apk connected Gradle APK matches the clean offline artifact.
+app-debug-androidTest.apk connected Gradle APK matches the clean offline artifact.
+Release APK permissions compared with aapt2: identical.
+Isolated online JVM repeat: 290 tests, 0 failures, 0 errors, 0 skips. All baseline identifiers matched.
+Connected Gradle XML: 180 cases, 165 passes, 1 failure, 14 expected skips.
+Clean offline APK isolated Android replay: 1 pass; combined coverage 166 passes and 14 expected skips.
+R8 validation: the station gesture node is present in the shrunk Release DEX.

@@ -1,0 +1,14 @@
+Stage 1I.2B changes relative to 113e1b8.
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/PlaybackTestRunner.kt
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/CatalogPlaybackAndroidTest.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationComponents.kt
+?? app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/StationRowGestureAndroidTest.kt
+?? app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/StationScrollProbe.kt
+?? docs/audits/stage-1i2b/README.md
+?? docs/audits/stage-1i2b/android-results.tsv
+?? docs/audits/stage-1i2b/build-validation.txt
+?? docs/audits/stage-1i2b/changed-files.txt
+?? docs/audits/stage-1i2b/frame-runs.tsv
+?? docs/audits/stage-1i2b/frame-summary.tsv
+?? docs/audits/stage-1i2b/resources.tsv
+?? docs/stages/STAGE-1I.2B.md
