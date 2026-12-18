@@ -271,6 +271,7 @@ internal fun TuneScapeAppShell(
                     control, onPlayerToggle,
                     onPlayerStop.takeIf { player.canStop },
                     stationLogo(stationArtwork, liveStation.faviconUrl, visible = true),
+                    animateWaveform = player.isActivelyPlaying && player.failure == null && !player.commandFailed,
                 )
             }
         }

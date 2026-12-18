@@ -285,6 +285,110 @@ class CatalogPlaybackAndroidTest {
     }
 
     @Test
+    fun waveformsResumeAfterUnlockDuringContinuousPlayback() = runBlocking {
+        val originalScale = shell("settings get global animator_duration_scale").trim()
+        val power = app.getSystemService(android.os.PowerManager::class.java)
+        val keyguard = app.getSystemService(android.app.KeyguardManager::class.java)
+        val expectKeyguard = shell("locksettings get-disabled").trim() == "false"
+        try {
+            shell("settings put global animator_duration_scale 1")
+            withStageSettings {
+                ControlledRadio().use { radio ->
+                    val http = radio.server()
+                    repeat(3) { http.enqueue(toneResponse(false, copies = 128)) }
+                    val first = RadioStation("wave-lock", "Lock Studio", radio.url(http, "one"))
+                    val second = RadioStation("wave-next", "Next Studio", radio.url(http, "two"))
+                    val output = PlaybackOutputEvidence()
+                    withPlayback(radio, CatalogFixture(listOf(first, second), emptyList()), output) { _, engines ->
+                        fun miniBounds(): Rect {
+                            val bounds = Rect()
+                            ui.await {
+                                refreshPlayerViewport()
+                                ui.nodes().firstOrNull { node -> node.actionList.any { it.label == "Open Now Playing" } }
+                                    ?.getBoundsInScreen(bounds)
+                                !bounds.isEmpty
+                            }
+                            val density = app.resources.displayMetrics.density
+                            val bottom = bounds.bottom - (Metrics.gap.value * density).toInt()
+                            val inset = (12 * density).toInt()
+                            bounds.set(bounds.left + inset, bottom - (14 * density).toInt(), bounds.right - inset, bottom)
+                            return bounds
+                        }
+                        suspend fun moving(bounds: Rect) {
+                            val sample = waveformSample(bounds)
+                            try {
+                                awaitCondition { waveformSample(bounds) != sample }
+                            } catch (failure: kotlinx.coroutines.TimeoutCancellationException) {
+                                throw AssertionError("Visible playback waveform did not resume drawing", failure)
+                            }
+                        }
+                        suspend fun sleepAndUnlock(playing: Boolean) {
+                            val before = output.currentRendered
+                            shell("input keyevent KEYCODE_SLEEP")
+                            awaitCondition { !power.isInteractive }
+                            if (expectKeyguard) awaitCondition { keyguard.isKeyguardLocked }
+                            delay(1_000)
+                            if (playing) awaitCondition { output.currentRendered > before }
+                            shell("input keyevent KEYCODE_WAKEUP")
+                            awaitCondition { power.isInteractive }
+                            if (expectKeyguard) awaitCondition { keyguard.isKeyguardLocked }
+                            Log.i("TuneScapeUxProbe", "waveform_wake_keyguard_locked=${keyguard.isKeyguardLocked} playing=$playing")
+                            shell("wm dismiss-keyguard")
+                            awaitCondition { !keyguard.isKeyguardLocked && main {
+                                ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
+                                    .filterIsInstance<MainActivity>().any { it.hasWindowFocus() }
+                            } }
+                            Log.i("TuneScapeUxProbe", "waveform_unlocked_foreground=true playing=$playing")
+                        }
+                        clickRowControl(first.name, "Play")
+                        awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                        moving(miniBounds())
+                        repeat(3) {
+                            sleepAndUnlock(true)
+                            awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                            moving(miniBounds())
+                        }
+                        openNowPlaying(ui)
+                        moving(waveformBounds())
+                        sleepAndUnlock(true)
+                        ui.awaitFullNowPlaying()
+                        moving(waveformBounds())
+                        clickPlayerControl("Pause")
+                        awaitEngine(engines, first.id, PlaybackPhase.Paused)
+                        sleepAndUnlock(false)
+                        awaitStaticWaveform(waveformBounds())
+                        clickPlayerControl("Resume")
+                        awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                        moving(waveformBounds())
+                        shell("input keyevent KEYCODE_BACK")
+                        moving(miniBounds())
+                        shell("input keyevent KEYCODE_HOME")
+                        shell("am start -n ${app.packageName}/.MainActivity -f 0x10020000")
+                        moving(miniBounds())
+                        recreateWhilePlaying()
+                        awaitEngine(engines, first.id, PlaybackPhase.Playing)
+                        moving(miniBounds())
+                        assertEquals(1, main { engines.size })
+                        openNowPlaying(ui)
+                        clickPlayerControl("Stop")
+                        awaitCondition { notifications().isEmpty() }
+                        clickRowControl(second.name, "Play")
+                        awaitEngine(engines, second.id, PlaybackPhase.Playing)
+                        moving(miniBounds())
+                        assertEquals(1, main { engines.count { it.state.value.phase == PlaybackPhase.Playing } })
+                        assertEquals(3, http.requestCount)
+                    }
+                }
+            }
+        } finally {
+            shell("input keyevent KEYCODE_WAKEUP")
+            shell("wm dismiss-keyguard")
+            if (originalScale == "null") shell("settings delete global animator_duration_scale")
+            else shell("settings put global animator_duration_scale $originalScale")
+        }
+    }
+
+    @Test
     fun waveformMovesDuringPlaybackAndSettlesWithReducedMotionAndPause() = runBlocking {
         val originalScale = shell("settings get global animator_duration_scale").trim()
         try {
@@ -345,7 +449,7 @@ class CatalogPlaybackAndroidTest {
                             scenario.moveToState(Lifecycle.State.CREATED)
                             recordWaveformResources("background")
                             scenario.moveToState(Lifecycle.State.RESUMED)
-                            ui.text("Now Playing")
+                            ui.awaitFullNowPlaying()
                             verifyWaveformViewportChanges(scenario)
                             repeat(20) {
                                 refreshPlayerViewport()
@@ -531,7 +635,7 @@ class CatalogPlaybackAndroidTest {
                 shell("input keyevent KEYCODE_WAKEUP")
                 shell("wm dismiss-keyguard")
             }
-            ui.text("Now Playing")
+            ui.awaitFullNowPlaying()
         }
     }
 
@@ -619,7 +723,7 @@ class CatalogPlaybackAndroidTest {
                         repeat(10) {
                             scenario.recreate()
                             refreshPlayerViewport()
-                            ui.text("Now Playing")
+                            ui.awaitFullNowPlaying()
                             assertSame(controllerOwner, playbackOwner(scenario))
                         }
                         assertEquals(21, http.requestCount)
@@ -733,7 +837,7 @@ class CatalogPlaybackAndroidTest {
                             try {
                                 shell("wm user-rotation lock 1")
                                 awaitCondition { orientation(scenario) == Configuration.ORIENTATION_LANDSCAPE }
-                                ui.text("Now Playing")
+                                ui.awaitFullNowPlaying()
                                 ui.await { ui.nodes().any { it.contentDescription == "Stop" && it.isEnabled } }
                                 captureNow("11-landscape")
                             } finally {
@@ -749,7 +853,7 @@ class CatalogPlaybackAndroidTest {
                                     scale >= 1.3f
                                 }
                                 refreshPlayerViewport()
-                                ui.text("Now Playing")
+                                ui.awaitFullNowPlaying()
                                 ui.await { ui.nodes().any { it.contentDescription == "Stop" && it.isEnabled } }
                                 captureNow("14-large-text")
                             } finally {
@@ -758,7 +862,7 @@ class CatalogPlaybackAndroidTest {
                             }
                         }
                         recreateWhilePlaying()
-                        ui.text("Now Playing")
+                        ui.awaitFullNowPlaying()
                         assertEquals(1, http.requestCount)
                         assertTrue(automation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK))
                         ui.await {
@@ -1399,6 +1503,14 @@ internal fun refreshPlayerViewport() {
     }
 }
 
+internal fun SearchUiDriver.fullNowPlayingVisible() =
+    visible("Now Playing") && nodes().any { it.contentDescription?.toString() == "Close Now Playing" }
+
+internal fun SearchUiDriver.awaitFullNowPlaying() = await {
+    refreshPlayerViewport()
+    fullNowPlayingVisible()
+}
+
 internal fun openNowPlaying(ui: SearchUiDriver) {
     ui.await {
         refreshPlayerViewport()
@@ -1407,7 +1519,7 @@ internal fun openNowPlaying(ui: SearchUiDriver) {
         } }?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
     }
     refreshPlayerViewport()
-    ui.text("Now Playing")
+    ui.awaitFullNowPlaying()
 }
 
 @OptIn(markerClass = [UnstableApi::class])

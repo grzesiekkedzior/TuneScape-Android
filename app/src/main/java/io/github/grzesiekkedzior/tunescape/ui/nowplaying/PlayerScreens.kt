@@ -2,8 +2,10 @@ package io.github.grzesiekkedzior.tunescape.ui.nowplaying
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -47,6 +49,7 @@ import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
 import io.github.grzesiekkedzior.tunescape.ui.components.IconAction
 import io.github.grzesiekkedzior.tunescape.ui.components.Pill
 import io.github.grzesiekkedzior.tunescape.ui.components.StationArtwork
+import io.github.grzesiekkedzior.tunescape.ui.components.UiIcon
 import io.github.grzesiekkedzior.tunescape.ui.components.glyph
 import io.github.grzesiekkedzior.tunescape.ui.components.label
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackStation
@@ -68,33 +71,55 @@ internal fun MiniPlayer(
     toggle: (() -> Unit)?,
     stop: (() -> Unit)?,
     logo: Bitmap? = null,
+    animateWaveform: Boolean = false,
 ) {
     val openLabel = stringResource(R.string.open_now_playing)
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 7.dp).heightIn(min = Metrics.mini)
-            .clip(RoundedCornerShape(Metrics.cardRadius)).background(UiColors.navigation)
-            .padding(horizontal = Metrics.gap).testTag("mini-player"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(
-            Modifier.weight(1f).heightIn(min = Metrics.mini).testTag("open-player")
+    val shape = RoundedCornerShape(Metrics.cardRadius)
+    Box(Modifier.fillMaxWidth().padding(horizontal = Metrics.compact, vertical = Metrics.compact).testTag("mini-player")) {
+        Column(
+            Modifier.fillMaxWidth().clip(shape).background(UiColors.elevated)
+                .border(Metrics.rule, UiColors.divider, shape).testTag("open-player")
                 .semantics { stateDescription = statusText }
                 .clickable(enabled = open != null, onClickLabel = openLabel, role = Role.Button,
-                    onClick = { open?.invoke() }),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
+                    onClick = { open?.invoke() })
+                .padding(start = 12.dp, end = 12.dp, top = Metrics.compact, bottom = Metrics.gap),
         ) {
-            StationArtwork(station.id, station.name, artwork, Metrics.miniArtwork, logo = logo)
-            Column(Modifier.weight(1f).padding(vertical = Metrics.gap)) {
-                Text(station.name, style = UiType.stationTitle, color = UiColors.text,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(listOfNotNull(statusText, liveTitle).joinToString(" · "),
-                    style = UiType.meta, color = UiColors.miniSecondary,
-                    maxLines = if ('\n' in statusText) 2 else 1, overflow = TextOverflow.Ellipsis)
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(stringResource(R.string.now_playing), Modifier.weight(1f),
+                    style = UiType.heading, color = UiColors.action)
+                UiIcon(Glyph.ChevronUp, UiColors.action, Modifier.padding(end = 11.dp), size = Metrics.icon)
             }
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 2.dp)) {
+                val stackedControls = maxWidth < 260.dp ||
+                    LocalDensity.current.fontScale > 1.3f && maxWidth < 400.dp
+                val transport: @Composable () -> Unit = {
+                    IconAction(control.glyph, stringResource(control.label), UiColors.text, toggle.takeIf { control != null })
+                    IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text, stop, iconSize = Metrics.smallIcon)
+                }
+                Column {
+                    Row(Modifier.fillMaxWidth().heightIn(min = Metrics.touch),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        StationArtwork(station.id, station.name, artwork, Metrics.miniArtwork, logo = logo)
+                        Column(Modifier.weight(1f).padding(start = Metrics.gap, top = Metrics.compact, bottom = Metrics.compact)) {
+                            Text(station.name, style = UiType.stationTitle, color = UiColors.text,
+                                maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(listOfNotNull(statusText, liveTitle).joinToString(" · "),
+                                style = UiType.meta, color = UiColors.secondary,
+                                maxLines = if ('\n' in statusText) 4 else 2, overflow = TextOverflow.Ellipsis)
+                        }
+                        if (!stackedControls) transport()
+                    }
+                    if (stackedControls) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { transport() }
+                    }
+                }
+            }
+            MiniPlayerWaveform(animateWaveform, Modifier.padding(top = 2.dp).height(14.dp))
         }
-        IconAction(control.glyph, stringResource(control.label), UiColors.text, toggle.takeIf { control != null })
-        IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text, stop, iconSize = Metrics.smallIcon)
     }
 }
 

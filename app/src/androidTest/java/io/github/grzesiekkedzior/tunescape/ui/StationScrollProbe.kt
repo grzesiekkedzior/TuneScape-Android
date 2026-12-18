@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Debug
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import android.view.FrameMetrics
@@ -14,6 +15,7 @@ import android.view.MotionEvent
 import android.view.Window
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.SideEffect
@@ -39,6 +41,8 @@ import io.github.grzesiekkedzior.tunescape.ui.components.stationLogo
 import io.github.grzesiekkedzior.tunescape.ui.discover.CatalogStationList
 import io.github.grzesiekkedzior.tunescape.ui.discover.CountryDirectory
 import io.github.grzesiekkedzior.tunescape.ui.discover.StationRows
+import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
+import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -68,6 +72,8 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
     val png = artworkFixture(88, 52, Color.MAGENTA, transparent = true)
     val directory = File(instrumentation.targetContext.cacheDir, "station-scroll-probe-${SystemClock.elapsedRealtime()}")
     val fixture = mutableStateOf<ScrollFixture?>(null)
+    val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
+    val withMiniPlayer = arguments.getString("stationScrollMiniPlayer") == "true"
     val compositions = AtomicInteger()
     val plays = AtomicInteger()
     val countryRows = (0 until 120).map {
@@ -98,7 +104,7 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                     engine.addDiagnostics(output, muted = true)
                     activity.setContent {
                         TuneScapeTheme {
-                            Box(Modifier.fillMaxSize()) {
+                            val listContent: @androidx.compose.runtime.Composable () -> Unit = {
                                 fixture.value?.let { sample ->
                                     if (sample.countries.isNotEmpty()) {
                                         CountryDirectory(sample.countries, sample.list, open = {}) {}
@@ -117,14 +123,25 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                     }
                                 }
                             }
+                            if (withMiniPlayer) {
+                                Column(Modifier.fillMaxSize()) {
+                                    Box(Modifier.weight(1f), content = { listContent() })
+                                    if (fixture.value?.playing == true) {
+                                        MiniPlayer(stations[2].playbackIdentity(), "Now playing · LIVE", "Controlled audio",
+                                            artwork = null, open = {}, control = StationControl.Pause, toggle = {}, stop = {},
+                                            animateWaveform = true)
+                                    }
+                                }
+                            } else {
+                                Box(Modifier.fillMaxSize(), content = { listContent() })
+                            }
                         }
                     }
                 }
                 try {
                     Log.i(TAG, "display_hz=$rate")
-                    val reduced = androidx.test.platform.app.InstrumentationRegistry.getArguments()
-                        .getString("stationScrollQuick") == "true"
-                    val sizes = if (reduced) listOf(200) else listOf(50, 200, 600)
+                    val reduced = arguments.getString("stationScrollQuick") == "true"
+                    val sizes = if (reduced || withMiniPlayer) listOf(200) else listOf(50, 200, 600)
                     suspend fun exercise(sample: ScrollFixture, name: String) {
                         onProgressiveMain { fixture.value = sample }
                         delay(450)
@@ -185,14 +202,18 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                             }
                         }
                     }
-                    exercise(ScrollFixture(LazyListState(), StationRows(emptyList()), false, null, false, countryRows),
-                        "countries-120")
-                    for (playing in if (reduced) listOf(false) else listOf(false, true)) {
+                    if (!withMiniPlayer) {
+                        exercise(ScrollFixture(LazyListState(), StationRows(emptyList()), false, null, false, countryRows),
+                            "countries-120")
+                    }
+                    val artworkOptions = if (withMiniPlayer) listOf(false) else listOf(false, true)
+                    val playbackOptions = if (withMiniPlayer) listOf(true) else if (reduced) listOf(false) else listOf(false, true)
+                    for (playing in playbackOptions) {
                         if (playing) {
                             onProgressiveMain { engine.play(stations[2]) }
                             engine.awaitProgressive { it.phase == PlaybackPhase.Playing }
                         }
-                        for (size in sizes) for (artwork in listOf(false, true)) for (whole in listOf(false, true)) {
+                        for (size in sizes) for (artwork in artworkOptions) for (whole in listOf(false, true)) {
                             val statsDir = File(directory, "$playing-$size-$artwork-$whole")
                             val store = if (artwork) StationArtworkStore(statsDir, fetch = { _, request, bytes ->
                                 request()
@@ -201,6 +222,8 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                             }) else null
                             try {
                                 val name = "stations-$size-whole-$whole-art-$artwork-playing-$playing"
+                                val cpuStart = Process.getElapsedCpuTime()
+                                val timeStart = SystemClock.elapsedRealtime()
                                 exercise(ScrollFixture(LazyListState(), StationRows(stations.take(size)), whole, store, playing),
                                     name)
                                 val stats = store?.stats()
@@ -211,7 +234,9 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                     " art_active=${stats?.queue?.active ?: 0} art_peak=${stats?.queue?.peakActive ?: 0}" +
                                     " playback_requests=${server.requestCount} owners=1" +
                                     " active_calls=${radio.started.size - radio.finished.size}" +
-                                    " output=${output.currentRendered}")
+                                    " output=${output.currentRendered}" +
+                                    " cpu_ms=${Process.getElapsedCpuTime() - cpuStart}" +
+                                    " wall_ms=${SystemClock.elapsedRealtime() - timeStart}")
                                 if (playing) check(engine.state.value.phase == PlaybackPhase.Playing &&
                                     server.requestCount == 1 && output.currentRendered > 0)
                             } finally {

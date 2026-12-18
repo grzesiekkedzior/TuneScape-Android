@@ -158,7 +158,7 @@ class FavoritesPlaybackAndroidTest {
                             assertTrue(radio.finished.isEmpty())
                             verifyPrivateSelection(first, requireNotNull(main { engine?.state?.value }))
                             scenario.recreate()
-                            ui.text("Now Playing")
+                            ui.awaitFullNowPlaying()
                             if (evidence) rotate(scenario)
                             ui.click("Add to favorites")
                             await { favorites.state.value.collection.ids == setOf(first.id, second.id) }
@@ -287,7 +287,7 @@ class FavoritesPlaybackAndroidTest {
                 scenario.onActivity { orientation = it.resources.configuration.orientation }
                 orientation == Configuration.ORIENTATION_LANDSCAPE
             }
-            ui.text("Now Playing")
+            ui.awaitFullNowPlaying()
         } finally {
             shell("wm user-rotation lock 0")
         }

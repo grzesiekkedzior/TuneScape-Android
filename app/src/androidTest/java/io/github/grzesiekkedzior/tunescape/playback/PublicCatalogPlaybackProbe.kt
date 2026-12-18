@@ -149,7 +149,7 @@ class PublicCatalogPlaybackProbe {
                             ui.click("Close Now Playing")
                             ui.await {
                                 refreshPlayerViewport()
-                                !ui.visible("Now Playing") && destination(scenario) == origin
+                                !ui.fullNowPlayingVisible() && destination(scenario) == origin
                             }
                             val titleOnReturn = currentState(engines)?.metadata?.title
                             val miniMetadata = titleOnReturn != null && ui.nodes().any {

@@ -136,6 +136,7 @@ class UiFoundationTest {
             text("Radio Swiss Pop")
             back()
             text("Now Playing")
+            node("Close Now Playing") { it.contentDescription == "Close Now Playing" }
         }
     }
 
