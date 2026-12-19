@@ -5,6 +5,9 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Color
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Build
 import android.os.Debug
@@ -34,6 +37,7 @@ import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
 import io.github.grzesiekkedzior.tunescape.data.favorites.SqliteFavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketFixture
 import io.github.grzesiekkedzior.tunescape.data.remote.MIRROR_A
+import io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserNetworkException
 import io.github.grzesiekkedzior.tunescape.data.repository.FixtureStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.fixtureStationPage
@@ -47,6 +51,7 @@ import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.model.StationPage
 import io.github.grzesiekkedzior.tunescape.model.StationQuery
+import io.github.grzesiekkedzior.tunescape.model.StationTag
 import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
 import io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver
@@ -54,6 +59,7 @@ import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import io.github.grzesiekkedzior.tunescape.ui.settings.label
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemePalettes
 import java.io.File
+import java.io.ByteArrayOutputStream
 import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
@@ -65,6 +71,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -173,7 +180,7 @@ class ThemeAndroidTest {
             settings.selectTheme(ThemeId.Nordic)
             selections++
             assertEquals(ThemeId.Nordic, settings.state.value.pendingTheme)
-            assertEquals(ThemeId.Obsidian, settings.state.value.confirmed.theme)
+            assertEquals(ThemeId.entries.last(), settings.state.value.confirmed.theme)
             ui.click("Favorites")
             ui.text(fixture.station.name)
             scenario.recreate()
@@ -185,7 +192,7 @@ class ThemeAndroidTest {
         } finally {
             gate.released.countDown()
         }
-        assertEquals(32, selections)
+        assertEquals(ThemeId.entries.size + 24, selections)
         assertEquals(ThemeId.Nordic, settings.settled().confirmed.theme)
         assertEquals(2, storage.durations.size - previousWrites)
         assertEquals(1, storage.peak.get())
@@ -244,11 +251,13 @@ class ThemeAndroidTest {
         assumeTrue(action == "seed" || action == "restore")
         val choice = ThemeId.entries.single { it.id == args.getString("settingsTheme") }
         val darkSystem = args.getString("settingsNight") == "yes"
-        val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, DEVICE_SETTINGS_FIXTURE), settingsScope)
+        val preferenceName = if (choice == ThemeId.LastSignal) "stage1i2d4_device_fixture" else DEVICE_SETTINGS_FIXTURE
+        val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, preferenceName), settingsScope)
         app.settingsRepositoryForTest = settings
         app.engineForTest = { error("Restoring a preference must not start audio") }
         val directory = withContext(Dispatchers.IO) {
-            File(app.noBackupFilesDir, "stage1i2-device-fixture").apply { check(isDirectory || mkdir()) }
+            val name = if (choice == ThemeId.LastSignal) "stage1i2d4-device-fixture" else "stage1i2-device-fixture"
+            File(app.noBackupFilesDir, name).apply { check(isDirectory || mkdir()) }
         }
         val favorites = SqliteFavoritesRepository(app, databaseFile = { File(directory, FAVORITES_DATABASE_NAME) })
         val station = RadioStation("stage1i2-restart", "Saved studio before restart", "https://radio.example.org/live")
@@ -552,9 +561,13 @@ class ThemeAndroidTest {
                         }
                         fixture.sample("cycle-${cycle + 1}", selections)
                     }
-                    assertEquals(24, selections)
+                    assertEquals(ThemeId.entries.size * 3, selections)
                     scenario.recreate()
-                    assertPalette(ThemeId.Obsidian)
+                    assertPalette(ThemeId.LastSignal)
+                    // Retain the historical Obsidian viewport evidence for direct pixel comparisons.
+                    ui.click("Settings")
+                    select(ThemeId.Obsidian)
+                    ui.click("Favorites")
                     openNowPlaying(ui)
                     ui.text("Studio live session")
                     scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
@@ -592,6 +605,140 @@ class ThemeAndroidTest {
         }
     }
 
+    @Test
+    fun lastSignalNativeEvidenceShowsCatalogTransportAndBothArtworkPaths() = runBlocking {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("lastSignalEvidence") == "true")
+        val font = shell("settings get system font_scale").trim()
+        val animation = shell("settings get global animator_duration_scale").trim()
+        try {
+            withFixture(expandedCatalog = true) { fixture, scenario ->
+                repeat(4) { fixture.server.enqueue(tone("Controlled studio session", copies = 128)) }
+                fun shot(name: String) {
+                    Log.i("TuneScapeThemeProbe", "last_signal_capture=$name")
+                    refreshPlayerViewport()
+                    assertPalette(ThemeId.LastSignal)
+                    SystemClock.sleep(450)
+                    // Awaiting global main-queue idleness can stall while the full waveform draws.
+                    val directory = File(app.filesDir, "stage-1i2d4").apply { mkdirs() }
+                    val image = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+                    try {
+                        File(directory, "$name.png").outputStream().use {
+                            check(image.compress(Bitmap.CompressFormat.PNG, 100, it))
+                        }
+                    } finally {
+                        image.recycle()
+                    }
+                }
+                ui.click("Settings")
+                select(ThemeId.LastSignal, verifyChecked = true)
+                shot("11-settings")
+                clickSelector(expanded = false)
+                ui.await { themeOption(ThemeId.LastSignal, clickable = false)?.let(::checked) == true }
+                shot("12-theme-chooser")
+                clickSelector(expanded = true)
+                ui.click("Discover")
+                ui.text(fixture.station.name)
+                await { fixture.artwork.stats().decoded >= 1 }
+                shot("01-popular")
+                ui.click("Countries")
+                ui.text("Poland")
+                shot("02-countries")
+                ui.click("Poland")
+                ui.text(fixture.station.name)
+                shot("03-country-results")
+                shell("input keyevent KEYCODE_BACK")
+                ui.click("Genres")
+                ui.text("Browse genres")
+                shot("04-genres")
+                ui.click("Jazz")
+                ui.text("Smooth Jazz")
+                shot("04b-subgenres")
+                shell("input keyevent KEYCODE_BACK")
+                ui.click("Popular")
+                ui.replace("studio")
+                ui.text("Search results")
+                ui.text(fixture.station.name)
+                shot("05-search")
+                ui.replace("outage")
+                ui.text("The station directory is temporarily unavailable.")
+                shot("13-error")
+                ui.replace("")
+                ui.text(fixture.station.name)
+                ui.click("Favorites")
+                ui.text(fixture.station.name)
+                shot("06-favorites")
+                ui.click("Discover")
+                ui.text(fixture.station.name)
+                ui.click("Play")
+                await { fixture.snapshot()?.phase == PlaybackPhase.Playing && fixture.output.currentRendered > 20 }
+                miniTitle("Controlled studio session")
+                shot("07-mini-playing")
+                ui.click("Pause")
+                await { fixture.snapshot()?.phase == PlaybackPhase.Paused }
+                shot("08-mini-paused")
+                ui.click("Resume")
+                await { fixture.snapshot()?.phase == PlaybackPhase.Playing }
+                openNowPlaying(ui)
+                ui.text("Controlled studio session")
+                await { fixture.artwork.stats().decoded >= 2 }
+                shot("09-now-playing-fixture")
+                closeNowPlaying()
+                ui.click("Favorites")
+                ui.text(fixture.second.name)
+                ui.click(fixture.second.name)
+                await { fixture.snapshot()?.station?.id == fixture.second.id && fixture.snapshot()?.phase == PlaybackPhase.Playing }
+                openNowPlaying(ui)
+                ui.text(fixture.second.name)
+                shot("10-now-playing-fallback")
+                val revision = fixture.snapshot()?.selectionRevision
+                val before = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+                app.settingsRepository.selectArtwork(false)
+                withTimeout(10_000) {
+                    app.settingsRepository.state.first { it.pendingArtwork == null && !it.confirmed.artworkEnabled }
+                }
+                SystemClock.sleep(650)
+                val after = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+                try {
+                    val changed = (before.height / 5 until before.height / 2 step 5).sumOf { y ->
+                        (before.width / 4 until before.width * 3 / 4 step 5).count { x ->
+                            before.getPixel(x, y) != after.getPixel(x, y)
+                        }
+                    }
+                    assertTrue("Expanded local artwork must disappear when artwork is disabled", changed > 200)
+                } finally {
+                    before.recycle()
+                    after.recycle()
+                }
+                shot("10b-artwork-disabled")
+                app.settingsRepository.selectArtwork(true)
+                withTimeout(10_000) {
+                    app.settingsRepository.state.first { it.pendingArtwork == null && it.confirmed.artworkEnabled }
+                }
+                // Configuration captures use a fixed animation phase; the lock/unlock tests use motion.
+                shell("settings put global animator_duration_scale 0")
+                shell("settings put system font_scale 1.4")
+                awaitConfiguration(scenario) { it.fontScale >= 1.3f }
+                ui.awaitFullNowPlaying()
+                shot("14-large-font")
+                shell("settings put system font_scale 1.0")
+                awaitConfiguration(scenario) { it.fontScale < 1.1f }
+                scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+                awaitConfiguration(scenario) { it.orientation == Configuration.ORIENTATION_LANDSCAPE }
+                ui.awaitFullNowPlaying()
+                shot("15-landscape")
+                assertEquals(revision, fixture.snapshot()?.selectionRevision)
+                assertEquals(PlaybackPhase.Playing, fixture.snapshot()?.phase)
+                assertTrue(fixture.output.currentRendered > 20)
+                ui.click("Stop")
+                await { fixture.notifications().isEmpty() }
+            }
+        } finally {
+            if (font == "null") shell("settings delete system font_scale") else shell("settings put system font_scale $font")
+            if (animation == "null") shell("settings delete global animator_duration_scale")
+            else shell("settings put global animator_duration_scale $animation")
+        }
+    }
+
     private fun recordSurfaces(choice: ThemeId, systemDark: Boolean, fixture: ThemeFixture) {
         val folder = if (choice == ThemeId.System) "system-${if (systemDark) "dark" else "light"}" else choice.id
         capture(folder, "04-settings")
@@ -613,12 +760,15 @@ class ThemeAndroidTest {
         if (choice == ThemeId.System && !systemDark) ui.click("Settings")
     }
 
-    private suspend fun withFixture(action: suspend (ThemeFixture, ActivityScenario<MainActivity>) -> Unit) {
+    private suspend fun withFixture(
+        expandedCatalog: Boolean = false,
+        action: suspend (ThemeFixture, ActivityScenario<MainActivity>) -> Unit,
+    ) {
         val directory = withContext(Dispatchers.IO) {
             File(app.noBackupFilesDir, "theme-test-${UUID.randomUUID()}").apply { check(mkdir()) }
         }
         ControlledRadio().use { radio ->
-            val fixture = ThemeFixture(radio, directory)
+            val fixture = ThemeFixture(radio, directory, expandedCatalog)
             try {
                 fixture.store.load()
                 assertEquals(FavoriteResult.Applied, fixture.store.add(fixture.station))
@@ -646,11 +796,23 @@ class ThemeAndroidTest {
         }
     }
 
-    private inner class ThemeFixture(val radio: ControlledRadio, directory: File) {
+    private inner class ThemeFixture(val radio: ControlledRadio, directory: File, private val expandedCatalog: Boolean) {
         val server: MockWebServer = radio.server()
+        private val countries = listOf(Country("PL", "Poland", 3), Country("IT", "Italy", 1),
+            Country("GB", "United Kingdom", 1), Country("JP", "Japan", 1))
         val station = RadioStation("theme-studio", "Studio One", radio.url(server, "one"),
+            country = countries.first().takeIf { expandedCatalog },
             faviconUrl = "https://artwork.fixture.example/studio.png", tags = listOf("rock"), codec = "MP3", bitrate = 128)
         val second = RadioStation("theme-other", "Studio Two", radio.url(server, "two"), codec = "MP3")
+        private val rows = listOf(station, second) + if (expandedCatalog) listOf(
+            station.copy(id = "copper", name = "Copper Ridge FM", country = countries[1],
+                faviconUrl = "https://artwork.fixture.example/copper.png", tags = listOf("jazz")),
+            station.copy(id = "night", name = "Night Beacon", country = countries[2],
+                faviconUrl = "https://artwork.fixture.example/night.png", tags = listOf("ambient")),
+            station.copy(id = "international", name = "Żółć 東京 — International Radio", country = countries[3],
+                faviconUrl = "https://artwork.fixture.example/international.png", tags = listOf("jazz")),
+            station.copy(id = "valley", name = "Valley Relay", faviconUrl = "https://artwork.fixture.example/valley.png"),
+        ) else emptyList()
         val file = File(directory, FAVORITES_DATABASE_NAME)
         val store = SqliteFavoritesRepository(app, databaseFile = { file })
         val engines = CopyOnWriteArrayList<ExoPlayerPlaybackEngine>()
@@ -659,26 +821,33 @@ class ThemeAndroidTest {
         val catalog = object : FixtureStationRepository {
             override suspend fun getPopularStations(limit: Int, offset: Int): List<RadioStation> {
                 catalogCalls += "popular:$offset"
-                return listOf(station, second)
+                return rows
             }
 
             override suspend fun searchStations(query: String, limit: Int, offset: Int): List<RadioStation> {
                 catalogCalls += "search:$offset"
-                return listOf(station, second)
+                if (expandedCatalog && query == "outage") throw RadioBrowserNetworkException(
+                    RadioBrowserNetworkException.Kind.HTTP, statusCode = 503)
+                return if (expandedCatalog) rows.filter { it.name.contains(query, ignoreCase = true) } else rows
             }
 
-            override suspend fun getCountries() = error("Unexpected countries request")
-            override suspend fun getTags() = error("Unexpected tags request")
+            override suspend fun getCountries() = if (expandedCatalog) countries else error("Unexpected countries request")
+            override suspend fun getTags() = if (expandedCatalog) listOf(StationTag("jazz", 2),
+                StationTag("smooth jazz", 1), StationTag("rock", 2), StationTag("ambient", 1))
+                else error("Unexpected tags request")
             override suspend fun getStationsByCountry(country: Country, limit: Int, offset: Int) =
-                error("Unexpected country station request")
+                if (expandedCatalog) rows.filter { it.country?.code == country.code }
+                else error("Unexpected country station request")
             override suspend fun getStationsByTag(tag: String, limit: Int, offset: Int) =
-                error("Unexpected tag station request")
+                if (expandedCatalog) rows.filter { row -> row.tags.any { it.equals(tag, true) } }
+                else error("Unexpected tag station request")
         }
         private val image = artworkFixture(192, 192, Color.CYAN, transparent = true)
-        val artwork = StationArtworkStore(File(directory, "artwork"), fetch = { _, request, addedBytes ->
+        val artwork = StationArtworkStore(File(directory, "artwork"), fetch = { url, request, addedBytes ->
+            val encoded = if (expandedCatalog) industrialFixtureArtwork(url.hashCode()) else image
             request()
-            addedBytes(image.size.toLong())
-            EncodedArtwork(image, "image/png")
+            addedBytes(encoded.size.toLong())
+            EncodedArtwork(encoded, "image/png")
         })
 
         fun snapshot(): PlaybackState? = engines.singleOrNull()?.state?.value
@@ -694,6 +863,33 @@ class ThemeAndroidTest {
                 " rendered=${output.currentRendered} catalog=${catalogCalls.size} artwork=${artwork.stats().requests}" +
                 " storage_handles=$storage pss_kib=${Debug.getPss()} fds=${files.size}" +
                 " threads=${File("/proc/self/task").list()?.size}")
+        }
+    }
+
+    /** Original geometric broadcast-tower artwork, generated only for the controlled audit fixture. */
+    private fun industrialFixtureArtwork(seed: Int): ByteArray {
+        val bitmap = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888)
+        try {
+            val canvas = Canvas(bitmap)
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+            canvas.drawColor(listOf(0xFF574137, 0xFF344C48, 0xFF415369, 0xFF544E36)[(seed and Int.MAX_VALUE) % 4].toInt())
+            paint.color = 0xFFD8B67E.toInt()
+            canvas.drawCircle(137f, 53f, 29f, paint)
+            paint.color = 0xFF23261F.toInt()
+            canvas.drawRect(0f, 147f, 192f, 192f, paint)
+            paint.strokeWidth = 6f
+            canvas.drawLine(87f, 30f, 43f, 162f, paint)
+            canvas.drawLine(87f, 30f, 130f, 162f, paint)
+            canvas.drawLine(58f, 120f, 116f, 120f, paint)
+            canvas.drawLine(69f, 88f, 105f, 88f, paint)
+            paint.color = 0xFFF9E5BB.toInt()
+            canvas.drawCircle(87f, 29f, 6f, paint)
+            return ByteArrayOutputStream().use { output ->
+                check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output))
+                output.toByteArray()
+            }
+        } finally {
+            bitmap.recycle()
         }
     }
 

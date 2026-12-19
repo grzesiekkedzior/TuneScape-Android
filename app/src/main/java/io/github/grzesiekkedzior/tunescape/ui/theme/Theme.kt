@@ -31,7 +31,12 @@ internal data class ThemeSpecification(
 )
 
 internal object ThemeSpecifications {
-    private val fixed = ThemeId.entries.associateWith { ThemeSpecification(ThemePalettes.resolve(it, false)) }
+    private val fixed = ThemeId.entries.associateWith {
+        when (it) {
+            ThemeId.LastSignal -> LastSignalTheme.specification
+            else -> ThemeSpecification(ThemePalettes.resolve(it, false))
+        }
+    }
     private val systemDark = ThemeSpecification(ThemePalettes.resolve(ThemeId.System, true))
 
     fun resolve(theme: ThemeId, systemIsDark: Boolean): ThemeSpecification =
@@ -81,10 +86,10 @@ internal fun TuneScapeTheme(
             surfaceContainer = colors.elevated, surfaceContainerHigh = colors.elevated,
             surfaceContainerHighest = colors.hover,
             error = colors.error, onError = contrastingInk(colors.error),
-            errorContainer = colors.activeChip, onErrorContainer = colors.text,
+            errorContainer = colors.activeChip, onErrorContainer = colors.selectedControlText,
         )
     }
-    val selection = remember(colors) { TextSelectionColors(colors.action, colors.activeChip) }
+    val selection = remember(colors) { TextSelectionColors(colors.action, colors.selectionBackground) }
     val typography = remember(visuals.typography, visuals.materialTypography) {
         visuals.materialTypography ?: Typography(bodyMedium = visuals.typography.body, titleMedium = visuals.typography.heading)
     }

@@ -562,6 +562,13 @@ The Activity waits for the initial preference result before installing Compose. 
 
 Stage 1I.2D.1 resolves a cached `ThemeSpecification` from the same persisted identity and Android night configuration. The specification separates semantic colors, immutable typography and component styling, and system bar appearance. Existing choices share one approved visual specification. Shared Compose components consume role-specific shapes, outlines, optional static decorations, icon presentation and artwork fallback. The two waveform canvases delegate drawing to the visual specification while retaining the accepted playback and lifecycle gate. The settings inventory and ownership paths remain unchanged. [Stage 1I.2D.1](stages/STAGE-1I.2D.1.md)
 
+The owner revised the special-theme roadmap after Stage 1I.2D.1. Last Signal (Stage 1I.2D.4) is the
+first special theme, with the stable identity `last_signal` appended to the settings inventory.
+Its visual specification provides original cached industrial drawings, local stencil typography,
+separate semantic navigation colors and a bounded optional expanded-artwork fallback. Existing
+themes retain their shared visual specification. Phosphor, Amber and Odyssey remain future stages
+subject to owner acceptance and authorization.
+
 The same repository also owns the station interaction preference. Its bounded writer has an independent latest pending choice for each key. The Theme and Playback selectors preview and settle independently. Before a successful commit can include a different key, the Android adapter repairs any earlier unconfirmed cached value in the editor. [Stage 1I.2A](stages/STAGE-1I.2A.md#persistence)
 
 The Activity maps station content taps to eligible select, retry and resume operations using the existing authoritative playback presentation. The explicit station controls and Favorites hearts retain their own actions. Now Playing derives waveform activity from the connected, unsuppressed playback snapshot. UI lifecycle, focus, screen interactivity and motion scale control the draw loop. [Stage 1I.2A playback activity](stages/STAGE-1I.2A.md#playback-activity)

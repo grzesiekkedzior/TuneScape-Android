@@ -61,6 +61,8 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
 import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
+import io.github.grzesiekkedzior.tunescape.ui.theme.displayLabel
+import io.github.grzesiekkedzior.tunescape.ui.theme.labelSemantics
 
 @Composable
 internal fun MiniPlayer(
@@ -103,7 +105,9 @@ internal fun MiniPlayer(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(stringResource(R.string.now_playing), Modifier.weight(1f),
+                val title = stringResource(R.string.now_playing)
+                val displayed = UiVisuals.displayLabel(title)
+                Text(displayed, Modifier.weight(1f).labelSemantics(title, displayed),
                     style = UiType.heading, color = UiColors.action)
                 UiIcon(Glyph.ChevronUp, UiColors.action, Modifier.padding(end = 11.dp), size = Metrics.icon)
             }
@@ -111,7 +115,8 @@ internal fun MiniPlayer(
                 val stackedControls = maxWidth < 260.dp ||
                     LocalDensity.current.fontScale > 1.3f && maxWidth < 400.dp
                 val transport: @Composable () -> Unit = {
-                    IconAction(control.glyph, stringResource(control.label), UiColors.text, toggle.takeIf { control != null })
+                    IconAction(control.glyph, stringResource(control.label), UiColors.text, toggle.takeIf { control != null },
+                        frame = UiVisuals.components.miniPlaybackButton)
                     IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text, stop, iconSize = Metrics.smallIcon)
                 }
                 Column {
@@ -154,11 +159,13 @@ internal fun NowPlaying(
     toggle: (() -> Unit)?,
     stop: (() -> Unit)?,
     animateWaveform: Boolean = false,
+    allowExpandedFallback: Boolean = true,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().surfaceDetails(UiVisuals.components.nowPlaying, UiColors.divider)
         .padding(horizontal = Metrics.margin).testTag("now-playing")) {
         val compact = maxHeight < 420.dp
-        val artworkSize = minOf(maxWidth, Metrics.largeArtwork)
+        val artworkSize = minOf(maxWidth, UiVisuals.artwork.expandedSize,
+            maxOf(Metrics.largeArtwork, maxHeight * .48f))
         Column(Modifier.fillMaxSize()) {
             DetailHeader(stringResource(R.string.now_playing), onBack, R.string.close_now_playing)
             if (compact) {
@@ -169,7 +176,7 @@ internal fun NowPlaying(
                 ) {
                     BoxWithConstraints(Modifier.weight(0.35f).fillMaxHeight(), contentAlignment = Alignment.Center) {
                         StationArtwork(station.id, station.name, artwork, minOf(maxWidth, maxHeight, 144.dp),
-                            large = true, logo = logo)
+                            large = true, logo = logo, allowExpandedFallback = allowExpandedFallback)
                     }
                     Column(
                         Modifier.weight(0.65f).verticalScroll(rememberScrollState()),
@@ -201,7 +208,8 @@ internal fun NowPlaying(
                             }.onSizeChanged { detailsHeight = it.height }.padding(bottom = Metrics.gap),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        StationArtwork(station.id, station.name, artwork, artworkSize, large = true, logo = logo)
+                        StationArtwork(station.id, station.name, artwork, artworkSize, large = true, logo = logo,
+                            allowExpandedFallback = allowExpandedFallback)
                         StationDetails(station, statusText, liveTitle, countryName, streamInfo, production, onTag,
                             modifier = Modifier.padding(top = 25.dp))
                     }
@@ -217,7 +225,8 @@ internal fun NowPlaying(
             ) {
                 FavoriteAction(favorite, onFavorite, large = true)
                 IconAction(control.glyph, stringResource(control.label), UiColors.onAccent,
-                    toggle.takeIf { control != null }, target = Metrics.largePlay, iconSize = 31.dp,
+                    toggle.takeIf { control != null }, target = UiVisuals.components.primaryPlaybackSize,
+                    iconSize = UiVisuals.icons.primaryPlaybackIconSize,
                     background = UiColors.playButton)
                 IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text, stop, iconSize = Metrics.icon)
             }

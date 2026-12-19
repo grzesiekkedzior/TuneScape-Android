@@ -188,6 +188,7 @@ internal val ThemeId.label: Int
         ThemeId.Graphite -> R.string.theme_graphite
         ThemeId.Ivory -> R.string.theme_ivory
         ThemeId.Obsidian -> R.string.theme_obsidian
+        ThemeId.LastSignal -> R.string.theme_last_signal
     }
 
 @Composable

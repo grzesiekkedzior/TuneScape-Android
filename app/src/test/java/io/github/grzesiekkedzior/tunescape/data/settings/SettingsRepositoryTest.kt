@@ -219,7 +219,7 @@ class SettingsRepositoryTest {
         assertTrue(ThemePalettes.resolve(selected, systemIsDark = true).isDark)
         assertEquals(ThemeId.System, settings.state.value.confirmed.theme)
         assertEquals("system", storage.raw)
-        assertEquals(9, storage.commits.size)
+        assertEquals(ThemeId.entries.size + 1, storage.commits.size)
     }
 
     @Test

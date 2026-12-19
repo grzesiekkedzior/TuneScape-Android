@@ -1,0 +1,61 @@
+Baseline JVM {'tests': 294, 'errors': 0, 'failures': 0, 'skipped': 0}
+offline clean=0 validation=0
+JVM {'tests': 295, 'errors': 0, 'failures': 0, 'skipped': 0} baseline missing 0 added 1
+Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'GradleDependency'): 2, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+debug-manifest.xml identical True
+release-manifest.xml identical True
+R8 mapping 44399164 LastSignalTheme present True
+app-debug.apk bytes 17251015 baseline 17138280 delta 112735 sha256 5470374cb9f0060579a1afbf88cfd1d31611c4a9646f8fcfabe32051d9902452
+  original native/license entries missing [] changed [] added ['assets/licenses/black-ops-one/FONTLOG.txt', 'assets/licenses/black-ops-one/METADATA.pb', 'assets/licenses/black-ops-one/OFL.txt']
+  exact asset hashes {"FONTLOG": ["assets/licenses/black-ops-one/FONTLOG.txt"], "METADATA": ["assets/licenses/black-ops-one/METADATA.pb"], "OFL": ["assets/licenses/black-ops-one/OFL.txt"], "fallback artwork": ["res/drawable-nodpi-v4/last_signal_radio.webp"], "font": ["res/font/black_ops_one.ttf"]}
+  ZIP integrity PASS
+app-release-unsigned.apk bytes 4544699 baseline 4414957 delta 129742 sha256 e16024057eba2d8eb19bb0c6549a2bcab3e00db736a66b920f669e76f93914b3
+  original native/license entries missing [] changed [] added ['assets/licenses/black-ops-one/FONTLOG.txt', 'assets/licenses/black-ops-one/METADATA.pb', 'assets/licenses/black-ops-one/OFL.txt']
+  exact asset hashes {"FONTLOG": ["assets/licenses/black-ops-one/FONTLOG.txt"], "METADATA": ["assets/licenses/black-ops-one/METADATA.pb"], "OFL": ["assets/licenses/black-ops-one/OFL.txt"], "fallback artwork": ["res/EK.webp"], "font": ["res/n_.ttf"]}
+  ZIP integrity PASS
+app-release.aab bytes 7664265 baseline 7513841 delta 150424 sha256 4c2c19cb4140d18d92a094b8d41101d21f52eb3c364661f27889885b45caf4fa
+  original native/license entries missing [] changed [] added ['base/assets/licenses/black-ops-one/FONTLOG.txt', 'base/assets/licenses/black-ops-one/METADATA.pb', 'base/assets/licenses/black-ops-one/OFL.txt']
+  exact asset hashes {"FONTLOG": ["base/assets/licenses/black-ops-one/FONTLOG.txt"], "METADATA": ["base/assets/licenses/black-ops-one/METADATA.pb"], "OFL": ["base/assets/licenses/black-ops-one/OFL.txt"], "fallback artwork": ["base/res/drawable-nodpi-v4/last_signal_radio.webp"], "font": ["base/res/font/black_ops_one.ttf"]}
+  ZIP integrity PASS
+online clean=0 validation=0 auditResolved=0
+JVM {'tests': 295, 'errors': 0, 'failures': 0, 'skipped': 0} baseline missing 0 added 1
+Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'AndroidGradlePluginVersion'): 1, ('Warning', 'GradleDependency'): 6, ('Warning', 'NewerVersionAvailable'): 3, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+debug-manifest.xml identical True
+release-manifest.xml identical True
+R8 mapping 44399164 LastSignalTheme present True
+app-debug.apk bytes 17251015 baseline 17138280 delta 112735 sha256 5470374cb9f0060579a1afbf88cfd1d31611c4a9646f8fcfabe32051d9902452
+  original native/license entries missing [] changed [] added ['assets/licenses/black-ops-one/FONTLOG.txt', 'assets/licenses/black-ops-one/METADATA.pb', 'assets/licenses/black-ops-one/OFL.txt']
+  exact asset hashes {"FONTLOG": ["assets/licenses/black-ops-one/FONTLOG.txt"], "METADATA": ["assets/licenses/black-ops-one/METADATA.pb"], "OFL": ["assets/licenses/black-ops-one/OFL.txt"], "fallback artwork": ["res/drawable-nodpi-v4/last_signal_radio.webp"], "font": ["res/font/black_ops_one.ttf"]}
+  ZIP integrity PASS
+app-release-unsigned.apk bytes 4544699 baseline 4414957 delta 129742 sha256 e16024057eba2d8eb19bb0c6549a2bcab3e00db736a66b920f669e76f93914b3
+  original native/license entries missing [] changed [] added ['assets/licenses/black-ops-one/FONTLOG.txt', 'assets/licenses/black-ops-one/METADATA.pb', 'assets/licenses/black-ops-one/OFL.txt']
+  exact asset hashes {"FONTLOG": ["assets/licenses/black-ops-one/FONTLOG.txt"], "METADATA": ["assets/licenses/black-ops-one/METADATA.pb"], "OFL": ["assets/licenses/black-ops-one/OFL.txt"], "fallback artwork": ["res/EK.webp"], "font": ["res/n_.ttf"]}
+  ZIP integrity PASS
+app-release.aab bytes 7664265 baseline 7513841 delta 150424 sha256 4c2c19cb4140d18d92a094b8d41101d21f52eb3c364661f27889885b45caf4fa
+  original native/license entries missing [] changed [] added ['base/assets/licenses/black-ops-one/FONTLOG.txt', 'base/assets/licenses/black-ops-one/METADATA.pb', 'base/assets/licenses/black-ops-one/OFL.txt']
+  exact asset hashes {"FONTLOG": ["base/assets/licenses/black-ops-one/FONTLOG.txt"], "METADATA": ["base/assets/licenses/black-ops-one/METADATA.pb"], "OFL": ["base/assets/licenses/black-ops-one/OFL.txt"], "fallback artwork": ["base/res/drawable-nodpi-v4/last_signal_radio.webp"], "font": ["base/res/font/black_ops_one.ttf"]}
+  ZIP integrity PASS
+Dependency graphs 21 missing [] extra [] changed []
+Source asset font app/src/main/res/font/black_ops_one.ttf 75224 838f00508ccefff4a6bbdb3c1c6899a77c7e225b72d9609584ba807026a3c538
+Source asset fallback artwork app/src/main/res/drawable-nodpi/last_signal_radio.webp 58518 524a16222c122c554a34aef661fa64e57893d5fcba1387850715e8f3121ab6f8
+Source asset OFL app/src/main/assets/licenses/black-ops-one/OFL.txt 4399 8af83da84dd4299842f871285a88049352ab301ffa1f233d2595b29506158635
+Source asset FONTLOG app/src/main/assets/licenses/black-ops-one/FONTLOG.txt 2009 67c8d65ac380e80470a10f12435c102c59a86baf352ba68d75f1c1c854006e90
+Source asset METADATA app/src/main/assets/licenses/black-ops-one/METADATA.pb 486 9d8357f95607b761dc996ecf8a95e21290cddcd5744b64273893d88770a7b13d
+debug packaged permissions identical=True
+package: io.github.grzesiekkedzior.tunescape
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+uses-permission: name='android.permission.INTERNET'
+release packaged permissions identical=True
+package: io.github.grzesiekkedzior.tunescape
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+uses-permission: name='android.permission.INTERNET'
+Full connected Android regression: 190 cases, 175 passes, 15 expected skips, 0 failures, 0 errors; connected=0, 18m45s.
+Retry after interruption: first connected=1 before cases ran (emulator offline); successful entire repeat after existing AVD boot.

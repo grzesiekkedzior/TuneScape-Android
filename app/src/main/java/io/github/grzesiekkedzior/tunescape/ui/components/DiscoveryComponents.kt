@@ -38,7 +38,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -57,6 +56,8 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeDivider
 import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
+import io.github.grzesiekkedzior.tunescape.ui.theme.displayLabel
+import io.github.grzesiekkedzior.tunescape.ui.theme.labelSemantics
 
 @Composable
 internal fun StationSearchField(
@@ -159,7 +160,9 @@ internal fun Pill(
                 .padding(horizontal = if (tab) Metrics.compact else 13.dp, vertical = Metrics.gap),
             contentAlignment = Alignment.Center,
         ) {
-            Text(label, style = UiType.chip, color = if (selected == true) UiColors.selectedControlText else UiColors.text,
+            val displayed = if (tab) UiVisuals.displayLabel(label) else label
+            Text(displayed, Modifier.labelSemantics(label, displayed), style = UiType.chip,
+                color = if (selected == true) UiColors.selectedControlText else UiColors.text,
                 maxLines = maxLines, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -179,17 +182,23 @@ internal fun ScreenSectionHeader(
         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, Modifier.weight(1f).semantics { heading() }, color = UiColors.text, style = UiType.heading)
+        val displayed = UiVisuals.displayLabel(title)
+        Text(displayed, Modifier.weight(1f).labelSemantics(title, displayed, isHeading = true),
+            color = UiColors.text, style = UiType.heading)
         if (trailing != null) Text(trailing, color = trailingColor, style = UiType.technical)
     }
 }
 
 @Composable
 internal fun DetailHeader(title: String, onBack: () -> Unit, backLabel: Int = R.string.back) {
-    Row(Modifier.fillMaxWidth().surfaceDetails(UiVisuals.components.detailHeader, UiColors.divider),
+    val surface = UiVisuals.components.detailHeader
+    Row(Modifier.fillMaxWidth().then(surface.fill?.let { Modifier.clip(surface.shape).background(it) } ?: Modifier)
+        .surfaceDetails(surface, UiColors.divider),
         verticalAlignment = Alignment.CenterVertically) {
         IconAction(Glyph.Back, stringResource(backLabel), UiColors.text, onBack, iconSize = Metrics.smallIcon)
-        Text(title, Modifier.weight(1f).semantics { heading() }, style = UiType.detail, color = UiColors.text,
+        val displayed = UiVisuals.displayLabel(title)
+        Text(displayed, Modifier.weight(1f).labelSemantics(title, displayed, isHeading = true),
+            style = UiType.detail, color = UiColors.text,
             maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }

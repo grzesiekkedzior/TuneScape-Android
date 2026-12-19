@@ -28,6 +28,7 @@ import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.artwork.artworkFixture
 import io.github.grzesiekkedzior.tunescape.model.Country
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
+import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.playback.ControlledRadio
 import io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine
 import io.github.grzesiekkedzior.tunescape.playback.PlaybackOutputEvidence
@@ -44,6 +45,7 @@ import io.github.grzesiekkedzior.tunescape.ui.discover.StationRows
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeSpecifications
 import java.io.File
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -74,6 +76,10 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
     val fixture = mutableStateOf<ScrollFixture?>(null)
     val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
     val withMiniPlayer = arguments.getString("stationScrollMiniPlayer") == "true"
+    val selectedTheme = arguments.getString("stationScrollTheme")?.let { id ->
+        ThemeId.entries.single { it.id == id }
+    } ?: ThemeId.Dark
+    val compareArtwork = arguments.getString("stationScrollCompareArtwork") == "true"
     val compositions = AtomicInteger()
     val plays = AtomicInteger()
     val countryRows = (0 until 120).map {
@@ -103,7 +109,7 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                     engine = ExoPlayerPlaybackEngine(activity, network = radio.client())
                     engine.addDiagnostics(output, muted = true)
                     activity.setContent {
-                        TuneScapeTheme {
+                        TuneScapeTheme(ThemeSpecifications.resolve(selectedTheme, false)) {
                             val listContent: @androidx.compose.runtime.Composable () -> Unit = {
                                 fixture.value?.let { sample ->
                                     if (sample.countries.isNotEmpty()) {
@@ -139,7 +145,7 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                     }
                 }
                 try {
-                    Log.i(TAG, "display_hz=$rate")
+                    Log.i(TAG, "display_hz=$rate theme=${selectedTheme.id}")
                     val reduced = arguments.getString("stationScrollQuick") == "true"
                     val sizes = if (reduced || withMiniPlayer) listOf(200) else listOf(50, 200, 600)
                     suspend fun exercise(sample: ScrollFixture, name: String) {
@@ -206,7 +212,7 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                         exercise(ScrollFixture(LazyListState(), StationRows(emptyList()), false, null, false, countryRows),
                             "countries-120")
                     }
-                    val artworkOptions = if (withMiniPlayer) listOf(false) else listOf(false, true)
+                    val artworkOptions = if (withMiniPlayer && !compareArtwork) listOf(false) else listOf(false, true)
                     val playbackOptions = if (withMiniPlayer) listOf(true) else if (reduced) listOf(false) else listOf(false, true)
                     for (playing in playbackOptions) {
                         if (playing) {
@@ -224,6 +230,9 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                 val name = "stations-$size-whole-$whole-art-$artwork-playing-$playing"
                                 val cpuStart = Process.getElapsedCpuTime()
                                 val timeStart = SystemClock.elapsedRealtime()
+                                val nativeStart = Debug.getNativeHeapAllocatedSize()
+                                val runtime = Runtime.getRuntime()
+                                val javaStart = runtime.totalMemory() - runtime.freeMemory()
                                 exercise(ScrollFixture(LazyListState(), StationRows(stations.take(size)), whole, store, playing),
                                     name)
                                 val stats = store?.stats()
@@ -235,6 +244,10 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                     " playback_requests=${server.requestCount} owners=1" +
                                     " active_calls=${radio.started.size - radio.finished.size}" +
                                     " output=${output.currentRendered}" +
+                                    " native_heap_bytes=${Debug.getNativeHeapAllocatedSize()}" +
+                                    " native_delta_bytes=${Debug.getNativeHeapAllocatedSize() - nativeStart}" +
+                                    " java_heap_bytes=${runtime.totalMemory() - runtime.freeMemory()}" +
+                                    " java_delta_bytes=${runtime.totalMemory() - runtime.freeMemory() - javaStart}" +
                                     " cpu_ms=${Process.getElapsedCpuTime() - cpuStart}" +
                                     " wall_ms=${SystemClock.elapsedRealtime() - timeStart}")
                                 if (playing) check(engine.state.value.phase == PlaybackPhase.Playing &&

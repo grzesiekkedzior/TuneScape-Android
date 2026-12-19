@@ -54,6 +54,7 @@ import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackPresentation
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemePalettes
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeSpecification
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeSpecifications
 import io.github.grzesiekkedzior.tunescape.ui.theme.StandardVisuals
 import io.github.grzesiekkedzior.tunescape.ui.theme.ChamferedCornerShape
 import io.github.grzesiekkedzior.tunescape.ui.theme.FallbackArtwork
@@ -99,7 +100,7 @@ class MiniPlayerAndroidTest {
                     fontFamily = FontFamily.Monospace, fontSize = 29.sp, lineHeight = 35.sp)),
                 components = defaults.components.copy(miniPlayer = defaults.components.miniPlayer.copy(
                     shape = ChamferedCornerShape(8.dp), outlineWidth = 2.dp,
-                    texture = SurfaceTexture { scope -> with(scope) {
+                    texture = SurfaceTexture { {
                         drawRect(textureColor, Offset(4.dp.toPx(), size.height / 2f), Size(5.dp.toPx(), 5.dp.toPx()))
                     } })),
                 artwork = defaults.artwork.copy(fallback = FallbackArtwork { _, _ ->
@@ -298,6 +299,31 @@ class MiniPlayerAndroidTest {
         capture("04-initials")
     }
 
+    @Test fun lastSignalRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale() = show {
+        val name = "Żółć 東京 — International long name for live radio and regional broadcasts"
+        val title = "Łódź — Extended multilingual studio session with credits"
+        instrumentation.runOnMainSync {
+            theme.value = ThemeId.LastSignal to false
+            font.floatValue = 1.65f
+            presentation.value = playing.copy(station = station.copy(name = name), liveTitle = title)
+        }
+        node { it.text?.toString()?.contains(name) == true }
+        node { it.text?.toString()?.contains(title) == true }
+        val minimum = (48 * instrumentation.targetContext.resources.displayMetrics.density).toInt()
+        val pause = control("Pause")
+        val stop = control("Stop")
+        assertTrue(panel().contains(pause) && panel().contains(stop))
+        assertTrue(pause.width() >= minimum && pause.height() >= minimum)
+        assertTrue(stop.width() >= minimum && stop.height() >= minimum)
+        node { it.contentDescription == "Pause" && it.isEnabled && it.isClickable }
+        node { it.contentDescription == "Stop" && it.isEnabled && it.isClickable }
+        val expand = node { it.actionList.any { action -> action.label == "Open Now Playing" } }
+        assertTrue(expand.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+        fullPlayer()
+        node { it.contentDescription == "Pause" && it.isEnabled && it.isClickable }
+        node { it.contentDescription == "Stop" && it.isEnabled && it.isClickable }
+    }
+
     private fun show(test: () -> Unit) {
         val rows = listOf("Radio Monte Carlo", "Jazz Horizon", "Blue Resonance", "Coastline Radio", "Vinyl Loom", "Ambient Valley")
             .mapIndexed { index, name -> RadioStation("sample-$index", name, "https://fixture.invalid/$index",
@@ -317,7 +343,9 @@ class MiniPlayerAndroidTest {
                     val (choice, dark) = theme.value
                     val systemDensity = LocalDensity.current
                     CompositionLocalProvider(LocalDensity provides Density(systemDensity.density, font.floatValue)) {
-                        TuneScapeTheme(ThemeSpecification(ThemePalettes.resolve(choice, dark), visuals.value)) {
+                        val specification = ThemeSpecifications.resolve(choice, dark)
+                        TuneScapeTheme(if (visuals.value == StandardVisuals) specification
+                            else ThemeSpecification(specification.colors, visuals.value)) {
                             Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
                                 contentAlignment = Alignment.TopCenter) {
                                 Box(Modifier.widthIn(max = if (font.floatValue > 1f) 332.dp else 560.dp)) {

@@ -32,6 +32,11 @@ internal data class TuneScapeColors(
     val selectedStationText: Color = text,
     val selectedStationAction: Color = action,
     val pressedInk: Color? = null,
+    val selectedNavigationBackground: Color = activeChip,
+    val brandAccent: Color = action,
+    val headerSignal: Color = secondary,
+    val selectedNavigationBorder: Color = divider,
+    val selectionBackground: Color = activeChip,
 )
 
 // Desktop shellColors and playingRowColor at f830258063643e1d1bcf312e8d6adceb6a3cb560.
@@ -89,6 +94,7 @@ internal object ThemePalettes {
         ThemeId.Graphite -> graphite
         ThemeId.Ivory -> ivory
         ThemeId.Obsidian -> obsidian
+        ThemeId.LastSignal -> LastSignalTheme.colors
     }
 
     private fun system(base: Long, window: Long, ink: Long, highlight: Long, record: Long): TuneScapeColors {

@@ -68,6 +68,7 @@ internal fun StationArtwork(
     modifier: Modifier = Modifier,
     large: Boolean = false,
     logo: Bitmap? = null,
+    allowExpandedFallback: Boolean = true,
 ) {
     val initials = artwork?.initials ?: name.splitToSequence(' ')
         .filter { it.isNotBlank() }.take(2)
@@ -83,14 +84,23 @@ internal fun StationArtwork(
             .background(backing).surfaceDetails(surface, UiColors.divider),
         contentAlignment = Alignment.Center,
     ) {
-        if (logo == null) {
-            val fallback = appearance.fallback
-            if (fallback != null) fallback.Content(initials, large)
-            else Text(initials, style = if (large) UiType.largeInitials else UiType.initials,
-                color = contrastingInk(backing), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        val content: @Composable () -> Unit = {
+            if (logo == null) {
+                val fallback = if (large && allowExpandedFallback) appearance.expandedFallback ?: appearance.fallback
+                    else appearance.fallback
+                if (fallback != null) fallback.Content(initials, large)
+                else Text(initials, style = if (large) UiType.largeInitials else UiType.initials,
+                    color = contrastingInk(backing), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            } else {
+                Image(logo.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit)
+            }
+        }
+        if (surface.frameInset > 0.dp) {
+            Box(Modifier.fillMaxSize().padding(surface.frameInset).clip(surface.shape),
+                contentAlignment = Alignment.Center) { content() }
         } else {
-            Image(logo.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit)
+            content()
         }
     }
 }

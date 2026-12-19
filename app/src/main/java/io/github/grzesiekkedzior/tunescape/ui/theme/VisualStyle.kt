@@ -9,6 +9,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -20,16 +21,23 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
+import java.util.Locale
 
 /** A static, bounded drawing. Implementations must be immutable and perform no I/O or animation. */
 @Immutable
 internal fun interface SurfaceTexture {
-    fun draw(scope: DrawScope)
+    fun prepare(scope: CacheDrawScope): DrawScope.() -> Unit
 }
 
 @Immutable
@@ -37,6 +45,9 @@ internal data class SurfaceStyle(
     val shape: Shape = RectangleShape,
     val outlineWidth: Dp = 0.dp,
     val texture: SurfaceTexture? = null,
+    val fill: Color? = null,
+    val outlineInk: Color? = null,
+    val frameInset: Dp = 0.dp,
 )
 
 /** Decoration is independent of sizing, layout, hit testing and semantic colors. */
@@ -49,9 +60,11 @@ internal fun Modifier.surfaceDetails(style: SurfaceStyle, ink: Color, width: Dp 
             is Outline.Rounded -> Path().apply { addRoundRect(outline.roundRect) }
             is Outline.Generic -> outline.path
         }
-        onDrawBehind { clipPath(path) { texture.draw(this) } }
+        val drawing = texture.prepare(this)
+        onDrawBehind { clipPath(path) { drawing() } }
     } else this
-    return if (width > 0.dp) decorated.border(width, ink, style.shape) else decorated
+    val borderInk = if (width > style.outlineWidth) ink else style.outlineInk ?: ink
+    return if (width > 0.dp) decorated.border(width, borderInk, style.shape) else decorated
 }
 
 @Immutable
@@ -93,11 +106,13 @@ internal data class ComponentStyles(
     val iconButton: SurfaceStyle = SurfaceStyle(CircleShape),
     val playbackButton: SurfaceStyle = SurfaceStyle(CircleShape),
     val primaryPlaybackButton: SurfaceStyle = SurfaceStyle(CircleShape),
+    val primaryPlaybackSize: Dp = Metrics.largePlay,
     val stopButton: SurfaceStyle = SurfaceStyle(CircleShape),
     val favoriteButton: SurfaceStyle = SurfaceStyle(CircleShape),
     val navigation: SurfaceStyle = SurfaceStyle(),
     val navigationItem: SurfaceStyle = SurfaceStyle(RoundedCornerShape(Metrics.smallRadius)),
     val miniPlayer: SurfaceStyle = SurfaceStyle(RoundedCornerShape(Metrics.cardRadius), Metrics.rule),
+    val miniPlaybackButton: SurfaceStyle? = null,
     val nowPlaying: SurfaceStyle = SurfaceStyle(),
     val settingsRow: SurfaceStyle = SurfaceStyle(),
     val themeOption: SurfaceStyle = SurfaceStyle(),
@@ -115,6 +130,8 @@ internal data class ArtworkStyle(
     val swatchBlend: Float = .65f,
     val largeElevation: Dp = Metrics.artworkElevation,
     val fallback: FallbackArtwork? = null,
+    val expandedFallback: FallbackArtwork? = null,
+    val expandedSize: Dp = Metrics.largeArtwork,
 )
 
 @Immutable
@@ -122,7 +139,9 @@ internal data class GenreStyle(val swatchBlend: Float = .65f, val showRing: Bool
 
 /** Paths use the same local 24-unit coordinate grid as the standard icons. */
 @Immutable
-internal data class IconOutline(val path: String, val solid: Boolean = false)
+internal data class IconOutline(val path: String, val solid: Boolean = false) {
+    val parsedPath by lazy { PathParser().parsePathString(path).toPath() }
+}
 
 @Immutable
 internal fun interface IconArtwork {
@@ -136,6 +155,8 @@ internal data class IconStyle(
     val cap: StrokeCap = StrokeCap.Round,
     val join: StrokeJoin = StrokeJoin.Round,
     val artwork: IconArtwork? = null,
+    val headerSignalSize: Dp = 25.dp,
+    val primaryPlaybackIconSize: Dp = 31.dp,
 )
 
 @Immutable
@@ -151,9 +172,20 @@ internal data class ThemeVisuals(
     val icons: IconStyle = IconStyle(),
     val miniWaveform: WaveformStyle = DefaultWaveforms.mini,
     val fullWaveform: WaveformStyle = DefaultWaveforms.full,
+    val uppercaseLabels: Boolean = false,
 )
 
 internal val StandardVisuals = ThemeVisuals()
+
+internal fun ThemeVisuals.displayLabel(label: String): String =
+    if (uppercaseLabels) label.uppercase(Locale.ROOT) else label
+
+/** Preserve the original spoken label when the visual typography uses uppercase. */
+internal fun Modifier.labelSemantics(label: String, displayed: String, isHeading: Boolean = false): Modifier =
+    if (label != displayed) clearAndSetSemantics {
+        text = AnnotatedString(label)
+        if (isHeading) heading()
+    } else if (isHeading) semantics { heading() } else this
 
 @Composable
 internal fun ThemeDivider() {

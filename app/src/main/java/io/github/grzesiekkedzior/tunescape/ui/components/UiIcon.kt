@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,7 +24,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
+import io.github.grzesiekkedzior.tunescape.ui.theme.SurfaceStyle
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
 import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
@@ -47,14 +50,14 @@ internal enum class Glyph(outline: String, val solid: Boolean = false) {
     Tag("M2 3 H11 L22 13 L13 22 L2 11 Z M7.5 7.5 L7.6 7.5"),
     Close("M5 5 L19 19 M19 5 L5 19");
 
-    val path = PathParser().parsePathString(outline).toPath()
+    val path by lazy { PathParser().parsePathString(outline).toPath() }
 }
 
 @Composable
 internal fun UiIcon(glyph: Glyph, color: Color, modifier: Modifier = Modifier, size: Dp = Metrics.icon) {
     val style = UiVisuals.icons
     val outline = style.artwork?.outline(glyph)
-    val path = if (outline == null) glyph.path else remember(outline) { PathParser().parsePathString(outline.path).toPath() }
+    val path = outline?.parsedPath ?: glyph.path
     val solid = outline?.solid ?: glyph.solid
     Canvas(modifier.size(size)) {
         scale(this.size.width / 24f, this.size.height / 24f, Offset.Zero) {
@@ -78,25 +81,38 @@ internal fun IconAction(
     target: Dp = Metrics.touch,
     iconSize: Dp = Metrics.icon,
     background: Color = Color.Transparent,
+    frame: SurfaceStyle? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     val styles = UiVisuals.components
-    val surface = when (glyph) {
+    val surface = frame ?: when (glyph) {
         Glyph.Play, Glyph.Pause -> if (background == Color.Transparent) styles.playbackButton else styles.primaryPlaybackButton
         Glyph.Stop -> styles.stopButton
         Glyph.Heart, Glyph.HeartOn -> styles.favoriteButton
         else -> styles.iconButton
     }
+    val fill = surface.fill ?: background
+    val decoration = Modifier.clip(surface.shape).background(fill)
+        .surfaceDetails(
+            if (focused) surface.copy(outlineInk = null) else surface,
+            if (focused) UiColors.text else color,
+            if (focused) UiVisuals.focusWidth else surface.outlineWidth,
+        )
+    val interaction = Modifier
+        .onFocusChanged { focused = it.isFocused }
+        .semantics { contentDescription = description }
+        .clickable(enabled = action != null, role = Role.Button) { action?.invoke() }
+    val inset = surface.frameInset
+    val disabled = if (background == Color.Transparent || surface.fill != null) UiColors.disabled else UiColors.disabledOnAccent
+    val ink = if (action == null) disabled else color
     Box(
-        modifier.size(target).clip(surface.shape).background(background)
-            .surfaceDetails(surface, if (focused) UiColors.text else color,
-                if (focused) UiVisuals.focusWidth else surface.outlineWidth)
-            .onFocusChanged { focused = it.isFocused }
-            .semantics { contentDescription = description }
-            .clickable(enabled = action != null, role = Role.Button) { action?.invoke() },
+        modifier.size(target).then(if (inset > 0.dp) {
+            // Draw the inset frame within the same actionable node. A nested layout can expose
+            // the label as a separate non-clickable accessibility node on Android.
+            interaction.padding(inset).then(decoration)
+        } else decoration.then(interaction)),
         contentAlignment = Alignment.Center,
     ) {
-        val disabled = if (background == Color.Transparent) UiColors.disabled else UiColors.disabledOnAccent
-        UiIcon(glyph, if (action == null) disabled else color, size = iconSize)
+        UiIcon(glyph, ink, size = iconSize)
     }
 }

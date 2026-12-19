@@ -23,14 +23,16 @@ class ThemePalettesTest {
                 val specification = ThemeSpecifications.resolve(choice, dark)
                 val colors = ThemePalettes.resolve(choice, dark)
                 assertSame(colors, specification.colors)
-                assertSame(StandardVisuals, specification.visuals)
+                if (choice == ThemeId.LastSignal) assertSame(LastSignalTheme.specification.visuals, specification.visuals)
+                else assertSame(StandardVisuals, specification.visuals)
                 assertSame(specification, ThemeSpecifications.resolve(choice, dark))
                 assertEquals(!colors.isDark, specification.systemBars.darkStatusIcons)
                 assertEquals(!colors.isDark, specification.systemBars.darkNavigationIcons)
-                assertEquals(colors.text, colors.selectedControlText)
+                if (choice != ThemeId.LastSignal) assertEquals(colors.text, colors.selectedControlText)
                 assertEquals(colors.action, colors.selectedNavigationText)
                 assertEquals(colors.accent, specification.visuals.miniWaveform.color(colors))
-                assertEquals(colors.action.copy(alpha = .72f), specification.visuals.fullWaveform.color(colors))
+                assertEquals(if (choice == ThemeId.LastSignal) colors.accent else colors.action.copy(alpha = .72f),
+                    specification.visuals.fullWaveform.color(colors))
             }
             if (choice != ThemeId.System) {
                 assertSame(ThemeSpecifications.resolve(choice, false), ThemeSpecifications.resolve(choice, true))
@@ -41,7 +43,7 @@ class ThemePalettesTest {
 
     @Test
     fun inventoryUsesTheOrderedDesktopIdentifiersAndADarkSessionDefault() = runBlocking {
-        assertEquals(listOf("system", "dark", "classic", "cyberpunk", "nordic", "graphite", "ivory", "obsidian"),
+        assertEquals(listOf("system", "dark", "classic", "cyberpunk", "nordic", "graphite", "ivory", "obsidian", "last_signal"),
             ThemeId.entries.map(ThemeId::id))
         assertEquals(ThemeId.entries.size, ThemeId.entries.map { it.label }.toSet().size)
         val scope = CoroutineScope(SupervisorJob())
@@ -115,9 +117,10 @@ class ThemePalettesTest {
                 Triple("Primary", p.text, p.background), Triple("Secondary", p.secondary, p.background),
                 Triple("Search", p.secondary, p.elevated), Triple("Selected name", p.text, p.activeStation),
                 Triple("Selected metadata", p.activeMeta, p.activeStation), Triple("Chip", p.text, p.elevated),
-                Triple("Selected chip", p.text, p.activeChip), Triple("Mini Player", p.text, p.navigation),
+                Triple("Selected chip", p.selectedControlText, p.activeChip), Triple("Mini Player", p.text, p.navigation),
                 Triple("Mini metadata", p.miniSecondary, p.navigation), Triple("Inactive navigation", p.miniSecondary, p.navigation),
-                Triple("Active navigation", p.action, p.activeChip), Triple("Wordmark", p.action, p.background),
+                Triple("Active navigation", p.selectedNavigationText, p.selectedNavigationBackground),
+                Triple("Wordmark", p.brandAccent, p.background),
                 Triple("Retry", p.action, p.elevated), Triple("Error", p.error, p.background),
             )
             val swatches = Genre.entries.map { Color(it.color) } + ArtworkSwatches
@@ -131,7 +134,26 @@ class ThemePalettesTest {
             assertContrast(theme, "Disabled glyph", p.disabled, p.background, 3f)
             assertContrast(theme, "Disabled glyph on active station", p.disabled, p.activeStation, 3f)
             assertContrast(theme, "Disabled glyph on playback circle", p.disabledOnAccent, p.playButton, 3f)
+            assertContrast(theme, "Selected indicator", p.selectedControlIndicator, p.activeChip, 3f)
         }
+    }
+
+    @Test
+    fun lastSignalUsesDistinctStaticIndustrialRolesAndAReadableFixedDarkPalette() {
+        val theme = ThemeSpecifications.resolve(ThemeId.LastSignal, false)
+        assertTrue(theme.colors.isDark)
+        assertNotSame(StandardVisuals, theme.visuals)
+        assertTrue(theme.visuals.uppercaseLabels)
+        assertEquals("TUNESCAPE", theme.visuals.displayLabel("TuneScape"))
+        assertTrue(theme.visuals.components.primaryPlaybackButton.shape is ChamferedCornerShape)
+        assertNotNull(theme.visuals.components.primaryPlaybackButton.texture)
+        assertNotNull(theme.visuals.components.header.texture)
+        assertNotNull(theme.visuals.artwork.expandedFallback)
+        assertNull(theme.visuals.artwork.fallback)
+        assertNotNull(theme.visuals.icons.artwork)
+        assertEquals(theme.colors.accent, theme.visuals.fullWaveform.color(theme.colors))
+        assertContrast(ThemeId.LastSignal, "Selected control", theme.colors.selectedControlText, theme.colors.activeChip, 4.5f)
+        assertContrast(ThemeId.LastSignal, "Selected text", theme.colors.text, theme.colors.selectionBackground, 4.5f)
     }
 
     private fun assertContrast(theme: ThemeId, role: String, foreground: Color, background: Color, minimum: Float) {

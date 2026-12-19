@@ -285,14 +285,21 @@ class CatalogPlaybackAndroidTest {
     }
 
     @Test
-    fun waveformsResumeAfterUnlockDuringContinuousPlayback() = runBlocking {
+    fun waveformsResumeAfterUnlockDuringContinuousPlayback() = checkWaveformsAfterUnlock(ThemeId.Dark)
+
+    @Test
+    fun lastSignalWaveformsResumeAfterUnlockDuringContinuousPlayback() = checkWaveformsAfterUnlock(ThemeId.LastSignal)
+
+    private fun checkWaveformsAfterUnlock(theme: ThemeId) = runBlocking {
         val originalScale = shell("settings get global animator_duration_scale").trim()
         val power = app.getSystemService(android.os.PowerManager::class.java)
         val keyguard = app.getSystemService(android.app.KeyguardManager::class.java)
         val expectKeyguard = shell("locksettings get-disabled").trim() == "false"
         try {
             shell("settings put global animator_duration_scale 1")
-            withStageSettings {
+            withStageSettings { settings ->
+                settings.selectTheme(theme)
+                withTimeout(10_000) { settings.state.first { it.confirmed.theme == theme && it.pendingTheme == null } }
                 ControlledRadio().use { radio ->
                     val http = radio.server()
                     repeat(3) { http.enqueue(toneResponse(false, copies = 128)) }
@@ -1054,7 +1061,18 @@ class CatalogPlaybackAndroidTest {
     }
 
     @Test
-    fun paginationKeepsPlaybackAndStopRetiresAPendingStationSwitch() = runBlocking {
+    fun paginationKeepsPlaybackAndStopRetiresAPendingStationSwitch() = runBlocking { checkPlaybackPagination() }
+
+    @Test
+    fun lastSignalPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch() = runBlocking {
+        withStageSettings { settings ->
+            settings.selectTheme(ThemeId.LastSignal)
+            withTimeout(10_000) { settings.state.first { it.confirmed.theme == ThemeId.LastSignal } }
+            checkPlaybackPagination()
+        }
+    }
+
+    private suspend fun checkPlaybackPagination() {
         ControlledRadio().use { radio ->
             val server = radio.server()
             server.enqueue(toneResponse(false))
@@ -1130,7 +1148,18 @@ class CatalogPlaybackAndroidTest {
     }
 
     @Test
-    fun repeatedStationFlingsKeepProgressiveAndHlsAudioOnOneOwner() = runBlocking {
+    fun repeatedStationFlingsKeepProgressiveAndHlsAudioOnOneOwner() = runBlocking { checkStationFlings() }
+
+    @Test
+    fun lastSignalSwitchesKeepProgressiveAndHlsAudioOnOneOwner() = runBlocking {
+        withStageSettings { settings ->
+            settings.selectTheme(ThemeId.LastSignal)
+            withTimeout(10_000) { settings.state.first { it.confirmed.theme == ThemeId.LastSignal } }
+            checkStationFlings(settings)
+        }
+    }
+
+    private suspend fun checkStationFlings(settings: SettingsRepository? = null) {
         for (hls in listOf(false, true)) {
             ControlledRadio().use { radio ->
                 val server = radio.server(true)
@@ -1171,6 +1200,15 @@ class CatalogPlaybackAndroidTest {
                     awaitCondition { diagnostics.currentRendered >= 10 }
                     val initial = diagnostics.currentRendered
                     val revision = main { engines.single().state.value.selectionRevision }
+                    if (settings != null) {
+                        for (choice in ThemeId.entries) {
+                            settings.selectTheme(choice)
+                            withTimeout(10_000) { settings.state.first { it.confirmed.theme == choice } }
+                            awaitEngine(engines, rows.first().id, PlaybackPhase.Playing)
+                            assertEquals(revision, main { engines.single().state.value.selectionRevision })
+                            delay(120)
+                        }
+                    }
                     repeat(5) {
                         refreshPlayerViewport()
                         val viewport = checkNotNull(ui.nodes().filter(AccessibilityNodeInfo::isScrollable)
@@ -1341,17 +1379,29 @@ class CatalogPlaybackAndroidTest {
         .bufferedReader().use { it.readText() }
 
     private fun clickRowControl(station: String, control: String) {
-        ui.await {
-            val nodes = ui.nodes().toList()
-            val label = nodes.firstOrNull { it.text?.toString() == station } ?: return@await false
-            val bounds = android.graphics.Rect().also(label::getBoundsInScreen)
-            val candidate = nodes.firstOrNull {
-                it.isEnabled && it.contentDescription?.toString() == control &&
-                    android.graphics.Rect().also(it::getBoundsInScreen).let { rect ->
-                        rect.top <= bounds.centerY() && rect.bottom >= bounds.centerY()
-                    }
+        try {
+            ui.await {
+                refreshPlayerViewport()
+                val nodes = ui.nodes().toList()
+                val label = nodes.firstOrNull { it.text?.toString() == station } ?: return@await false
+                val bounds = Rect().also(label::getBoundsInScreen)
+                val candidate = nodes.firstOrNull {
+                    it.isEnabled && it.contentDescription?.toString() == control &&
+                        Rect().also(it::getBoundsInScreen).let { rect ->
+                            rect.top <= bounds.centerY() && rect.bottom >= bounds.centerY()
+                        }
+                }
+                candidate?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
             }
-            candidate?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK) == true
+        } catch (failure: IllegalStateException) {
+            refreshPlayerViewport()
+            val candidates = ui.nodes().filter {
+                it.text?.toString() == station || it.contentDescription?.toString() == control
+            }.map { node ->
+                "${node.text}/${node.contentDescription}/${Rect().also(node::getBoundsInScreen)}" +
+                    "/enabled=${node.isEnabled}/clickable=${node.isClickable}"
+            }.toList()
+            throw IllegalStateException("Cannot click $control for $station. Candidates: $candidates", failure)
         }
     }
 

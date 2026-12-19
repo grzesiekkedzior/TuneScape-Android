@@ -32,11 +32,11 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -80,6 +80,8 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeDivider
 import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
+import io.github.grzesiekkedzior.tunescape.ui.theme.displayLabel
+import io.github.grzesiekkedzior.tunescape.ui.theme.labelSemantics
 
 @Composable
 internal fun TuneScapeAppShell(
@@ -228,6 +230,7 @@ internal fun TuneScapeAppShell(
                     toggle = onPlayerToggle,
                     stop = onPlayerStop.takeIf { player.canStop },
                     animateWaveform = player.isActivelyPlaying,
+                    allowExpandedFallback = settings.selectedArtwork,
                 )
                 inDiscovery -> discoverPosition.SaveableStateProvider("discover") {
                     DiscoverScreen(
@@ -317,19 +320,24 @@ private val Kind.playbackMessage: Int get() = when (this) {
 @Composable
 private fun TopBar(modifier: Modifier = Modifier) {
     val brand = stringResource(R.string.app_name)
+    val displayed = UiVisuals.displayLabel(brand)
+    val surface = UiVisuals.components.header
     Row(
         modifier.fillMaxWidth().heightIn(min = 60.dp)
-            .surfaceDetails(UiVisuals.components.header, UiColors.divider)
+            .then(surface.fill?.let { Modifier.clip(surface.shape).background(it) } ?: Modifier)
+            .surfaceDetails(surface, UiColors.divider)
             .padding(horizontal = 18.dp, vertical = Metrics.gap),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        val accent = UiColors.action
+        val accent = UiColors.brandAccent
         Text(buildAnnotatedString {
-            append(brand.take(4))
-            withStyle(SpanStyle(color = accent)) { append(brand.drop(4)) }
-        }, style = UiType.brand, color = UiColors.text, modifier = Modifier.semantics { heading() })
-        UiIcon(Glyph.HeaderWave, UiColors.secondary, size = 25.dp)
+            append(displayed.take(4))
+            withStyle(SpanStyle(color = accent)) { append(displayed.drop(4)) }
+        }, style = UiType.brand, color = UiColors.text,
+            modifier = (if (surface.fill != null) Modifier.weight(1f, fill = false) else Modifier)
+                .labelSemantics(brand, displayed, isHeading = true))
+        UiIcon(Glyph.HeaderWave, UiColors.headerSignal, size = UiVisuals.icons.headerSignalSize)
     }
 }
 
@@ -354,9 +362,14 @@ private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, s
                 var focused by remember { mutableStateOf(false) }
                 Column(
                     Modifier.weight(1f).heightIn(min = Metrics.navigation)
-                        .then(if (active) Modifier.background(UiColors.activeChip, itemStyle.shape)
-                            else Modifier)
-                        .surfaceDetails(itemStyle, if (focused) UiColors.action else UiColors.divider,
+                        .padding(itemStyle.frameInset)
+                        .then(if (active) Modifier.background(UiColors.selectedNavigationBackground, itemStyle.shape)
+                            else itemStyle.fill?.let { Modifier.background(it, itemStyle.shape) } ?: Modifier)
+                        .surfaceDetails(itemStyle, when {
+                            focused -> UiColors.action
+                            active -> UiColors.selectedNavigationBorder
+                            else -> UiColors.divider
+                        },
                             if (focused) UiVisuals.focusWidth else itemStyle.outlineWidth)
                         .onFocusChanged { focused = it.isFocused }
                         .selectable(active, role = Role.Tab, onClick = { select(destination) }).padding(vertical = Metrics.gap),

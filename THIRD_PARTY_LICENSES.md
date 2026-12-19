@@ -4,6 +4,21 @@
 
 TuneScape-Android is licensed under GPL-3.0-only.
 
+## Bundled font
+
+Black Ops One Regular, version 1.003, is distributed unmodified under the SIL Open Font License 1.1.
+The copyright holder is Sorkin Type Co (2011–2012). The reserved font names in the supplied
+font metadata are “Black Ops” and “Black Ops One”. The historical OFL notice identifies
+Sorkin Type Co (2011) and reserves “Black Ops”. Both notices are preserved.
+
+- [Pinned Google Fonts distribution, revision 35b26b31773a8ca372d6430899d705822e021699](https://github.com/google/fonts/tree/35b26b31773a8ca372d6430899d705822e021699/ofl/blackopsone)
+- [Packaged OFL 1.1 text](app/src/main/assets/licenses/black-ops-one/OFL.txt)
+- [Original FONTLOG](app/src/main/assets/licenses/black-ops-one/FONTLOG.txt)
+- [Distribution metadata](app/src/main/assets/licenses/black-ops-one/METADATA.pb)
+- [Asset provenance and binary hashes](docs/design/assets/last-signal/README.md)
+
+The font retains OFL 1.1. The application source and original project graphics remain GPL-3.0-only.
+
 
 
 Third-party components retain their respective licenses and copyright notices.
