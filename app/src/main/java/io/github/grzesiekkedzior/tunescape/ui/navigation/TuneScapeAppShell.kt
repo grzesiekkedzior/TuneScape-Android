@@ -3,7 +3,6 @@ package io.github.grzesiekkedzior.tunescape.ui.navigation
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,8 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -80,6 +77,9 @@ import io.github.grzesiekkedzior.tunescape.ui.settings.SettingsScreen
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeDivider
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 
 @Composable
 internal fun TuneScapeAppShell(
@@ -167,6 +167,7 @@ internal fun TuneScapeAppShell(
     val openTag: (String) -> Unit = { navigation.open(Detail.TagStations(it)) }
     Column(
         Modifier.fillMaxSize().background(UiColors.background)
+            .surfaceDetails(UiVisuals.components.screen, UiColors.divider)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
             .imePadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -317,7 +318,9 @@ private val Kind.playbackMessage: Int get() = when (this) {
 private fun TopBar(modifier: Modifier = Modifier) {
     val brand = stringResource(R.string.app_name)
     Row(
-        modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 18.dp, vertical = Metrics.gap),
+        modifier.fillMaxWidth().heightIn(min = 60.dp)
+            .surfaceDetails(UiVisuals.components.header, UiColors.divider)
+            .padding(horizontal = 18.dp, vertical = Metrics.gap),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -332,8 +335,10 @@ private fun TopBar(modifier: Modifier = Modifier) {
 
 @Composable
 private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, select: (Primary) -> Unit) {
-    Column(Modifier.fillMaxWidth().background(UiColors.navigation)) {
-        HorizontalDivider(color = UiColors.divider)
+    val styles = UiVisuals.components
+    val itemStyle = styles.navigationItem
+    Column(Modifier.fillMaxWidth().background(UiColors.navigation).surfaceDetails(styles.navigation, UiColors.divider)) {
+        ThemeDivider()
         Row(
             modifier.align(Alignment.CenterHorizontally).fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)).selectableGroup(),
@@ -345,21 +350,21 @@ private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, s
                     Primary.Settings -> Glyph.Gear
                 }
                 val active = selected == destination
-                val color = if (active) UiColors.action else UiColors.miniSecondary
+                val color = if (active) UiColors.selectedNavigationText else UiColors.miniSecondary
                 var focused by remember { mutableStateOf(false) }
                 Column(
                     Modifier.weight(1f).heightIn(min = Metrics.navigation)
-                        .then(if (active) Modifier.background(UiColors.activeChip, RoundedCornerShape(Metrics.smallRadius))
+                        .then(if (active) Modifier.background(UiColors.activeChip, itemStyle.shape)
                             else Modifier)
-                        .then(if (focused) Modifier.border(Metrics.focus, UiColors.action, RoundedCornerShape(Metrics.smallRadius))
-                            else Modifier)
+                        .surfaceDetails(itemStyle, if (focused) UiColors.action else UiColors.divider,
+                            if (focused) UiVisuals.focusWidth else itemStyle.outlineWidth)
                         .onFocusChanged { focused = it.isFocused }
                         .selectable(active, role = Role.Tab, onClick = { select(destination) }).padding(vertical = Metrics.gap),
                     verticalArrangement = Arrangement.spacedBy(Metrics.compact, Alignment.CenterVertically),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     UiIcon(glyph, color)
-                    Text(stringResource(destination.title), color = color, style = UiType.technical)
+                    Text(stringResource(destination.title), color = color, style = UiType.navigation)
                 }
             }
         }

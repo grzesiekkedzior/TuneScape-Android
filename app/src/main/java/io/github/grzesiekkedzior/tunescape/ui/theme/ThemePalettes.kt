@@ -26,6 +26,12 @@ internal data class TuneScapeColors(
     val disabled: Color,
     val disabledOnAccent: Color,
     val error: Color,
+    val selectedControlText: Color = text,
+    val selectedControlIndicator: Color = action,
+    val selectedNavigationText: Color = action,
+    val selectedStationText: Color = text,
+    val selectedStationAction: Color = action,
+    val pressedInk: Color? = null,
 )
 
 // Desktop shellColors and playingRowColor at f830258063643e1d1bcf312e8d6adceb6a3cb560.

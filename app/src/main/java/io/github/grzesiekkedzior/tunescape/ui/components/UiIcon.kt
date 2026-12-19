@@ -2,11 +2,9 @@ package io.github.grzesiekkedzior.tunescape.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,8 +16,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
@@ -29,6 +25,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 
 // Local outline drawings on a 24-unit grid.
 internal enum class Glyph(outline: String, val solid: Boolean = false) {
@@ -54,13 +52,17 @@ internal enum class Glyph(outline: String, val solid: Boolean = false) {
 
 @Composable
 internal fun UiIcon(glyph: Glyph, color: Color, modifier: Modifier = Modifier, size: Dp = Metrics.icon) {
+    val style = UiVisuals.icons
+    val outline = style.artwork?.outline(glyph)
+    val path = if (outline == null) glyph.path else remember(outline) { PathParser().parsePathString(outline.path).toPath() }
+    val solid = outline?.solid ?: glyph.solid
     Canvas(modifier.size(size)) {
         scale(this.size.width / 24f, this.size.height / 24f, Offset.Zero) {
-            if (glyph.solid) drawPath(glyph.path, color)
-            else drawPath(glyph.path, color, style = Stroke(
-                width = if (glyph == Glyph.Pause) 3.8f else 1.65f,
-                cap = StrokeCap.Round,
-                join = StrokeJoin.Round,
+            if (solid) drawPath(path, color)
+            else drawPath(path, color, style = Stroke(
+                width = if (glyph == Glyph.Pause) style.pauseStrokeWidth else style.strokeWidth,
+                cap = style.cap,
+                join = style.join,
             ))
         }
     }
@@ -78,9 +80,17 @@ internal fun IconAction(
     background: Color = Color.Transparent,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val styles = UiVisuals.components
+    val surface = when (glyph) {
+        Glyph.Play, Glyph.Pause -> if (background == Color.Transparent) styles.playbackButton else styles.primaryPlaybackButton
+        Glyph.Stop -> styles.stopButton
+        Glyph.Heart, Glyph.HeartOn -> styles.favoriteButton
+        else -> styles.iconButton
+    }
     Box(
-        modifier.size(target).clip(CircleShape).background(background)
-            .then(if (focused) Modifier.border(Metrics.focus, UiColors.text, CircleShape) else Modifier)
+        modifier.size(target).clip(surface.shape).background(background)
+            .surfaceDetails(surface, if (focused) UiColors.text else color,
+                if (focused) UiVisuals.focusWidth else surface.outlineWidth)
             .onFocusChanged { focused = it.isFocused }
             .semantics { contentDescription = description }
             .clickable(enabled = action != null, role = Role.Button) { action?.invoke() },

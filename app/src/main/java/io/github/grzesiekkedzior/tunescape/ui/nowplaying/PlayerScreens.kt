@@ -2,7 +2,6 @@ package io.github.grzesiekkedzior.tunescape.ui.nowplaying
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +36,8 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -59,6 +59,8 @@ import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 
 @Composable
 internal fun MiniPlayer(
@@ -74,11 +76,23 @@ internal fun MiniPlayer(
     animateWaveform: Boolean = false,
 ) {
     val openLabel = stringResource(R.string.open_now_playing)
-    val shape = RoundedCornerShape(Metrics.cardRadius)
+    val surface = UiVisuals.components.miniPlayer
+    val statusStyle = UiType.miniStatus
+    val metadataStyle = UiType.miniMetadata
+    val caption = remember(statusText, liveTitle, statusStyle, metadataStyle) {
+        buildAnnotatedString {
+            append(statusText)
+            liveTitle?.let {
+                append(" · ")
+                if (metadataStyle == statusStyle) append(it)
+                else withStyle(metadataStyle.toSpanStyle()) { append(it) }
+            }
+        }
+    }
     Box(Modifier.fillMaxWidth().padding(horizontal = Metrics.compact, vertical = Metrics.compact).testTag("mini-player")) {
         Column(
-            Modifier.fillMaxWidth().clip(shape).background(UiColors.elevated)
-                .border(Metrics.rule, UiColors.divider, shape).testTag("open-player")
+            Modifier.fillMaxWidth().clip(surface.shape).background(UiColors.elevated)
+                .surfaceDetails(surface, UiColors.divider).testTag("open-player")
                 .semantics { stateDescription = statusText }
                 .clickable(enabled = open != null, onClickLabel = openLabel, role = Role.Button,
                     onClick = { open?.invoke() })
@@ -107,8 +121,7 @@ internal fun MiniPlayer(
                         Column(Modifier.weight(1f).padding(start = Metrics.gap, top = Metrics.compact, bottom = Metrics.compact)) {
                             Text(station.name, style = UiType.stationTitle, color = UiColors.text,
                                 maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            Text(listOfNotNull(statusText, liveTitle).joinToString(" · "),
-                                style = UiType.meta, color = UiColors.secondary,
+                            Text(caption, style = statusStyle, color = UiColors.secondary,
                                 maxLines = if ('\n' in statusText) 4 else 2, overflow = TextOverflow.Ellipsis)
                         }
                         if (!stackedControls) transport()
@@ -142,7 +155,8 @@ internal fun NowPlaying(
     stop: (() -> Unit)?,
     animateWaveform: Boolean = false,
 ) {
-    BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = Metrics.margin).testTag("now-playing")) {
+    BoxWithConstraints(Modifier.fillMaxSize().surfaceDetails(UiVisuals.components.nowPlaying, UiColors.divider)
+        .padding(horizontal = Metrics.margin).testTag("now-playing")) {
         val compact = maxHeight < 420.dp
         val artworkSize = minOf(maxWidth, Metrics.largeArtwork)
         Column(Modifier.fillMaxSize()) {
@@ -225,9 +239,9 @@ private fun StationDetails(
     Text(station.name, modifier, style = UiType.playerTitle, color = UiColors.text,
         textAlign = TextAlign.Center)
     Text(statusText, Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
-        style = UiType.body, color = UiColors.secondary, textAlign = TextAlign.Center)
+        style = UiType.playerStatus, color = UiColors.secondary, textAlign = TextAlign.Center)
     liveTitle?.let {
-        Text(it, Modifier.padding(top = Metrics.gap), color = UiColors.text, style = UiType.body,
+        Text(it, Modifier.padding(top = Metrics.gap), color = UiColors.text, style = UiType.playerMetadata,
             textAlign = TextAlign.Center)
     }
     StreamDetails(station, countryName ?: station.country?.name, streamInfo, production)
@@ -246,7 +260,7 @@ private fun StreamDetails(station: PlaybackStation, country: String?, info: Play
     val catalogLabel = if (production && catalog.isNotEmpty()) stringResource(R.string.catalog_format, catalog) else catalog
     val description = listOfNotNull(catalogLabel.takeIf(String::isNotEmpty), country).joinToString(" · ")
     if (description.isNotEmpty()) Text(description, Modifier.padding(top = Metrics.sectionGap),
-        style = UiType.meta, color = UiColors.secondary, textAlign = TextAlign.Center)
+        style = UiType.streamTechnical, color = UiColors.secondary, textAlign = TextAlign.Center)
     if (info == null) return
     val decoder = when (info.decoderCodec) {
         DecoderCodec.Mp3 -> stringResource(R.string.codec_mp3)
@@ -269,6 +283,6 @@ private fun StreamDetails(station: PlaybackStation, country: String?, info: Play
 
 @Composable
 private fun InfoLine(text: String) {
-    Text(text, Modifier.padding(top = 4.dp), style = UiType.meta, color = UiColors.secondary,
+    Text(text, Modifier.padding(top = 4.dp), style = UiType.streamTechnical, color = UiColors.secondary,
         textAlign = TextAlign.Center)
 }

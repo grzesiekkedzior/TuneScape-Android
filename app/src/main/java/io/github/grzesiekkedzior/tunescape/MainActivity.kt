@@ -31,7 +31,8 @@ import io.github.grzesiekkedzior.tunescape.ui.navigation.TuneScapeAppShell
 import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
-import io.github.grzesiekkedzior.tunescape.ui.theme.ThemePalettes
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeSpecifications
+import io.github.grzesiekkedzior.tunescape.ui.theme.SystemBarAppearance
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -134,9 +135,9 @@ class MainActivity : ComponentActivity() {
             val browse by catalog.state.collectAsStateWithLifecycle()
             val player by playback.state.collectAsStateWithLifecycle()
             val settings by settingsRepository.state.collectAsStateWithLifecycle()
-            val colors = ThemePalettes.resolve(settings.selectedTheme, isSystemInDarkTheme())
-            LaunchedEffect(colors.isDark) { updateSystemBars(colors.isDark) }
-            TuneScapeTheme(colors) {
+            val theme = ThemeSpecifications.resolve(settings.selectedTheme, isSystemInDarkTheme())
+            LaunchedEffect(theme.systemBars) { updateSystemBars(theme.systemBars) }
+            TuneScapeTheme(theme) {
                 TuneScapeAppShell(
                     navigation, popular = popular, onPopularRetry = discover::retry,
                     playback = player,
@@ -202,10 +203,10 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun updateSystemBars(isDark: Boolean) {
+    private fun updateSystemBars(appearance: SystemBarAppearance) {
         WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = !isDark
-            isAppearanceLightNavigationBars = !isDark
+            isAppearanceLightStatusBars = appearance.darkStatusIcons
+            isAppearanceLightNavigationBars = appearance.darkNavigationIcons
         }
     }
 }

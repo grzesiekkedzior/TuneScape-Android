@@ -808,7 +808,14 @@ class ThemeAndroidTest {
     }
 
     private fun capture(folder: String, name: String) {
-        if (evidence) ui.capture(name, "stage-1i1/$folder")
+        if (evidence) {
+            if (folder == "states") {
+                // The configuration can be reported before the compositor finishes rotating the surface.
+                ui.awaitFullNowPlaying()
+                SystemClock.sleep(700)
+            }
+            ui.capture(name, "stage-1i1/$folder")
+        }
     }
 
     private fun miniTitle(title: String) {

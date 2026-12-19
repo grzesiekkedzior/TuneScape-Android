@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -55,6 +53,9 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.contrastingInk
 import io.github.grzesiekkedzior.tunescape.ui.theme.mix
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeDivider
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 
 internal data class Artwork(val initials: String, val swatch: Int)
 
@@ -72,17 +73,20 @@ internal fun StationArtwork(
         .filter { it.isNotBlank() }.take(2)
         .joinToString("") { String(Character.toChars(it.codePointAt(0))) }.uppercase()
     val swatch = artwork?.swatch ?: (id.hashCode() and Int.MAX_VALUE) % ArtworkSwatches.size
-    val backing = if (logo == null) mix(UiColors.elevated, ArtworkSwatches[swatch], .65f) else UiColors.elevated
-    val shape = RoundedCornerShape(if (large) Metrics.largeRadius else Metrics.artworkRadius)
+    val appearance = UiVisuals.artwork
+    val surface = if (large) UiVisuals.components.largeArtwork else UiVisuals.components.artwork
+    val backing = if (logo == null) mix(UiColors.elevated, ArtworkSwatches[swatch], appearance.swatchBlend) else UiColors.elevated
     Box(
         modifier.size(size).clearAndSetSemantics { }
-            .then(if (large) Modifier.shadow(Metrics.artworkElevation, shape, clip = false) else Modifier)
-            .clip(shape)
-            .background(backing),
+            .then(if (large) Modifier.shadow(appearance.largeElevation, surface.shape, clip = false) else Modifier)
+            .clip(surface.shape)
+            .background(backing).surfaceDetails(surface, UiColors.divider),
         contentAlignment = Alignment.Center,
     ) {
         if (logo == null) {
-            Text(initials, style = if (large) UiType.largeInitials else UiType.initials,
+            val fallback = appearance.fallback
+            if (fallback != null) fallback.Content(initials, large)
+            else Text(initials, style = if (large) UiType.largeInitials else UiType.initials,
                 color = contrastingInk(backing), maxLines = 1, overflow = TextOverflow.Ellipsis)
         } else {
             Image(logo.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize(),
@@ -114,9 +118,11 @@ internal fun StationListItem(
     val technical = stationTechnical(station)
     val statusText = playbackStatus?.let { stringResource(it.title) }
     val metadataColor = if (selected) UiColors.activeMeta else UiColors.secondary
+    val surface = UiVisuals.components.stationRow
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(Metrics.smallRadius))
+        Modifier.fillMaxWidth().clip(surface.shape)
             .background(if (selected) UiColors.activeStation else UiColors.background)
+            .surfaceDetails(surface, if (selected) UiColors.selectedStationAction else UiColors.divider)
             .semantics {
                 this.selected = selected
                 if (statusText != null) stateDescription = statusText
@@ -143,12 +149,12 @@ internal fun StationListItem(
                     Modifier.weight(1f).padding(start = 11.dp, end = 2.dp, top = Metrics.compact, bottom = Metrics.compact),
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Text(station.name, style = UiType.stationTitle, color = UiColors.text,
+                    Text(station.name, style = UiType.stationTitle, color = if (selected) UiColors.selectedStationText else UiColors.text,
                         maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    val detail = statusText?.takeUnless { playbackStatus == PlayerStatus.Playing }
-                        ?: station.tags.take(2).joinToString(" · ")
+                    val status = statusText?.takeUnless { playbackStatus == PlayerStatus.Playing }
+                    val detail = status ?: station.tags.take(2).joinToString(" · ")
                     if (detail.isNotEmpty()) {
-                        Text(detail, style = UiType.meta, color = metadataColor,
+                        Text(detail, style = if (status != null) UiType.stationStatus else UiType.meta, color = metadataColor,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     if (technical.isNotEmpty()) {
@@ -157,11 +163,13 @@ internal fun StationListItem(
                     }
                 }
             }
-            FavoriteAction(favorite, onFavorite, unselected = metadataColor)
+            FavoriteAction(favorite, onFavorite, unselected = metadataColor,
+                selectedInk = if (selected) UiColors.selectedStationAction else UiColors.action)
             IconAction(control.glyph, stringResource(control.label),
-                UiColors.action, onPlayback.takeIf { control != null }, iconSize = Metrics.rowIcon)
+                if (selected) UiColors.selectedStationAction else UiColors.action,
+                onPlayback.takeIf { control != null }, iconSize = Metrics.rowIcon)
         }
-        if (!selected) HorizontalDivider(color = UiColors.divider)
+        if (!selected) ThemeDivider()
     }
 }
 
@@ -238,11 +246,12 @@ internal fun FavoriteAction(
     action: (() -> Unit)?,
     large: Boolean = false,
     unselected: Color = UiColors.secondary,
+    selectedInk: Color = UiColors.action,
 ) {
     IconAction(
         if (favorite) Glyph.HeartOn else Glyph.Heart,
         stringResource(if (favorite) R.string.remove_favorite else R.string.add_favorite),
-        if (favorite || large) UiColors.action else unselected,
+        if (favorite || large) selectedInk else unselected,
         action, iconSize = if (large) Metrics.icon else Metrics.rowIcon,
     )
 }

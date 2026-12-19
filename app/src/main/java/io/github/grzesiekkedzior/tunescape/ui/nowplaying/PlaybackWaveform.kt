@@ -21,8 +21,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
@@ -31,13 +29,12 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
-import kotlin.math.PI
-import kotlin.math.sin
 
 internal fun waveformMayAnimate(playing: Boolean, resumed: Boolean, windowFocused: Boolean, screenAvailable: Boolean) =
     playing && resumed && windowFocused && screenAvailable
@@ -55,43 +52,20 @@ internal suspend fun awaitWaveformScreenAvailable(isInteractive: () -> Boolean, 
 @Composable
 internal fun PlaybackWaveform(playing: Boolean, modifier: Modifier) {
     val phase = rememberPlaybackWaveformPhase(playing)
-    val color = UiColors.action.copy(alpha = 0.72f)
+    val style = UiVisuals.fullWaveform
+    val color = style.color(UiColors)
     Canvas(modifier.widthIn(max = 320.dp).fillMaxWidth(0.76f).testTag("playback-waveform")) {
-        val bars = 35
-        val pitch = size.width / bars
-        val middle = size.height / 2f
-        val wave = phase.floatValue
-        repeat(bars) { index ->
-            val x = (index + 0.5f) * pitch
-            val position = index.toDouble() / (bars - 1)
-            val envelope = sin(PI * position)
-            val amplitude = 0.35 + 0.65 * (0.5 + 0.5 * sin(2 * PI * (position * 2.4 - wave)))
-            val half = (middle * (0.12 + 0.67 * envelope * amplitude)).toFloat()
-            drawLine(color, Offset(x, middle - half), Offset(x, middle + half),
-                strokeWidth = minOf(pitch * 0.42f, 3.dp.toPx()), cap = StrokeCap.Round)
-        }
+        with(style.drawing) { draw(phase.floatValue, color) }
     }
 }
 
 @Composable
 internal fun MiniPlayerWaveform(playing: Boolean, modifier: Modifier) {
     val phase = rememberPlaybackWaveformPhase(playing, frameDelayMillis = 33)
-    val color = UiColors.accent
+    val style = UiVisuals.miniWaveform
+    val color = style.color(UiColors)
     Canvas(modifier.fillMaxWidth().testTag("mini-player-waveform")) {
-        val bars = (size.width / 4.5.dp.toPx()).toInt().coerceIn(24, 72)
-        val pitch = size.width / bars
-        val middle = size.height / 2f
-        val wave = phase.floatValue
-        repeat(bars) { index ->
-            val x = (index + 0.5f) * pitch
-            val position = index.toDouble() / (bars - 1)
-            val crest = 0.5 + 0.5 * sin(2 * PI * (position * 3.4 - wave))
-            val texture = 0.5 + 0.5 * sin(2 * PI * (position * 21 - wave * 2))
-            val envelope = sin(PI * position)
-            val half = (middle * (0.09 + envelope * crest * (0.33 + 0.55 * texture))).toFloat()
-            drawLine(color, Offset(x, middle - half), Offset(x, middle + half),
-                strokeWidth = minOf(pitch * 0.46f, 2.dp.toPx()), cap = StrokeCap.Round)
-        }
+        with(style.drawing) { draw(phase.floatValue, color) }
     }
 }
 

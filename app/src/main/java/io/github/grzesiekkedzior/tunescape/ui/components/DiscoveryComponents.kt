@@ -1,7 +1,6 @@
 package io.github.grzesiekkedzior.tunescape.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,13 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -58,6 +54,9 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.contrastingInk
 import io.github.grzesiekkedzior.tunescape.ui.theme.mix
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeDivider
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 
 @Composable
 internal fun StationSearchField(
@@ -71,7 +70,7 @@ internal fun StationSearchField(
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(Metrics.fieldRadius)
+    val surface = UiVisuals.components.search
     val clearAction = onClear?.takeIf { value.isNotEmpty() }
     Box(Modifier.fillMaxWidth()) {
         BasicTextField(
@@ -91,8 +90,9 @@ internal fun StationSearchField(
                 Box(contentAlignment = Alignment.Center) {
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = Metrics.search)
-                            .clip(shape).background(UiColors.elevated)
-                            .then(if (focused) Modifier.border(Metrics.focus, UiColors.action, shape) else Modifier)
+                            .clip(surface.shape).background(UiColors.elevated)
+                            .surfaceDetails(surface, if (focused) UiColors.action else UiColors.divider,
+                                if (focused) UiVisuals.focusWidth else surface.outlineWidth)
                             .padding(start = 13.dp, end = if (clearAction != null) Metrics.touch else 13.dp,
                                 top = Metrics.compact, bottom = Metrics.compact),
                         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
@@ -137,8 +137,9 @@ internal fun Pill(
     maxLines: Int = 2,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val surface = UiVisuals.components.pill
     Box(
-        modifier.heightIn(min = Metrics.touch).clip(CircleShape).onFocusChanged { focused = it.isFocused }
+        modifier.heightIn(min = Metrics.touch).clip(surface.shape).onFocusChanged { focused = it.isFocused }
             .then(when {
                 action == null -> Modifier
                 selected == null -> Modifier.clickable(role = Role.Button, onClick = action)
@@ -147,15 +148,18 @@ internal fun Pill(
         contentAlignment = Alignment.Center,
     ) {
         Box(
-            (if (tab) Modifier.fillMaxWidth() else Modifier).clip(CircleShape)
+            (if (tab) Modifier.fillMaxWidth() else Modifier).clip(surface.shape)
                 .background(if (selected == true) UiColors.activeChip else UiColors.elevated)
-                .then(if (focused || selected == true) {
-                    Modifier.border(if (focused) Metrics.focus else Metrics.rule, UiColors.action, CircleShape)
-                } else Modifier)
+                .surfaceDetails(surface, if (focused || selected == true) UiColors.action else UiColors.divider,
+                    when {
+                        focused -> UiVisuals.focusWidth
+                        selected == true -> maxOf(surface.outlineWidth, UiVisuals.dividerWidth)
+                        else -> surface.outlineWidth
+                    })
                 .padding(horizontal = if (tab) Metrics.compact else 13.dp, vertical = Metrics.gap),
             contentAlignment = Alignment.Center,
         ) {
-            Text(label, style = UiType.chip, color = UiColors.text,
+            Text(label, style = UiType.chip, color = if (selected == true) UiColors.selectedControlText else UiColors.text,
                 maxLines = maxLines, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -170,7 +174,8 @@ internal fun ScreenSectionHeader(
     trailingColor: Color = UiColors.action,
 ) {
     Row(
-        modifier.fillMaxWidth().padding(top = 12.dp, bottom = bottomPadding),
+        modifier.fillMaxWidth().surfaceDetails(UiVisuals.components.sectionHeader, UiColors.divider)
+            .padding(top = 12.dp, bottom = bottomPadding),
         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -181,7 +186,8 @@ internal fun ScreenSectionHeader(
 
 @Composable
 internal fun DetailHeader(title: String, onBack: () -> Unit, backLabel: Int = R.string.back) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().surfaceDetails(UiVisuals.components.detailHeader, UiColors.divider),
+        verticalAlignment = Alignment.CenterVertically) {
         IconAction(Glyph.Back, stringResource(backLabel), UiColors.text, onBack, iconSize = Metrics.smallIcon)
         Text(title, Modifier.weight(1f).semantics { heading() }, style = UiType.detail, color = UiColors.text,
             maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -191,16 +197,19 @@ internal fun DetailHeader(title: String, onBack: () -> Unit, backLabel: Int = R.
 @Composable
 internal fun GenreTile(genre: Genre, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(Metrics.cardRadius)
-    val tile = mix(UiColors.elevated, Color(genre.color), .65f)
+    val surface = UiVisuals.components.genreTile
+    val genreStyle = UiVisuals.genre
+    val ringWidth = UiVisuals.dividerWidth
+    val tile = mix(UiColors.elevated, Color(genre.color), genreStyle.swatchBlend)
     val ink = contrastingInk(tile)
     Column(
-        modifier.heightIn(min = Metrics.tile).clip(shape).background(tile)
+        modifier.heightIn(min = Metrics.tile).clip(surface.shape).background(tile)
             .drawBehind {
-                drawCircle(ink.copy(alpha = .09f), 52.dp.toPx(), Offset(size.width - 11.dp.toPx(), 14.dp.toPx()),
-                    style = Stroke(Metrics.rule.toPx()))
+                if (genreStyle.showRing) drawCircle(ink.copy(alpha = .09f), 52.dp.toPx(),
+                    Offset(size.width - 11.dp.toPx(), 14.dp.toPx()), style = Stroke(ringWidth.toPx()))
             }
-            .then(if (focused) Modifier.border(Metrics.focus, ink, shape) else Modifier)
+            .surfaceDetails(surface, if (focused) ink else UiColors.divider,
+                if (focused) UiVisuals.focusWidth else surface.outlineWidth)
             .onFocusChanged { focused = it.isFocused }.clickable(role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(Metrics.gap, Alignment.Bottom),
@@ -235,7 +244,8 @@ internal fun TagListItem(tag: String, stationCount: Int? = null, onClick: () -> 
 private fun ListLine(label: String, onClick: () -> Unit, height: Dp, badge: String? = null, stationCount: Int? = null) {
     Column(Modifier.fillMaxWidth()) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = height - Metrics.rule)
+            Modifier.fillMaxWidth().heightIn(min = height - UiVisuals.dividerWidth)
+                .surfaceDetails(UiVisuals.components.directoryRow, UiColors.divider)
                 .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -251,19 +261,21 @@ private fun ListLine(label: String, onClick: () -> Unit, height: Dp, badge: Stri
             }
             UiIcon(Glyph.Forward, UiColors.text, size = 14.dp)
         }
-        HorizontalDivider(color = UiColors.divider)
+        ThemeDivider()
     }
 }
 
 @Composable
 internal fun EmptyState(message: String) {
-    Text(message, Modifier.fillMaxWidth().padding(vertical = Metrics.sectionGap).testTag("empty-state"),
+    Text(message, Modifier.fillMaxWidth().surfaceDetails(UiVisuals.components.statePanel, UiColors.divider)
+        .padding(vertical = Metrics.sectionGap).testTag("empty-state"),
         color = UiColors.secondary, style = UiType.body)
 }
 
 @Composable
 internal fun LoadingState(message: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Metrics.gap)) {
+    Row(Modifier.surfaceDetails(UiVisuals.components.statePanel, UiColors.divider),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Metrics.gap)) {
         CircularProgressIndicator()
         Text(message, color = UiColors.secondary, style = UiType.body)
     }
@@ -271,7 +283,7 @@ internal fun LoadingState(message: String) {
 
 @Composable
 internal fun ErrorState(message: String, onRetry: () -> Unit) {
-    Column {
+    Column(Modifier.surfaceDetails(UiVisuals.components.statePanel, UiColors.error)) {
         Text(message, color = UiColors.error, style = UiType.body)
         TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
     }

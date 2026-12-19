@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,6 +40,9 @@ import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeDivider
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 
 @Composable
 internal fun ArtworkSettings(settings: SettingsState, store: StationArtworkStore, onArtwork: (Boolean) -> Unit) {
@@ -53,6 +55,7 @@ internal fun ArtworkSettings(settings: SettingsState, store: StationArtworkStore
     ScreenSectionHeader(stringResource(R.string.artwork_storage))
     Row(
         Modifier.fillMaxWidth().heightIn(min = Metrics.touch)
+            .surfaceDetails(UiVisuals.components.settingsRow, UiColors.divider)
             .toggleable(settings.selectedArtwork, role = Role.Switch, onValueChange = onArtwork)
             .testTag("station-artwork-switch").padding(horizontal = 4.dp, vertical = Metrics.compact),
         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
@@ -64,7 +67,7 @@ internal fun ArtworkSettings(settings: SettingsState, store: StationArtworkStore
         }
         Switch(settings.selectedArtwork, onCheckedChange = null)
     }
-    HorizontalDivider(color = UiColors.divider)
+    ThemeDivider()
     if (settings.pendingArtwork != null || settings.artworkSaveFailed) {
         val message = if (settings.artworkSaveFailed) R.string.artwork_save_failed else R.string.artwork_saving
         ArtworkStatus(stringResource(message), settings.artworkSaveFailed)
@@ -80,6 +83,7 @@ internal fun ArtworkSettings(settings: SettingsState, store: StationArtworkStore
     SettingsLine(stringResource(R.string.artwork_cache), usageLabel)
     Column(
         Modifier.fillMaxWidth().heightIn(min = Metrics.touch)
+            .surfaceDetails(UiVisuals.components.settingsRow, UiColors.divider)
             .clickable(enabled = !state.clearing, role = Role.Button) { confirm = true }
             .testTag("clear-artwork-cache").padding(horizontal = 4.dp, vertical = Metrics.gap),
     ) {
@@ -93,7 +97,7 @@ internal fun ArtworkSettings(settings: SettingsState, store: StationArtworkStore
         else -> null
     }
     if (message != null) ArtworkStatus(stringResource(message), state.clearResult == ArtworkClearResult.Incomplete)
-    HorizontalDivider(color = UiColors.divider)
+    ThemeDivider()
     if (confirm && !state.clearing) {
         AlertDialog(
             onDismissRequest = { confirm = false },

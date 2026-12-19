@@ -17,6 +17,29 @@ import org.junit.Test
 
 class ThemePalettesTest {
     @Test
+    fun specificationsReuseApprovedVisualRolesAndOnlySystemChangesWithNightMode() {
+        for (choice in ThemeId.entries) {
+            for (dark in listOf(false, true)) {
+                val specification = ThemeSpecifications.resolve(choice, dark)
+                val colors = ThemePalettes.resolve(choice, dark)
+                assertSame(colors, specification.colors)
+                assertSame(StandardVisuals, specification.visuals)
+                assertSame(specification, ThemeSpecifications.resolve(choice, dark))
+                assertEquals(!colors.isDark, specification.systemBars.darkStatusIcons)
+                assertEquals(!colors.isDark, specification.systemBars.darkNavigationIcons)
+                assertEquals(colors.text, colors.selectedControlText)
+                assertEquals(colors.action, colors.selectedNavigationText)
+                assertEquals(colors.accent, specification.visuals.miniWaveform.color(colors))
+                assertEquals(colors.action.copy(alpha = .72f), specification.visuals.fullWaveform.color(colors))
+            }
+            if (choice != ThemeId.System) {
+                assertSame(ThemeSpecifications.resolve(choice, false), ThemeSpecifications.resolve(choice, true))
+            }
+        }
+        assertNotSame(ThemeSpecifications.resolve(ThemeId.System, false), ThemeSpecifications.resolve(ThemeId.System, true))
+    }
+
+    @Test
     fun inventoryUsesTheOrderedDesktopIdentifiersAndADarkSessionDefault() = runBlocking {
         assertEquals(listOf("system", "dark", "classic", "cyberpunk", "nordic", "graphite", "ivory", "obsidian"),
             ThemeId.entries.map(ThemeId::id))

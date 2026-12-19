@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,6 +42,8 @@ import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 
 internal fun countrySections(countries: List<Country>): Map<Char, Int> = buildMap {
     countries.forEachIndexed { index, country ->
@@ -125,7 +126,8 @@ internal fun CountryDirectory(
         touched?.let { letter ->
             Box(
                 Modifier.align(Alignment.CenterEnd).padding(end = 44.dp)
-                    .size(64.dp).background(UiColors.elevated, RoundedCornerShape(Metrics.cardRadius))
+                    .size(64.dp).background(UiColors.elevated, UiVisuals.components.directoryIndex.shape)
+                    .surfaceDetails(UiVisuals.components.directoryIndex, UiColors.divider)
                     .testTag("country-index-preview"),
                 contentAlignment = Alignment.Center,
             ) {

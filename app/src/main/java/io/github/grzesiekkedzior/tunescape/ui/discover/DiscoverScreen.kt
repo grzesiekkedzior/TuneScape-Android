@@ -59,6 +59,8 @@ import io.github.grzesiekkedzior.tunescape.ui.navigation.NavigationState
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 import kotlinx.coroutines.flow.first
 
 @Composable
@@ -208,7 +210,7 @@ internal fun CatalogStationList(
         when (val tail = rows?.tail) {
             PageTail.Loading -> item(key = "catalog-footer") {
                 Row(
-                    Modifier.padding(vertical = Metrics.gap),
+                    Modifier.surfaceDetails(UiVisuals.components.statePanel, UiColors.divider).padding(vertical = Metrics.gap),
                     horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

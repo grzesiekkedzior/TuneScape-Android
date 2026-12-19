@@ -1,6 +1,7 @@
 package io.github.grzesiekkedzior.tunescape.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -38,20 +39,28 @@ internal object Metrics {
     val focus = 2.dp
 }
 
-internal object UiType {
-    val brand = TextStyle(fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, letterSpacing = (-.8).sp)
-    val heading = TextStyle(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold)
-    val detail = TextStyle(fontSize = 21.sp, lineHeight = 27.sp, fontWeight = FontWeight.SemiBold)
-    val stationTitle = TextStyle(fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.Medium)
-    val body = TextStyle(fontSize = 14.sp, lineHeight = 20.sp)
-    val meta = TextStyle(fontSize = 12.sp, lineHeight = 16.sp)
-    val technical = TextStyle(fontSize = 11.sp, lineHeight = 15.sp)
-    val chip = TextStyle(fontSize = 12.sp, lineHeight = 16.sp)
-    val tile = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold)
-    val playerTitle = TextStyle(fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold)
-    val initials = TextStyle(fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold)
-    val largeInitials = initials.copy(fontSize = 68.sp, lineHeight = 76.sp)
-}
+@Immutable
+internal data class ThemeTypography(
+    val brand: TextStyle = TextStyle(fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, letterSpacing = (-.8).sp),
+    val heading: TextStyle = TextStyle(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold),
+    val detail: TextStyle = TextStyle(fontSize = 21.sp, lineHeight = 27.sp, fontWeight = FontWeight.SemiBold),
+    val stationTitle: TextStyle = TextStyle(fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.Medium),
+    val body: TextStyle = TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
+    val meta: TextStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp),
+    val technical: TextStyle = TextStyle(fontSize = 11.sp, lineHeight = 15.sp),
+    val chip: TextStyle = TextStyle(fontSize = 12.sp, lineHeight = 16.sp),
+    val tile: TextStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+    val playerTitle: TextStyle = TextStyle(fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold),
+    val initials: TextStyle = TextStyle(fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold),
+    val largeInitials: TextStyle = initials.copy(fontSize = 68.sp, lineHeight = 76.sp),
+    val navigation: TextStyle = technical,
+    val stationStatus: TextStyle = meta,
+    val miniStatus: TextStyle = meta,
+    val miniMetadata: TextStyle = meta,
+    val playerStatus: TextStyle = body,
+    val playerMetadata: TextStyle = body,
+    val streamTechnical: TextStyle = meta,
+)
 
 internal val ArtworkSwatches = listOf(
     Color(0xFF506A7F), Color(0xFF79629B), Color(0xFF337B78), Color(0xFF906A46),

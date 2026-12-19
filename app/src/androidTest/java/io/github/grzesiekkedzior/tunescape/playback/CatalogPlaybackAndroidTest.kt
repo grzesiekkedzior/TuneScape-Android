@@ -1330,26 +1330,6 @@ class CatalogPlaybackAndroidTest {
         awaitCondition { main { engines.lastOrNull()?.state?.value?.let { it.station?.id == id && it.phase == phase } == true } }
     }
 
-    private suspend fun recreateWhilePlaying() {
-        val monitor = ActivityLifecycleMonitorRegistry.getInstance()
-        val resumed = CompletableDeferred<Unit>()
-        val callback = main {
-            val previous = monitor.getActivitiesInStage(Stage.RESUMED).filterIsInstance<MainActivity>().single()
-            ActivityLifecycleCallback { activity, stage ->
-                if (stage == Stage.RESUMED && activity is MainActivity && activity !== previous) resumed.complete(Unit)
-            }.also {
-                monitor.addLifecycleCallback(it)
-                previous.recreate()
-            }
-        }
-        try {
-            // The animated waveform can keep the main queue busy during ActivityScenario.recreate().
-            withTimeout(12_000) { resumed.await() }
-        } finally {
-            main { monitor.removeLifecycleCallback(callback) }
-        }
-    }
-
     private fun notifications() = app.getSystemService(NotificationManager::class.java).activeNotifications
     private fun orientation(scenario: ActivityScenario<MainActivity>): Int {
         var observed = Configuration.ORIENTATION_UNDEFINED
@@ -1500,6 +1480,26 @@ class CatalogPlaybackAndroidTest {
 internal fun refreshPlayerViewport() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         InstrumentationRegistry.getInstrumentation().uiAutomation.clearCache()
+    }
+}
+
+internal suspend fun recreateWhilePlaying() {
+    val monitor = ActivityLifecycleMonitorRegistry.getInstance()
+    val resumed = CompletableDeferred<Unit>()
+    val callback = withContext(Dispatchers.Main) {
+        val previous = monitor.getActivitiesInStage(Stage.RESUMED).filterIsInstance<MainActivity>().single()
+        ActivityLifecycleCallback { activity, stage ->
+            if (stage == Stage.RESUMED && activity is MainActivity && activity !== previous) resumed.complete(Unit)
+        }.also {
+            monitor.addLifecycleCallback(it)
+            previous.recreate()
+        }
+    }
+    try {
+        // The animated waveform can keep the main queue busy during ActivityScenario.recreate().
+        withTimeout(12_000) { resumed.await() }
+    } finally {
+        withContext(Dispatchers.Main) { monitor.removeLifecycleCallback(callback) }
     }
 }
 

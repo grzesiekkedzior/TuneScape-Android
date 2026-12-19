@@ -157,7 +157,7 @@ class FavoritesPlaybackAndroidTest {
                             assertEquals(1, stream.requestCount)
                             assertTrue(radio.finished.isEmpty())
                             verifyPrivateSelection(first, requireNotNull(main { engine?.state?.value }))
-                            scenario.recreate()
+                            recreateWhilePlaying()
                             ui.awaitFullNowPlaying()
                             if (evidence) rotate(scenario)
                             ui.click("Add to favorites")

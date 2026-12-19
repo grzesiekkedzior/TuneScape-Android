@@ -14,6 +14,7 @@ import android.view.Window
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.CompositionLocalProvider
@@ -22,11 +23,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.grzesiekkedzior.tunescape.MainActivity
@@ -47,6 +53,16 @@ import io.github.grzesiekkedzior.tunescape.ui.navigation.TuneScapeAppShell
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackPresentation
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemePalettes
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeSpecification
+import io.github.grzesiekkedzior.tunescape.ui.theme.StandardVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.ChamferedCornerShape
+import io.github.grzesiekkedzior.tunescape.ui.theme.FallbackArtwork
+import io.github.grzesiekkedzior.tunescape.ui.theme.IconArtwork
+import io.github.grzesiekkedzior.tunescape.ui.theme.IconOutline
+import io.github.grzesiekkedzior.tunescape.ui.theme.WaveformDrawing
+import io.github.grzesiekkedzior.tunescape.ui.theme.WaveformStyle
+import io.github.grzesiekkedzior.tunescape.ui.theme.SurfaceTexture
+import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
@@ -64,11 +80,71 @@ class MiniPlayerAndroidTest {
         canStop = true, canRetryFromPlayer = true, liveTitle = "Miles Davis — Blue in Green", isActivelyPlaying = true)
     private val presentation = mutableStateOf(playing)
     private val theme = mutableStateOf(ThemeId.Dark to false)
+    private val visuals = mutableStateOf(StandardVisuals)
     private val font = mutableFloatStateOf(1f)
     private val art = mutableStateOf(true)
     private val actions = mutableListOf<String>()
     private lateinit var window: Window
     private val capture get() = InstrumentationRegistry.getArguments().getString("miniPlayerEvidence") == "true"
+
+    @Test fun customVisualRolesReachSharedComponentsWithoutChangingTransportOrExpansion() = show {
+        val initialHeight = panel().height()
+        val defaults = StandardVisuals
+        val fallbackColor = Color.Magenta
+        val textureColor = Color.Yellow
+        val colors = ThemePalettes.resolve(ThemeId.Dark, false)
+        instrumentation.runOnMainSync {
+            visuals.value = defaults.copy(
+                typography = defaults.typography.copy(heading = defaults.typography.heading.copy(
+                    fontFamily = FontFamily.Monospace, fontSize = 29.sp, lineHeight = 35.sp)),
+                components = defaults.components.copy(miniPlayer = defaults.components.miniPlayer.copy(
+                    shape = ChamferedCornerShape(8.dp), outlineWidth = 2.dp,
+                    texture = SurfaceTexture { scope -> with(scope) {
+                        drawRect(textureColor, Offset(4.dp.toPx(), size.height / 2f), Size(5.dp.toPx(), 5.dp.toPx()))
+                    } })),
+                artwork = defaults.artwork.copy(fallback = FallbackArtwork { _, _ ->
+                    Box(Modifier.fillMaxSize().background(fallbackColor))
+                }),
+                icons = defaults.icons.copy(artwork = IconArtwork { glyph ->
+                    if (glyph == Glyph.Pause) IconOutline("M6 6 H18 V18 H6 Z", solid = true) else null
+                }),
+                miniWaveform = WaveformStyle(WaveformDrawing { _, ink -> drawRect(ink) }, useAccent = true),
+            )
+            art.value = false
+            presentation.value = playing.copy(isActivelyPlaying = false)
+        }
+        ui.await {
+            val bounds = panel()
+            val wave = waveform()
+            val pause = control("Pause")
+            val image = screenshot()
+            try {
+                bounds.height() > initialHeight &&
+                    image.getPixel(wave.centerX(), wave.centerY()) == colors.accent.toArgb() &&
+                    image.getPixel(pause.centerX(), pause.centerY()) == colors.text.toArgb() &&
+                    (bounds.top until bounds.bottom step 4).any { y ->
+                        (bounds.left until bounds.right step 4).any { x -> image.getPixel(x, y) == textureColor.toArgb() }
+                    } &&
+                    (bounds.top until bounds.bottom step 4).any { y ->
+                        (bounds.left until bounds.right step 4).any { x -> image.getPixel(x, y) == fallbackColor.toArgb() }
+                    }
+            } finally {
+                image.recycle()
+            }
+        }
+        val pause = control("Pause")
+        shell("input tap ${pause.centerX()} ${pause.centerY()}")
+        control("Resume")
+        assertEquals(null, nav.state.value.detail)
+        val expand = node { it.actionList.any { action -> action.label == "Open Now Playing" } }
+        assertTrue(expand.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+        fullPlayer()
+        shell("input keyevent KEYCODE_BACK")
+        val stop = control("Stop")
+        shell("input tap ${stop.centerX()} ${stop.centerY()}")
+        ui.await { !hasPanel() }
+        instrumentation.runOnMainSync { assertEquals(listOf("toggle", "stop"), actions) }
+    }
 
     @Test fun panelExpandsFromEachRegionAndTransportActionsStayIndependent() = show {
         val open = node { it.actionList.any { action -> action.label == "Open Now Playing" } }
@@ -241,7 +317,7 @@ class MiniPlayerAndroidTest {
                     val (choice, dark) = theme.value
                     val systemDensity = LocalDensity.current
                     CompositionLocalProvider(LocalDensity provides Density(systemDensity.density, font.floatValue)) {
-                        TuneScapeTheme(ThemePalettes.resolve(choice, dark)) {
+                        TuneScapeTheme(ThemeSpecification(ThemePalettes.resolve(choice, dark), visuals.value)) {
                             Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
                                 contentAlignment = Alignment.TopCenter) {
                                 Box(Modifier.widthIn(max = if (font.floatValue > 1f) 332.dp else 560.dp)) {

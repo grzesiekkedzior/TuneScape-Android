@@ -15,8 +15,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,6 +45,9 @@ import io.github.grzesiekkedzior.tunescape.ui.components.ScreenSectionHeader
 import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeDivider
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 
 @Composable
 @OptIn(ExperimentalComposeUiApi::class)
@@ -91,7 +94,8 @@ internal fun SettingsScreen(
                     val checked = choice == selected
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = Metrics.touch)
-                            .background(if (checked) UiColors.activeChip else UiColors.background)
+                            .background(if (checked) UiColors.activeChip else UiColors.background, UiVisuals.components.themeOption.shape)
+                            .surfaceDetails(UiVisuals.components.themeOption, UiColors.divider)
                             .selectable(checked, role = Role.RadioButton) {
                                 onSelect(choice)
                                 expanded = false
@@ -99,12 +103,14 @@ internal fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
                     ) {
-                        RadioButton(selected = checked, onClick = null)
-                        Text(stringResource(choice.label), style = UiType.body, color = UiColors.text)
+                        RadioButton(selected = checked, onClick = null,
+                            colors = RadioButtonDefaults.colors(selectedColor = UiColors.selectedControlIndicator))
+                        Text(stringResource(choice.label), style = UiType.body,
+                            color = if (checked) UiColors.selectedControlText else UiColors.text)
                     }
                 }
             }
-            HorizontalDivider(color = UiColors.divider)
+            ThemeDivider()
         }
         Spacer(Modifier.height(12.dp))
         ScreenSectionHeader(stringResource(R.string.playback_settings))
@@ -131,7 +137,8 @@ internal fun SettingsScreen(
                     val checked = choice == mode
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = Metrics.touch)
-                            .background(if (checked) UiColors.activeChip else UiColors.background)
+                            .background(if (checked) UiColors.activeChip else UiColors.background, UiVisuals.components.themeOption.shape)
+                            .surfaceDetails(UiVisuals.components.themeOption, UiColors.divider)
                             .selectable(checked, role = Role.RadioButton) {
                                 onInteraction(choice)
                                 interactionExpanded = false
@@ -139,12 +146,14 @@ internal fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
                     ) {
-                        RadioButton(selected = checked, onClick = null)
-                        Text(stringResource(choice.label), style = UiType.body, color = UiColors.text)
+                        RadioButton(selected = checked, onClick = null,
+                            colors = RadioButtonDefaults.colors(selectedColor = UiColors.selectedControlIndicator))
+                        Text(stringResource(choice.label), style = UiType.body,
+                            color = if (checked) UiColors.selectedControlText else UiColors.text)
                     }
                 }
             }
-            HorizontalDivider(color = UiColors.divider)
+            ThemeDivider()
         }
         Spacer(Modifier.height(12.dp))
         if (artwork != null && onArtwork != null) {
@@ -184,7 +193,8 @@ internal val ThemeId.label: Int
 @Composable
 internal fun SettingsLine(label: String, value: String, modifier: Modifier = Modifier) {
     Row(
-        modifier.fillMaxWidth().heightIn(min = Metrics.lineRow).padding(horizontal = 4.dp),
+        modifier.fillMaxWidth().heightIn(min = Metrics.lineRow)
+            .surfaceDetails(UiVisuals.components.settingsRow, UiColors.divider).padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -192,5 +202,5 @@ internal fun SettingsLine(label: String, value: String, modifier: Modifier = Mod
         Text(value, Modifier.weight(1f), style = UiType.technical,
             color = UiColors.secondary, textAlign = TextAlign.End)
     }
-    HorizontalDivider(color = UiColors.divider)
+    ThemeDivider()
 }
