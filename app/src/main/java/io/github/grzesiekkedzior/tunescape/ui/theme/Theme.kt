@@ -34,6 +34,7 @@ internal object ThemeSpecifications {
     private val fixed = ThemeId.entries.associateWith {
         when (it) {
             ThemeId.LastSignal -> LastSignalTheme.specification
+            ThemeId.Odyssey -> OdysseyTheme.specification
             else -> ThemeSpecification(ThemePalettes.resolve(it, false))
         }
     }

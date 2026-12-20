@@ -566,8 +566,14 @@ The owner revised the special-theme roadmap after Stage 1I.2D.1. Last Signal (St
 first special theme, with the stable identity `last_signal` appended to the settings inventory.
 Its visual specification provides original cached industrial drawings, local stencil typography,
 separate semantic navigation colors and a bounded optional expanded-artwork fallback. Existing
-themes retain their shared visual specification. Phosphor, Amber and Odyssey remain future stages
-subject to owner acceptance and authorization.
+themes retain their shared visual specification.
+
+Odyssey (Stage 1I.2D.3) appends the fixed dark identity `odyssey` after Last Signal. It reuses
+the same navigation, playback, Favorites, settings and artwork owners. Its immutable specification
+defines local Orbitron typography, cached inset chamfer strokes, original icon outlines, semantic
+colors, an expanded artwork fallback and a draw-phase activity meter. The existing waveform
+lifecycle gate and station interaction implementation are shared. Phosphor and Amber remain
+future stages subject to owner authorization. [Stage 1I.2D.3](stages/STAGE-1I.2D.3.md)
 
 The same repository also owns the station interaction preference. Its bounded writer has an independent latest pending choice for each key. The Theme and Playback selectors preview and settle independently. Before a successful commit can include a different key, the Android adapter repairs any earlier unconfirmed cached value in the editor. [Stage 1I.2A](stages/STAGE-1I.2A.md#persistence)
 

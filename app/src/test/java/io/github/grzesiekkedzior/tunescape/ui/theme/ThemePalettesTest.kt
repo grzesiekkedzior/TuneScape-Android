@@ -23,15 +23,19 @@ class ThemePalettesTest {
                 val specification = ThemeSpecifications.resolve(choice, dark)
                 val colors = ThemePalettes.resolve(choice, dark)
                 assertSame(colors, specification.colors)
-                if (choice == ThemeId.LastSignal) assertSame(LastSignalTheme.specification.visuals, specification.visuals)
-                else assertSame(StandardVisuals, specification.visuals)
+                val expectedVisuals = when (choice) {
+                    ThemeId.LastSignal -> LastSignalTheme.specification.visuals
+                    ThemeId.Odyssey -> OdysseyTheme.specification.visuals
+                    else -> StandardVisuals
+                }
+                assertSame(expectedVisuals, specification.visuals)
                 assertSame(specification, ThemeSpecifications.resolve(choice, dark))
                 assertEquals(!colors.isDark, specification.systemBars.darkStatusIcons)
                 assertEquals(!colors.isDark, specification.systemBars.darkNavigationIcons)
-                if (choice != ThemeId.LastSignal) assertEquals(colors.text, colors.selectedControlText)
+                if (choice !in listOf(ThemeId.LastSignal, ThemeId.Odyssey)) assertEquals(colors.text, colors.selectedControlText)
                 assertEquals(colors.action, colors.selectedNavigationText)
                 assertEquals(colors.accent, specification.visuals.miniWaveform.color(colors))
-                assertEquals(if (choice == ThemeId.LastSignal) colors.accent else colors.action.copy(alpha = .72f),
+                assertEquals(if (choice in listOf(ThemeId.LastSignal, ThemeId.Odyssey)) colors.accent else colors.action.copy(alpha = .72f),
                     specification.visuals.fullWaveform.color(colors))
             }
             if (choice != ThemeId.System) {
@@ -43,7 +47,7 @@ class ThemePalettesTest {
 
     @Test
     fun inventoryUsesTheOrderedDesktopIdentifiersAndADarkSessionDefault() = runBlocking {
-        assertEquals(listOf("system", "dark", "classic", "cyberpunk", "nordic", "graphite", "ivory", "obsidian", "last_signal"),
+        assertEquals(listOf("system", "dark", "classic", "cyberpunk", "nordic", "graphite", "ivory", "obsidian", "last_signal", "odyssey"),
             ThemeId.entries.map(ThemeId::id))
         assertEquals(ThemeId.entries.size, ThemeId.entries.map { it.label }.toSet().size)
         val scope = CoroutineScope(SupervisorJob())
@@ -154,6 +158,32 @@ class ThemePalettesTest {
         assertEquals(theme.colors.accent, theme.visuals.fullWaveform.color(theme.colors))
         assertContrast(ThemeId.LastSignal, "Selected control", theme.colors.selectedControlText, theme.colors.activeChip, 4.5f)
         assertContrast(ThemeId.LastSignal, "Selected text", theme.colors.text, theme.colors.selectionBackground, 4.5f)
+    }
+
+    @Test
+    fun odysseyUsesLocalDisplayTypographyAndLightweightConsoleGeometry() {
+        val theme = ThemeSpecifications.resolve(ThemeId.Odyssey, false)
+        val visuals = theme.visuals
+        val components = visuals.components
+        assertTrue(theme.colors.isDark)
+        assertEquals("TUNESCAPE", visuals.displayLabel("TuneScape"))
+        assertNotNull(visuals.typography.brand.fontFamily)
+        assertEquals(StandardVisuals.typography.meta, visuals.typography.meta)
+        for (frame in listOf(components.header, components.search, components.stationRow,
+            components.miniPlayer, components.navigation)) {
+            assertTrue(frame.shape is ChamferedCornerShape)
+            assertTrue(frame.directOutline)
+            assertNull(frame.texture)
+        }
+        assertEquals(androidx.compose.foundation.shape.CircleShape, components.primaryPlaybackButton.shape)
+        assertNotNull(visuals.artwork.expandedFallback)
+        assertNull(visuals.artwork.fallback)
+        assertNotNull(visuals.icons.artwork)
+        assertEquals(theme.colors.accent, visuals.fullWaveform.color(theme.colors))
+        assertContrast(ThemeId.Odyssey, "Technical outline", theme.colors.divider, theme.colors.elevated, 3f)
+        assertContrast(ThemeId.Odyssey, "Transport glyph", theme.colors.onAccent,
+            components.primaryPlaybackButton.fill ?: theme.colors.playButton, 4.5f)
+        assertContrast(ThemeId.Odyssey, "Selected text", theme.colors.text, theme.colors.selectionBackground, 4.5f)
     }
 
     private fun assertContrast(theme: ThemeId, role: String, foreground: Color, background: Color, minimum: Float) {

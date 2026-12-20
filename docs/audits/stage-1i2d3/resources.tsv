@@ -1,0 +1,9 @@
+revision	resources	pss_kib	threads	fd	art_requests	art_decoded	art_active	art_peak	playback_requests	owners	active_calls	output	native_heap_bytes	native_delta_bytes	java_heap_bytes	java_delta_bytes	cpu_ms	wall_ms
+dark	stations-200-whole-false-art-false-playing-true	161915	54	208	0	0	0	0	1	1	1	369	20967680	1947904	22663456	-5397088	9426	9082
+dark	stations-200-whole-true-art-false-playing-true	172273	54	207	0	0	0	0	1	1	1	731	24025248	3057520	30523680	7860224	9822	9605
+dark	stations-200-whole-false-art-true-playing-true	168106	58	207	19	19	0	4	1	1	1	1079	22384560	-1640688	24097088	-6426592	9348	9125
+dark	stations-200-whole-true-art-true-playing-true	182524	58	204	20	20	0	4	1	1	1	1440	27137280	4752624	35598704	11501616	9709	9365
+odyssey	stations-200-whole-false-art-false-playing-true	162250	54	209	0	0	0	0	1	1	1	374	21593936	2393376	22159648	-5851744	9238	9406
+odyssey	stations-200-whole-true-art-false-playing-true	170471	54	207	0	0	0	0	1	1	1	740	24472496	2878560	28021024	5861376	9198	9388
+odyssey	stations-200-whole-false-art-true-playing-true	185575	58	208	17	17	0	4	1	1	1	1086	28942912	4470416	38269440	10248416	8533	9050
+odyssey	stations-200-whole-true-art-true-playing-true	176349	58	204	18	18	0	4	1	1	1	1433	25665840	-3383856	29987184	-8315024	9551	9088

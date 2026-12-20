@@ -276,14 +276,16 @@ private fun ListLine(label: String, onClick: () -> Unit, height: Dp, badge: Stri
 
 @Composable
 internal fun EmptyState(message: String) {
-    Text(message, Modifier.fillMaxWidth().surfaceDetails(UiVisuals.components.statePanel, UiColors.divider)
-        .padding(vertical = Metrics.sectionGap).testTag("empty-state"),
+    val panel = UiVisuals.components.statePanel
+    Text(message, Modifier.fillMaxWidth().surfaceDetails(panel, UiColors.divider)
+        .padding(horizontal = panel.frameInset, vertical = Metrics.sectionGap).testTag("empty-state"),
         color = UiColors.secondary, style = UiType.body)
 }
 
 @Composable
 internal fun LoadingState(message: String) {
-    Row(Modifier.surfaceDetails(UiVisuals.components.statePanel, UiColors.divider),
+    val panel = UiVisuals.components.statePanel
+    Row(Modifier.surfaceDetails(panel, UiColors.divider).padding(panel.frameInset),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Metrics.gap)) {
         CircularProgressIndicator()
         Text(message, color = UiColors.secondary, style = UiType.body)
@@ -292,7 +294,8 @@ internal fun LoadingState(message: String) {
 
 @Composable
 internal fun ErrorState(message: String, onRetry: () -> Unit) {
-    Column(Modifier.surfaceDetails(UiVisuals.components.statePanel, UiColors.error)) {
+    val panel = UiVisuals.components.statePanel
+    Column(Modifier.surfaceDetails(panel, UiColors.error).padding(panel.frameInset)) {
         Text(message, color = UiColors.error, style = UiType.body)
         TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
     }

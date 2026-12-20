@@ -55,6 +55,7 @@ import io.github.grzesiekkedzior.tunescape.model.StationTag
 import io.github.grzesiekkedzior.tunescape.model.ThemeId
 import io.github.grzesiekkedzior.tunescape.playback.stream.StreamNetworkPolicy
 import io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver
+import io.github.grzesiekkedzior.tunescape.ui.reveal
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import io.github.grzesiekkedzior.tunescape.ui.settings.label
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemePalettes
@@ -251,12 +252,20 @@ class ThemeAndroidTest {
         assumeTrue(action == "seed" || action == "restore")
         val choice = ThemeId.entries.single { it.id == args.getString("settingsTheme") }
         val darkSystem = args.getString("settingsNight") == "yes"
-        val preferenceName = if (choice == ThemeId.LastSignal) "stage1i2d4_device_fixture" else DEVICE_SETTINGS_FIXTURE
+        val preferenceName = when (choice) {
+            ThemeId.LastSignal -> "stage1i2d4_device_fixture"
+            ThemeId.Odyssey -> "stage1i2d3_device_fixture"
+            else -> DEVICE_SETTINGS_FIXTURE
+        }
         val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, preferenceName), settingsScope)
         app.settingsRepositoryForTest = settings
         app.engineForTest = { error("Restoring a preference must not start audio") }
         val directory = withContext(Dispatchers.IO) {
-            val name = if (choice == ThemeId.LastSignal) "stage1i2d4-device-fixture" else "stage1i2-device-fixture"
+            val name = when (choice) {
+                ThemeId.LastSignal -> "stage1i2d4-device-fixture"
+                ThemeId.Odyssey -> "stage1i2d3-device-fixture"
+                else -> "stage1i2-device-fixture"
+            }
             File(app.noBackupFilesDir, name).apply { check(isDirectory || mkdir()) }
         }
         val favorites = SqliteFavoritesRepository(app, databaseFile = { File(directory, FAVORITES_DATABASE_NAME) })
@@ -563,7 +572,7 @@ class ThemeAndroidTest {
                     }
                     assertEquals(ThemeId.entries.size * 3, selections)
                     scenario.recreate()
-                    assertPalette(ThemeId.LastSignal)
+                    assertPalette(ThemeId.entries.last())
                     // Retain the historical Obsidian viewport evidence for direct pixel comparisons.
                     ui.click("Settings")
                     select(ThemeId.Obsidian)
@@ -606,20 +615,32 @@ class ThemeAndroidTest {
     }
 
     @Test
-    fun lastSignalNativeEvidenceShowsCatalogTransportAndBothArtworkPaths() = runBlocking {
-        assumeTrue(InstrumentationRegistry.getArguments().getString("lastSignalEvidence") == "true")
+    fun lastSignalNativeEvidenceShowsCatalogTransportAndBothArtworkPaths() =
+        captureSpecialThemeEvidence(ThemeId.LastSignal, "lastSignalEvidence", "stage-1i2d4")
+
+    @Test
+    fun odysseyNativeEvidenceShowsCatalogTransportAndBothArtworkPaths() =
+        captureSpecialThemeEvidence(ThemeId.Odyssey, "odysseyEvidence", "stage-1i2d3", captureTags = true)
+
+    private fun captureSpecialThemeEvidence(
+        choice: ThemeId,
+        argument: String,
+        folder: String,
+        captureTags: Boolean = false,
+    ) = runBlocking {
+        assumeTrue(InstrumentationRegistry.getArguments().getString(argument) == "true")
         val font = shell("settings get system font_scale").trim()
         val animation = shell("settings get global animator_duration_scale").trim()
         try {
             withFixture(expandedCatalog = true) { fixture, scenario ->
                 repeat(4) { fixture.server.enqueue(tone("Controlled studio session", copies = 128)) }
                 fun shot(name: String) {
-                    Log.i("TuneScapeThemeProbe", "last_signal_capture=$name")
+                    Log.i("TuneScapeThemeProbe", "${choice.id}_capture=$name")
                     refreshPlayerViewport()
-                    assertPalette(ThemeId.LastSignal)
+                    assertPalette(choice)
                     SystemClock.sleep(450)
                     // Awaiting global main-queue idleness can stall while the full waveform draws.
-                    val directory = File(app.filesDir, "stage-1i2d4").apply { mkdirs() }
+                    val directory = File(app.filesDir, folder).apply { mkdirs() }
                     val image = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
                     try {
                         File(directory, "$name.png").outputStream().use {
@@ -630,10 +651,10 @@ class ThemeAndroidTest {
                     }
                 }
                 ui.click("Settings")
-                select(ThemeId.LastSignal, verifyChecked = true)
+                select(choice, verifyChecked = true)
                 shot("11-settings")
                 clickSelector(expanded = false)
-                ui.await { themeOption(ThemeId.LastSignal, clickable = false)?.let(::checked) == true }
+                ui.await { themeOption(choice, clickable = false)?.let(::checked) == true }
                 shot("12-theme-chooser")
                 clickSelector(expanded = true)
                 ui.click("Discover")
@@ -654,6 +675,17 @@ class ThemeAndroidTest {
                 ui.text("Smooth Jazz")
                 shot("04b-subgenres")
                 shell("input keyevent KEYCODE_BACK")
+                if (captureTags) {
+                    reveal(ui, "All Tags")
+                    ui.click("All Tags")
+                    ui.text("jazz")
+                    shot("04c-all-tags")
+                    ui.click("jazz")
+                    ui.text("Copper Ridge FM")
+                    shot("04d-tag-results")
+                    shell("input keyevent KEYCODE_BACK")
+                    shell("input keyevent KEYCODE_BACK")
+                }
                 ui.click("Popular")
                 ui.replace("studio")
                 ui.text("Search results")

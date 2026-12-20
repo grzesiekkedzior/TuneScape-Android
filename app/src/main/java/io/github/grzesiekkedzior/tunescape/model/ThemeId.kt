@@ -11,4 +11,5 @@ internal enum class ThemeId(val id: String) {
     Ivory("ivory"),
     Obsidian("obsidian"),
     LastSignal("last_signal"),
+    Odyssey("odyssey"),
 }

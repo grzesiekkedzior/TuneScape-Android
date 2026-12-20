@@ -377,7 +377,9 @@ private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, s
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     UiIcon(glyph, color)
-                    Text(stringResource(destination.title), color = color, style = UiType.navigation)
+                    val label = stringResource(destination.title)
+                    val displayed = if (UiVisuals.uppercaseNavigationLabels) UiVisuals.displayLabel(label) else label
+                    Text(displayed, Modifier.labelSemantics(label, displayed), color = color, style = UiType.navigation)
                 }
             }
         }

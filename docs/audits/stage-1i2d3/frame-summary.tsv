@@ -1,0 +1,17 @@
+theme	mode	path	artwork	runs	moved	frames	jank	jank_pct	p50_us	p95_us	p99_us	row_commits	ui_us	dropped
+dark	button	turn	disabled	3	3	123	59	47.97	38394	67688	68493	51	974677	0
+dark	button	vertical	disabled	3	3	125	59	47.2	50552	68324	81383	51	1243019	0
+dark	button	turn	enabled	3	3	133	58	43.61	50815	68007	68553	71	859174	0
+dark	button	vertical	enabled	3	3	130	59	45.38	50763	68235	82682	66	886363	0
+dark	whole	turn	disabled	3	3	153	60	39.22	35080	67191	69036	39	944128	0
+dark	whole	vertical	disabled	3	3	152	57	37.5	51351	68946	117058	56	1093400	0
+dark	whole	turn	enabled	3	3	138	64	46.38	50935	81664	133950	66	912513	0
+dark	whole	vertical	enabled	3	3	138	67	48.55	51202	68407	69283	55	819865	0
+odyssey	button	turn	disabled	3	3	111	70	63.06	50695	67836	83975	48	835191	0
+odyssey	button	vertical	disabled	3	3	108	73	67.59	51389	83958	84773	49	1157885	0
+odyssey	button	turn	enabled	3	3	131	56	42.75	50458	67940	68047	68	743316	0
+odyssey	button	vertical	enabled	3	3	115	64	55.65	35210	67459	67846	59	631293	0
+odyssey	whole	turn	disabled	3	3	138	62	44.93	44114	67920	83946	45	862576	0
+odyssey	whole	vertical	disabled	3	3	133	71	53.38	49389	84209	119249	45	950712	0
+odyssey	whole	turn	enabled	3	3	142	60	42.25	50938	68227	84410	67	847303	0
+odyssey	whole	vertical	enabled	3	3	144	59	40.97	50747	67958	68587	60	903303	0

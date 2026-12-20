@@ -19,6 +19,21 @@ Sorkin Type Co (2011) and reserves “Black Ops”. Both notices are preserved.
 
 The font retains OFL 1.1. The application source and original project graphics remain GPL-3.0-only.
 
+Orbitron Medium and Bold, version 2.001, are distributed as unmodified static TrueType
+fonts under the SIL Open Font License 1.1. Copyright 2018 The Orbitron Project Authors
+(https://github.com/theleagueof/orbitron), with Reserved Font Name “Orbitron”.
+The original typeface designer is Matt McInerney. The upstream distribution's notices
+are included in each application package.
+
+- [Pinned upstream revision f16482824e0ce4d008dee59b9b632e9ce9663359](https://github.com/googlefonts/orbitron-vf/tree/f16482824e0ce4d008dee59b9b632e9ce9663359)
+- [Packaged OFL 1.1 text](app/src/main/assets/licenses/orbitron/OFL.txt)
+- [Original authors](app/src/main/assets/licenses/orbitron/AUTHORS.txt)
+- [Original contributors](app/src/main/assets/licenses/orbitron/CONTRIBUTORS.txt)
+- [Odyssey asset provenance and binary hashes](docs/design/assets/odyssey/README.md)
+
+Orbitron retains the OFL 1.1. The original Odyssey icon paths and generated receiver
+illustration are project assets distributed under GPL-3.0-only.
+
 
 
 Third-party components retain their respective licenses and copyright notices.

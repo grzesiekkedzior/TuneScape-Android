@@ -129,9 +129,10 @@ internal fun StationListItem(
     val statusText = playbackStatus?.let { stringResource(it.title) }
     val metadataColor = if (selected) UiColors.activeMeta else UiColors.secondary
     val surface = UiVisuals.components.stationRow
+    val rowGap = UiVisuals.components.stationRowGap
     Column(
-        Modifier.fillMaxWidth().clip(surface.shape)
-            .background(if (selected) UiColors.activeStation else UiColors.background)
+        Modifier.fillMaxWidth().padding(bottom = rowGap).clip(surface.shape)
+            .background(if (selected) UiColors.activeStation else surface.fill ?: UiColors.background)
             .surfaceDetails(surface, if (selected) UiColors.selectedStationAction else UiColors.divider)
             .semantics {
                 this.selected = selected
@@ -179,7 +180,7 @@ internal fun StationListItem(
                 if (selected) UiColors.selectedStationAction else UiColors.action,
                 onPlayback.takeIf { control != null }, iconSize = Metrics.rowIcon)
         }
-        if (!selected) ThemeDivider()
+        if (!selected && rowGap == 0.dp) ThemeDivider()
     }
 }
 
@@ -263,5 +264,6 @@ internal fun FavoriteAction(
         stringResource(if (favorite) R.string.remove_favorite else R.string.add_favorite),
         if (favorite || large) selectedInk else unselected,
         action, iconSize = if (large) Metrics.icon else Metrics.rowIcon,
+        frame = if (large) UiVisuals.components.expandedFavoriteButton else null,
     )
 }

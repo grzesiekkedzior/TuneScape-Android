@@ -1,0 +1,20 @@
+Final Stage 1I.2D.3 Android execution evidence
+
+Full connectedDebugAndroidTest (offline, API 37 emulator-5574)
+Gradle exit: 1; duration: 17m 54s
+XML: 195 cases, 178 passes, 1 failure, 0 errors, 16 expected skips
+XML SHA-256: 06f4ffcdd806960372efc23e5875adcfee4aa8b65737748e2aa17e3474382c0c
+Failed case: io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest#nowPlayingShowsControlledLiveMetadataAndReturnsToTheOriginAfterStop
+Failure: IllegalStateException, Timed out waiting for the search UI, CatalogPlaybackAndroidTest.kt:919 (awaiting Stream address rejected).
+
+Resumption attempt: emulator-5574 was absent, so no instrumentation executed. Restarted the same API 37 AVD and installed the final archived APKs.
+Targeted connectedDebugAndroidTest, with android.testInstrumentationRunnerArguments.class set to the exact failed case
+Gradle exit: 0; duration: 1m 34s; case time: 24.521s
+XML: 1 case, 1 pass, 0 failures, 0 errors, 0 skips
+XML SHA-256: 0996c8d070aa6b5c835427c0b679de7e8b9ef057b1c8190ecdb1ddd155bc0201
+No source or test assertion changed between the two connected invocations.
+Production Debug APK SHA-256: 1e05a84a83bd49b3c2c4fb9de95d09078df3eb50c5b1e493743e551ab181e88c
+Android test APK SHA-256: 8a303b39b2c654096e64f25c2e0be4909c08c37d9b6ebf19ed267c3ebacc16cf
+Both final APK hashes after the targeted run equal the archived final build outputs.
+
+Combined identity audit: 195 cases, 179 regular passes, 16 expected opt-in skips, 0 unresolved regular failures. All 175 accepted regular and 15 accepted opt-in identities are present. Four new regular and one new opt-in cases added.

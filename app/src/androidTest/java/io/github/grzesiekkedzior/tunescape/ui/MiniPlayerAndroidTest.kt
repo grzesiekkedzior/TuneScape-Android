@@ -299,11 +299,17 @@ class MiniPlayerAndroidTest {
         capture("04-initials")
     }
 
-    @Test fun lastSignalRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale() = show {
+    @Test fun lastSignalRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale() =
+        checkInternationalLabelsAndTouchTargets(ThemeId.LastSignal)
+
+    @Test fun odysseyRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale() =
+        checkInternationalLabelsAndTouchTargets(ThemeId.Odyssey)
+
+    private fun checkInternationalLabelsAndTouchTargets(choice: ThemeId) = show {
         val name = "Żółć 東京 — International long name for live radio and regional broadcasts"
         val title = "Łódź — Extended multilingual studio session with credits"
         instrumentation.runOnMainSync {
-            theme.value = ThemeId.LastSignal to false
+            theme.value = choice to false
             font.floatValue = 1.65f
             presentation.value = playing.copy(station = station.copy(name = name), liveTitle = title)
         }

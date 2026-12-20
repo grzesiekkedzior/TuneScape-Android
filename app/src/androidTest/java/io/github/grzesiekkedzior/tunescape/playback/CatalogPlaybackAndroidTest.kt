@@ -290,6 +290,9 @@ class CatalogPlaybackAndroidTest {
     @Test
     fun lastSignalWaveformsResumeAfterUnlockDuringContinuousPlayback() = checkWaveformsAfterUnlock(ThemeId.LastSignal)
 
+    @Test
+    fun odysseyWaveformsResumeAfterUnlockDuringContinuousPlayback() = checkWaveformsAfterUnlock(ThemeId.Odyssey)
+
     private fun checkWaveformsAfterUnlock(theme: ThemeId) = runBlocking {
         val originalScale = shell("settings get global animator_duration_scale").trim()
         val power = app.getSystemService(android.os.PowerManager::class.java)
@@ -1072,6 +1075,15 @@ class CatalogPlaybackAndroidTest {
         }
     }
 
+    @Test
+    fun odysseyPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch() = runBlocking {
+        withStageSettings { settings ->
+            settings.selectTheme(ThemeId.Odyssey)
+            withTimeout(10_000) { settings.state.first { it.confirmed.theme == ThemeId.Odyssey } }
+            checkPlaybackPagination()
+        }
+    }
+
     private suspend fun checkPlaybackPagination() {
         ControlledRadio().use { radio ->
             val server = radio.server()
@@ -1159,6 +1171,15 @@ class CatalogPlaybackAndroidTest {
         }
     }
 
+    @Test
+    fun odysseySwitchesKeepProgressiveAndHlsAudioOnOneOwner() = runBlocking {
+        withStageSettings { settings ->
+            settings.selectTheme(ThemeId.Odyssey)
+            withTimeout(10_000) { settings.state.first { it.confirmed.theme == ThemeId.Odyssey } }
+            checkStationFlings(settings)
+        }
+    }
+
     private suspend fun checkStationFlings(settings: SettingsRepository? = null) {
         for (hls in listOf(false, true)) {
             ControlledRadio().use { radio ->
@@ -1201,6 +1222,7 @@ class CatalogPlaybackAndroidTest {
                     val initial = diagnostics.currentRendered
                     val revision = main { engines.single().state.value.selectionRevision }
                     if (settings != null) {
+                        val interactionTheme = settings.state.value.confirmed.theme
                         for (choice in ThemeId.entries) {
                             settings.selectTheme(choice)
                             withTimeout(10_000) { settings.state.first { it.confirmed.theme == choice } }
@@ -1208,6 +1230,8 @@ class CatalogPlaybackAndroidTest {
                             assertEquals(revision, main { engines.single().state.value.selectionRevision })
                             delay(120)
                         }
+                        settings.selectTheme(interactionTheme)
+                        withTimeout(10_000) { settings.state.first { it.confirmed.theme == interactionTheme } }
                     }
                     repeat(5) {
                         refreshPlayerViewport()

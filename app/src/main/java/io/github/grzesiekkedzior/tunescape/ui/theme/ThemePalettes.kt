@@ -95,6 +95,7 @@ internal object ThemePalettes {
         ThemeId.Ivory -> ivory
         ThemeId.Obsidian -> obsidian
         ThemeId.LastSignal -> LastSignalTheme.colors
+        ThemeId.Odyssey -> OdysseyTheme.colors
     }
 
     private fun system(base: Long, window: Long, ink: Long, highlight: Long, record: Long): TuneScapeColors {

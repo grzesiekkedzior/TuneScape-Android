@@ -1,0 +1,57 @@
+12-19 20:55:34.033  7305  7318 I TestRunner: started: odysseyNativeEvidenceShowsCatalogTransportAndBothArtworkPaths(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-19 20:55:39.725  7305  7318 I TuneScapeThemeProbe: odyssey_capture=11-settings
+12-19 20:55:40.739  7305  7318 I TuneScapeThemeProbe: odyssey_capture=12-theme-chooser
+12-19 20:55:42.295  7305  7318 I TuneScapeThemeProbe: odyssey_capture=01-popular
+12-19 20:55:43.367  7305  7318 I TuneScapeThemeProbe: odyssey_capture=02-countries
+12-19 20:55:44.238  7305  7318 I TuneScapeThemeProbe: odyssey_capture=03-country-results
+12-19 20:55:45.227  7305  7318 I TuneScapeThemeProbe: odyssey_capture=04-genres
+12-19 20:55:46.128  7305  7318 I TuneScapeThemeProbe: odyssey_capture=04b-subgenres
+12-19 20:55:47.816  7305  7318 I TuneScapeThemeProbe: odyssey_capture=04c-all-tags
+12-19 20:55:48.556  7305  7318 I TuneScapeThemeProbe: odyssey_capture=04d-tag-results
+12-19 20:55:49.947  7305  7318 I TuneScapeThemeProbe: odyssey_capture=05-search
+12-19 20:55:51.076  7305  7318 I TuneScapeThemeProbe: odyssey_capture=13-error
+12-19 20:55:51.916  7305  7318 I TuneScapeThemeProbe: odyssey_capture=06-favorites
+12-19 20:55:53.764  7305  7318 I TuneScapeThemeProbe: odyssey_capture=07-mini-playing
+12-19 20:55:54.475  7305  7318 I TuneScapeThemeProbe: odyssey_capture=08-mini-paused
+12-19 20:55:56.153  7305  7318 I TuneScapeThemeProbe: odyssey_capture=09-now-playing-fixture
+12-19 20:55:58.314  7305  7318 I TuneScapeThemeProbe: odyssey_capture=10-now-playing-fallback
+12-19 20:56:00.111  7305  7318 I TuneScapeThemeProbe: odyssey_capture=10b-artwork-disabled
+12-19 20:56:01.416  7305  7318 I TuneScapeThemeProbe: odyssey_capture=14-large-font
+12-19 20:56:03.131  7305  7318 I TuneScapeThemeProbe: odyssey_capture=15-landscape
+12-19 20:56:04.847  7305  7318 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-19 20:56:06.737  7558  7571 I TestRunner: started: odysseyWaveformsResumeAfterUnlockDuringContinuousPlayback(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-19 20:56:11.957  7558  7571 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-19 20:56:12.930  7558  7571 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-19 20:56:15.082  7558  7571 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-19 20:56:15.796  7558  7571 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-19 20:56:18.105  7558  7571 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-19 20:56:18.861  7558  7571 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-19 20:56:22.437  7558  7571 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-19 20:56:23.197  7558  7571 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-19 20:56:26.774  7558  7571 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-19 20:56:27.523  7558  7571 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-19 20:56:35.309  7558  7571 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-19 20:56:36.831  7998  8011 I TestRunner: started: odysseySwitchesKeepProgressiveAndHlsAudioOnOneOwner(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-19 20:56:58.001  7998  8011 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-19 20:56:59.696  8279  8292 I TestRunner: started: odysseyPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-19 20:57:13.756  8279  8292 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-19 20:57:15.500  8459  8472 I TestRunner: started: odysseyRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest)
+12-19 20:57:20.648  8459  8472 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-19 20:57:22.600  8518  8532 I TestRunner: started: durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-19 20:57:35.520  8518  8532 I TuneScapeThemeProbe: phase=settings-before selections=0 engines=1 active_streams=1 connections=1 rendered=397 catalog=1 artwork=2 storage_handles=1 pss_kib=164197 fds=204 threads=52
+12-19 20:57:50.916  8518  8532 I TuneScapeSettingsProbe: selections=34 settings_owners=1 active_peak=1 queued_peak=1 writes=12 commit_us=4928,3691,2798,6765,5947,3167,3668,3381,4046,2498,3818,2468 read_us=3624 saved=nordic pid=8518
+12-19 20:57:50.932  8518  8532 I TuneScapeThemeProbe: phase=settings-after selections=34 engines=1 active_streams=1 connections=1 rendered=986 catalog=1 artwork=2 storage_handles=1 pss_kib=161801 fds=205 threads=52
+12-19 20:57:51.646  8518  8532 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-19 20:57:53.360  8631  8644 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-19 20:57:57.140  8631  8644 I TuneScapeSettingsProbe: action=seed theme=odyssey system_dark=false pid=8631 uptime_ms=1382678 favorites=1
+12-19 20:57:57.162  8631  8644 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-19 20:57:58.755  8700  8713 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-19 20:58:01.981  8700  8713 I TuneScapeSettingsProbe: action=restore theme=odyssey system_dark=false pid=8700 uptime_ms=1387519 favorites=1
+12-19 20:58:02.050  8700  8713 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-19 20:58:15.465  8822  8835 I TestRunner: started: continuousPlaybackAcrossTwentyFourThemeSelectionsAndNativeCaptures(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-19 20:58:27.064  8822  8835 I TuneScapeThemeProbe: phase=before selections=0 engines=1 active_streams=1 connections=1 rendered=377 catalog=2 artwork=2 storage_handles=1 pss_kib=160073 fds=205 threads=51
+12-19 20:58:53.834  8822  8835 I TuneScapeThemeProbe: phase=cycle-1 selections=10 engines=1 active_streams=1 connections=1 rendered=1401 catalog=2 artwork=2 storage_handles=1 pss_kib=168936 fds=208 threads=51
+12-19 20:59:01.845  8822  8835 I TuneScapeThemeProbe: phase=cycle-2 selections=20 engines=1 active_streams=1 connections=1 rendered=1709 catalog=2 artwork=2 storage_handles=1 pss_kib=170831 fds=207 threads=52
+12-19 20:59:09.505  8822  8835 I TuneScapeThemeProbe: phase=cycle-3 selections=30 engines=1 active_streams=1 connections=1 rendered=2002 catalog=2 artwork=2 storage_handles=1 pss_kib=170769 fds=206 threads=52
+12-19 20:59:13.325  8822  8835 I TuneScapeThemeProbe: phase=after selections=30 engines=1 active_streams=1 connections=1 rendered=2148 catalog=2 artwork=2 storage_handles=1 pss_kib=168810 fds=191 threads=51
+12-19 20:59:13.856  8822  8835 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored

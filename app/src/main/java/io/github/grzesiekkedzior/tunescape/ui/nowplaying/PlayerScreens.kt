@@ -247,8 +247,17 @@ private fun StationDetails(
 ) {
     Text(station.name, modifier, style = UiType.playerTitle, color = UiColors.text,
         textAlign = TextAlign.Center)
-    Text(statusText, Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
-        style = UiType.playerStatus, color = UiColors.secondary, textAlign = TextAlign.Center)
+    val statusFrame = UiVisuals.components.playerStatus
+    if (statusFrame == null) {
+        Text(statusText, Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            style = UiType.playerStatus, color = UiColors.secondary, textAlign = TextAlign.Center)
+    } else {
+        val displayed = UiVisuals.displayLabel(statusText)
+        Text(displayed, Modifier.padding(top = 4.dp)
+            .surfaceDetails(statusFrame, UiColors.action).padding(horizontal = 10.dp, vertical = 3.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite }.labelSemantics(statusText, displayed),
+            style = UiType.playerStatus, color = UiColors.action, textAlign = TextAlign.Center)
+    }
     liveTitle?.let {
         Text(it, Modifier.padding(top = Metrics.gap), color = UiColors.text, style = UiType.playerMetadata,
             textAlign = TextAlign.Center)

@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
@@ -20,7 +21,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -48,6 +51,7 @@ internal data class SurfaceStyle(
     val fill: Color? = null,
     val outlineInk: Color? = null,
     val frameInset: Dp = 0.dp,
+    val directOutline: Boolean = false,
 )
 
 /** Decoration is independent of sizing, layout, hit testing and semantic colors. */
@@ -64,6 +68,21 @@ internal fun Modifier.surfaceDetails(style: SurfaceStyle, ink: Color, width: Dp 
         onDrawBehind { clipPath(path) { drawing() } }
     } else this
     val borderInk = if (width > style.outlineWidth) ink else style.outlineInk ?: ink
+    // Convex technical frames can use an inset native stroke without a border bitmap.
+    if (width > 0.dp && style.directOutline && style.shape is ChamferedCornerShape) {
+        return decorated.drawWithCache {
+            val strokeWidth = width.toPx().coerceAtMost(minOf(size.width, size.height))
+            val inset = strokeWidth / 2f
+            val outline = style.shape.createOutline(
+                Size(size.width - strokeWidth, size.height - strokeWidth), layoutDirection, this,
+            ) as Outline.Generic
+            val stroke = Stroke(strokeWidth)
+            onDrawWithContent {
+                drawContent()
+                translate(inset, inset) { drawPath(outline.path, borderInk, style = stroke) }
+            }
+        }
+    }
     return if (width > 0.dp) decorated.border(width, borderInk, style.shape) else decorated
 }
 
@@ -117,6 +136,9 @@ internal data class ComponentStyles(
     val settingsRow: SurfaceStyle = SurfaceStyle(),
     val themeOption: SurfaceStyle = SurfaceStyle(),
     val statePanel: SurfaceStyle = SurfaceStyle(),
+    val stationRowGap: Dp = 0.dp,
+    val expandedFavoriteButton: SurfaceStyle? = null,
+    val playerStatus: SurfaceStyle? = null,
 )
 
 /** Optional decorative content inside the existing, inaccessible artwork tile. Use local resources only. */
@@ -173,6 +195,7 @@ internal data class ThemeVisuals(
     val miniWaveform: WaveformStyle = DefaultWaveforms.mini,
     val fullWaveform: WaveformStyle = DefaultWaveforms.full,
     val uppercaseLabels: Boolean = false,
+    val uppercaseNavigationLabels: Boolean = false,
 )
 
 internal val StandardVisuals = ThemeVisuals()
