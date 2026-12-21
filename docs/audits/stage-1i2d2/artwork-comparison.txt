@@ -1,0 +1,2 @@
+Expanded fixture artwork crop (620x620+230+475), normalized absolute error: 3.12175e-05
+Maximum normalized channel difference: 0.00392157

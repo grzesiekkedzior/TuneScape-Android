@@ -14,6 +14,7 @@ import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.Window
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,9 +44,13 @@ import io.github.grzesiekkedzior.tunescape.ui.discover.CatalogStationList
 import io.github.grzesiekkedzior.tunescape.ui.discover.CountryDirectory
 import io.github.grzesiekkedzior.tunescape.ui.discover.StationRows
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
+import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
 import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeSpecifications
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 import java.io.File
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -53,6 +58,7 @@ import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import mockwebserver3.MockResponse
 import okio.Buffer
 
@@ -65,6 +71,7 @@ private data class ScrollFixture(
     val artwork: StationArtworkStore?,
     val playing: Boolean,
     val countries: List<Country> = emptyList(),
+    val paused: Boolean = false,
 )
 
 /** Opt-in platform frame measurements with the production list, row and local artwork path. */
@@ -80,6 +87,7 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
         ThemeId.entries.single { it.id == id }
     } ?: ThemeId.Dark
     val compareArtwork = arguments.getString("stationScrollCompareArtwork") == "true"
+    val comparePaused = withMiniPlayer && arguments.getString("stationScrollComparePaused") == "true"
     val compositions = AtomicInteger()
     val plays = AtomicInteger()
     val countryRows = (0 until 120).map {
@@ -117,11 +125,17 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                     } else {
                                         CatalogStationList(sample.rows, { station, visible ->
                                             SideEffect { compositions.incrementAndGet() }
-                                            val selected = sample.playing && station.id == stations[2].id
-                                            StationListItem(station.playbackIdentity(), selected, selected,
+                                            val selected = (sample.playing || sample.paused) && station.id == stations[2].id
+                                            StationListItem(station.playbackIdentity(), selected, selected && sample.playing,
                                                 favorite = false, artwork = null, onFavorite = {},
                                                 onPlayback = { plays.incrementAndGet() },
                                                 logo = stationLogo(sample.artwork, station.faviconUrl, visible),
+                                                playbackStatus = if (selected && sample.paused) PlayerStatus.Paused else null,
+                                                control = when {
+                                                    selected && sample.paused -> StationControl.Resume
+                                                    selected && sample.playing -> StationControl.Pause
+                                                    else -> StationControl.Play
+                                                },
                                                 onRowTap = if (sample.whole && !selected) {
                                                     { plays.incrementAndGet() }
                                                 } else null)
@@ -130,12 +144,17 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                 }
                             }
                             if (withMiniPlayer) {
-                                Column(Modifier.fillMaxSize()) {
+                                val screen = if (comparePaused) Modifier.background(UiColors.background)
+                                    .surfaceDetails(UiVisuals.components.screen, UiColors.divider) else Modifier
+                                Column(Modifier.fillMaxSize().then(screen)) {
                                     Box(Modifier.weight(1f), content = { listContent() })
-                                    if (fixture.value?.playing == true) {
-                                        MiniPlayer(stations[2].playbackIdentity(), "Now playing · LIVE", "Controlled audio",
-                                            artwork = null, open = {}, control = StationControl.Pause, toggle = {}, stop = {},
-                                            animateWaveform = true)
+                                    val sample = fixture.value
+                                    if (sample != null && (sample.playing || sample.paused)) {
+                                        val playing = sample.playing
+                                        MiniPlayer(stations[2].playbackIdentity(), if (playing) "Now playing · LIVE" else "Paused",
+                                            if (playing) "Controlled audio" else null, artwork = null, open = {},
+                                            control = if (playing) StationControl.Pause else StationControl.Resume,
+                                            toggle = {}, stop = {}, animateWaveform = playing)
                                     }
                                 }
                             } else {
@@ -213,11 +232,28 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                             "countries-120")
                     }
                     val artworkOptions = if (withMiniPlayer && !compareArtwork) listOf(false) else listOf(false, true)
-                    val playbackOptions = if (withMiniPlayer) listOf(true) else if (reduced) listOf(false) else listOf(false, true)
+                    val playbackOptions = when {
+                        comparePaused -> listOf(true, false)
+                        withMiniPlayer -> listOf(true)
+                        reduced -> listOf(false)
+                        else -> listOf(false, true)
+                    }
                     for (playing in playbackOptions) {
+                        val paused = comparePaused && !playing
                         if (playing) {
                             onProgressiveMain { engine.play(stations[2]) }
                             engine.awaitProgressive { it.phase == PlaybackPhase.Playing }
+                        } else if (paused) {
+                            onProgressiveMain(engine::pause)
+                            engine.awaitProgressive { it.phase == PlaybackPhase.Paused }
+                            // Pause retires the decoder asynchronously. Measure the settled state
+                            // only after its current counters and source call have been released.
+                            withTimeout(10_000) {
+                                while (output.currentRendered != 0 || radio.started.size != radio.finished.size) {
+                                    delay(20)
+                                }
+                            }
+                            delay(100)
                         }
                         for (size in sizes) for (artwork in artworkOptions) for (whole in listOf(false, true)) {
                             val statsDir = File(directory, "$playing-$size-$artwork-$whole")
@@ -233,7 +269,10 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                 val nativeStart = Debug.getNativeHeapAllocatedSize()
                                 val runtime = Runtime.getRuntime()
                                 val javaStart = runtime.totalMemory() - runtime.freeMemory()
-                                exercise(ScrollFixture(LazyListState(), StationRows(stations.take(size)), whole, store, playing),
+                                val retiredBefore = output.rendered.get()
+                                val advancesBefore = output.advancing.get()
+                                exercise(ScrollFixture(LazyListState(), StationRows(stations.take(size)), whole, store,
+                                    playing, paused = paused),
                                     name)
                                 val stats = store?.stats()
                                 Log.i(TAG, "resources=$name pss_kib=${Debug.getPss()}" +
@@ -244,6 +283,8 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                     " playback_requests=${server.requestCount} owners=1" +
                                     " active_calls=${radio.started.size - radio.finished.size}" +
                                     " output=${output.currentRendered}" +
+                                    " retired_output=${output.rendered.get()} advances=${output.advancing.get()}" +
+                                    " phase=${engine.state.value.phase}" +
                                     " native_heap_bytes=${Debug.getNativeHeapAllocatedSize()}" +
                                     " native_delta_bytes=${Debug.getNativeHeapAllocatedSize() - nativeStart}" +
                                     " java_heap_bytes=${runtime.totalMemory() - runtime.freeMemory()}" +
@@ -252,6 +293,12 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                     " wall_ms=${SystemClock.elapsedRealtime() - timeStart}")
                                 if (playing) check(engine.state.value.phase == PlaybackPhase.Playing &&
                                     server.requestCount == 1 && output.currentRendered > 0)
+                                if (paused) check(engine.state.value.phase == PlaybackPhase.Paused &&
+                                    server.requestCount == 1 && radio.started.size == radio.finished.size &&
+                                    output.currentRendered == 0 && output.rendered.get() == retiredBefore &&
+                                    output.advancing.get() == advancesBefore) {
+                                    "Paused scrolling resumed output or opened another source call"
+                                }
                             } finally {
                                 onProgressiveMain { fixture.value = null }
                                 store?.setEnabled(false)

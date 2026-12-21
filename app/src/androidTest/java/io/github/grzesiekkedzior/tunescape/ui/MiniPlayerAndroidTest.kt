@@ -305,6 +305,12 @@ class MiniPlayerAndroidTest {
     @Test fun odysseyRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale() =
         checkInternationalLabelsAndTouchTargets(ThemeId.Odyssey)
 
+    @Test fun phosphorRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale() =
+        checkInternationalLabelsAndTouchTargets(ThemeId.Phosphor)
+
+    @Test fun amberRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale() =
+        checkInternationalLabelsAndTouchTargets(ThemeId.Amber)
+
     private fun checkInternationalLabelsAndTouchTargets(choice: ThemeId) = show {
         val name = "Żółć 東京 — International long name for live radio and regional broadcasts"
         val title = "Łódź — Extended multilingual studio session with credits"

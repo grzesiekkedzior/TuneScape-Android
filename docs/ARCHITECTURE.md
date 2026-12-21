@@ -572,8 +572,17 @@ Odyssey (Stage 1I.2D.3) appends the fixed dark identity `odyssey` after Last Sig
 the same navigation, playback, Favorites, settings and artwork owners. Its immutable specification
 defines local Orbitron typography, cached inset chamfer strokes, original icon outlines, semantic
 colors, an expanded artwork fallback and a draw-phase activity meter. The existing waveform
-lifecycle gate and station interaction implementation are shared. Phosphor and Amber remain
-future stages subject to owner authorization. [Stage 1I.2D.3](stages/STAGE-1I.2D.3.md)
+lifecycle gate and station interaction implementation are shared. [Stage 1I.2D.3](stages/STAGE-1I.2D.3.md)
+
+Phosphor and Amber (Stage 1I.2D.2) complete the four approved special themes after
+the owner's acceptance of Odyssey at `8381365`. Their fixed dark identities
+`phosphor` and `amber` append to the settings inventory, yielding twelve choices
+and thirteen effective palettes. Both use a single immutable terminal visual
+specification with separate semantic color palettes, local VT323 typography,
+rectangular frames, reverse-video selected controls, localized static scanlines and original
+shared vector artwork. The existing normalized waveform phase and playback lifecycle
+drive both activity drawings. The actual special-theme implementation order is
+Last Signal, Odyssey, then Phosphor and Amber. [Stage 1I.2D.2](stages/STAGE-1I.2D.2.md)
 
 The same repository also owns the station interaction preference. Its bounded writer has an independent latest pending choice for each key. The Theme and Playback selectors preview and settle independently. Before a successful commit can include a different key, the Android adapter repairs any earlier unconfirmed cached value in the editor. [Stage 1I.2A](stages/STAGE-1I.2A.md#persistence)
 

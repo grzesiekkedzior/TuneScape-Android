@@ -1,0 +1,16 @@
+revision	resources	pss_kib	threads	fd	art_requests	art_decoded	art_active	art_peak	playback_requests	owners	active_calls	output	native_heap_bytes	native_delta_bytes	java_heap_bytes	java_delta_bytes	cpu_ms	wall_ms
+dark	stations-200-whole-false-art-false-playing-true	163424	55	207	0	0	0	0	1	1	1	372	21064496	2029792	22864176	-5208672	10237	9290
+dark	stations-200-whole-true-art-false-playing-true	172760	55	207	0	0	0	0	1	1	1	720	23901040	2831136	29909296	7045120	9174	9127
+dark	stations-200-whole-false-art-true-playing-true	167499	58	204	18	18	0	4	1	1	1	1069	21777840	-2123200	23036240	-6873056	9261	9026
+dark	stations-200-whole-true-art-true-playing-true	181399	58	210	18	18	0	4	1	1	1	1419	26192304	4414144	34214272	11178032	9485	9057
+dark	stations-200-whole-false-art-false-playing-false	167698	55	179	0	0	0	0	1	1	0	0	21731264	-4318848	23736704	-10739904	5203	8719
+phosphor	stations-200-whole-false-art-false-playing-true	163635	55	206	0	0	0	0	1	1	1	379	21822080	2758832	22032688	-5999200	8268	9515
+phosphor	stations-200-whole-true-art-false-playing-true	171225	55	208	0	0	0	0	1	1	1	750	24541696	2719616	27599152	5566464	9017	9499
+phosphor	stations-200-whole-false-art-true-playing-true	184322	60	205	16	16	0	4	1	1	1	1105	28296768	3755072	36483648	8851728	7744	9430
+phosphor	stations-200-whole-true-art-true-playing-true	176762	60	207	20	20	0	4	1	1	1	1470	25214896	-3094544	28721520	-7762128	9647	9530
+phosphor	stations-200-whole-false-art-false-playing-false	183444	57	179	0	0	0	0	1	1	0	0	27112080	1816928	33866288	5046272	4765	9189
+amber	stations-200-whole-false-art-false-playing-true	163071	55	209	0	0	0	0	1	1	1	382	21787216	2738240	21872944	-6007392	8134	9593
+amber	stations-200-whole-true-art-false-playing-true	171119	55	210	0	0	0	0	1	1	1	761	24504688	2584016	27439408	5566464	8978	9707
+amber	stations-200-whole-false-art-true-playing-true	185162	59	209	18	18	0	4	1	1	1	1118	28452848	3948160	37138960	9666784	8510	9399
+amber	stations-200-whole-true-art-true-playing-true	175204	59	206	16	16	0	4	1	1	1	1479	24726624	-3727888	28787072	-8384656	9328	9501
+amber	stations-200-whole-false-art-false-playing-false	181596	55	179	0	0	0	0	1	1	0	0	26544624	1740736	33309248	4456544	4326	9186

@@ -35,6 +35,8 @@ internal object ThemeSpecifications {
         when (it) {
             ThemeId.LastSignal -> LastSignalTheme.specification
             ThemeId.Odyssey -> OdysseyTheme.specification
+            ThemeId.Phosphor -> TerminalTheme.phosphor
+            ThemeId.Amber -> TerminalTheme.amber
             else -> ThemeSpecification(ThemePalettes.resolve(it, false))
         }
     }

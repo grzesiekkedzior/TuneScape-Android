@@ -139,6 +139,7 @@ internal data class ComponentStyles(
     val stationRowGap: Dp = 0.dp,
     val expandedFavoriteButton: SurfaceStyle? = null,
     val playerStatus: SurfaceStyle? = null,
+    val miniPlayerHeaderDivider: Boolean = false,
 )
 
 /** Optional decorative content inside the existing, inaccessible artwork tile. Use local resources only. */
@@ -157,7 +158,11 @@ internal data class ArtworkStyle(
 )
 
 @Immutable
-internal data class GenreStyle(val swatchBlend: Float = .65f, val showRing: Boolean = true)
+internal data class GenreStyle(
+    val swatchBlend: Float = .65f,
+    val showRing: Boolean = true,
+    val useThemeInk: Boolean = false,
+)
 
 /** Paths use the same local 24-unit coordinate grid as the standard icons. */
 @Immutable

@@ -293,6 +293,12 @@ class CatalogPlaybackAndroidTest {
     @Test
     fun odysseyWaveformsResumeAfterUnlockDuringContinuousPlayback() = checkWaveformsAfterUnlock(ThemeId.Odyssey)
 
+    @Test
+    fun phosphorWaveformsResumeAfterUnlockDuringContinuousPlayback() = checkWaveformsAfterUnlock(ThemeId.Phosphor)
+
+    @Test
+    fun amberWaveformsResumeAfterUnlockDuringContinuousPlayback() = checkWaveformsAfterUnlock(ThemeId.Amber)
+
     private fun checkWaveformsAfterUnlock(theme: ThemeId) = runBlocking {
         val originalScale = shell("settings get global animator_duration_scale").trim()
         val power = app.getSystemService(android.os.PowerManager::class.java)
@@ -1084,6 +1090,22 @@ class CatalogPlaybackAndroidTest {
         }
     }
 
+    @Test
+    fun phosphorPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch() =
+        checkTerminalPagination(ThemeId.Phosphor)
+
+    @Test
+    fun amberPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch() =
+        checkTerminalPagination(ThemeId.Amber)
+
+    private fun checkTerminalPagination(theme: ThemeId) = runBlocking {
+        withStageSettings { settings ->
+            settings.selectTheme(theme)
+            withTimeout(10_000) { settings.state.first { it.confirmed.theme == theme } }
+            checkPlaybackPagination()
+        }
+    }
+
     private suspend fun checkPlaybackPagination() {
         ControlledRadio().use { radio ->
             val server = radio.server()
@@ -1176,6 +1198,22 @@ class CatalogPlaybackAndroidTest {
         withStageSettings { settings ->
             settings.selectTheme(ThemeId.Odyssey)
             withTimeout(10_000) { settings.state.first { it.confirmed.theme == ThemeId.Odyssey } }
+            checkStationFlings(settings)
+        }
+    }
+
+    @Test
+    fun phosphorSwitchesKeepProgressiveAndHlsAudioOnOneOwner() =
+        checkTerminalFormats(ThemeId.Phosphor)
+
+    @Test
+    fun amberSwitchesKeepProgressiveAndHlsAudioOnOneOwner() =
+        checkTerminalFormats(ThemeId.Amber)
+
+    private fun checkTerminalFormats(theme: ThemeId) = runBlocking {
+        withStageSettings { settings ->
+            settings.selectTheme(theme)
+            withTimeout(10_000) { settings.state.first { it.confirmed.theme == theme } }
             checkStationFlings(settings)
         }
     }

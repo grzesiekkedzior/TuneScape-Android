@@ -101,6 +101,8 @@
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_last_signal">Last Signal</string>
     <string name="theme_odyssey">Odyssey</string>
+    <string name="theme_phosphor">Phosphor</string>
+    <string name="theme_amber">Amber</string>
     <string name="theme_expanded">Theme choices expanded</string>
     <string name="theme_collapsed">Theme choices collapsed</string>
     <string name="theme_saving">%1$s (saving…)</string>

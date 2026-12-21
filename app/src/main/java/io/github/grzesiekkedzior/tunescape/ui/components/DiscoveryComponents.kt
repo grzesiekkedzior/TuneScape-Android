@@ -210,7 +210,7 @@ internal fun GenreTile(genre: Genre, onClick: () -> Unit, modifier: Modifier = M
     val genreStyle = UiVisuals.genre
     val ringWidth = UiVisuals.dividerWidth
     val tile = mix(UiColors.elevated, Color(genre.color), genreStyle.swatchBlend)
-    val ink = contrastingInk(tile)
+    val ink = if (genreStyle.useThemeInk) UiColors.text else contrastingInk(tile)
     Column(
         modifier.heightIn(min = Metrics.tile).clip(surface.shape).background(tile)
             .drawBehind {

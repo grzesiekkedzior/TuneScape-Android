@@ -255,6 +255,7 @@ class ThemeAndroidTest {
         val preferenceName = when (choice) {
             ThemeId.LastSignal -> "stage1i2d4_device_fixture"
             ThemeId.Odyssey -> "stage1i2d3_device_fixture"
+            ThemeId.Phosphor, ThemeId.Amber -> "stage1i2d2_${choice.id}_device_fixture"
             else -> DEVICE_SETTINGS_FIXTURE
         }
         val settings = SettingsRepository(SharedPreferencesSettingsStorage(app, preferenceName), settingsScope)
@@ -264,6 +265,7 @@ class ThemeAndroidTest {
             val name = when (choice) {
                 ThemeId.LastSignal -> "stage1i2d4-device-fixture"
                 ThemeId.Odyssey -> "stage1i2d3-device-fixture"
+                ThemeId.Phosphor, ThemeId.Amber -> "stage1i2d2-${choice.id}-device-fixture"
                 else -> "stage1i2-device-fixture"
             }
             File(app.noBackupFilesDir, name).apply { check(isDirectory || mkdir()) }
@@ -621,6 +623,14 @@ class ThemeAndroidTest {
     @Test
     fun odysseyNativeEvidenceShowsCatalogTransportAndBothArtworkPaths() =
         captureSpecialThemeEvidence(ThemeId.Odyssey, "odysseyEvidence", "stage-1i2d3", captureTags = true)
+
+    @Test
+    fun phosphorNativeEvidenceShowsCatalogTransportAndBothArtworkPaths() =
+        captureSpecialThemeEvidence(ThemeId.Phosphor, "terminalEvidence", "stage-1i2d2/phosphor", captureTags = true)
+
+    @Test
+    fun amberNativeEvidenceShowsCatalogTransportAndBothArtworkPaths() =
+        captureSpecialThemeEvidence(ThemeId.Amber, "terminalEvidence", "stage-1i2d2/amber", captureTags = true)
 
     private fun captureSpecialThemeEvidence(
         choice: ThemeId,

@@ -60,6 +60,7 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.Metrics
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiType
 import io.github.grzesiekkedzior.tunescape.ui.theme.UiVisuals
+import io.github.grzesiekkedzior.tunescape.ui.theme.ThemeDivider
 import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 import io.github.grzesiekkedzior.tunescape.ui.theme.displayLabel
 import io.github.grzesiekkedzior.tunescape.ui.theme.labelSemantics
@@ -111,6 +112,7 @@ internal fun MiniPlayer(
                     style = UiType.heading, color = UiColors.action)
                 UiIcon(Glyph.ChevronUp, UiColors.action, Modifier.padding(end = 11.dp), size = Metrics.icon)
             }
+            if (UiVisuals.components.miniPlayerHeaderDivider) ThemeDivider()
             BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 2.dp)) {
                 val stackedControls = maxWidth < 260.dp ||
                     LocalDensity.current.fontScale > 1.3f && maxWidth < 400.dp

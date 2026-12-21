@@ -34,6 +34,20 @@ are included in each application package.
 Orbitron retains the OFL 1.1. The original Odyssey icon paths and generated receiver
 illustration are project assets distributed under GPL-3.0-only.
 
+VT323 Regular, version 2.000, is distributed unmodified under the SIL Open Font
+License 1.1. Copyright 2011 The VT323 Project Authors (peter.hull@oikoi.com).
+Peter Hull and Jacques Le Bailly are identified in the upstream author file.
+Phosphor and Amber share a single copy of the static TrueType font.
+
+- [Pinned upstream revision 9bd4b3f69887fd960d51d07602db60a28a789145](https://github.com/phoikoi/VT323/tree/9bd4b3f69887fd960d51d07602db60a28a789145)
+- [Packaged OFL 1.1 text](app/src/main/assets/licenses/vt323/OFL.txt)
+- [Original author list](app/src/main/assets/licenses/vt323/AUTHOR.txt)
+- [Original contributor list](app/src/main/assets/licenses/vt323/CONTRIBUTORS.txt)
+- [Shared terminal asset provenance and binary hashes](docs/design/assets/terminal/README.md)
+
+The shared terminal receiver, scanline drawing, waveform and icons are original
+project source distributed under GPL-3.0-only.
+
 
 
 Third-party components retain their respective licenses and copyright notices.
