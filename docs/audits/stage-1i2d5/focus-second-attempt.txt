@@ -1,0 +1,41 @@
+INSTRUMENTATION_STATUS: class=io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest:
+INSTRUMENTATION_STATUS: test=everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timed out waiting for the search UI
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await$default(DiscoverSearchAndroidTest.kt:286)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport(MiniPlayerAndroidTest.kt:384)
+
+INSTRUMENTATION_STATUS: stream=
+Error in everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest):
+java.lang.IllegalStateException: Timed out waiting for the search UI
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await$default(DiscoverSearchAndroidTest.kt:286)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport(MiniPlayerAndroidTest.kt:384)
+
+INSTRUMENTATION_STATUS: test=everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 14.502
+There was 1 failure:
+1) everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest)
+java.lang.IllegalStateException: Timed out waiting for the search UI
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await$default(DiscoverSearchAndroidTest.kt:286)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport(MiniPlayerAndroidTest.kt:384)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

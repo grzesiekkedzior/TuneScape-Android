@@ -1,0 +1,5 @@
+revision	state	frames	jank	jank_pct	p50_ms	p95_ms	p99_ms	cpu_ms	pss_min_kib	pss_max_kib	dropped
+baseline	playing	132	132	100.0	122.272	133.54	136.232	8431	211445	211613	0
+baseline	paused	0	0					41	210752	211063	0
+final	playing	132	132	100.0	122.612	135.164	138.032	8815	180707	181427	0
+final	paused	0	0					39	181458	181470	0

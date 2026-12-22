@@ -154,6 +154,14 @@ class ThemePalettesTest {
         assertTrue(theme.visuals.components.primaryPlaybackButton.shape is ChamferedCornerShape)
         assertNotNull(theme.visuals.components.primaryPlaybackButton.texture)
         assertNotNull(theme.visuals.components.header.texture)
+        val components = theme.visuals.components
+        for (frame in listOf(components.artwork, components.playbackButton, components.favoriteButton)) {
+            assertTrue(frame.shape is ChamferedCornerShape)
+            assertTrue(frame.directOutline)
+            assertTrue(frame.outlineWidth.value > 0f)
+        }
+        assertNotNull(components.playbackButton.texture)
+        assertNotNull(components.favoriteButton.texture)
         assertNotNull(theme.visuals.artwork.expandedFallback)
         assertNull(theme.visuals.artwork.fallback)
         assertNotNull(theme.visuals.icons.artwork)

@@ -86,6 +86,28 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
     val selectedTheme = arguments.getString("stationScrollTheme")?.let { id ->
         ThemeId.entries.single { it.id == id }
     } ?: ThemeId.Dark
+    val systemDark = arguments.getString("stationScrollSystemDark") == "true"
+    val original = ThemeSpecifications.resolve(selectedTheme, systemDark)
+    val diagnostic = arguments.getString("stationScrollDiagnostic")
+    // Controlled isolation of expensive layers. These variants exist only in the probe.
+    val specification = if (diagnostic == null) original else {
+        check(selectedTheme == ThemeId.LastSignal)
+        val components = original.visuals.components
+        val isolated = when (diagnostic) {
+            "screen-grain" -> components.copy(screen = components.screen.copy(texture = null))
+            "row-grain" -> components.copy(
+                playbackButton = components.playbackButton.copy(texture = null),
+                favoriteButton = components.favoriteButton.copy(texture = null),
+            )
+            "row-borders" -> components.copy(
+                playbackButton = components.playbackButton.copy(directOutline = true),
+                favoriteButton = components.favoriteButton.copy(directOutline = true),
+                artwork = components.artwork.copy(directOutline = true),
+            )
+            else -> error("Unknown diagnostic: $diagnostic")
+        }
+        original.copy(visuals = original.visuals.copy(components = isolated))
+    }
     val compareArtwork = arguments.getString("stationScrollCompareArtwork") == "true"
     val comparePaused = withMiniPlayer && arguments.getString("stationScrollComparePaused") == "true"
     val compositions = AtomicInteger()
@@ -117,7 +139,7 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                     engine = ExoPlayerPlaybackEngine(activity, network = radio.client())
                     engine.addDiagnostics(output, muted = true)
                     activity.setContent {
-                        TuneScapeTheme(ThemeSpecifications.resolve(selectedTheme, false)) {
+                        TuneScapeTheme(specification) {
                             val listContent: @androidx.compose.runtime.Composable () -> Unit = {
                                 fixture.value?.let { sample ->
                                     if (sample.countries.isNotEmpty()) {
@@ -164,7 +186,7 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                     }
                 }
                 try {
-                    Log.i(TAG, "display_hz=$rate theme=${selectedTheme.id}")
+                    Log.i(TAG, "display_hz=$rate theme=${selectedTheme.id} system_dark=$systemDark diagnostic=$diagnostic")
                     val reduced = arguments.getString("stationScrollQuick") == "true"
                     val sizes = if (reduced || withMiniPlayer) listOf(200) else listOf(50, 200, 600)
                     suspend fun exercise(sample: ScrollFixture, name: String) {
@@ -190,12 +212,13 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                 val listener = Window.OnFrameMetricsAvailableListener { _, metrics, lost ->
                                     dropped.addAndGet(lost)
                                     if (metrics.getMetric(FrameMetrics.FIRST_DRAW_FRAME) == 0L) {
-                                        stats.add(ScrollFrame(metrics.getMetric(FrameMetrics.TOTAL_DURATION),
+                                        val frame = ScrollFrame(metrics.getMetric(FrameMetrics.TOTAL_DURATION),
                                             metrics.getMetric(FrameMetrics.DEADLINE),
                                             metrics.getMetric(FrameMetrics.INPUT_HANDLING_DURATION),
                                             metrics.getMetric(FrameMetrics.ANIMATION_DURATION) +
                                                 metrics.getMetric(FrameMetrics.LAYOUT_MEASURE_DURATION) +
-                                                metrics.getMetric(FrameMetrics.DRAW_DURATION)))
+                                                metrics.getMetric(FrameMetrics.DRAW_DURATION))
+                                        synchronized(stats) { stats.add(frame) }
                                     }
                                 }
                                 onProgressiveMain {
@@ -211,15 +234,18 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                 val drained = java.util.concurrent.CountDownLatch(1)
                                 Handler(listenerThread.looper).post { drained.countDown() }
                                 check(drained.await(3, TimeUnit.SECONDS))
-                                val ordered = stats.map { it.total }.sorted()
+                                // The platform may deliver a late callback after listener removal.
+                                // Snapshot once so counts, percentiles and raw samples agree.
+                                val captured = synchronized(stats) { stats.toList() }
+                                val ordered = captured.map { it.total }.sorted()
                                 fun percentile(p: Double) = if (ordered.isEmpty()) 0L else
                                     ordered[(ceil(ordered.size * p).toInt() - 1).coerceAtLeast(0)] / 1000
                                 val fallback = (1_000_000_000.0 / rate).toLong()
-                                val jank = stats.count { it.total > (it.deadline.takeIf { d -> d > 0 } ?: fallback) }
+                                val jank = captured.count { it.total > (it.deadline.takeIf { d -> d > 0 } ?: fallback) }
                                 Log.i(TAG, "scenario=$name path=$path run=${run + 1} start_index=$startIndex index=$index offset=$offset" +
-                                    " frames=${stats.size} jank=$jank p50_us=${percentile(.5)}" +
+                                    " frames=${captured.size} jank=$jank p50_us=${percentile(.5)}" +
                                     " p95_us=${percentile(.95)} p99_us=${percentile(.99)}" +
-                                    " input_us=${stats.sumOf { it.input } / 1000} main_ui_us=${stats.sumOf { it.ui } / 1000}" +
+                                    " input_us=${captured.sumOf { it.input } / 1000} main_ui_us=${captured.sumOf { it.ui } / 1000}" +
                                     " row_commits=${compositions.get() - before} dropped=$dropped")
                                 Log.i(TAG, "samples=$name path=$path run=${run + 1} durations_us=" +
                                     ordered.joinToString(",") { (it / 1000).toString() })

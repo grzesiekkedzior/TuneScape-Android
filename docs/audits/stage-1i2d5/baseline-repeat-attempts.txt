@@ -1,0 +1,4 @@
+2026-12-21T11:02:49.1722487+01:00 last_signal-row-borders True
+2026-12-21T11:03:14.1311602+01:00 last_signal False
+2026-12-21T11:04:12.0918044+01:00 dark True
+2026-12-21T11:05:13.7474479+01:00 last_signal-row-borders-repeat True

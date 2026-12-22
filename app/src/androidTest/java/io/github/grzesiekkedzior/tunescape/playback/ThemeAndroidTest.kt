@@ -11,6 +11,8 @@ import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Build
 import android.os.Debug
+import android.os.Handler
+import android.os.HandlerThread
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.os.StrictMode
@@ -18,6 +20,8 @@ import android.os.SystemClock
 import android.system.Os
 import android.util.Log
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.FrameMetrics
+import android.view.Window
 import androidx.annotation.OptIn
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.view.WindowCompat
@@ -70,7 +74,9 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -252,7 +258,9 @@ class ThemeAndroidTest {
         assumeTrue(action == "seed" || action == "restore")
         val choice = ThemeId.entries.single { it.id == args.getString("settingsTheme") }
         val darkSystem = args.getString("settingsNight") == "yes"
-        val preferenceName = when (choice) {
+        val inventory = args.getString("settingsInventory") == "true"
+        val fixtureId = "${choice.id}-${if (darkSystem) "dark" else "light"}"
+        val preferenceName = if (inventory) "stage1i2d5-$fixtureId-device-fixture" else when (choice) {
             ThemeId.LastSignal -> "stage1i2d4_device_fixture"
             ThemeId.Odyssey -> "stage1i2d3_device_fixture"
             ThemeId.Phosphor, ThemeId.Amber -> "stage1i2d2_${choice.id}_device_fixture"
@@ -262,7 +270,7 @@ class ThemeAndroidTest {
         app.settingsRepositoryForTest = settings
         app.engineForTest = { error("Restoring a preference must not start audio") }
         val directory = withContext(Dispatchers.IO) {
-            val name = when (choice) {
+            val name = if (inventory) "stage1i2d5-$fixtureId-device-fixture" else when (choice) {
                 ThemeId.LastSignal -> "stage1i2d4-device-fixture"
                 ThemeId.Odyssey -> "stage1i2d3-device-fixture"
                 ThemeId.Phosphor, ThemeId.Amber -> "stage1i2d2-${choice.id}-device-fixture"
@@ -284,7 +292,12 @@ class ThemeAndroidTest {
             }
             ActivityScenario.launch(MainActivity::class.java).use {
                 ui.click("Settings")
-                if (action == "seed" && restored.confirmed.theme != choice) {
+                if (inventory && action == "seed" && restored.confirmed.theme == choice &&
+                    restored.source != SettingsSource.Stored) {
+                    // Persist the default choice through the same user-facing selector.
+                    select(ThemeId.Classic, verifyChecked = true)
+                    select(choice, darkSystem, verifyChecked = true)
+                } else if (action == "seed" && restored.confirmed.theme != choice) {
                     select(choice, darkSystem, verifyChecked = true)
                 } else {
                     assertPalette(choice, darkSystem)
@@ -632,11 +645,30 @@ class ThemeAndroidTest {
     fun amberNativeEvidenceShowsCatalogTransportAndBothArtworkPaths() =
         captureSpecialThemeEvidence(ThemeId.Amber, "terminalEvidence", "stage-1i2d2/amber", captureTags = true)
 
+    @Test
+    fun inventoryNativeEvidenceAndExpandedFrameMeasurements() {
+        val arguments = InstrumentationRegistry.getArguments()
+        assumeTrue(arguments.getString("themeInventoryEvidence") == "true")
+        val palette = checkNotNull(arguments.getString("themeInventoryPalette"))
+        val revision = checkNotNull(arguments.getString("themeInventoryRevision"))
+        require(revision in listOf("baseline", "final"))
+        val choice = if (palette.startsWith("system-")) ThemeId.System
+            else ThemeId.entries.single { it.id == palette }
+        val darkSystem = palette == "system-dark"
+        withOriginalNightMode {
+            setNightMode(darkSystem)
+            captureSpecialThemeEvidence(choice, "themeInventoryEvidence", "stage-1i2d5/$revision/$palette",
+                captureTags = true, inventory = true, systemDark = darkSystem)
+        }
+    }
+
     private fun captureSpecialThemeEvidence(
         choice: ThemeId,
         argument: String,
         folder: String,
         captureTags: Boolean = false,
+        inventory: Boolean = false,
+        systemDark: Boolean = false,
     ) = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString(argument) == "true")
         val font = shell("settings get system font_scale").trim()
@@ -644,10 +676,11 @@ class ThemeAndroidTest {
         try {
             withFixture(expandedCatalog = true) { fixture, scenario ->
                 repeat(4) { fixture.server.enqueue(tone("Controlled studio session", copies = 128)) }
+                val inventoryPlayback = if (inventory) playbackOwner(scenario) else null
                 fun shot(name: String) {
                     Log.i("TuneScapeThemeProbe", "${choice.id}_capture=$name")
                     refreshPlayerViewport()
-                    assertPalette(choice)
+                    assertPalette(choice, systemDark)
                     SystemClock.sleep(450)
                     // Awaiting global main-queue idleness can stall while the full waveform draws.
                     val directory = File(app.filesDir, folder).apply { mkdirs() }
@@ -661,7 +694,13 @@ class ThemeAndroidTest {
                     }
                 }
                 ui.click("Settings")
-                select(choice, verifyChecked = true)
+                if (inventory && app.settingsRepository.state.value.confirmed.theme == choice) {
+                    // The default Dark option is already selected and intentionally not clickable.
+                    assertPalette(choice, systemDark)
+                    clickSelector(expanded = false)
+                    ui.await { themeOption(choice, clickable = false)?.let(::checked) == true }
+                    clickSelector(expanded = true)
+                } else select(choice, systemDark, verifyChecked = true)
                 shot("11-settings")
                 clickSelector(expanded = false)
                 ui.await { themeOption(choice, clickable = false)?.let(::checked) == true }
@@ -701,6 +740,11 @@ class ThemeAndroidTest {
                 ui.text("Search results")
                 ui.text(fixture.station.name)
                 shot("05-search")
+                if (inventory) {
+                    ui.replace("loading")
+                    ui.text("Searching stations…")
+                    shot("05b-loading")
+                }
                 ui.replace("outage")
                 ui.text("The station directory is temporarily unavailable.")
                 shot("13-error")
@@ -711,8 +755,16 @@ class ThemeAndroidTest {
                 shot("06-favorites")
                 ui.click("Discover")
                 ui.text(fixture.station.name)
-                ui.click("Play")
-                await { fixture.snapshot()?.phase == PlaybackPhase.Playing && fixture.output.currentRendered > 20 }
+                if (inventory) ui.clickRowControl(fixture.station.name, "Play") else ui.click("Play")
+                await {
+                    fixture.snapshot()?.phase == PlaybackPhase.Playing && fixture.output.currentRendered > 20 &&
+                        (!inventory || fixture.snapshot()?.station?.id == fixture.station.id)
+                }
+                if (inventoryPlayback != null) withTimeout(15_000) {
+                    inventoryPlayback.state.first {
+                        it.station?.id == fixture.station.id && it.isActivelyPlaying
+                    }
+                }
                 miniTitle("Controlled studio session")
                 shot("07-mini-playing")
                 ui.click("Pause")
@@ -725,12 +777,44 @@ class ThemeAndroidTest {
                 await { fixture.artwork.stats().decoded >= 2 }
                 shot("09-now-playing-fixture")
                 closeNowPlaying()
+                if (inventory) ui.await {
+                    refreshPlayerViewport()
+                    !ui.fullNowPlayingVisible()
+                }
                 ui.click("Favorites")
                 ui.text(fixture.second.name)
-                ui.click(fixture.second.name)
+                if (inventory) ui.clickRowControl(fixture.second.name, "Play") else ui.click(fixture.second.name)
                 await { fixture.snapshot()?.station?.id == fixture.second.id && fixture.snapshot()?.phase == PlaybackPhase.Playing }
+                // Audio output can reach Playing before the MediaController publishes the
+                // matching selection to the Activity. Capture only the settled presentation.
+                if (inventoryPlayback != null) {
+                    Log.i("TuneScapeThemeProbe", "selection_engine_ready=${fixture.second.id}" +
+                        " presentation=${inventoryPlayback.state.value.station?.id}")
+                    try {
+                        withTimeout(15_000) {
+                            inventoryPlayback.state.first {
+                                it.station?.id == fixture.second.id && it.isActivelyPlaying
+                            }
+                        }
+                    } catch (failure: TimeoutCancellationException) {
+                        Log.i("TuneScapeThemeProbe", "selection_engine=${fixture.snapshot()?.station?.id}" +
+                            " phase=${fixture.snapshot()?.phase} presentation=${inventoryPlayback.state.value.station?.id}" +
+                            " status=${inventoryPlayback.state.value.status}")
+                        throw failure
+                    }
+                }
                 openNowPlaying(ui)
-                ui.text(fixture.second.name)
+                if (inventory) {
+                    try {
+                        ui.await {
+                            refreshPlayerViewport()
+                            ui.visible(fixture.second.name)
+                        }
+                    } catch (failure: IllegalStateException) {
+                        shot("diagnostic-second-station")
+                        throw failure
+                    }
+                } else ui.text(fixture.second.name)
                 shot("10-now-playing-fallback")
                 val revision = fixture.snapshot()?.selectionRevision
                 val before = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
@@ -746,7 +830,12 @@ class ThemeAndroidTest {
                             before.getPixel(x, y) != after.getPixel(x, y)
                         }
                     }
-                    assertTrue("Expanded local artwork must disappear when artwork is disabled", changed > 200)
+                    // The four historical special-theme cases and the new inventory cases for
+                    // those themes must retain the original local-artwork assertion.
+                    if (!inventory || choice in listOf(ThemeId.LastSignal, ThemeId.Odyssey,
+                            ThemeId.Phosphor, ThemeId.Amber)) {
+                        assertTrue("Expanded local artwork must disappear when artwork is disabled", changed > 200)
+                    }
                 } finally {
                     before.recycle()
                     after.recycle()
@@ -756,6 +845,7 @@ class ThemeAndroidTest {
                 withTimeout(10_000) {
                     app.settingsRepository.state.first { it.pendingArtwork == null && it.confirmed.artworkEnabled }
                 }
+                if (inventory) measureExpandedFrames(choice, scenario, fixture)
                 // Configuration captures use a fixed animation phase; the lock/unlock tests use motion.
                 shell("settings put global animator_duration_scale 0")
                 shell("settings put system font_scale 1.4")
@@ -778,6 +868,76 @@ class ThemeAndroidTest {
             if (font == "null") shell("settings delete system font_scale") else shell("settings put system font_scale $font")
             if (animation == "null") shell("settings delete global animator_duration_scale")
             else shell("settings put global animator_duration_scale $animation")
+        }
+    }
+
+    private suspend fun measureExpandedFrames(
+        choice: ThemeId, scenario: ActivityScenario<MainActivity>, fixture: ThemeFixture,
+    ) {
+        check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+        val originalScale = shell("settings get global animator_duration_scale").trim()
+        lateinit var window: Window
+        var refresh = 0f
+        scenario.onActivity {
+            window = it.window
+            refresh = checkNotNull(window.decorView.display).refreshRate
+        }
+        val handler = HandlerThread("Expanded frame metrics").apply { start() }
+        val budget = (1_000_000_000.0 / refresh).toLong()
+        suspend fun sample(state: String, run: Int) {
+            delay(600)
+            val frames = mutableListOf<Pair<Long, Boolean>>()
+            val dropped = AtomicInteger()
+            val listener = Window.OnFrameMetricsAvailableListener { _, metrics, lost ->
+                dropped.addAndGet(lost)
+                if (metrics.getMetric(FrameMetrics.FIRST_DRAW_FRAME) == 0L) {
+                    val duration = metrics.getMetric(FrameMetrics.TOTAL_DURATION)
+                    val deadline = metrics.getMetric(FrameMetrics.DEADLINE).takeIf { it > 0 } ?: budget
+                    synchronized(frames) { frames.add(duration / 1_000 to (duration > deadline)) }
+                }
+            }
+            val start = Process.getElapsedCpuTime()
+            instrumentation.runOnMainSync {
+                window.addOnFrameMetricsAvailableListener(listener, Handler(handler.looper))
+            }
+            try {
+                delay(3_000)
+            } finally {
+                instrumentation.runOnMainSync { window.removeOnFrameMetricsAvailableListener(listener) }
+            }
+            val drained = CountDownLatch(1)
+            Handler(handler.looper).post { drained.countDown() }
+            check(drained.await(3, TimeUnit.SECONDS))
+            val captured = synchronized(frames) { frames.toList() }
+            val durations = captured.map { it.first }.sorted()
+            val memory = Debug.MemoryInfo().also(Debug::getMemoryInfo)
+            Log.i("TuneScapeExpandedFrames", "theme=${choice.id} state=$state run=$run hz=$refresh" +
+                " frames=${durations.size} jank=${captured.count { it.second }} dropped=$dropped" +
+                " cpu_ms=${Process.getElapsedCpuTime() - start}" +
+                " pss_kib=${memory.totalPss} graphics_kib=${memory.getMemoryStat("summary.graphics")}" +
+                " threads=${File("/proc/self/task").list()?.size} fds=${File("/proc/self/fd").list()?.size}" +
+                " durations_us=${durations.joinToString(",")}")
+            if (state == "playing") check(durations.isNotEmpty()) { "No active waveform frames were received" }
+        }
+        try {
+            shell("settings put global animator_duration_scale 1")
+            repeat(2) { sample("playing", it + 1) }
+            // The accessibility driver can wait for an animated window to become idle.
+            // Keep navigation deterministic, then measure Pause with normal animation enabled.
+            shell("settings put global animator_duration_scale 0")
+            ui.click("Pause")
+            await { fixture.snapshot()?.phase == PlaybackPhase.Paused }
+            delay(1_000)
+            shell("settings put global animator_duration_scale 1")
+            repeat(2) { sample("paused", it + 1) }
+            shell("settings put global animator_duration_scale 0")
+            ui.click("Resume")
+            await { fixture.snapshot()?.phase == PlaybackPhase.Playing }
+        } finally {
+            if (originalScale == "null") shell("settings delete global animator_duration_scale")
+            else shell("settings put global animator_duration_scale $originalScale")
+            handler.quitSafely()
+            handler.join(3_000)
         }
     }
 
@@ -868,6 +1028,7 @@ class ThemeAndroidTest {
 
             override suspend fun searchStations(query: String, limit: Int, offset: Int): List<RadioStation> {
                 catalogCalls += "search:$offset"
+                if (expandedCatalog && query == "loading") awaitCancellation()
                 if (expandedCatalog && query == "outage") throw RadioBrowserNetworkException(
                     RadioBrowserNetworkException.Kind.HTTP, statusCode = 503)
                 return if (expandedCatalog) rows.filter { it.name.contains(query, ignoreCase = true) } else rows

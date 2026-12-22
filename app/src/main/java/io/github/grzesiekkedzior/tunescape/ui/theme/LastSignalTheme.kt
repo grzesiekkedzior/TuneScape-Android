@@ -11,12 +11,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -98,7 +100,7 @@ internal object LastSignalTheme {
     }
 
     private val panelTexture = metalTexture(6f, rivets = true)
-    private val lightTexture = metalTexture(4f)
+    private val lightTexture = metalTexture(4f, rasterizeSmallSurfaces = true)
     private val headerTexture = metalTexture(8f, rivets = true, warningMarks = true)
     private val transportTexture = metalTexture(8f, rivets = true, reinforced = true)
     private val framed = SurfaceStyle(ChamferedCornerShape(5.dp), 1.dp, lightTexture)
@@ -128,18 +130,20 @@ internal object LastSignalTheme {
             search = framed,
             pill = framed.copy(texture = panelTexture),
             stationRow = SurfaceStyle(ChamferedCornerShape(3.dp)),
-            artwork = framed.copy(texture = null),
+            // Repeated station frames use the cached native inset stroke to avoid generic
+            // per-row border bitmaps. Retain the chamfer, ink and original grain drawings.
+            artwork = framed.copy(texture = null, directOutline = true),
             largeArtwork = panel.copy(outlineWidth = 2.dp, outlineInk = copper, frameInset = 4.dp),
             directoryRow = SurfaceStyle(ChamferedCornerShape(4.dp)),
             directoryIndex = framed,
             genreTile = panel,
             iconButton = control.copy(fill = plate),
-            playbackButton = control,
+            playbackButton = control.copy(directOutline = true),
             primaryPlaybackButton = SurfaceStyle(ChamferedCornerShape(9.dp), 2.dp, transportTexture,
                 fill = plate, outlineInk = copper, frameInset = 1.dp),
             primaryPlaybackSize = 82.dp,
             stopButton = control,
-            favoriteButton = control.copy(fill = Color(0xFF20231B)),
+            favoriteButton = control.copy(fill = Color(0xFF20231B), directOutline = true),
             navigation = SurfaceStyle(texture = lightTexture),
             navigationItem = panel.copy(fill = plate, frameInset = 3.dp),
             miniPlayer = panel.copy(outlineInk = copper),
@@ -173,6 +177,7 @@ private fun metalTexture(
     rivets: Boolean = false,
     warningMarks: Boolean = false,
     reinforced: Boolean = false,
+    rasterizeSmallSurfaces: Boolean = false,
 ) : SurfaceTexture {
     // Lazy lists repeatedly create identical small frames. Retain a bounded set of prepared paths
     // per treatment, sharing geometry across rows and releasing oldest sizes after reconfiguration.
@@ -257,9 +262,21 @@ private fun metalTexture(
                             position + Offset(.65f * densityScale, .65f * densityScale), .7f * densityScale)
                     }
                 }
-                drawings[key] = drawing
+                // Small control frames repeat this same static drawing in many lazy rows.
+                // Cache its exact-size transparent image alongside the existing size LRU.
+                // The shared LRU retains at most twelve 256 x 256 ARGB images (3 MiB).
+                // Large surfaces and nonintegral dimensions keep their vector drawing.
+                val prepared: DrawScope.() -> Unit = if (rasterizeSmallSurfaces &&
+                    width in 1f..256f && height in 1f..256f &&
+                    width.toInt().toFloat() == width && height.toInt().toFloat() == height) {
+                    val image = ImageBitmap(width.toInt(), height.toInt())
+                    CanvasDrawScope().draw(this, layoutDirection, Canvas(image), size, drawing)
+                    val rasterDrawing: DrawScope.() -> Unit = { drawImage(image) }
+                    rasterDrawing
+                } else drawing
+                drawings[key] = prepared
                 if (drawings.size > 12) drawings.remove(drawings.keys.first())
-                drawing
+                prepared
             }
         }
     }

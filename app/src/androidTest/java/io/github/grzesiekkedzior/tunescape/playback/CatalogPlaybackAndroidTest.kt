@@ -1218,7 +1218,13 @@ class CatalogPlaybackAndroidTest {
         }
     }
 
-    private suspend fun checkStationFlings(settings: SettingsRepository? = null) {
+    @Test
+    fun inventoryStressKeepsProgressiveAndHlsOwnersAcrossThreeCompleteCycles() = runBlocking {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("themeInventoryStress") == "true")
+        withStageSettings { settings -> checkStationFlings(settings, themeCycles = 3) }
+    }
+
+    private suspend fun checkStationFlings(settings: SettingsRepository? = null, themeCycles: Int = 1) {
         for (hls in listOf(false, true)) {
             ControlledRadio().use { radio ->
                 val server = radio.server(true)
@@ -1252,7 +1258,8 @@ class CatalogPlaybackAndroidTest {
                     RadioStation("fling-$index", "Fling fixture $index", radio.url(server, path))
                 }
                 val diagnostics = PlaybackOutputEvidence()
-                withPlayback(radio, CatalogFixture(rows, emptyList()), diagnostics) { _, engines ->
+                val catalog = CatalogFixture(rows, emptyList())
+                withPlayback(radio, catalog, diagnostics) { _, engines ->
                     ui.text(rows.first().name)
                     tapStation(rows.first().name)
                     awaitEngine(engines, rows.first().id, PlaybackPhase.Playing)
@@ -1261,12 +1268,31 @@ class CatalogPlaybackAndroidTest {
                     val revision = main { engines.single().state.value.selectionRevision }
                     if (settings != null) {
                         val interactionTheme = settings.state.value.confirmed.theme
-                        for (choice in ThemeId.entries) {
-                            settings.selectTheme(choice)
-                            withTimeout(10_000) { settings.state.first { it.confirmed.theme == choice } }
-                            awaitEngine(engines, rows.first().id, PlaybackPhase.Playing)
-                            assertEquals(revision, main { engines.single().state.value.selectionRevision })
-                            delay(120)
+                        val engine = main { engines.single() }
+                        val catalogCalls = catalog.popularOffsets.toList()
+                        suspend fun settledSample(cycle: Int) {
+                            delay(1_500)
+                            val memory = Debug.MemoryInfo().also(Debug::getMemoryInfo)
+                            Log.i("TuneScapeThemeInventory", "hls=$hls cycle=$cycle pss_kib=${memory.totalPss}" +
+                                " graphics_kib=${memory.getMemoryStat("summary.graphics")}" +
+                                " threads=${File("/proc/self/task").list()?.size} fds=${File("/proc/self/fd").list()?.size}" +
+                                " engines=${main { engines.size }} rendered=${diagnostics.currentRendered}" +
+                                " progressive=${progressive.get()} manifests=${manifests.get()} segments=${segments.get()}" +
+                                " catalog=${catalog.popularOffsets.size} active_calls=${radio.started.size - radio.finished.size}")
+                            assertSame(engine, main { engines.single() })
+                            assertEquals(catalogCalls, catalog.popularOffsets.toList())
+                            assertEquals(0, unexpected.get())
+                        }
+                        if (themeCycles > 1) settledSample(0)
+                        repeat(themeCycles) { cycle ->
+                            for (choice in ThemeId.entries) {
+                                settings.selectTheme(choice)
+                                withTimeout(10_000) { settings.state.first { it.confirmed.theme == choice } }
+                                awaitEngine(engines, rows.first().id, PlaybackPhase.Playing)
+                                assertEquals(revision, main { engines.single().state.value.selectionRevision })
+                                delay(120)
+                            }
+                            if (themeCycles > 1) settledSample(cycle + 1)
                         }
                         settings.selectTheme(interactionTheme)
                         withTimeout(10_000) { settings.state.first { it.confirmed.theme == interactionTheme } }
@@ -1440,32 +1466,7 @@ class CatalogPlaybackAndroidTest {
     private fun shell(command: String) = ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command))
         .bufferedReader().use { it.readText() }
 
-    private fun clickRowControl(station: String, control: String) {
-        try {
-            ui.await {
-                refreshPlayerViewport()
-                val nodes = ui.nodes().toList()
-                val label = nodes.firstOrNull { it.text?.toString() == station } ?: return@await false
-                val bounds = Rect().also(label::getBoundsInScreen)
-                val candidate = nodes.firstOrNull {
-                    it.isEnabled && it.contentDescription?.toString() == control &&
-                        Rect().also(it::getBoundsInScreen).let { rect ->
-                            rect.top <= bounds.centerY() && rect.bottom >= bounds.centerY()
-                        }
-                }
-                candidate?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
-            }
-        } catch (failure: IllegalStateException) {
-            refreshPlayerViewport()
-            val candidates = ui.nodes().filter {
-                it.text?.toString() == station || it.contentDescription?.toString() == control
-            }.map { node ->
-                "${node.text}/${node.contentDescription}/${Rect().also(node::getBoundsInScreen)}" +
-                    "/enabled=${node.isEnabled}/clickable=${node.isClickable}"
-            }.toList()
-            throw IllegalStateException("Cannot click $control for $station. Candidates: $candidates", failure)
-        }
-    }
+    private fun clickRowControl(station: String, control: String) = ui.clickRowControl(station, control)
 
     private fun toneResponse(
         aac: Boolean,
@@ -1592,6 +1593,33 @@ class CatalogPlaybackAndroidTest {
 internal fun refreshPlayerViewport() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         InstrumentationRegistry.getInstrumentation().uiAutomation.clearCache()
+    }
+}
+
+internal fun SearchUiDriver.clickRowControl(station: String, control: String) {
+    try {
+        await {
+            refreshPlayerViewport()
+            val current = nodes().toList()
+            val label = current.firstOrNull { it.text?.toString() == station } ?: return@await false
+            val bounds = Rect().also(label::getBoundsInScreen)
+            val candidate = current.firstOrNull {
+                it.isEnabled && it.contentDescription?.toString() == control &&
+                    Rect().also(it::getBoundsInScreen).let { rect ->
+                        rect.top <= bounds.centerY() && rect.bottom >= bounds.centerY()
+                    }
+            }
+            candidate?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
+        }
+    } catch (failure: IllegalStateException) {
+        refreshPlayerViewport()
+        val candidates = nodes().filter {
+            it.text?.toString() == station || it.contentDescription?.toString() == control
+        }.map { node ->
+            "${node.text}/${node.contentDescription}/${Rect().also(node::getBoundsInScreen)}" +
+                "/enabled=${node.isEnabled}/clickable=${node.isClickable}"
+        }.toList()
+        throw IllegalStateException("Cannot click $control for $station. Candidates: $candidates", failure)
     }
 }
 

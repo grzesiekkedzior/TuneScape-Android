@@ -414,7 +414,17 @@ Proposed dependencies require individual license verification and approval befor
 
 | 1I | Settings and themes |
 
-| 1J | MVP integration and stabilization |
+| 1I.2D.5 | Theme validation and rendering optimization |
+
+| 1I.2E | Adaptive layout |
+
+| 1I.2F | Android Auto integration (owner-approved future stage) |
+
+| 1I.4B | About and licensing |
+
+| 1I.5 | Final quality audit |
+
+| 1J | First public release |
 
 
 

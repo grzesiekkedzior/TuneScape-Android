@@ -1,0 +1,51 @@
+revision	attempt	palette	finished_local	result	seconds	detail
+baseline	native	amber	2026-12-21T16:19:50	PASS	45.136	
+baseline	native	classic	2026-12-21T16:22:39	PASS	44.433	
+baseline	native	cyberpunk	2026-12-21T16:23:25	PASS	45.046	
+baseline	native	dark	2026-12-21T16:21:53	PASS	44.883	
+baseline	native	graphite	2026-12-21T16:27:54	PASS	44.469	
+baseline	native	ivory	2026-12-21T16:16:45	PASS	44.657	
+baseline	native	last_signal	2026-12-21T16:12:03	PASS	49.924	
+baseline	native	nordic	2026-12-21T16:27:08	PASS	45.003	
+baseline	native	obsidian	2026-12-21T16:17:30	PASS	43.872	
+baseline	native	odyssey	2026-12-21T16:18:17	PASS	45.628	
+baseline	native	phosphor	2026-12-21T16:19:03	PASS	44.841	
+baseline	native	system-dark	2026-12-21T16:21:07	PASS	44.544	
+baseline	native	system-light	2026-12-21T16:12:50	PASS	44.982	
+baseline	native-first-attempt	last_signal	2026-12-21T16:02:57	FAIL	75.549	java.lang.IllegalStateException: No active waveform frames were received | at io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest.measureExpandedFrames$sample(ThemeAndroidTest.kt:863)
+baseline	native-retry-162020	classic	2026-12-21T16:14:15	FAIL	33.4	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+baseline	native-retry-162020	cyberpunk	2026-12-21T16:14:49	FAIL	33.017	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+baseline	native-retry-162020	dark	2026-12-21T16:13:40	FAIL	14.397	java.lang.IllegalStateException: Theme dark is not actionable. Options: [theme-system/true/Not selected, theme-dark/false/Selected, theme-classic/true/Not selected, theme-cyberpunk/true/Not selected, theme-nordic/true/Not selected, theme-graphite/true/Not selected, theme-ivory/true/Not selected, theme-obsidian/true/Not selected, theme-last_signal/true/Not selected, theme-odyssey/true/Not selected, theme-phosphor/true/Not selected, theme-amber/true/Not selected] | at io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest.chooseExpanded(ThemeAndroidTest.kt:1121)
+baseline	native-retry-162020	graphite	2026-12-21T16:15:59	FAIL	33.64	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+baseline	native-retry-162020	nordic	2026-12-21T16:15:24	FAIL	32.889	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+baseline	native-retry-162020	system-dark	2026-12-21T16:13:25	FAIL	32.928	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+baseline	native-retry-162621	graphite	2026-12-21T16:24:36	FAIL	33.703	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+baseline	native-retry-162621	nordic	2026-12-21T16:24:01	FAIL	33.72	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+baseline	native-second-attempt	last_signal	2026-12-21T16:07:24	FAIL	60.844	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+baseline	native-third-attempt	last_signal	2026-12-21T16:09:38	FAIL	35.797	java.lang.IllegalStateException: Timed out waiting for the search UI | at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:292)
+final	native	amber	2026-12-21T21:19:01	PASS	43.832	
+final	native	classic	2026-12-21T16:51:41	PASS	43.402	
+final	native	cyberpunk	2026-12-21T21:19:47	PASS	43.918	
+final	native	dark	2026-12-21T16:57:26	PASS	44.986	
+final	native	graphite	2026-12-21T16:58:52	PASS	45.257	
+final	native	ivory	2026-12-21T21:20:31	PASS	42.582	
+final	native	last_signal	2026-12-21T21:18:16	PASS	49.116	
+final	native	nordic	2026-12-21T16:50:17	PASS	44.202	
+final	native	obsidian	2026-12-21T17:00:21	PASS	46.52	
+final	native	odyssey	2026-12-21T21:21:16	PASS	44.281	
+final	native	phosphor	2026-12-21T16:46:57	PASS	44.072	
+final	native	system-dark	2026-12-21T16:53:03	PASS	43.315	
+final	native	system-light	2026-12-21T16:53:50	PASS	45.887	
+final	native-exact-pre-attempt	amber	2026-12-21T17:01:42	FAIL	38.739	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-exact-pre-attempt	cyberpunk	2026-12-21T16:58:06	FAIL	37.873	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-exact-pre-attempt	ivory	2026-12-21T16:59:33	FAIL	38.959	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-exact-pre-attempt	last_signal	2026-12-21T16:56:39	PASS	51.372	
+final	native-exact-pre-attempt	odyssey	2026-12-21T17:01:02	FAIL	39.728	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-retry-165639	amber	2026-12-21T16:46:12	FAIL	37.316	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-retry-165639	cyberpunk	2026-12-21T16:50:56	FAIL	37.407	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-retry-165639	dark	2026-12-21T16:52:18	FAIL	35.917	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-retry-165639	graphite	2026-12-21T16:49:32	FAIL	36.523	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-retry-165639	ivory	2026-12-21T16:48:54	FAIL	37.437	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-retry-165639	obsidian	2026-12-21T16:48:15	FAIL	36.671	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-retry-165639	odyssey	2026-12-21T16:47:37	FAIL	39.018	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+final	native-steady-first-attempt	last_signal	2026-12-21T16:45:33	FAIL	40.945	kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms

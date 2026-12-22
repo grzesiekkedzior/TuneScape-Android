@@ -1,0 +1,16 @@
+amber-probe True
+classic-probe True
+cyberpunk-probe True
+dark-probe True
+graphite-probe True
+ivory-probe True
+last_signal-probe True
+last_signal-row-borders-probe True
+last_signal-row-grain-probe True
+last_signal-screen-grain-probe True
+nordic-probe True
+obsidian-probe True
+odyssey-probe True
+phosphor-probe True
+system-dark-probe True
+system-light-probe True

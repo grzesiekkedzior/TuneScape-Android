@@ -10,18 +10,25 @@ import android.os.PowerManager
 import android.os.Process
 import android.os.SystemClock
 import android.util.Log
+import android.view.InputDevice
+import android.view.MotionEvent
 import android.view.Window
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
@@ -64,8 +71,11 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.WaveformDrawing
 import io.github.grzesiekkedzior.tunescape.ui.theme.WaveformStyle
 import io.github.grzesiekkedzior.tunescape.ui.theme.SurfaceTexture
 import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
+import io.github.grzesiekkedzior.tunescape.ui.components.IconAction
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
+import io.github.grzesiekkedzior.tunescape.ui.theme.UiColors
 import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -311,11 +321,95 @@ class MiniPlayerAndroidTest {
     @Test fun amberRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale() =
         checkInternationalLabelsAndTouchTargets(ThemeId.Amber)
 
+    @Test fun standardPalettesRetainInternationalLabelsAndTouchTargetsAtLargeFontScale() = show {
+        val standard = listOf(ThemeId.System, ThemeId.Dark, ThemeId.Classic, ThemeId.Cyberpunk,
+            ThemeId.Nordic, ThemeId.Graphite, ThemeId.Ivory, ThemeId.Obsidian)
+        for (choice in standard) verifyInternationalLabelsAndTouchTargets(choice, systemDark = false)
+        verifyInternationalLabelsAndTouchTargets(ThemeId.System, systemDark = true)
+    }
+
+    @Test fun everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport() {
+        val selected = mutableStateOf(ThemeId.Dark to false)
+        val focused = AtomicBoolean()
+        val clicks = AtomicInteger()
+        val originalScale = shell("settings get global animator_duration_scale").trim()
+        val idleFocus = FocusRequester()
+        val buttonFocus = FocusRequester()
+        try {
+            shell("settings put global animator_duration_scale 1")
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                scenario.onActivity { activity ->
+                    activity.setContent {
+                        val (choice, dark) = selected.value
+                        TuneScapeTheme(ThemeSpecifications.resolve(choice, dark)) {
+                            Box(Modifier.fillMaxSize().background(UiColors.background), contentAlignment = Alignment.Center) {
+                                // An inert second target permits an explicit unfocused-button
+                                // state while the fixture remains in keyboard input mode.
+                                Box(Modifier.align(Alignment.TopStart).size(1.dp).focusRequester(idleFocus).focusable())
+                                IconAction(Glyph.Play, "Theme feedback", UiColors.action, { clicks.incrementAndGet() },
+                                    Modifier.focusRequester(buttonFocus).onFocusChanged { focused.set(it.hasFocus) })
+                            }
+                        }
+                    }
+                }
+                instrumentation.waitForIdleSync()
+                node { it.contentDescription == "Theme feedback" && it.isClickable }
+                fun pixels(bounds: Rect): IntArray {
+                    val image = screenshot()
+                    return try {
+                        IntArray(bounds.width() * bounds.height()).also {
+                            image.getPixels(it, 0, bounds.width(), bounds.left, bounds.top, bounds.width(), bounds.height())
+                        }
+                    } finally { image.recycle() }
+                }
+                fun touch(action: Int, down: Long, bounds: Rect) {
+                    val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action,
+                        bounds.exactCenterX(), bounds.exactCenterY(), 0)
+                    try {
+                        event.source = InputDevice.SOURCE_TOUCHSCREEN
+                        assertTrue(automation.injectInputEvent(event, true))
+                    } finally { event.recycle() }
+                }
+                val choices = ThemeId.entries.map { it to false } + (ThemeId.System to true)
+                for (choice in choices) {
+                    instrumentation.runOnMainSync { selected.value = choice }
+                    instrumentation.waitForIdleSync()
+                    val target = bounds(node { it.contentDescription == "Theme feedback" && it.isClickable })
+                    shell("input keyevent KEYCODE_TAB")
+                    instrumentation.runOnMainSync { idleFocus.requestFocus() }
+                    ui.await { !focused.get() }
+                    val idle = pixels(target)
+                    instrumentation.runOnMainSync { buttonFocus.requestFocus() }
+                    ui.await { focused.get() && !idle.contentEquals(pixels(target)) }
+                    instrumentation.runOnMainSync { idleFocus.requestFocus() }
+                    ui.await { !focused.get() }
+                    SystemClock.sleep(500)
+                    val released = pixels(target)
+                    val down = SystemClock.uptimeMillis()
+                    touch(MotionEvent.ACTION_DOWN, down, target)
+                    try {
+                        ui.await { !released.contentEquals(pixels(target)) }
+                    } finally { touch(MotionEvent.ACTION_CANCEL, down, target) }
+                    assertEquals(0, clicks.get())
+                    Log.i("TuneScapeThemeFeedback", "theme=${choice.first.id} system_dark=${choice.second} focus=true press=true actions=0")
+                }
+            }
+        } finally {
+            if (originalScale == "null") shell("settings delete global animator_duration_scale")
+            else shell("settings put global animator_duration_scale $originalScale")
+        }
+    }
+
     private fun checkInternationalLabelsAndTouchTargets(choice: ThemeId) = show {
+        verifyInternationalLabelsAndTouchTargets(choice, systemDark = false)
+    }
+
+    private fun verifyInternationalLabelsAndTouchTargets(choice: ThemeId, systemDark: Boolean) {
         val name = "Żółć 東京 — International long name for live radio and regional broadcasts"
         val title = "Łódź — Extended multilingual studio session with credits"
         instrumentation.runOnMainSync {
-            theme.value = choice to false
+            nav.closeNowPlaying()
+            theme.value = choice to systemDark
             font.floatValue = 1.65f
             presentation.value = playing.copy(station = station.copy(name = name), liveTitle = title)
         }
@@ -332,8 +426,10 @@ class MiniPlayerAndroidTest {
         val expand = node { it.actionList.any { action -> action.label == "Open Now Playing" } }
         assertTrue(expand.performAction(AccessibilityNodeInfo.ACTION_CLICK))
         fullPlayer()
-        node { it.contentDescription == "Pause" && it.isEnabled && it.isClickable }
-        node { it.contentDescription == "Stop" && it.isEnabled && it.isClickable }
+        val fullPause = bounds(node { it.contentDescription == "Pause" && it.isEnabled && it.isClickable })
+        val fullStop = bounds(node { it.contentDescription == "Stop" && it.isEnabled && it.isClickable })
+        assertTrue(fullPause.width() >= minimum && fullPause.height() >= minimum)
+        assertTrue(fullStop.width() >= minimum && fullStop.height() >= minimum)
     }
 
     private fun show(test: () -> Unit) {
