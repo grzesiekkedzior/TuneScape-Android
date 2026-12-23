@@ -1185,6 +1185,11 @@ class CatalogPlaybackAndroidTest {
     fun repeatedStationFlingsKeepProgressiveAndHlsAudioOnOneOwner() = runBlocking { checkStationFlings() }
 
     @Test
+    fun adaptiveRotationKeepsProgressiveAndHlsAudioAndCatalogScrollOnOneOwner() = runBlocking {
+        checkStationFlings(adaptiveRotation = true)
+    }
+
+    @Test
     fun lastSignalSwitchesKeepProgressiveAndHlsAudioOnOneOwner() = runBlocking {
         withStageSettings { settings ->
             settings.selectTheme(ThemeId.LastSignal)
@@ -1224,7 +1229,7 @@ class CatalogPlaybackAndroidTest {
         withStageSettings { settings -> checkStationFlings(settings, themeCycles = 3) }
     }
 
-    private suspend fun checkStationFlings(settings: SettingsRepository? = null, themeCycles: Int = 1) {
+    private suspend fun checkStationFlings(settings: SettingsRepository? = null, themeCycles: Int = 1, adaptiveRotation: Boolean = false) {
         for (hls in listOf(false, true)) {
             ControlledRadio().use { radio ->
                 val server = radio.server(true)
@@ -1259,13 +1264,22 @@ class CatalogPlaybackAndroidTest {
                 }
                 val diagnostics = PlaybackOutputEvidence()
                 val catalog = CatalogFixture(rows, emptyList())
-                withPlayback(radio, catalog, diagnostics) { _, engines ->
+                withPlayback(radio, catalog, diagnostics) { scenario, engines ->
                     ui.text(rows.first().name)
                     tapStation(rows.first().name)
                     awaitEngine(engines, rows.first().id, PlaybackPhase.Playing)
                     awaitCondition { diagnostics.currentRendered >= 10 }
                     val initial = diagnostics.currentRendered
                     val revision = main { engines.single().state.value.selectionRevision }
+                    val originalEngine = main { engines.single() }
+                    if (adaptiveRotation) {
+                        scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+                        awaitCondition { orientation(scenario) == Configuration.ORIENTATION_LANDSCAPE }
+                        ui.awaitFullNowPlaying()
+                        assertTrue(ui.nodes().any { it.viewIdResourceName == "dual-pane-layout" })
+                        awaitCondition { diagnostics.currentRendered > initial }
+                        Log.i("TuneScapeThemeInventory", "adaptive_rotation hls=$hls wide_rendered=${diagnostics.currentRendered}")
+                    }
                     if (settings != null) {
                         val interactionTheme = settings.state.value.confirmed.theme
                         val engine = main { engines.single() }
@@ -1297,15 +1311,20 @@ class CatalogPlaybackAndroidTest {
                         settings.selectTheme(interactionTheme)
                         withTimeout(10_000) { settings.state.first { it.confirmed.theme == interactionTheme } }
                     }
-                    repeat(5) {
+                    // A landscape catalog exposes fewer vertical rows per gesture than a portrait list.
+                    repeat(if (adaptiveRotation) 14 else 5) {
                         refreshPlayerViewport()
-                        val viewport = checkNotNull(ui.nodes().filter(AccessibilityNodeInfo::isScrollable)
+                        val viewport = checkNotNull(ui.nodes().filter { node -> node.isScrollable &&
+                            (!adaptiveRotation || generateSequence(node) { it.parent }
+                                .any { it.viewIdResourceName == "catalog-pane" }) }
                             .map { Rect().also(it::getBoundsInScreen) }.maxByOrNull(Rect::height))
                         val x = viewport.left + viewport.width() / 3
                         val from = viewport.bottom - viewport.height() / 5
                         val to = viewport.top + viewport.height() / 5
                         shell("input swipe $x $from $x $to 145")
                     }
+                    if (adaptiveRotation) Log.i("TuneScapeThemeInventory", "adaptive_rotation hls=$hls scroll_rows=" +
+                        ui.nodes().mapNotNull { it.text?.toString()?.removePrefix("Fling fixture ")?.toIntOrNull() }.toList())
                     awaitCondition {
                         refreshPlayerViewport()
                         ui.nodes().any { node ->
@@ -1314,6 +1333,20 @@ class CatalogPlaybackAndroidTest {
                     }
                     awaitEngine(engines, rows.first().id, PlaybackPhase.Playing)
                     assertEquals(1, main { engines.size })
+                    if (adaptiveRotation) {
+                        val before = diagnostics.currentRendered
+                        scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
+                        awaitCondition { orientation(scenario) == Configuration.ORIENTATION_PORTRAIT }
+                        ui.await {
+                            refreshPlayerViewport()
+                            ui.nodes().any { it.viewIdResourceName == "mini-player" } && ui.nodes().any { node ->
+                                node.text?.toString()?.removePrefix("Fling fixture ")?.toIntOrNull()?.let { it >= 12 } == true
+                            }
+                        }
+                        awaitCondition { diagnostics.currentRendered > before }
+                        assertSame(originalEngine, main { engines.single() })
+                        Log.i("TuneScapeThemeInventory", "adaptive_rotation hls=$hls compact_rendered=${diagnostics.currentRendered}")
+                    }
                     assertEquals(revision, main { engines.single().state.value.selectionRevision })
                     assertEquals(0, unexpected.get())
                     if (hls) {
@@ -1644,7 +1677,11 @@ internal suspend fun recreateWhilePlaying() {
 }
 
 internal fun SearchUiDriver.fullNowPlayingVisible() =
-    visible("Now Playing") && nodes().any { it.contentDescription?.toString() == "Close Now Playing" }
+    visible("Now Playing") && (nodes().any { it.contentDescription?.toString() == "Close Now Playing" } ||
+        (nodes().any { it.viewIdResourceName == "dual-pane-layout" } &&
+            nodes().any { it.viewIdResourceName == "now-playing" } &&
+            nodes().any { it.viewIdResourceName == "catalog-pane" } &&
+            nodes().none { it.viewIdResourceName == "mini-player" }))
 
 internal fun SearchUiDriver.awaitFullNowPlaying() = await {
     refreshPlayerViewport()

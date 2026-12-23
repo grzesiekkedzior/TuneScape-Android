@@ -5,24 +5,29 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,9 +40,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -71,6 +79,7 @@ import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesScreen
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesViewModel
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.NowPlaying
+import io.github.grzesiekkedzior.tunescape.ui.nowplaying.EmptyPlayerPane
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackPresentation
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.settings.SettingsScreen
@@ -129,7 +138,6 @@ internal fun TuneScapeAppShell(
             favorites.dismiss(favoriteError)
         }
     }
-    BackHandler(enabled = state.canGoBack, onBack = navigation::back)
     val reference = content.player.takeIf { playback == null }
     val player = playback ?: reference?.let {
         PlaybackPresentation(
@@ -143,7 +151,6 @@ internal fun TuneScapeAppShell(
     } ?: PlaybackPresentation()
     val liveStation = player.station
     val liveStatus = player.status
-    val inPlayer = state.detail == Detail.NowPlaying && liveStation != null && liveStatus != null
     LaunchedEffect(state.detail, liveStation == null) {
         if (playback != null && state.detail == Detail.NowPlaying && liveStation == null) {
             navigation.closeNowPlaying()
@@ -152,137 +159,180 @@ internal fun TuneScapeAppShell(
     val control = player.control?.takeUnless {
         it == StationControl.Cancel || it == StationControl.Play && !player.canRetryFromPlayer
     }
-    val statusText = if (liveStatus == null) null else when {
-        player.commandFailed -> stringResource(R.string.player_command_failed)
-        player.failure == Kind.RetryExhausted && player.lastFailure != null ->
-            stringResource(R.string.playback_reconnect_exhausted_with_reason,
-                stringResource(player.lastFailure.playbackMessage))
-        player.failure != null -> stringResource(player.failure.playbackMessage)
-        inPlayer && liveStatus == PlayerStatus.Playing -> stringResource(R.string.live_radio)
-        else -> stringResource(liveStatus.title)
-    }
-    // Reveal the origin in the same frame the confirmed selection disappears.
-    val visibleDestination = if (inPlayer) state else state.catalogDestination
-    val inDiscovery = visibleDestination.primary == Primary.Discover ||
-        reference != null && Detail.NowPlaying in visibleDestination.details
-    val discoverPosition = rememberSaveableStateHolder()
+    val positions = rememberSaveableStateHolder()
     val openTag: (String) -> Unit = { navigation.open(Detail.TagStations(it)) }
-    Column(
+    BoxWithConstraints(
         Modifier.fillMaxSize().background(UiColors.background)
             .surfaceDetails(UiVisuals.components.screen, UiColors.divider)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
             .imePadding(),
-        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        TopBar(Modifier.widthIn(max = Metrics.contentWidth))
-        Box(Modifier.weight(1f).widthIn(max = Metrics.contentWidth).fillMaxWidth()) {
-            val row: @Composable (PlaybackStation, Bitmap?, (() -> Unit)?, (() -> Unit)?, (() -> Unit)?) -> Unit =
-                { station, logo, favoriteAction, playAction, tapAction ->
-                val selected = liveStation?.id == station.id
-                val status = playback?.status?.takeIf { selected }
-                val playing = selected && (status ?: player.status) == PlayerStatus.Playing
-                StationListItem(
-                    station, selected, playing,
-                    station.id in favoriteIds, content.artwork[station.id],
-                    favoriteAction, playAction,
-                    logo,
-                    playbackStatus = status,
-                    control = if (playback != null) playback.rowControl(station.id)
-                    else if (playing) StationControl.Pause else StationControl.Play,
-                    onRowTap = tapAction.takeIf {
-                        settings.selectedInteraction == StationInteraction.EntireRow &&
-                            player.rowTapControl(station.id) != null
-                    },
-                )
+        val density = LocalDensity.current
+        val keyboard = WindowInsets.ime.getBottom(density)
+        val remainingBottom = with(density) {
+            (WindowInsets.safeDrawing.getBottom(density) - keyboard).coerceAtLeast(0).toDp()
+        }
+        val paneWidth = maxWidth - UiVisuals.dividerWidth
+        val usableHeight = maxHeight - remainingBottom
+        val dualPane = AdaptiveLayoutPolicy.isDualPane(paneWidth.value, usableHeight.value, density.fontScale)
+        val catalogWidth = if (dualPane) AdaptiveLayoutPolicy.catalogWidth(paneWidth.value).dp else null
+        // Keep the search field in the same composition when the keyboard opens.
+        val shortLandscape = AdaptiveLayoutPolicy.usesCompactLandscapeControls(maxWidth.value,
+            usableHeight.value + with(density) { keyboard.toDp().value }, density.fontScale)
+        val shortKeyboard = keyboard > 0 && AdaptiveLayoutPolicy.isShortKeyboardViewport(usableHeight.value, density.fontScale)
+        val inPlayer = !dualPane && !shortKeyboard && state.detail == Detail.NowPlaying && liveStation != null && liveStatus != null
+        val visibleDestination = if (inPlayer) state else state.catalogDestination
+        BackHandler(enabled = visibleDestination.canGoBack, onBack = if (inPlayer) navigation::back else navigation::backFromCatalog)
+        val statusText = if (liveStatus == null) null else when {
+            player.commandFailed -> stringResource(R.string.player_command_failed)
+            player.failure == Kind.RetryExhausted && player.lastFailure != null ->
+                stringResource(R.string.playback_reconnect_exhausted_with_reason,
+                    stringResource(player.lastFailure.playbackMessage))
+            player.failure != null -> stringResource(player.failure.playbackMessage)
+            (inPlayer || dualPane) && liveStatus == PlayerStatus.Playing -> stringResource(R.string.live_radio)
+            else -> stringResource(liveStatus.title)
+        }
+        // Reveal the origin in the same frame the confirmed selection disappears.
+        val inDiscovery = visibleDestination.primary == Primary.Discover ||
+            reference != null && Detail.NowPlaying in visibleDestination.details
+        val shellWidth = if (dualPane) Modifier.fillMaxWidth() else Modifier.widthIn(max = Metrics.contentWidth)
+        Column(
+            Modifier.fillMaxSize().testTag(if (dualPane) "dual-pane-layout" else "compact-layout")
+                .semantics { testTagsAsResourceId = true },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            // A short compact window needs the header's space for a usable catalog and transport once selected.
+            if (!shortKeyboard && (!shortLandscape || AdaptiveLayoutPolicy.hasRoomForCompactHeader(
+                    usableHeight.value, density.fontScale, liveStation != null))) {
+                TopBar(shellWidth, compact = dualPane || shortLandscape)
             }
-            val catalogRow: @Composable (RadioStation, Bitmap?) -> Unit = { station, logo ->
-                val favoriteAction: (() -> Unit)? = when {
-                    favorites == null -> onFavorite?.let { { it(station) } }
-                    !canChangeFavorite(station.id) -> null
-                    station.id in favoriteIds -> { { favorites.remove(station.id) } }
-                    else -> { { favorites.add(station) } }
-                }
-                row(station.rowIdentity(), logo, favoriteAction, onStationPlayback?.let { { it(station) } },
-                    onTapStation?.let { { it(station) } })
-            }
-            when {
-                inPlayer && statusText != null -> NowPlaying(
-                    station = liveStation,
-                    statusText = statusText,
-                    liveTitle = player.liveTitle,
-                    streamInfo = player.streamInfo,
-                    production = playback != null,
-                    countryName = reference?.countryName,
-                    artwork = content.artwork[liveStation.id],
-                    logo = stationLogo(stationArtwork, liveStation.faviconUrl, true, ArtworkVariant.Large),
-                    favorite = liveStation.id in favoriteIds,
-                    onBack = navigation::closeNowPlaying,
-                    onTag = openTag.takeIf { reference != null },
-                    onFavorite = when {
-                        favorites == null -> reference?.station?.let { station -> onFavorite?.let { { it(station) } } }
-                        !canChangeFavorite(liveStation.id) -> null
-                        liveStation.id in favoriteIds -> { { favorites.remove(liveStation.id) } }
-                        else -> player.favoriteSelection?.let { selection ->
-                            onSaveCurrentFavorite?.let { save -> { save(selection) } }
-                        }
-                    },
-                    control = control,
-                    toggle = onPlayerToggle,
-                    stop = onPlayerStop.takeIf { player.canStop },
-                    animateWaveform = player.isActivelyPlaying,
-                    allowExpandedFallback = settings.selectedArtwork,
-                )
-                inDiscovery -> discoverPosition.SaveableStateProvider("discover") {
-                    DiscoverScreen(
-                        visibleDestination, navigation, content, { catalogRow(it, null) }, popular, onPopularRetry,
-                        catalogRow = { station, visible ->
-                            catalogRow(station, stationLogo(stationArtwork, station.faviconUrl, visible))
-                        },
-                        search = search, onSearchSubmit = onSearchSubmit, onSearchRetry = onSearchRetry,
-                        browse = browse, onBrowseRetry = onBrowseRetry, onStationPage = onStationPage,
-                    )
-                }
-                state.primary == Primary.Favorites -> FavoritesScreen(
-                    favoriteState?.collection?.stations ?: content.favorites.map(RadioStation::rowIdentity),
-                    favoriteState?.availability ?: FavoritesAvailability.Ready,
-                    onRetry = { favorites?.retry() },
-                ) { station, visible ->
-                    if (favorites == null) {
-                        content.favorites.firstOrNull { it.id == station.id }?.let { catalogRow(it, null) }
-                    } else {
-                        row(
-                            station, stationLogo(stationArtwork, station.faviconUrl, visible),
-                            { favorites.remove(station.id) }.takeIf { canChangeFavorite(station.id) },
-                            onPlayFavorite?.let { play -> { play(station.id) } }
-                                .takeIf { favoritesAvailable || player.rowControl(station.id) != StationControl.Play },
-                            onTapFavorite?.let { play -> { play(station.id) } }
-                                .takeIf { favoritesAvailable || player.rowTapControl(station.id) != StationControl.Play },
+            Box(Modifier.weight(1f).then(shellWidth).fillMaxWidth()) {
+                val row: @Composable (PlaybackStation, Bitmap?, (() -> Unit)?, (() -> Unit)?, (() -> Unit)?) -> Unit =
+                    { station, logo, favoriteAction, playAction, tapAction ->
+                        val selected = liveStation?.id == station.id
+                        val status = playback?.status?.takeIf { selected }
+                        val playing = selected && (status ?: player.status) == PlayerStatus.Playing
+                        StationListItem(
+                            station, selected, playing,
+                            station.id in favoriteIds, content.artwork[station.id],
+                            favoriteAction, playAction,
+                            logo,
+                            playbackStatus = status,
+                            control = if (playback != null) playback.rowControl(station.id)
+                            else if (playing) StationControl.Pause else StationControl.Play,
+                            onRowTap = tapAction.takeIf {
+                                settings.selectedInteraction == StationInteraction.EntireRow &&
+                                    player.rowTapControl(station.id) != null
+                            },
                         )
+                }
+                val catalogRow: @Composable (RadioStation, Bitmap?) -> Unit = { station, logo ->
+                    val favoriteAction: (() -> Unit)? = when {
+                        favorites == null -> onFavorite?.let { { it(station) } }
+                        !canChangeFavorite(station.id) -> null
+                        station.id in favoriteIds -> { { favorites.remove(station.id) } }
+                        else -> { { favorites.add(station) } }
+                    }
+                    row(station.rowIdentity(), logo, favoriteAction, onStationPlayback?.let { { it(station) } },
+                        onTapStation?.let { { it(station) } })
+                }
+                Row(Modifier.fillMaxSize()) {
+                    if (!inPlayer) {
+                        val catalogModifier = if (catalogWidth != null) Modifier.width(catalogWidth) else Modifier.weight(1f)
+                        Box(catalogModifier.fillMaxHeight().testTag("catalog-pane")) {
+                            positions.SaveableStateProvider(visibleDestination.primary.name) {
+                                when {
+                                    inDiscovery -> DiscoverScreen(
+                                        visibleDestination, navigation, content, { catalogRow(it, null) }, popular, onPopularRetry,
+                                        catalogRow = { station, visible ->
+                                            catalogRow(station, stationLogo(stationArtwork, station.faviconUrl, visible))
+                                        },
+                                        search = search, onSearchSubmit = onSearchSubmit, onSearchRetry = onSearchRetry,
+                                        browse = browse, onBrowseRetry = onBrowseRetry, onStationPage = onStationPage,
+                                        compactHeight = shortLandscape,
+                                        genreColumns = catalogWidth?.let {
+                                            AdaptiveLayoutPolicy.genreColumns((it - Metrics.margin * 2).value, density.fontScale)
+                                        } ?: 2,
+                                    )
+                                    state.primary == Primary.Favorites -> FavoritesScreen(
+                                        favoriteState?.collection?.stations ?: content.favorites.map(RadioStation::rowIdentity),
+                                        favoriteState?.availability ?: FavoritesAvailability.Ready,
+                                        onRetry = { favorites?.retry() },
+                                    ) { station, visible ->
+                                        if (favorites == null) {
+                                            content.favorites.firstOrNull { it.id == station.id }?.let { catalogRow(it, null) }
+                                        } else {
+                                            row(
+                                                station, stationLogo(stationArtwork, station.faviconUrl, visible),
+                                                { favorites.remove(station.id) }.takeIf { canChangeFavorite(station.id) },
+                                                onPlayFavorite?.let { play -> { play(station.id) } }
+                                                    .takeIf { favoritesAvailable || player.rowControl(station.id) != StationControl.Play },
+                                                onTapFavorite?.let { play -> { play(station.id) } }
+                                                    .takeIf { favoritesAvailable || player.rowTapControl(station.id) != StationControl.Play },
+                                            )
+                                        }
+                                    }
+                                    else -> SettingsScreen(settings, onSelectTheme, onSelectInteraction, stationArtwork, onSelectArtwork)
+                                }
+                            }
+                        }
+                    }
+                    if (dualPane) VerticalDivider(Modifier.fillMaxHeight(), UiVisuals.dividerWidth, UiColors.divider)
+                    if (dualPane || inPlayer) {
+                        Box(Modifier.weight(1f).fillMaxHeight().testTag("player-pane")) {
+                            if (liveStation != null && statusText != null) NowPlaying(
+                                station = liveStation,
+                                statusText = statusText,
+                                liveTitle = player.liveTitle,
+                                streamInfo = player.streamInfo,
+                                production = playback != null,
+                                countryName = reference?.countryName,
+                                artwork = content.artwork[liveStation.id],
+                                logo = stationLogo(stationArtwork, liveStation.faviconUrl, true, ArtworkVariant.Large),
+                                favorite = liveStation.id in favoriteIds,
+                                onBack = if (dualPane) null else navigation::closeNowPlaying,
+                                onTag = openTag.takeIf { reference != null },
+                                onFavorite = when {
+                                    favorites == null -> reference?.station?.let { station -> onFavorite?.let { { it(station) } } }
+                                    !canChangeFavorite(liveStation.id) -> null
+                                    liveStation.id in favoriteIds -> { { favorites.remove(liveStation.id) } }
+                                    else -> player.favoriteSelection?.let { selection ->
+                                        onSaveCurrentFavorite?.let { save -> { save(selection) } }
+                                    }
+                                },
+                                control = control,
+                                toggle = onPlayerToggle,
+                                stop = onPlayerStop.takeIf { player.canStop },
+                                animateWaveform = player.isActivelyPlaying,
+                                allowExpandedFallback = settings.selectedArtwork,
+                                persistentPane = dualPane,
+                            )
+                            else EmptyPlayerPane()
+                        }
                     }
                 }
-                else -> SettingsScreen(settings, onSelectTheme, onSelectInteraction, stationArtwork, onSelectArtwork)
+                if (favorites != null) SnackbarHost(notices, Modifier.align(Alignment.BottomCenter))
             }
-            if (favorites != null) SnackbarHost(notices, Modifier.align(Alignment.BottomCenter))
-        }
-        if (!inPlayer && liveStation != null && statusText != null) {
-            Box(Modifier.widthIn(max = Metrics.contentWidth)) {
-                MiniPlayer(
-                    liveStation,
-                    statusText,
-                    player.liveTitle,
-                    content.artwork[liveStation.id],
-                    { focus.clearFocus(); navigation.open(Detail.NowPlaying) },
-                    control, onPlayerToggle,
-                    onPlayerStop.takeIf { player.canStop },
-                    stationLogo(stationArtwork, liveStation.faviconUrl, visible = true),
-                    animateWaveform = player.isActivelyPlaying && player.failure == null && !player.commandFailed,
-                )
+            if (!dualPane && !shortKeyboard && !inPlayer && liveStation != null && statusText != null) {
+                Box(Modifier.widthIn(max = Metrics.contentWidth)) {
+                    MiniPlayer(
+                        liveStation,
+                        statusText,
+                        player.liveTitle,
+                        content.artwork[liveStation.id],
+                        { focus.clearFocus(); navigation.open(Detail.NowPlaying) },
+                        control, onPlayerToggle,
+                        onPlayerStop.takeIf { player.canStop },
+                        stationLogo(stationArtwork, liveStation.faviconUrl, visible = true),
+                        animateWaveform = player.isActivelyPlaying && player.failure == null && !player.commandFailed,
+                    )
+                }
             }
-        }
-        val selected = if (inDiscovery && !inPlayer) Primary.Discover else state.primary
-        BottomNavigation(selected, Modifier.widthIn(max = Metrics.contentWidth)) {
-            focus.clearFocus()
-            navigation.primary(it)
+            val selected = if (inDiscovery && !inPlayer) Primary.Discover else state.primary
+            if (!shortKeyboard) BottomNavigation(selected, shellWidth, horizontal = dualPane || shortLandscape) {
+                focus.clearFocus()
+                navigation.primary(it)
+            }
         }
     }
 }
@@ -318,12 +368,12 @@ private val Kind.playbackMessage: Int get() = when (this) {
 }
 
 @Composable
-private fun TopBar(modifier: Modifier = Modifier) {
+private fun TopBar(modifier: Modifier = Modifier, compact: Boolean = false) {
     val brand = stringResource(R.string.app_name)
     val displayed = UiVisuals.displayLabel(brand)
     val surface = UiVisuals.components.header
     Row(
-        modifier.fillMaxWidth().heightIn(min = 60.dp)
+        modifier.fillMaxWidth().heightIn(min = if (compact) 48.dp else 60.dp)
             .then(surface.fill?.let { Modifier.clip(surface.shape).background(it) } ?: Modifier)
             .surfaceDetails(surface, UiColors.divider)
             .padding(horizontal = 18.dp, vertical = Metrics.gap),
@@ -342,7 +392,7 @@ private fun TopBar(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, select: (Primary) -> Unit) {
+private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, horizontal: Boolean = false, select: (Primary) -> Unit) {
     val styles = UiVisuals.components
     val itemStyle = styles.navigationItem
     Column(Modifier.fillMaxWidth().background(UiColors.navigation).surfaceDetails(styles.navigation, UiColors.divider)) {
@@ -360,8 +410,8 @@ private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, s
                 val active = selected == destination
                 val color = if (active) UiColors.selectedNavigationText else UiColors.miniSecondary
                 var focused by remember { mutableStateOf(false) }
-                Column(
-                    Modifier.weight(1f).heightIn(min = Metrics.navigation)
+                val itemModifier = Modifier.weight(1f)
+                        .heightIn(min = if (horizontal) Metrics.touch + itemStyle.frameInset * 2 else Metrics.navigation)
                         .padding(itemStyle.frameInset)
                         .then(if (active) Modifier.background(UiColors.selectedNavigationBackground, itemStyle.shape)
                             else itemStyle.fill?.let { Modifier.background(it, itemStyle.shape) } ?: Modifier)
@@ -372,14 +422,19 @@ private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, s
                         },
                             if (focused) UiVisuals.focusWidth else itemStyle.outlineWidth)
                         .onFocusChanged { focused = it.isFocused }
-                        .selectable(active, role = Role.Tab, onClick = { select(destination) }).padding(vertical = Metrics.gap),
-                    verticalArrangement = Arrangement.spacedBy(Metrics.compact, Alignment.CenterVertically),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
+                        .selectable(active, role = Role.Tab, onClick = { select(destination) }).padding(vertical = Metrics.gap)
+                val itemContent: @Composable () -> Unit = {
                     UiIcon(glyph, color)
                     val label = stringResource(destination.title)
                     val displayed = if (UiVisuals.uppercaseNavigationLabels) UiVisuals.displayLabel(label) else label
                     Text(displayed, Modifier.labelSemantics(label, displayed), color = color, style = UiType.navigation)
+                }
+                if (horizontal) {
+                    Row(itemModifier, horizontalArrangement = Arrangement.spacedBy(Metrics.gap, Alignment.CenterHorizontally),
+                        verticalAlignment = Alignment.CenterVertically) { itemContent() }
+                } else {
+                    Column(itemModifier, verticalArrangement = Arrangement.spacedBy(Metrics.compact, Alignment.CenterVertically),
+                        horizontalAlignment = Alignment.CenterHorizontally) { itemContent() }
                 }
             }
         }

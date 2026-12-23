@@ -1,0 +1,12 @@
+Baseline Counter({'pass': 189, 'skipped': 20})
+Full connected Counter({'pass': 192, 'skipped': 21})
+Missing []
+Previous passes no longer passing []
+New [(('io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest', 'adaptiveRotationKeepsProgressiveAndHlsAudioAndCatalogScrollOnOneOwner'), 'pass'), (('io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest', 'adaptiveNativePaletteEvidence'), 'skipped'), (('io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest', 'adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation'), 'pass'), (('io.github.grzesiekkedzior.tunescape.ui.CatalogPaginationAndroidTest', 'adaptiveSearchRetainsQueryPagesAndScrollPositionAcrossRotation'), 'pass')]
+Full connected SHA-256 3b7c8ca0d15538cc99d7a830e1d0df27f29c20ba31aea2cc5f68325f3192472d
+Gradle connectedDebugAndroidTest exit code: 0
+BUILD SUCCESSFUL in 14m 4s
+Final Debug APK SHA-256: 9a9b91c14eeb0e16ff3bb1b58c4b9b2767f0a27e176abbf442fb5a6b001192c6
+Final Android test APK SHA-256: 3c6cab82262c44ca71789595d6889e3aae9f051b47ddaedd562763def7a22ec2
+Initial animator duration scale: 0 (following probe teardown). No external intervention during the invocation.
+All baseline regular identities and opt-ins retained.

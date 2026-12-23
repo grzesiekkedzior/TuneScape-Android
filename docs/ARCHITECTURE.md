@@ -416,15 +416,23 @@ Proposed dependencies require individual license verification and approval befor
 
 | 1I.2D.5 | Theme validation and rendering optimization |
 
-| 1I.2E | Adaptive layout |
+| 1I.2E | Adaptive Dual-Pane Layout |
 
-| 1I.2F | Android Auto integration (owner-approved future stage) |
+| 1I.2F | Android Auto Integration |
+
+| 1I.2G | Sleep Timer |
+
+| 1I.2H | Recently Played |
+
+| 1I.2I | Favorites Portability |
 
 | 1I.4B | About and licensing |
 
 | 1I.5 | Final quality audit |
 
 | 1J | First public release |
+
+Station tiles, widgets, recording, equalizer, alarm and additional themes are future-release candidates.
 
 
 

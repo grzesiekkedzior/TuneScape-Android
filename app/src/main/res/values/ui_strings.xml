@@ -7,6 +7,7 @@
     <string name="genres">Genres</string>
     <string name="search_stations">Search radio stations</string>
     <string name="search_results">Search results</string>
+    <string name="select_station_to_play">Select a station to start listening.</string>
     <string name="clear_station_search">Clear search</string>
     <string name="loading_station_search">Searching stations…</string>
     <string name="short_station_search">Enter two or more characters.</string>

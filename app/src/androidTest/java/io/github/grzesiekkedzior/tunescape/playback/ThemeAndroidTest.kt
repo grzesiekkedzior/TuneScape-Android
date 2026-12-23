@@ -6,6 +6,7 @@ import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
@@ -15,6 +16,7 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.ParcelFileDescriptor
 import android.os.Process
+import android.os.PowerManager
 import android.os.StrictMode
 import android.os.SystemClock
 import android.system.Os
@@ -25,6 +27,8 @@ import android.view.Window
 import androidx.annotation.OptIn
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.view.WindowCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.media3.common.util.UnstableApi
@@ -662,6 +666,318 @@ class ThemeAndroidTest {
         }
     }
 
+    @Test
+    fun adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation() = runBlocking {
+        withFixture(expandedCatalog = true) { fixture, scenario ->
+            repeat(3) { fixture.server.enqueue(tone("Adaptive studio session", copies = 128)) }
+            ui.text(fixture.station.name)
+            ui.clickRowControl(fixture.station.name, "Play")
+            await { fixture.snapshot()?.phase == PlaybackPhase.Playing && fixture.output.currentRendered > 20 }
+            val owner = playbackOwner(scenario)
+            val revision = fixture.snapshot()?.selectionRevision
+            val initialRequests = fixture.server.requestCount
+            openNowPlaying(ui)
+            scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+            awaitConfiguration(scenario) { it.orientation == Configuration.ORIENTATION_LANDSCAPE }
+            awaitDualPane(selected = true)
+            ui.text("Popular stations")
+            ui.text("Adaptive studio session")
+            val rendered = fixture.output.currentRendered
+            recreateWhilePlaying()
+            awaitDualPane(selected = true)
+            await { fixture.output.currentRendered > rendered }
+            assertSame(owner, playbackOwner(scenario))
+            assertEquals(revision, fixture.snapshot()?.selectionRevision)
+            assertEquals(initialRequests, fixture.server.requestCount)
+            assertEquals(1, fixture.engines.size)
+            verifyAdaptiveWaveformWakeup(fixture)
+            scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
+            awaitConfiguration(scenario) { it.orientation == Configuration.ORIENTATION_PORTRAIT }
+            ui.await { refreshPlayerViewport(); ui.nodes().any { it.contentDescription == "Close Now Playing" } }
+            closeNowPlaying()
+            scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+            awaitConfiguration(scenario) { it.orientation == Configuration.ORIENTATION_LANDSCAPE }
+            awaitDualPane(selected = true)
+            ui.click("Countries")
+            revealCatalogLabel("Poland")
+            ui.click("Poland")
+            ui.text("Poland")
+            clickPaneControl("Remove from favorites")
+            await { fixture.station.id !in fixture.store.state.value.collection.ids }
+            assertEquals(PlaybackPhase.Playing, fixture.snapshot()?.phase)
+            assertEquals(initialRequests, fixture.server.requestCount)
+            ui.click("Genres")
+            revealCatalogLabel("Jazz")
+            ui.click("Jazz")
+            revealCatalogLabel("Smooth Jazz")
+            ui.click("Popular")
+            ui.replace("studio")
+            ui.text("Search results")
+            revealCatalogLabel(fixture.second.name)
+            ui.clickRowControl(fixture.second.name, "Play")
+            await { fixture.snapshot()?.station?.id == fixture.second.id && fixture.snapshot()?.phase == PlaybackPhase.Playing }
+            withTimeout(15_000) { owner.state.first { it.station?.id == fixture.second.id && it.isActivelyPlaying } }
+            clickPaneControl("Pause")
+            await { fixture.snapshot()?.phase == PlaybackPhase.Paused }
+            clickPaneControl("Resume")
+            await { fixture.snapshot()?.phase == PlaybackPhase.Playing }
+            ui.click("Settings")
+            awaitDualPane(selected = true)
+            ui.click("Favorites")
+            awaitDualPane(selected = true)
+            clickPaneControl("Stop")
+            awaitDualPane(selected = false)
+            ui.text("Favorites")
+            assertEquals(1, fixture.engines.size)
+            fixture.sample("adaptive-rotation", 2)
+        }
+    }
+
+    /** Native captures reuse the same catalog, artwork and audio fixtures as the accepted theme inventory. */
+    @Test
+    fun adaptiveNativePaletteEvidence() {
+        val arguments = InstrumentationRegistry.getArguments()
+        assumeTrue(arguments.getString("adaptiveEvidence") == "true")
+        val palette = checkNotNull(arguments.getString("adaptivePalette"))
+        val choice = if (palette.startsWith("system-")) ThemeId.System else ThemeId.entries.single { it.id == palette }
+        val darkSystem = palette == "system-dark"
+        val viewport = arguments.getString("adaptiveViewport") ?: "phone-landscape"
+        val compact = arguments.getString("adaptiveMode") == "compact"
+        val detailed = arguments.getString("adaptiveDetails") == "true"
+        val overview = arguments.getString("adaptiveOverview") == "true"
+        val longText = viewport.contains("font")
+        withOriginalNightMode {
+            setNightMode(darkSystem)
+            runBlocking {
+                withFixture(expandedCatalog = true, adaptiveFailure = detailed, adaptiveLongText = longText) { fixture, scenario ->
+                    val title = if (longText) "Łódź — 東京 — Extended live studio interview with international guests and credits" else "Controlled studio session"
+                    fixture.server.enqueue(tone(title, copies = 128))
+                    fun shot(name: String) {
+                        refreshPlayerViewport()
+                        SystemClock.sleep(350)
+                        val file = File(app.filesDir, "stage-1i2e/$viewport/$palette/$name.png")
+                        file.parentFile?.mkdirs()
+                        val image = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+                        try { file.outputStream().use { check(image.compress(Bitmap.CompressFormat.PNG, 100, it)) } }
+                        finally { image.recycle() }
+                    }
+                    ui.click("Settings")
+                    if (app.settingsRepository.state.value.confirmed.theme != choice) select(choice, darkSystem)
+                    ui.click("Discover")
+                    ui.text(fixture.station.name)
+                    val portrait = viewport.endsWith("portrait")
+                    scenario.onActivity { it.requestedOrientation = if (portrait) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                        else ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+                    awaitConfiguration(scenario) { it.orientation == if (portrait) Configuration.ORIENTATION_PORTRAIT else Configuration.ORIENTATION_LANDSCAPE }
+                    val config = arrayOf(0, 0)
+                    scenario.onActivity { config[0] = it.resources.configuration.screenWidthDp; config[1] = it.resources.configuration.screenHeightDp }
+                    Log.i("TuneScapeThemeProbe", "adaptive viewport=$viewport palette=$palette width_dp=${config[0]} height_dp=${config[1]}")
+                    if (compact) ui.await { refreshPlayerViewport(); ui.nodes().any { it.viewIdResourceName == "compact-layout" } }
+                    else awaitDualPane(selected = false)
+                    shot("01-empty")
+                    revealCatalogLabel(fixture.station.name)
+                    ui.clickRowControl(fixture.station.name, "Play")
+                    await { fixture.snapshot()?.phase == PlaybackPhase.Playing && fixture.output.currentRendered > 20 }
+                    withTimeout(15_000) {
+                        playbackOwner(scenario).state.first { it.station?.id == fixture.station.id && it.isActivelyPlaying }
+                    }
+                    if (compact) {
+                        ui.await { refreshPlayerViewport(); ui.nodes().any { it.viewIdResourceName == "mini-player" } }
+                        if (viewport.startsWith("short-")) {
+                            var density = 1f
+                            scenario.onActivity { density = it.resources.displayMetrics.density }
+                            val minimum = (48 * density).toInt()
+                            ui.await {
+                                refreshPlayerViewport()
+                                val catalog = ui.nodes().filter { node ->
+                                    generateSequence(node) { it.parent }.any { it.viewIdResourceName == "catalog-pane" }
+                                }.toList()
+                                val reachable = catalog.any { node ->
+                                    node.contentDescription?.toString() in setOf("Play", "Pause") && node.isEnabled &&
+                                        Rect().also(node::getBoundsInScreen).let { it.width() >= minimum && it.height() >= minimum }
+                                }
+                                if (!reachable) catalog.firstOrNull { it.isScrollable }
+                                    ?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                                reachable
+                            }
+                        }
+                        shot("02-playing")
+                        openNowPlaying(ui)
+                        shot("03-full-player")
+                        ui.click("Stop")
+                        await { fixture.notifications().isEmpty() }
+                        return@withFixture
+                    }
+                    awaitDualPane(selected = true)
+                    assertAdaptiveTransportTargets(scenario)
+                    shot("02-playing")
+                    if (overview) {
+                        fixture.sample("adaptive-$viewport-$palette", 1)
+                        clickPaneControl("Stop")
+                        awaitDualPane(selected = false)
+                        return@withFixture
+                    }
+                    ui.replace("studio")
+                    ui.text("Search results")
+                    shot("03-search")
+                    if (detailed) {
+                        ui.focusField()
+                        ui.await {
+                            var visible = false
+                            scenario.onActivity { activity ->
+                                visible = ViewCompat.getRootWindowInsets(activity.window.decorView)
+                                    ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+                            }
+                            visible
+                        }
+                        shot("03b-keyboard")
+                        scenario.onActivity { activity ->
+                            WindowCompat.getInsetsController(activity.window, activity.window.decorView).hide(WindowInsetsCompat.Type.ime())
+                        }
+                        awaitDualPane(selected = true)
+                    }
+                    ui.click("Countries")
+                    revealCatalogLabel("Poland")
+                    ui.click("Poland")
+                    ui.text("Poland")
+                    shot("04-country")
+                    ui.click("Genres")
+                    ui.text("Browse genres")
+                    shot("05-genres")
+                    ui.click("Favorites")
+                    shot("06-favorites")
+                    ui.click("Settings")
+                    shot("07-settings")
+                    clickPaneControl("Pause")
+                    await { fixture.snapshot()?.phase == PlaybackPhase.Paused }
+                    shot("08-paused")
+                    fixture.sample("adaptive-$viewport-$palette", 1)
+                    clickPaneControl("Stop")
+                    awaitDualPane(selected = false)
+                    if (detailed) {
+                        fixture.server.enqueue(tone("Delayed studio session", copies = 128).newBuilder()
+                            .headersDelay(3, TimeUnit.SECONDS).bodyDelay(12, TimeUnit.SECONDS).build())
+                        ui.click("Discover")
+                        ui.replace("Studio T")
+                        revealCatalogLabel(fixture.second.name)
+                        ui.clickRowControl(fixture.second.name, "Play")
+                        ui.await { ui.visible("Connecting") || ui.visible("Buffering") }
+                        shot("09-connecting-buffering")
+                        ui.text("Buffering")
+                        shot("09b-buffering")
+                        clickPaneControl("Stop")
+                        awaitDualPane(selected = false)
+                        ui.replace("Rejected")
+                        revealCatalogLabel("Rejected stream fixture")
+                        ui.clickRowControl("Rejected stream fixture", "Play")
+                        withTimeout(15_000) { playbackOwner(scenario).state.first { it.status == io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus.StreamFailed } }
+                        awaitDualPane(selected = true)
+                        shot("10-playback-error")
+                        clickPaneControl("Stop")
+                        awaitDualPane(selected = false)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun awaitDualPane(selected: Boolean) = ui.await {
+        refreshPlayerViewport()
+        val ids = ui.nodes().mapNotNull { it.viewIdResourceName }.toSet()
+        "dual-pane-layout" in ids && "catalog-pane" in ids && "player-pane" in ids &&
+            "mini-player" !in ids && (if (selected) "now-playing" in ids else "empty-player-pane" in ids)
+    }
+
+    private fun clickPaneControl(label: String) = ui.await {
+        refreshPlayerViewport()
+        ui.nodes().firstOrNull { node ->
+            node.contentDescription?.toString() == label && node.isEnabled &&
+                generateSequence(node) { it.parent }.any { it.viewIdResourceName == "player-pane" }
+        }?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
+    }
+
+    private fun assertAdaptiveTransportTargets(scenario: ActivityScenario<MainActivity>) {
+        var density = 1f
+        scenario.onActivity { density = it.resources.displayMetrics.density }
+        val minimum = (48 * density).toInt()
+        ui.await {
+            refreshPlayerViewport()
+            val controls = ui.nodes().filter { node -> node.isEnabled && node.isClickable &&
+                node.contentDescription?.toString() in setOf("Pause", "Stop", "Remove from favorites") &&
+                generateSequence(node) { it.parent }.any { it.viewIdResourceName == "player-pane" }
+            }.map { Rect().also(it::getBoundsInScreen) }.toList()
+            controls.size == 3 && controls.all { it.width() >= minimum && it.height() >= minimum } &&
+                controls.indices.all { i -> controls.drop(i + 1).none { Rect.intersects(controls[i], it) } }
+        }
+    }
+
+    private fun revealCatalogLabel(label: String) = ui.await {
+        refreshPlayerViewport()
+        val catalog = ui.nodes().filter { node ->
+            generateSequence(node) { it.parent }.any { it.viewIdResourceName == "catalog-pane" }
+        }.toList()
+        if (catalog.any { it.text?.toString() == label }) true
+        else {
+            catalog.firstOrNull { it.isScrollable }?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+            SystemClock.sleep(150)
+            false
+        }
+    }
+
+    private fun waveformSample(): Int {
+        var region: Rect? = null
+        ui.await {
+            refreshPlayerViewport()
+            region = ui.nodes().find { it.viewIdResourceName == "playback-waveform" }?.let { Rect().also(it::getBoundsInScreen) }
+            region?.isEmpty == false
+        }
+        val bounds = checkNotNull(region)
+        val screenshot = ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand("screencap -p"))
+            .use { checkNotNull(BitmapFactory.decodeStream(it)) }
+        return try {
+            var sample = 1
+            for (y in bounds.top until bounds.bottom step 3) for (x in bounds.left until bounds.right step 3) {
+                sample = sample * 31 + screenshot.getPixel(x, y)
+            }
+            sample
+        } finally { screenshot.recycle() }
+    }
+
+    private fun verifyAdaptiveWaveformWakeup(fixture: ThemeFixture) {
+        val scale = shell("settings get global animator_duration_scale").trim()
+        val power = app.getSystemService(PowerManager::class.java)
+        try {
+            shell("settings put global animator_duration_scale 1")
+            fun moving() {
+                val initial = waveformSample()
+                ui.await { waveformSample() != initial }
+            }
+            moving()
+            repeat(2) {
+                val rendered = fixture.output.currentRendered
+                shell("input keyevent KEYCODE_SLEEP")
+                ui.await { !power.isInteractive }
+                ui.await { fixture.output.currentRendered > rendered }
+                shell("input keyevent KEYCODE_WAKEUP")
+                shell("wm dismiss-keyguard")
+                awaitDualPane(selected = true)
+                moving()
+            }
+            shell("settings put global animator_duration_scale 0")
+            ui.await {
+                val first = waveformSample()
+                SystemClock.sleep(190)
+                first == waveformSample()
+            }
+            Log.i("TuneScapeThemeProbe", "adaptive_waveform=two_unlocks_and_reduced_motion_pass")
+        } finally {
+            if (scale == "null") shell("settings delete global animator_duration_scale")
+            else shell("settings put global animator_duration_scale $scale")
+            shell("input keyevent KEYCODE_WAKEUP")
+            shell("wm dismiss-keyguard")
+        }
+    }
+
     private fun captureSpecialThemeEvidence(
         choice: ThemeId,
         argument: String,
@@ -964,13 +1280,15 @@ class ThemeAndroidTest {
 
     private suspend fun withFixture(
         expandedCatalog: Boolean = false,
+        adaptiveFailure: Boolean = false,
+        adaptiveLongText: Boolean = false,
         action: suspend (ThemeFixture, ActivityScenario<MainActivity>) -> Unit,
     ) {
         val directory = withContext(Dispatchers.IO) {
             File(app.noBackupFilesDir, "theme-test-${UUID.randomUUID()}").apply { check(mkdir()) }
         }
         ControlledRadio().use { radio ->
-            val fixture = ThemeFixture(radio, directory, expandedCatalog)
+            val fixture = ThemeFixture(radio, directory, expandedCatalog, adaptiveFailure, adaptiveLongText)
             try {
                 fixture.store.load()
                 assertEquals(FavoriteResult.Applied, fixture.store.add(fixture.station))
@@ -998,15 +1316,17 @@ class ThemeAndroidTest {
         }
     }
 
-    private inner class ThemeFixture(val radio: ControlledRadio, directory: File, private val expandedCatalog: Boolean) {
+    private inner class ThemeFixture(val radio: ControlledRadio, directory: File, private val expandedCatalog: Boolean,
+                                     adaptiveFailure: Boolean, adaptiveLongText: Boolean) {
         val server: MockWebServer = radio.server()
         private val countries = listOf(Country("PL", "Poland", 3), Country("IT", "Italy", 1),
             Country("GB", "United Kingdom", 1), Country("JP", "Japan", 1))
-        val station = RadioStation("theme-studio", "Studio One", radio.url(server, "one"),
+        val station = RadioStation("theme-studio", if (adaptiveLongText)
+            "Żółć 東京 — Studio One International radio and regional broadcasts" else "Studio One", radio.url(server, "one"),
             country = countries.first().takeIf { expandedCatalog },
             faviconUrl = "https://artwork.fixture.example/studio.png", tags = listOf("rock"), codec = "MP3", bitrate = 128)
         val second = RadioStation("theme-other", "Studio Two", radio.url(server, "two"), codec = "MP3")
-        private val rows = listOf(station, second) + if (expandedCatalog) listOf(
+        private val rows = listOf(station, second) + (if (expandedCatalog) listOf(
             station.copy(id = "copper", name = "Copper Ridge FM", country = countries[1],
                 faviconUrl = "https://artwork.fixture.example/copper.png", tags = listOf("jazz")),
             station.copy(id = "night", name = "Night Beacon", country = countries[2],
@@ -1014,7 +1334,9 @@ class ThemeAndroidTest {
             station.copy(id = "international", name = "Żółć 東京 — International Radio", country = countries[3],
                 faviconUrl = "https://artwork.fixture.example/international.png", tags = listOf("jazz")),
             station.copy(id = "valley", name = "Valley Relay", faviconUrl = "https://artwork.fixture.example/valley.png"),
-        ) else emptyList()
+        ) else emptyList()) + (if (adaptiveFailure) listOf(
+            RadioStation("adaptive-rejected", "Rejected stream fixture", "http://127.0.0.1/stream"),
+        ) else emptyList())
         val file = File(directory, FAVORITES_DATABASE_NAME)
         val store = SqliteFavoritesRepository(app, databaseFile = { file })
         val engines = CopyOnWriteArrayList<ExoPlayerPlaybackEngine>()

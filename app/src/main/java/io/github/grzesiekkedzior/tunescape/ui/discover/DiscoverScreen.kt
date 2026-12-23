@@ -1,6 +1,7 @@
 package io.github.grzesiekkedzior.tunescape.ui.discover
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -78,6 +79,8 @@ internal fun DiscoverScreen(
     browse: BrowseSnapshot? = null,
     onBrowseRetry: (BrowseSnapshot) -> Unit = {},
     onStationPage: (StationListTarget, PageIntent) -> Unit = { _, _ -> },
+    compactHeight: Boolean = false,
+    genreColumns: Int = 2,
 ) {
     val popularList = rememberLazyListState()
     val countriesList = rememberLazyListState()
@@ -86,10 +89,24 @@ internal fun DiscoverScreen(
     val detailList = key(state.detail) { rememberLazyListState() }
     Column(Modifier.fillMaxWidth().padding(horizontal = Metrics.margin).testTag("discover-screen")) {
         Spacer(Modifier.height(Metrics.gap))
-        StationSearchField(state.query, stringResource(R.string.search_stations), navigation::query,
-            Modifier.testTag("station-search"), onSearch = onSearchSubmit, onClear = { navigation.query("") })
         val focus = LocalFocusManager.current
-        DiscoverCategorySelector(state.category) { focus.clearFocus(); navigation.category(it) }
+        val searchField: @Composable () -> Unit = {
+            StationSearchField(state.query, stringResource(R.string.search_stations), navigation::query,
+                Modifier.testTag("station-search"), onSearch = onSearchSubmit, onClear = { navigation.query("") })
+        }
+        val categories: @Composable () -> Unit = {
+            DiscoverCategorySelector(state.category) { focus.clearFocus(); navigation.category(it) }
+        }
+        if (compactHeight) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
+                verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { searchField() }
+                Box(Modifier.weight(1f)) { categories() }
+            }
+        } else {
+            searchField()
+            categories()
+        }
         val detail = state.detail
         val query = state.searchQuery
         val route = state.browseRoute
@@ -116,15 +133,15 @@ internal fun DiscoverScreen(
                 detail == Detail.Tags -> Tags(content.tags, state.tagQuery, navigation)
                 detail is Detail.GenreStations -> GenreStations(detail, content, navigation, stationRow)
                 detail is Detail.CountryStations -> StationResults(detail.country.name, content,
-                    content.stations.filter { it.country?.code == detail.country.code }, navigation::back, stationRow)
+                    content.stations.filter { it.country?.code == detail.country.code }, navigation::backFromCatalog, stationRow)
                 detail is Detail.TagStations -> StationResults(detail.tag, content,
                     content.stations.filter { station -> station.tags.any { it.equals(detail.tag, ignoreCase = true) } },
-                    navigation::back, stationRow)
-                state.category == Category.Genres -> Genres(genresList) { genre ->
-                    navigation.open(if (genre == Genre.AllTags) Detail.Tags else Detail.GenreStations(genre))
+                    navigation::backFromCatalog, stationRow)
+                state.category == Category.Genres -> Genres(genresList, genreColumns) { genre ->
+                    navigation.openCatalog(if (genre == Genre.AllTags) Detail.Tags else Detail.GenreStations(genre))
                 }
                 state.category == Category.Countries -> CountryDirectory(
-                    content.countries, countriesList, { navigation.open(Detail.CountryStations(it)) },
+                    content.countries, countriesList, { navigation.openCatalog(Detail.CountryStations(it)) },
                 ) {
                     if (content.countries.isEmpty()) item { EmptyState(stringResource(R.string.catalog_unavailable)) }
                 }
@@ -285,14 +302,14 @@ internal val CatalogError.message: Int get() = when (this) {
 }
 
 @Composable
-private fun Genres(list: LazyListState, open: (Genre) -> Unit) {
+private fun Genres(list: LazyListState, columns: Int, open: (Genre) -> Unit) {
     LazyColumn(
         state = list,
         modifier = Modifier.testTag("genre-grid"),
         verticalArrangement = Arrangement.spacedBy(Metrics.gridGap),
     ) {
         item { ScreenSectionHeader(stringResource(R.string.browse_genres), bottomPadding = 4.dp) }
-        items(Genre.entries.chunked(2), key = { it.first().name }) { row ->
+        items(Genre.entries.chunked(columns), key = { it.first().name }) { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Metrics.gridGap)) {
                 for (genre in row) GenreTile(genre, { open(genre) }, Modifier.weight(1f))
             }
@@ -311,7 +328,7 @@ private fun GenreStations(
     val genreLabel = stringResource(route.genre.title)
     val filter = route.filter?.let { stringResource(it) } ?: genreLabel
     LazyColumn {
-        item { DetailHeader(genreLabel, navigation::back) }
+        item { DetailHeader(genreLabel, navigation::backFromCatalog) }
         if (route.genre.subgenres.isNotEmpty()) item { GenreFilters(route.genre, route.filter, navigation::filter) }
         val matches = content.stations.filter { station -> station.tags.any { it.equals(filter, ignoreCase = true) } }
         if (matches.isEmpty()) item { EmptyState(emptyMessage(content)) }
@@ -336,14 +353,14 @@ internal fun GenreFilters(genre: Genre, selected: Int?, select: (Int?) -> Unit) 
 private fun Tags(tags: List<String>, query: String, navigation: AppViewModel) {
     val focus = LocalFocusManager.current
     Column(Modifier.fillMaxWidth().testTag("all-tags-screen")) {
-        DetailHeader(stringResource(R.string.all_tags), navigation::back)
+        DetailHeader(stringResource(R.string.all_tags), navigation::backFromCatalog)
         StationSearchField(query, stringResource(R.string.find_tag), navigation::tagQuery, Modifier.testTag("tag-search"))
         Spacer(Modifier.height(Metrics.gap))
         val matches = tags.filter { it.contains(query.trim(), ignoreCase = true) }
         LazyColumn {
             if (matches.isEmpty()) item { EmptyState(stringResource(R.string.no_tags)) }
             items(matches, key = { it }) { tag ->
-                TagListItem(tag) { focus.clearFocus(); navigation.open(Detail.TagStations(tag)) }
+                TagListItem(tag) { focus.clearFocus(); navigation.openCatalog(Detail.TagStations(tag)) }
             }
         }
     }

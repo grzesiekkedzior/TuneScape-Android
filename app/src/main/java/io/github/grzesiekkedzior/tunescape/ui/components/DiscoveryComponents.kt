@@ -190,14 +190,17 @@ internal fun ScreenSectionHeader(
 }
 
 @Composable
-internal fun DetailHeader(title: String, onBack: () -> Unit, backLabel: Int = R.string.back) {
+internal fun DetailHeader(title: String, onBack: (() -> Unit)?, backLabel: Int = R.string.back) {
     val surface = UiVisuals.components.detailHeader
     Row(Modifier.fillMaxWidth().then(surface.fill?.let { Modifier.clip(surface.shape).background(it) } ?: Modifier)
         .surfaceDetails(surface, UiColors.divider),
         verticalAlignment = Alignment.CenterVertically) {
-        IconAction(Glyph.Back, stringResource(backLabel), UiColors.text, onBack, iconSize = Metrics.smallIcon)
+        if (onBack != null) IconAction(Glyph.Back, stringResource(backLabel), UiColors.text, onBack, iconSize = Metrics.smallIcon)
         val displayed = UiVisuals.displayLabel(title)
-        Text(displayed, Modifier.weight(1f).labelSemantics(title, displayed, isHeading = true),
+        Text(displayed, Modifier.weight(1f)
+            .then(if (onBack == null) Modifier.padding(vertical = Metrics.gap,
+                horizontal = maxOf(Metrics.gap, surface.frameInset)) else Modifier)
+            .labelSemantics(title, displayed, isHeading = true),
             style = UiType.detail, color = UiColors.text,
             maxLines = 2, overflow = TextOverflow.Ellipsis)
     }

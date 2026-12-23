@@ -166,7 +166,7 @@ class MainActivity : ComponentActivity() {
                     browse = browse,
                     onStationPage = { target, intent ->
                         if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-                            val route = navigation.state.value
+                            val route = navigation.state.value.catalogDestination
                             when (target) {
                                 StationListTarget.Popular -> if (route.isPopular) discover.morePopular(intent)
                                 is StationListTarget.Search -> if (route.isSearchActive && route.searchQuery == target.query) {
@@ -180,11 +180,11 @@ class MainActivity : ComponentActivity() {
                     },
                     onBrowseRetry = {
                         if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) &&
-                            navigation.state.value.browseRoute == it.route
+                            navigation.state.value.catalogDestination.browseRoute == it.route
                         ) catalog.retry(it)
                     },
                     onSearchSubmit = {
-                        val route = navigation.state.value
+                        val route = navigation.state.value.catalogDestination
                         if (route.isSearchActive && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                             route.searchQuery?.let {
                                 discover.setSearchRoute(it, active = true)
@@ -193,7 +193,7 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     onSearchRetry = {
-                        val route = navigation.state.value
+                        val route = navigation.state.value.catalogDestination
                         if (route.isSearchActive && route.searchQuery == it &&
                             lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
                         ) discover.retrySearch(it)

@@ -46,7 +46,7 @@ internal fun BrowseScreen(
     when (route) {
         BrowseRoute.Countries -> CountryDirectory(
             (phase as? BrowsePhase.Countries)?.values.orEmpty(), list,
-            { navigation.open(Detail.CountryStations(it)) },
+            { navigation.openCatalog(Detail.CountryStations(it)) },
         ) {
             browseStatus(phase, R.string.loading_countries, R.string.empty_countries, retry)
         }
@@ -59,7 +59,7 @@ internal fun BrowseScreen(
             }
             CatalogStationList(
                 (phase as? BrowsePhase.Stations)?.rows, stationRow, list,
-                heading = { DetailHeader(title, navigation::back) },
+                heading = { DetailHeader(title, navigation::backFromCatalog) },
                 onMore = onMore,
             ) {
                 if (route is BrowseRoute.GenrePage && route.genre.subgenres.isNotEmpty()) {
@@ -83,7 +83,7 @@ private fun TagDirectory(
     val tags = (phase as? BrowsePhase.Tags)?.values.orEmpty()
     val matches = remember(tags, query) { tags.filter { it.name.contains(query.trim(), ignoreCase = true) } }
     Column(Modifier.fillMaxWidth().testTag("all-tags-screen")) {
-        DetailHeader(stringResource(R.string.all_tags), navigation::back)
+        DetailHeader(stringResource(R.string.all_tags), navigation::backFromCatalog)
         StationSearchField(query, stringResource(R.string.find_tag), navigation::tagQuery,
             Modifier.testTag("tag-search"))
         Spacer(Modifier.height(Metrics.gap))
@@ -95,7 +95,7 @@ private fun TagDirectory(
             items(matches, key = { it.key }) { tag ->
                 TagListItem(tag.name, tag.stationCount) {
                     focus.clearFocus()
-                    navigation.open(Detail.TagStations(tag.name))
+                    navigation.openCatalog(Detail.TagStations(tag.name))
                 }
             }
         }

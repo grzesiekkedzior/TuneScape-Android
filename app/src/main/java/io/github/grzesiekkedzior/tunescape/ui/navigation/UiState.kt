@@ -93,36 +93,44 @@ internal class AppViewModel : ViewModel() {
     }
 
     fun query(query: String) = navigation.update {
-        it.withSearchInput(boundSearchInput(query)).copy(primary = Primary.Discover)
+        it.catalogDestination.withSearchInput(boundSearchInput(query)).copy(primary = Primary.Discover)
     }
-    fun tagQuery(query: String) = navigation.update { it.copy(tagQuery = boundSearchInput(query)) }
+    fun tagQuery(query: String) = navigation.update { it.catalogDestination.copy(tagQuery = boundSearchInput(query)) }
 
-    fun open(detail: Detail) = navigation.update {
+    fun open(detail: Detail) = navigation.update { it.open(detail) }
+
+    fun openCatalog(detail: Detail) = navigation.update { it.catalogDestination.open(detail) }
+
+    private fun NavigationState.open(detail: Detail): NavigationState {
         val parents = when (detail) {
-            Detail.NowPlaying -> it.details.takeWhile { parent -> parent != Detail.NowPlaying }
-            is Detail.TagStations -> if (it.detail == Detail.Tags || it.detail == Detail.NowPlaying) it.details else emptyList()
+            Detail.NowPlaying -> catalogDestination.details
+            is Detail.TagStations -> if (this.detail == Detail.Tags || this.detail == Detail.NowPlaying) details else emptyList()
             else -> emptyList()
         }
-        it.copy(details = parents + detail, tagQuery = if (detail == Detail.Tags) "" else it.tagQuery)
+        return copy(details = parents + detail, tagQuery = if (detail == Detail.Tags) "" else tagQuery)
     }
 
     fun closeNowPlaying() = navigation.update { it.catalogDestination }
 
     fun filter(@StringRes filter: Int?) = navigation.update {
-        val detail = it.detail as? Detail.GenreStations ?: return@update it
+        val catalog = it.catalogDestination
+        val detail = catalog.detail as? Detail.GenreStations ?: return@update it
         if (filter != null && filter !in detail.genre.subgenres) return@update it
-        it.copy(details = it.details.dropLast(1) + detail.copy(filter = filter))
+        catalog.copy(details = catalog.details.dropLast(1) + detail.copy(filter = filter))
     }
 
-    fun back() = navigation.update {
+    fun back() = navigation.update { it.back() }
+
+    fun backFromCatalog() = navigation.update { it.catalogDestination.back() }
+
+    private fun NavigationState.back(): NavigationState =
         when {
-            Detail.NowPlaying in it.details -> it.copy(details = it.details.dropLast(1))
-            it.primary != Primary.Discover -> it.copy(primary = Primary.Discover)
-            it.query.isNotEmpty() -> it.withSearchInput("")
-            it.details.isNotEmpty() -> it.copy(details = it.details.dropLast(1))
-            else -> it.copy(category = Category.Popular)
+            Detail.NowPlaying in details -> copy(details = details.dropLast(1))
+            primary != Primary.Discover -> copy(primary = Primary.Discover)
+            query.isNotEmpty() -> withSearchInput("")
+            details.isNotEmpty() -> copy(details = details.dropLast(1))
+            else -> copy(category = Category.Popular)
         }
-    }
 }
 
 internal enum class PlayerStatus(@StringRes val title: Int) {

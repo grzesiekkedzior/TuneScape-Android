@@ -16,15 +16,25 @@ import android.view.Window
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import io.github.grzesiekkedzior.tunescape.MainActivity
 import io.github.grzesiekkedzior.tunescape.data.artwork.EncodedArtwork
+import io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkVariant
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.artwork.artworkFixture
 import io.github.grzesiekkedzior.tunescape.model.Country
@@ -44,6 +54,8 @@ import io.github.grzesiekkedzior.tunescape.ui.discover.CatalogStationList
 import io.github.grzesiekkedzior.tunescape.ui.discover.CountryDirectory
 import io.github.grzesiekkedzior.tunescape.ui.discover.StationRows
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
+import io.github.grzesiekkedzior.tunescape.ui.nowplaying.NowPlaying
+import io.github.grzesiekkedzior.tunescape.ui.navigation.AdaptiveLayoutPolicy
 import io.github.grzesiekkedzior.tunescape.ui.navigation.PlayerStatus
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
 import io.github.grzesiekkedzior.tunescape.ui.theme.TuneScapeTheme
@@ -83,6 +95,7 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
     val fixture = mutableStateOf<ScrollFixture?>(null)
     val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
     val withMiniPlayer = arguments.getString("stationScrollMiniPlayer") == "true"
+    val adaptive = arguments.getString("stationScrollAdaptive") == "true"
     val selectedTheme = arguments.getString("stationScrollTheme")?.let { id ->
         ThemeId.entries.single { it.id == id }
     } ?: ThemeId.Dark
@@ -165,7 +178,39 @@ internal fun runStationScrollProbe(instrumentation: Instrumentation) = runBlocki
                                     }
                                 }
                             }
-                            if (withMiniPlayer) {
+                            if (adaptive) {
+                                BoxWithConstraints(Modifier.fillMaxSize().background(UiColors.background)
+                                    .surfaceDetails(UiVisuals.components.screen, UiColors.divider)
+                                    .windowInsetsPadding(WindowInsets.safeDrawing)) {
+                                    val width = maxWidth - UiVisuals.dividerWidth
+                                    val dual = AdaptiveLayoutPolicy.isDualPane(width.value, maxHeight.value, LocalDensity.current.fontScale)
+                                    val sample = fixture.value
+                                    if (dual) {
+                                        Row(Modifier.fillMaxSize()) {
+                                            Box(Modifier.width(AdaptiveLayoutPolicy.catalogWidth(width.value).dp).fillMaxHeight()) { listContent() }
+                                            androidx.compose.material3.VerticalDivider(Modifier.fillMaxHeight(), UiVisuals.dividerWidth, UiColors.divider)
+                                            if (sample != null) Box(Modifier.weight(1f).fillMaxHeight()) {
+                                                NowPlaying(stations[2].playbackIdentity(), if (sample.playing) "LIVE" else "Paused",
+                                                    "Controlled audio", streamInfo = null, production = true, countryName = null,
+                                                    artwork = null, logo = stationLogo(sample.artwork, stations[2].faviconUrl, true, ArtworkVariant.Large),
+                                                    favorite = false, onBack = null, onTag = null, onFavorite = {},
+                                                    control = if (sample.playing) StationControl.Pause else StationControl.Resume,
+                                                    toggle = {}, stop = {}, animateWaveform = sample.playing,
+                                                    allowExpandedFallback = sample.artwork != null, persistentPane = true)
+                                            }
+                                        }
+                                    } else {
+                                        Column(Modifier.fillMaxSize()) {
+                                            Box(Modifier.weight(1f)) { listContent() }
+                                            if (sample != null) MiniPlayer(stations[2].playbackIdentity(),
+                                                if (sample.playing) "Now playing · LIVE" else "Paused", "Controlled audio", artwork = null,
+                                                open = {}, control = if (sample.playing) StationControl.Pause else StationControl.Resume,
+                                                toggle = {}, stop = {}, logo = stationLogo(sample.artwork, stations[2].faviconUrl, true),
+                                                animateWaveform = sample.playing)
+                                        }
+                                    }
+                                }
+                            } else if (withMiniPlayer) {
                                 val screen = if (comparePaused) Modifier.background(UiColors.background)
                                     .surfaceDetails(UiVisuals.components.screen, UiColors.divider) else Modifier
                                 Column(Modifier.fillMaxSize().then(screen)) {

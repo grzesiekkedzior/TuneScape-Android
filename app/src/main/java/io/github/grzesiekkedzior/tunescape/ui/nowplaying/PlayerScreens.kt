@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import io.github.grzesiekkedzior.tunescape.R
 import io.github.grzesiekkedzior.tunescape.ui.components.Artwork
 import io.github.grzesiekkedzior.tunescape.ui.components.DetailHeader
+import io.github.grzesiekkedzior.tunescape.ui.components.EmptyState
 import io.github.grzesiekkedzior.tunescape.ui.components.FavoriteAction
 import io.github.grzesiekkedzior.tunescape.ui.components.Glyph
 import io.github.grzesiekkedzior.tunescape.ui.components.IconAction
@@ -154,7 +155,7 @@ internal fun NowPlaying(
     artwork: Artwork?,
     logo: Bitmap?,
     favorite: Boolean,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onTag: ((String) -> Unit)?,
     onFavorite: (() -> Unit)?,
     control: StationControl?,
@@ -162,6 +163,7 @@ internal fun NowPlaying(
     stop: (() -> Unit)?,
     animateWaveform: Boolean = false,
     allowExpandedFallback: Boolean = true,
+    persistentPane: Boolean = false,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().surfaceDetails(UiVisuals.components.nowPlaying, UiColors.divider)
         .padding(horizontal = Metrics.margin).testTag("now-playing")) {
@@ -170,7 +172,39 @@ internal fun NowPlaying(
             maxOf(Metrics.largeArtwork, maxHeight * .48f))
         Column(Modifier.fillMaxSize()) {
             DetailHeader(stringResource(R.string.now_playing), onBack, R.string.close_now_playing)
-            if (compact) {
+            if (persistentPane) {
+                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                    // The transport and waveform stay outside this independent details viewport.
+                    val sideBySide = maxHeight < 300.dp && maxWidth >= 280.dp
+                    val size = minOf(maxWidth, UiVisuals.artwork.expandedSize,
+                        if (sideBySide) minOf(maxWidth * .31f, 144.dp,
+                            maxOf(Metrics.touch, maxHeight - Metrics.compact * 2))
+                        else maxOf(64.dp, maxHeight * .42f))
+                    if (sideBySide) {
+                        Row(Modifier.fillMaxSize().testTag("now-playing-content").verticalScroll(rememberScrollState())
+                            .padding(vertical = Metrics.compact),
+                            horizontalArrangement = Arrangement.spacedBy(Metrics.gap),
+                            verticalAlignment = Alignment.Top) {
+                            StationArtwork(station.id, station.name, artwork, size, large = true, logo = logo,
+                                allowExpandedFallback = allowExpandedFallback)
+                            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                StationDetails(station, statusText, liveTitle, countryName, streamInfo, production, onTag)
+                            }
+                        }
+                    } else {
+                        Column(Modifier.fillMaxWidth().testTag("now-playing-content").verticalScroll(rememberScrollState())
+                            .padding(vertical = Metrics.compact), horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(Metrics.gap)) {
+                            StationArtwork(station.id, station.name, artwork, size, large = true, logo = logo,
+                                allowExpandedFallback = allowExpandedFallback)
+                            StationDetails(station, statusText, liveTitle, countryName, streamInfo, production, onTag)
+                        }
+                    }
+                }
+                if (production) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    PlaybackWaveform(animateWaveform, Modifier.height(24.dp))
+                }
+            } else if (compact) {
                 Row(
                     Modifier.weight(1f).fillMaxWidth().padding(vertical = Metrics.compact),
                     horizontalArrangement = Arrangement.spacedBy(Metrics.sectionGap),
@@ -221,17 +255,30 @@ internal fun NowPlaying(
                 }
             }
             Row(
-                Modifier.fillMaxWidth().padding(bottom = 12.dp, top = Metrics.compact),
+                Modifier.fillMaxWidth().padding(bottom = if (persistentPane && compact) Metrics.compact else 12.dp,
+                    top = Metrics.compact),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterHorizontally),
+                horizontalArrangement = Arrangement.spacedBy(if (persistentPane) 12.dp else 22.dp, Alignment.CenterHorizontally),
             ) {
                 FavoriteAction(favorite, onFavorite, large = true)
                 IconAction(control.glyph, stringResource(control.label), UiColors.onAccent,
-                    toggle.takeIf { control != null }, target = UiVisuals.components.primaryPlaybackSize,
+                    toggle.takeIf { control != null }, target = if (persistentPane && compact)
+                        UiVisuals.components.primaryPlaybackSize.coerceAtMost(Metrics.largePlay) else UiVisuals.components.primaryPlaybackSize,
                     iconSize = UiVisuals.icons.primaryPlaybackIconSize,
                     background = UiColors.playButton)
                 IconAction(Glyph.Stop, stringResource(R.string.stop), UiColors.text, stop, iconSize = Metrics.icon)
             }
+        }
+    }
+}
+
+@Composable
+internal fun EmptyPlayerPane() {
+    Column(Modifier.fillMaxSize().surfaceDetails(UiVisuals.components.nowPlaying, UiColors.divider)
+        .padding(horizontal = Metrics.margin).testTag("empty-player-pane")) {
+        DetailHeader(stringResource(R.string.now_playing), null)
+        Box(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
+            EmptyState(stringResource(R.string.select_station_to_play))
         }
     }
 }

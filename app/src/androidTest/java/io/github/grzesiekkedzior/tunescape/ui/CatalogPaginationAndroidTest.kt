@@ -1,6 +1,8 @@
 package io.github.grzesiekkedzior.tunescape.ui
 
 import android.accessibilityservice.AccessibilityService
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Rect
 import android.os.Build
@@ -157,6 +159,50 @@ class CatalogPaginationAndroidTest {
             assertEquals(listOf(0), fixture.offsets("news"))
             assertEquals(listOf(0), fixture.offsets("Popular"))
             evidence("cancelled_search_appends=${retired.get()}")
+        }
+    }
+
+    @Test
+    fun adaptiveSearchRetainsQueryPagesAndScrollPositionAcrossRotation() {
+        val fixture = PaginationFixture { key, offset ->
+            when {
+                key == "Popular" -> rows(key, offset, 1..2, raw = 2)
+                key == "jazz" && offset == 0 -> rows(key, offset, 1..50)
+                key == "jazz" && offset == 50 -> rows(key, offset, 51..55, raw = 5)
+                else -> error("Unexpected search window $key $offset")
+            }
+        }
+        withActivity(fixture) { scenario ->
+            ui.text("Popular fixture 1")
+            ui.replace("jazz")
+            ui.text("jazz fixture 1")
+            hideKeyboardBeforeScrolling(scenario)
+            scrollToRequestedOffset(fixture, "jazz", 50)
+            visibleAppended("jazz", 51..55, long = true)
+            fun assertRetained(orientation: Int, mode: String) {
+                ui.await {
+                    var sameOrientation = false
+                    scenario.onActivity { activity ->
+                        sameOrientation = activity.resources.configuration.orientation == orientation
+                    }
+                    sameOrientation && freshViewportNodes().any { it.viewIdResourceName == mode }
+                }
+                ui.await { freshViewportNodes().any { node ->
+                    node.text?.toString()?.removePrefix("jazz fixture ")?.toIntOrNull()?.let { it >= 40 } == true
+                } }
+                scenario.onActivity { activity ->
+                    val search = ViewModelProvider.create(activity)[DiscoverViewModel::class.java].searchState.value
+                    assertEquals(55, (search as SearchUiState.Content).stations.size)
+                }
+                assertEquals("jazz", ui.editor().text.toString())
+                assertEquals(listOf(0, 50), fixture.offsets("jazz"))
+            }
+            scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+            assertRetained(Configuration.ORIENTATION_LANDSCAPE, "dual-pane-layout")
+            scenario.recreate()
+            assertRetained(Configuration.ORIENTATION_LANDSCAPE, "dual-pane-layout")
+            scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
+            assertRetained(Configuration.ORIENTATION_PORTRAIT, "compact-layout")
         }
     }
 

@@ -1,0 +1,13 @@
+Full connected invocation on production Debug SHA-256 9a9b91c14eeb0e16ff3bb1b58c4b9b2767f0a27e176abbf442fb5a6b001192c6 and original test APK 0c5355bffa5ee85893d68edce287754b0d0bc6c96b218133fac41230569400b4.
+Gradle BUILD SUCCESSFUL, 22m 11s. Two temporary animator-scale changes unblock the Android test runner, including the new active-playback recreation test and the historical Discover pending-request loading test. Original scale restored after each. New test explicitly verified active waveform and two unlock cycles. No test assertions were disabled.
+The new recreation test harness was subsequently corrected to reuse the existing lifecycle callback helper. The production artifact and measurement probe code are unchanged.
+Baseline Counter({'pass': 189, 'skipped': 20})
+Full connected Counter({'pass': 192, 'skipped': 21})
+Missing []
+Previous passes no longer passing []
+New [(('io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest', 'adaptiveRotationKeepsProgressiveAndHlsAudioAndCatalogScrollOnOneOwner'), 'pass'), (('io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest', 'adaptiveNativePaletteEvidence'), 'skipped'), (('io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest', 'adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation'), 'pass'), (('io.github.grzesiekkedzior.tunescape.ui.CatalogPaginationAndroidTest', 'adaptiveSearchRetainsQueryPagesAndScrollPositionAcrossRotation'), 'pass')]
+Full connected SHA-256 d38c270cb6bddb14c54eba0adf14762c9b66d6f2d74ef3f3b6b6741cd0765fac
+2026-12-22T20:36:53.5469943+01:00 before=null temporary=0 at blocked ActivityScenario.recreate
+2026-12-22T20:37:21.9655352+01:00 restored=null
+2026-12-22T20:40:36.8712424+01:00 before=null temporary=0 at blocked legacy DiscoverPopular loading test
+2026-12-22T20:40:49.4101818+01:00 restored=null

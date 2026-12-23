@@ -1,0 +1,25 @@
+Viewport	Palette	Config width dp	Config height dp	PNG width px	PNG height px	Font scale	Expected verified mode	Screenshots	Last attempt	Pass
+cutout-landscape	dark	914	411	2400	1080	1.0	dual	2	2026-12-22T10:07:15.2939363+01:00	True
+large-font-landscape	dark	1280	853	1920	1280	1.65	dual	2	2026-12-22T10:06:03.2378239+01:00	True
+large-phone-landscape	dark	1006	457	2640	1200	1.0	dual	2	2026-12-22T10:04:26.0280050+01:00	True
+large-tablet-landscape	dark	1280	853	1920	1280	1.0	dual	2	2026-12-22T10:05:46.8615120+01:00	True
+large-tablet-portrait	dark	853	1280	1280	1920	1.0	dual	2	2026-12-22T10:05:27.3836896+01:00	True
+phone-landscape	amber	914	411	2400	1080	1.0	dual	8	2026-12-22T10:14:31.6846679+01:00	True
+phone-landscape	classic	914	411	2400	1080	1.0	dual	2	2026-12-22T10:15:12.5730436+01:00	True
+phone-landscape	cyberpunk	914	411	2400	1080	1.0	dual	2	2026-12-22T10:15:25.5134830+01:00	True
+phone-landscape	dark	914	411	2400	1080	1.0	dual	12	2026-12-22T10:16:28.3354861+01:00	True
+phone-landscape	graphite	914	411	2400	1080	1.0	dual	2	2026-12-22T10:15:45.5348097+01:00	True
+phone-landscape	ivory	914	411	2400	1080	1.0	dual	2	2026-12-22T10:15:55.6546248+01:00	True
+phone-landscape	last_signal	914	411	2400	1080	1.0	dual	8	2026-12-22T10:13:18.9150303+01:00	True
+phone-landscape	nordic	914	411	2400	1080	1.0	dual	2	2026-12-22T10:15:35.7530186+01:00	True
+phone-landscape	obsidian	914	411	2400	1080	1.0	dual	2	2026-12-22T10:16:05.1555776+01:00	True
+phone-landscape	odyssey	914	411	2400	1080	1.0	dual	8	2026-12-22T10:13:47.0928866+01:00	True
+phone-landscape	phosphor	914	411	2400	1080	1.0	dual	8	2026-12-22T10:14:08.8308477+01:00	True
+phone-landscape	system-dark	914	411	2400	1080	1.0	dual	2	2026-12-22T10:15:00.1479990+01:00	True
+phone-landscape	system-light	914	411	2400	1080	1.0	dual	8	2026-12-22T10:14:49.2549027+01:00	True
+phone-portrait	dark	411	914	1080	2400	1.0	compact	3	2026-12-22T10:04:00.5117419+01:00	True
+resized-portrait	dark	500	900	1000	1800	1.0	compact	3	2026-12-22T10:16:53.8150367+01:00	True
+short-phone-landscape	dark	686	343	1800	900	1.0	compact	3	2026-12-22T10:16:40.9766979+01:00	True
+small-tablet-landscape	dark	960	640	1440	960	1.0	dual	2	2026-12-22T10:04:59.0726703+01:00	True
+small-tablet-portrait	dark	640	960	960	1440	1.0	compact	3	2026-12-22T10:04:47.6272129+01:00	True
+three-button-landscape	dark	1006	457	2640	1200	1.0	dual	2	2026-12-22T10:06:55.0977683+01:00	True
