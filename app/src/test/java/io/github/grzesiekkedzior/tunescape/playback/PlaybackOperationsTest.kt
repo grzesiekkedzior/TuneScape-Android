@@ -12,6 +12,27 @@ class PlaybackOperationsTest {
     private val b = RadioStation("b", "Station B", "https://radio.audit.test:8443/b")
 
     @Test
+    fun browserPreparationDoesNotStartAudioAndSwitchRetainsExistingPlayIntent() = withMachine { engine, output, _ ->
+        engine.selectFromLibrary(a)
+        assertEquals(PlaybackPhase.Paused, engine.state.value.phase)
+        assertEquals(a.id, engine.state.value.station?.id)
+        assertTrue(output.started.isEmpty())
+        val revision = engine.state.value.selectionRevision
+        engine.selectFromLibrary(a)
+        assertEquals(revision, engine.state.value.selectionRevision)
+        engine.resume()
+        val first = output.current
+        assertEquals(1, output.started.size)
+        engine.selectFromLibrary(b)
+        assertEquals(b.id, engine.state.value.station?.id)
+        assertTrue(engine.state.value.playRequested)
+        assertEquals(listOf(first), output.stopped)
+        assertEquals(2, output.started.size)
+        engine.stop()
+        assertEquals(PlaybackState(), engine.state.value)
+    }
+
+    @Test
     fun preparesBuffersAndPlaysOnlyAfterAudioAdvances() = withMachine { engine, output, _ ->
         assertEquals(PlaybackState(), engine.state.value)
         engine.play(a)

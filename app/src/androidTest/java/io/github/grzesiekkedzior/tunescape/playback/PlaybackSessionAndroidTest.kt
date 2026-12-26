@@ -126,7 +126,7 @@ class PlaybackSessionAndroidTest {
                 await(controller) { it.phase == PlaybackPhase.Playing && it.transport == StreamTransport.Https }
                 assertNotNull(server.takeRequest(3, TimeUnit.SECONDS))
                 assertEquals(1, onMain { engines.size })
-                assertPrivateService()
+                assertLibraryServiceBoundary()
             } finally {
                 onMain { MediaController.releaseFuture(future); controller.stop(); controller.close() }
             }
@@ -230,7 +230,7 @@ class PlaybackSessionAndroidTest {
                 }
                 assertEquals(PlaybackState(), controller.state.value)
                 assertTrue(radio.started.isEmpty())
-                assertPrivateService()
+                assertLibraryServiceBoundary()
             } finally {
                 onMain { MediaController.releaseFuture(future) }
             }
@@ -451,18 +451,14 @@ class PlaybackSessionAndroidTest {
     ).bufferedReader().use { it.readText() }
 
     @Suppress("DEPRECATION")
-    private fun assertPrivateService() {
+    private fun assertLibraryServiceBoundary() {
         val component = ComponentName(app, PlaybackSessionService::class.java)
-        assertFalse(app.packageManager.getServiceInfo(component, 0).exported)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            val (output, input, error) = instrumentation.uiAutomation.executeShellCommandRwe(
-                "am startservice -n ${component.flattenToShortString()}",
-            )
-            input.close()
-            val stdout = ParcelFileDescriptor.AutoCloseInputStream(output).bufferedReader().use { it.readText() }
-            val stderr = ParcelFileDescriptor.AutoCloseInputStream(error).bufferedReader().use { it.readText() }
-            val result = stdout + stderr
-            assertTrue(result, result.contains("not exported", ignoreCase = true))
+        // Android Auto requires an exported library endpoint. The old manifest assertion is
+        // replaced by transport/library capability tests and an independent external UID probe.
+        assertTrue(app.packageManager.getServiceInfo(component, 0).exported)
+        for (action in listOf("androidx.media3.session.MediaLibraryService", "android.media.browse.MediaBrowserService")) {
+            val matches = app.packageManager.queryIntentServices(android.content.Intent(action).setPackage(app.packageName), 0)
+            assertEquals(component.className, matches.single().serviceInfo.name)
         }
     }
 

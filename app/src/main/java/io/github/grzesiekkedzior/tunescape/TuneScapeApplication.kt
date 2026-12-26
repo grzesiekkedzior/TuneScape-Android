@@ -15,7 +15,7 @@ import kotlinx.coroutines.SupervisorJob
 
 /** Composition root for shared settings, catalog, favorites, artwork and service-owned playback. */
 internal open class TuneScapeApplication : Application() {
-    // Both the unexported service and the Activity run on this process's main looper.
+    // Both the playback service and the Activity run on this process's main looper.
     var hasRetainedPlaybackSession = false
 
     private val artwork = lazy { StationArtworkStore(cache = { cacheDir }, initiallyEnabled = false) }

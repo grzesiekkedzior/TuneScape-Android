@@ -1,0 +1,40 @@
+12-26 11:03:02.101 13719 13732 I TuneScapeCarProbe: legacy_actions=257669 required=3077
+12-26 11:03:02.496 13719 13732 I TuneScapeCarProbe: legacy_actions=257667 required=3075
+12-26 11:03:06.846 13719 13732 I TuneScapeLifecycleProbe: RESOURCE sample=car-before owners=1 calls=1 fd=210 fdTypes={anon=33, device=24, path=134, pipe=2, socket=17} threads=73 pssKb=177572 nativeBytes=20368112 javaBytes=28249408 cpuMs=67044 graphicsKb=0 threadTypes={binder=6, coroutine=8, media=9, network=15, other=34, render=1}
+12-26 11:03:06.934 13719 13732 I TuneScapeLifecycleProbe: RESOURCE sample=car-during owners=1 calls=1 fd=210 fdTypes={anon=33, device=24, path=134, pipe=2, socket=17} threads=73 pssKb=179164 nativeBytes=20418768 javaBytes=30973248 cpuMs=67121 graphicsKb=0 threadTypes={binder=6, coroutine=8, media=9, network=15, other=34, render=1}
+12-26 11:03:07.617 13719 13732 I TuneScapeCarProbe: external_uid_distinct=true browser_rejected=true transport_attempted=true forged_start_delivered=true
+12-26 11:03:07.646 13719 13732 I TuneScapeLifecycleProbe: RESOURCE sample=car-after owners=1 calls=1 fd=214 fdTypes={anon=33, device=24, path=138, pipe=2, socket=17} threads=73 pssKb=180851 nativeBytes=20484336 javaBytes=33832256 cpuMs=67252 graphicsKb=0 threadTypes={binder=6, coroutine=8, media=9, network=15, other=34, render=1}
+12-26 11:03:07.964 13719 13732 I TuneScapeCarProbe: authenticated_notification_pause=true resumed=true
+12-26 11:03:54.347 13719 13732 I TuneScapeThemeInventory: adaptive_rotation hls=false wide_rendered=35
+12-26 11:04:01.793 13719 13732 I TuneScapeThemeInventory: adaptive_rotation hls=false scroll_rows=[26, 27, 28, 0]
+12-26 11:04:02.893 13719 13732 I TuneScapeThemeInventory: adaptive_rotation hls=false compact_rendered=366
+12-26 11:04:05.907 13719 13732 I TuneScapeThemeInventory: adaptive_rotation hls=true wide_rendered=54
+12-26 11:04:12.930 13719 13732 I TuneScapeThemeInventory: adaptive_rotation hls=true scroll_rows=[23, 0]
+12-26 11:04:13.862 13719 13732 I TuneScapeThemeInventory: adaptive_rotation hls=true compact_rendered=397
+12-26 11:08:31.894 13719 13732 I TuneScapeProgressive: case=hls-alternate-discontinuity decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=575 pos_ms=3317 input=176 output=167
+12-26 11:08:33.313 13719 13732 I TuneScapeProgressive: case=audio-ts.m3u8 decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=video/mp2t rate=48000 channels=2 codecs=mp4a.40.2 startup_ms=391 pos_ms=221 input=47 output=37
+12-26 11:08:46.763 13719 13732 I TuneScapeProgressive: case=hls-live-refresh decoder=c2.android.aac.decoder startup_ms=458 pos_ms=-111 manifests=5 segments=6 output=175
+12-26 11:08:48.156 13719 13732 I TuneScapeProgressive: case=hls-to-progressive decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=0 pos_ms=293 input=40 output=33
+12-26 11:08:49.651 13719 13732 I TuneScapeProgressive: case=audio-mp4.m3u8 decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4 rate=48000 channels=2 codecs=mp4a.40.2 startup_ms=444 pos_ms=204 input=44 output=36
+12-26 11:08:59.785 13719 13732 I TuneScapeProgressive: case=m3u decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=388 pos_ms=284 input=40 output=33
+12-26 11:09:00.490 13719 13732 I TuneScapeProgressive: case=pls decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=421 pos_ms=290 input=36 output=33
+12-26 11:09:01.903 13719 13732 I TuneScapeProgressive: case=hls-byterange decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=415 pos_ms=205 input=42 output=34
+12-26 11:11:11.887 13719 13732 I TuneScapeProgressive: case=slow-adts-zero-icy decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=857 pos_ms=207 input=41 output=34
+12-26 11:11:13.293 13719 13732 I TuneScapeProgressive: case=flac.ogg-https decoder=c2.android.flac.decoder mime=audio/flac container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=303 pos_ms=279 input=12 output=8
+12-26 11:11:14.743 13719 13732 I TuneScapeProgressive: case=opus.ogg-http decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=193 pos_ms=394 input=56 output=49
+12-26 11:11:15.994 13719 13732 I TuneScapeProgressive: case=icy-absent decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=450 pos_ms=221 input=46 output=34
+12-26 11:11:16.449 13719 13732 I TuneScapeProgressive: case=icy-negative decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=431 pos_ms=221 input=45 output=34
+12-26 11:11:16.931 13719 13732 I TuneScapeProgressive: case=icy-malformed decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=456 pos_ms=218 input=45 output=35
+12-26 11:11:17.398 13719 13732 I TuneScapeProgressive: case=icy-empty decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=445 pos_ms=220 input=45 output=34
+12-26 11:11:17.848 13719 13732 I TuneScapeProgressive: case=icy-oversized-title decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=427 pos_ms=211 input=46 output=34
+12-26 11:11:18.313 13719 13732 I TuneScapeProgressive: case=icy-malformed-title decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=442 pos_ms=220 input=44 output=35
+12-26 11:11:20.487 13719 13732 I TuneScapeProgressive: case=he-v1.aac-https decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=2 codecs=mp4a.40.2 startup_ms=1025 pos_ms=218 input=23 output=17
+12-26 11:11:22.048 13719 13732 I TuneScapeProgressive: case=vorbis.ogg-https decoder=c2.android.vorbis.decoder mime=audio/vorbis container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=317 pos_ms=287 input=48 output=40
+12-26 11:11:24.010 13719 13732 I TuneScapeProgressive: case=native.flac-https decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=404 pos_ms=285 input=12 output=8
+12-26 11:11:26.929 13719 13732 I TuneScapeProgressive: case=he-v2.aac-https decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=1 codecs=mp4a.40.2 startup_ms=792 pos_ms=221 input=27 output=17
+12-26 11:11:28.827 13719 13732 I TuneScapeProgressive: case=opus.ogg-https decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=300 pos_ms=328 input=50 output=45
+12-26 11:11:30.395 13719 13732 I TuneScapeProgressive: case=native.flac-http decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=322 pos_ms=279 input=12 output=8
+12-26 11:11:32.097 13719 13732 I TuneScapeProgressive: case=he-v2-sniff legacy_bytes=131076 current_bytes=618
+12-26 11:11:35.616 13719 13732 I TuneScapeProgressive: case=reconnection-pause-resume-switch decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=0 pos_ms=284 input=12 output=8
+12-26 11:11:37.062 13719 13732 I TuneScapeProgressive: case=vorbis.ogg-http decoder=c2.android.vorbis.decoder mime=audio/vorbis container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=251 pos_ms=288 input=48 output=40
+12-26 11:13:00.191 13719 13732 I TuneScapeThemeProbe: adaptive_waveform=two_unlocks_and_reduced_motion_pass

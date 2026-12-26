@@ -1,0 +1,4 @@
+offline debug: only the service export, two browser actions, phone search intent filter, two package visibility queries and Android Auto metadata differ
+offline release: only the service export, two browser actions, phone search intent filter, two package visibility queries and Android Auto metadata differ
+online debug: only the service export, two browser actions, phone search intent filter, two package visibility queries and Android Auto metadata differ
+online release: only the service export, two browser actions, phone search intent filter, two package visibility queries and Android Auto metadata differ

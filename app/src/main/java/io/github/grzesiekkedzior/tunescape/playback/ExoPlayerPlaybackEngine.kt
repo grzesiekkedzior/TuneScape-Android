@@ -97,6 +97,10 @@ internal class ExoPlayerPlaybackEngine(
         .build().apply { addAnalyticsListener(events) }
 
     override fun play(station: RadioStation) = command { operations.play(station) }
+    fun selectFromLibrary(station: RadioStation, applied: () -> Unit) = command {
+        operations.selectFromLibrary(station)
+        applied()
+    }
     override fun pause() = command(operations::pause)
     override fun resume() = command(operations::resume)
     override fun stop() = command(operations::stop)

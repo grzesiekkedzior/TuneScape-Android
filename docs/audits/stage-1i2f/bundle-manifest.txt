@@ -1,0 +1,24 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/kedzi/ts-1b2a2/gh/caches/modules-2/files-2.1/com.google.protobuf/protobuf-java/3.25.5/5ae5c9ec39930ae9b5a61b32b93288818ec05ec1/protobuf-java-3.25.5.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+uses-permission android.permission.FOREGROUND_SERVICE
+uses-permission android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+package com.google.android.projection.gearhead
+package com.google.android.googlequicksearchbox
+uses-permission android.permission.ACCESS_NETWORK_STATE
+uses-permission io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission android.permission.INTERNET
+meta-data com.google.android.gms.car.application  @xml/automotive_app_desc
+action android.intent.action.MAIN
+action android.media.action.MEDIA_PLAY_FROM_SEARCH
+service io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionService true
+action androidx.media3.session.MediaLibraryService
+action android.media.browse.MediaBrowserService
+action android.intent.action.VIEW
+action androidx.profileinstaller.action.INSTALL_PROFILE
+action androidx.profileinstaller.action.SKIP_FILE
+action androidx.profileinstaller.action.SAVE_PROFILE
+action androidx.profileinstaller.action.BENCHMARK_OPERATION
+automotiveApp
+uses media

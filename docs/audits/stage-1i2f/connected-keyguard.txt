@@ -1,0 +1,3 @@
+original_lock_disabled=true original_animator_scale=0
+regression_lock_disabled=false initial_animator_scale=0
+restored_lock_disabled=true restored_animator_scale=0

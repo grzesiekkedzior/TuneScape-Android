@@ -1,6 +1,8 @@
 package io.github.grzesiekkedzior.tunescape
 
+import android.app.SearchManager
 import android.graphics.Color
+import android.provider.MediaStore
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -28,6 +30,7 @@ import io.github.grzesiekkedzior.tunescape.ui.discover.browseRoute
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesViewModel
 import io.github.grzesiekkedzior.tunescape.ui.navigation.AppViewModel
 import io.github.grzesiekkedzior.tunescape.ui.navigation.TuneScapeAppShell
+import io.github.grzesiekkedzior.tunescape.playback.CarLibraryPolicy
 import io.github.grzesiekkedzior.tunescape.playback.SessionPlaybackController
 import io.github.grzesiekkedzior.tunescape.ui.playback.PlaybackViewModel
 import io.github.grzesiekkedzior.tunescape.ui.playback.StationControl
@@ -72,6 +75,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // A public search intent can prefill the phone form. Only authenticated session
+        // commands may resolve and play a station without the user's confirmation.
+        if (savedInstanceState == null && intent.action == MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH) {
+            intent.getStringExtra(SearchManager.QUERY)?.let(CarLibraryPolicy::searchQuery)?.let(navigation::query)
+        }
         // API 24–25 have white navigation icons. A fixed dark scrim keeps them visible on light themes.
         val navigationScrim = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) Color.DKGRAY else Color.TRANSPARENT
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(navigationScrim))

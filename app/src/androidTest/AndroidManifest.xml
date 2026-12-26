@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <package android:name="io.github.grzesiekkedzior.tunescape" />
+    </queries>
+    <application>
+        <!-- Runs in the test APK's actual UID, outside the target instrumentation process. -->
+        <service android:name="io.github.grzesiekkedzior.tunescape.playback.ExternalBrowserProbeService"
+            android:exported="true" />
+    </application>
+</manifest>

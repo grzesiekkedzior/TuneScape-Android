@@ -45,6 +45,25 @@ internal class PlaybackOperations(
         startSelection(station, selectionRevisions.incrementAndGet())
     }
 
+    /** A browser may prepare a selection without requesting audio. Preserve play intent on a switch. */
+    fun selectFromLibrary(station: RadioStation) {
+        if (released) return
+        if (snapshot.value.playRequested) {
+            play(station)
+            return
+        }
+        if (selected == station && snapshot.value.phase == PlaybackPhase.Paused) return
+        discardAttempt()
+        output.watchNetworkChanges(false)
+        selected = station
+        retries = 0
+        snapshot.value = PlaybackState(
+            station = station.playbackIdentity(),
+            phase = PlaybackPhase.Paused,
+            selectionRevision = selectionRevisions.incrementAndGet(),
+        )
+    }
+
     private fun startSelection(station: RadioStation, revision: Long) {
         discardAttempt()
         selected = station

@@ -1,0 +1,31 @@
+offline clean --console=plain --no-build-cache --warning-mode=all --max-workers=4
+offline assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug assembleRelease bundleRelease
+clean=0
+validation=0
+> Task :app:assembleDebug
+> Task :app:minifyReleaseWithR8
+> Task :app:testDebugUnitTest
+> Task :app:assembleDebugAndroidTest
+> Task :app:lintDebug
+> Task :app:assembleRelease
+> Task :app:bundleRelease
+BUILD SUCCESSFUL in 2m 32s
+offline baseline=16 final=18
+=> ExportedService Exported service does not require permission
+=> UseKtx Use the KTX extension function `Bitmap.scale` instead?
+online clean --console=plain --no-build-cache --warning-mode=all --max-workers=4
+online assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug assembleRelease bundleRelease
+clean=0
+validation=0
+auditResolved=0
+> Task :app:assembleDebug
+> Task :app:testDebugUnitTest
+> Task :app:assembleDebugAndroidTest
+> Task :app:minifyReleaseWithR8
+> Task :app:lintDebug
+> Task :app:assembleRelease
+> Task :app:bundleRelease
+BUILD SUCCESSFUL in 2m 22s
+online baseline=28 final=30
+=> ExportedService Exported service does not require permission
+=> UseKtx Use the KTX extension function `Bitmap.scale` instead?

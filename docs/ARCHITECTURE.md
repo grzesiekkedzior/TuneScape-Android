@@ -228,9 +228,9 @@ MediaController
 
 &#x20;   ↓
 
-MediaSessionService
+PlaybackSessionService (MediaLibraryService)
 
-&#x20;   ├── MediaSession
+&#x20;   ├── MediaLibrarySession
 
 &#x20;   └── ExoPlayer
 
@@ -418,21 +418,23 @@ Proposed dependencies require individual license verification and approval befor
 
 | 1I.2E | Adaptive Dual-Pane Layout |
 
-| 1I.2F | Android Auto Integration |
+| 1I.2F | Android Auto |
 
-| 1I.2G | Sleep Timer |
+| 1J | Sleep Timer |
 
-| 1I.2H | Recently Played |
+| 1K | Recently Played |
 
-| 1I.2I | Favorites Portability |
+| 1L | Favorites Import/Export |
 
-| 1I.4B | About and licensing |
+| 1M | About |
 
-| 1I.5 | Final quality audit |
+| 1N | Update Notification & Release Management |
 
-| 1J | First public release |
+| 1O | Final Validation & Release Preparation |
 
 Station tiles, widgets, recording, equalizer, alarm and additional themes are future-release candidates.
+
+Future release preparation includes a signed Release APK for the existing TuneScape SourceForge project, GitHub Releases and the official website, Google Play distribution, and consideration of F-Droid. Distribution and release-management work belongs to its approved later stages.
 
 
 
@@ -539,6 +541,12 @@ Lifecycle Runtime 2.10.0 restores `UnsafeLifecycleWhenUsage` and `RepeatOnLifecy
 `PlaybackSessionService` owns one `MediaSession`, a controlled `SessionPlayer` and one `ExoPlayerPlaybackEngine` on the main looper. The adapter exposes display metadata and only Play/Pause and Stop. A verified same-app `SessionPlaybackController` may select a station using the private Media3 session command. The service publishes the engine snapshot through per-controller session extras. Playback resources survive an Activity controller disconnect while playback is active. The existing greeting starts no controller or service. [Stage 1D.3 design and verification](stages/STAGE-1D.3.md)
 
 The controller retains the last service snapshot when a connection closes. Consumers use its `connection` flow to decide whether that snapshot is current. The pause-retention timeout is owned by a specific user-paused snapshot and is checked again on the engine's command queue. A continuous interruption uses one five-second suppression deadline even when its reason changes. [Stage 1E verification](stages/STAGE-1E.md)
+
+## Stage 1I.2F Android Auto
+
+The existing playback service now extends `MediaLibraryService` and owns a single `MediaLibrarySession`, the existing `SessionPlayer` adapter and the same ExoPlayer engine. Its exported browser endpoint supports Media3 and the platform media browser protocol. The private phone commands and extras remain restricted to the verified application controller. Android Auto and the mobile Google Assistant receive library capabilities only after package/UID and release signing-certificate verification. System media controls retain transport capabilities. Both the shared platform action mask and each incoming selection callback are constrained by the service's authorization policy. Service-start actions from the Media3 notification carry an in-process-generated capability in immutable pending intents.
+
+The automotive library uses the application-scoped station and Favorites repositories with a bounded in-memory catalog reference set. The host receives opaque IDs, display-safe metadata and local artwork. Only the trusted reference resolution path can select a station through the existing playback owner. The root has Favorites, Popular, Countries and Genres, with limited directory windows and no automatic catalog playback. The car's Now Playing presentation reads the shared session state and uses the existing artwork store when active artwork is requested. [Stage 1I.2F implementation and threat model](stages/STAGE-1I.2F.md)
 
 ## Discover station artwork
 

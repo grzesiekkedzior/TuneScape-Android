@@ -1,0 +1,10 @@
+Android Auto - Desktop Head Unit
+  Build: 2022-03-30-438482292
+  Version: 2.0-windows
+
+List of devices attached
+emulator-5574	device
+
+37
+codePath=/product/priv-app/AndroidAutoStubPrebuilt
+versionName=1.2.565520-stub
