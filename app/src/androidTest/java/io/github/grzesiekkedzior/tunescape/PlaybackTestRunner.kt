@@ -105,6 +105,9 @@ class PlaybackTestRunner : AndroidJUnitRunner() {
 }
 
 internal class PlaybackTestApplication : TuneScapeApplication() {
+    var timerElapsed: Long? = null
+    override fun elapsedMillis() = timerElapsed ?: super.elapsedMillis()
+
     var engineForTest: (() -> ExoPlayerPlaybackEngine)? = null
     @Volatile var stationRepositoryForTest: StationRepository? = null
     @Volatile var stationArtworkForTest: StationArtworkStore? = null

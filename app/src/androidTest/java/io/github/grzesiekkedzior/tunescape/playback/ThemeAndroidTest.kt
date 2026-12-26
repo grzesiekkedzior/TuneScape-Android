@@ -804,6 +804,11 @@ class ThemeAndroidTest {
                         shot("02-playing")
                         openNowPlaying(ui)
                         shot("03-full-player")
+                        if (arguments.getString("sleepEvidence") == "true") {
+                            scenario.onActivity { requireNotNull(app.serviceTimer).start(30) }
+                            ui.await { ui.nodes().any { it.viewIdResourceName == "sleep-indicator" } }
+                            shot("03-timer")
+                        }
                         ui.click("Stop")
                         await { fixture.notifications().isEmpty() }
                         return@withFixture
@@ -811,6 +816,16 @@ class ThemeAndroidTest {
                     awaitDualPane(selected = true)
                     assertAdaptiveTransportTargets(scenario)
                     shot("02-playing")
+                    if (arguments.getString("sleepEvidence") == "true") {
+                        ui.await { ui.nodes().none { it.viewIdResourceName == "sleep-indicator" } }
+                        scenario.onActivity { requireNotNull(app.serviceTimer).start(30) }
+                        ui.await { ui.nodes().any { it.viewIdResourceName == "sleep-indicator" } }
+                        assertAdaptiveTransportTargets(scenario)
+                        shot("02-timer")
+                        scenario.onActivity { requireNotNull(app.serviceTimer).cancel() }
+                        ui.await { ui.nodes().none { it.viewIdResourceName == "sleep-indicator" } }
+                        shot("02-canceled")
+                    }
                     if (overview) {
                         fixture.sample("adaptive-$viewport-$palette", 1)
                         clickPaneControl("Stop")

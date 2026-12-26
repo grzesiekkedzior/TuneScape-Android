@@ -3,6 +3,9 @@ package io.github.grzesiekkedzior.tunescape.ui.playback
 import androidx.annotation.MainThread
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.grzesiekkedzior.tunescape.playback.SleepTimer
+import io.github.grzesiekkedzior.tunescape.playback.SleepDeadline
+import kotlinx.coroutines.flow.StateFlow
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
@@ -54,8 +57,11 @@ internal class PlaybackViewModel(
     private val openSession: () -> PlaybackSessionConnection,
     private val retainedSessionExists: () -> Boolean,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+    private val serviceTimer: () -> SleepTimer? = { null },
+    private val deadline: StateFlow<SleepDeadline?> = MutableStateFlow(null),
+    private val stopRevision: () -> Long = { 0L },
 ) : ViewModel(scope) {
-    private class Selection(val station: RadioStation, var dispatched: Boolean = false)
+    private class Selection(val station: RadioStation, val revision: Long, var dispatched: Boolean = false)
 
     private val presentation = MutableStateFlow(PlaybackPresentation())
     val state = presentation.asStateFlow()
@@ -69,6 +75,25 @@ internal class PlaybackViewModel(
     private var stopping = false
     private var commandFailed = false
 
+    private var requestedMinutes: Int? = null
+
+    fun setSleepTimer(minutes: Int?) {
+        requestedMinutes = minutes
+        if (minutes == null) {
+            serviceTimer()?.cancel()
+        } else if (session == null) {
+            bind()
+        } else if (connection == Connection.Connected) {
+            applyTimer()
+        }
+    }
+
+    private fun applyTimer() {
+        val minutes = requestedMinutes ?: return
+        requestedMinutes = null
+        serviceTimer()?.start(minutes)
+    }
+
     fun attachExisting() {
         if (session == null && retainedSessionExists()) bind()
     }
@@ -81,11 +106,16 @@ internal class PlaybackViewModel(
         return owned.saveFavorite(selection)
     }
 
+    fun deferredPlay(): (RadioStation) -> Unit {
+        val revision = stopRevision()
+        return { station -> if (revision == stopRevision()) play(station) }
+    }
+
     fun play(station: RadioStation) {
         if (stopping || pending?.station?.id == station.id) return
         if (pending == null && connection == Connection.Connected &&
             snapshot?.station?.id == station.id && snapshot?.playRequested == true) return
-        pending = Selection(station)
+        pending = Selection(station, stopRevision())
         recentStation = station
         expectedPlayIntent = null
         commandFailed = false
@@ -150,7 +180,7 @@ internal class PlaybackViewModel(
         }
         session = owned
         observations = viewModelScope.launch {
-            combine(owned.connection, owned.state) { _, _ -> Unit }.collect {
+            combine(owned.connection, owned.state, deadline) { _, _, _ -> Unit }.collect {
                 if (session === owned) update(owned)
             }
         }
@@ -166,10 +196,12 @@ internal class PlaybackViewModel(
             }
             Connection.Connected -> {
                 connection = actual
+                applyTimer()
                 val latest = owned.state.value
                 val changed = latest !== snapshot
                 snapshot = latest
                 if (stopping) return
+                if (pending?.revision?.let { it != stopRevision() } == true) pending = null
                 val selection = pending
                 if (selection != null && !selection.dispatched) {
                     dispatchSelection(owned)
@@ -183,7 +215,7 @@ internal class PlaybackViewModel(
                     clearSelection()
                     return
                 }
-                if (pending == null && latest.phase == PlaybackPhase.Error) {
+                if (pending == null && latest.phase == PlaybackPhase.Error && deadline.value == null) {
                     detach()
                     connection = null
                 }
@@ -219,9 +251,12 @@ internal class PlaybackViewModel(
     }
 
     private fun clearSelection() {
-        detach()
-        connection = null
-        snapshot = null
+        // Keep the existing binding for a timer configured before playback.
+        if (deadline.value == null) {
+            detach()
+            connection = null
+            snapshot = null
+        }
         pending = null
         recentStation = null
         expectedPlayIntent = null
@@ -231,6 +266,7 @@ internal class PlaybackViewModel(
     }
 
     private fun detach() {
+        requestedMinutes = null
         val owned = session
         session = null
         observations?.cancel()

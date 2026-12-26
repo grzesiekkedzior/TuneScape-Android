@@ -34,6 +34,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.saveable.rememberSaveable
+import io.github.grzesiekkedzior.tunescape.playback.SleepDeadline
+import io.github.grzesiekkedzior.tunescape.ui.settings.SleepTimerDialog
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -110,6 +113,8 @@ internal fun TuneScapeAppShell(
     onBrowseRetry: (BrowseSnapshot) -> Unit = {},
     onStationPage: (StationListTarget, PageIntent) -> Unit = { _, _ -> },
     playback: PlaybackPresentation? = null,
+    sleepDeadline: SleepDeadline? = null,
+    onSleepTimer: (Int?) -> Unit = {},
     favorites: FavoritesViewModel? = null,
     onPlayFavorite: ((String) -> Unit)? = null,
     onSaveCurrentFavorite: ((FavoriteSelection) -> Unit)? = null,
@@ -121,6 +126,9 @@ internal fun TuneScapeAppShell(
     onTapFavorite: ((String) -> Unit)? = null,
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
+    var timerOpen by rememberSaveable { mutableStateOf(false) }
+    val openTimer = { timerOpen = true }
+    if (timerOpen) SleepTimerDialog(sleepDeadline, { timerOpen = false }, onSleepTimer)
     val focus = LocalFocusManager.current
     val favoriteState = favorites?.state?.collectAsStateWithLifecycle()?.value
     val favoritePending = favorites?.pending?.collectAsStateWithLifecycle()?.value.orEmpty()
@@ -272,7 +280,10 @@ internal fun TuneScapeAppShell(
                                             )
                                         }
                                     }
-                                    else -> SettingsScreen(settings, onSelectTheme, onSelectInteraction, stationArtwork, onSelectArtwork)
+                                    else -> SettingsScreen(
+                                        settings, onSelectTheme, onSelectInteraction, stationArtwork, onSelectArtwork,
+                                        sleepDeadline, openTimer,
+                                    )
                                 }
                             }
                         }
@@ -302,6 +313,8 @@ internal fun TuneScapeAppShell(
                                 },
                                 control = control,
                                 toggle = onPlayerToggle,
+                                sleepDeadline = sleepDeadline,
+                                openTimer = openTimer,
                                 stop = onPlayerStop.takeIf { player.canStop },
                                 animateWaveform = player.isActivelyPlaying,
                                 allowExpandedFallback = settings.selectedArtwork,

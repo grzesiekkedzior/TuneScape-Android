@@ -1,0 +1,10 @@
+
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest:.
+io.github.grzesiekkedzior.tunescape.playback.CarLibraryAndroidTest:.
+io.github.grzesiekkedzior.tunescape.ui.UiFoundationTest:..
+
+Time: 12.373
+
+OK (4 tests)
+
+

@@ -1,5 +1,7 @@
 package io.github.grzesiekkedzior.tunescape.playback
 
+import android.app.AlarmManager
+import android.os.Handler
 import android.app.PendingIntent
 import android.content.Intent
 import android.graphics.Bitmap
@@ -59,6 +61,7 @@ internal class PlaybackSessionService : MediaLibraryService() {
     private val browsing = MutableStateFlow<Set<MediaSession.ControllerInfo>>(emptySet())
     private var pausedTimeout: Job? = null
     private var retainedPause: PlaybackState? = null
+    private lateinit var timer: SleepTimer
     private var closing = false
     private val app get() = application as TuneScapeApplication
 
@@ -66,7 +69,12 @@ internal class PlaybackSessionService : MediaLibraryService() {
         super.onCreate()
         engine = app.createPlaybackEngine()
         trust = CarControllerTrust(packageManager)
-        adapter = SessionPlayer(this, engine, Looper.getMainLooper()) { libraryCallbacks.cancelSelection() }
+        timer = SleepTimer(app::elapsedMillis, ::scheduleSleep, { app.sleepDeadline.value = it }) {
+            stopSelection()
+            engine.stop()
+        }
+        app.serviceTimer = timer
+        adapter = SessionPlayer(this, engine, Looper.getMainLooper(), ::stopSelection) { libraryCallbacks.cancelSelection() }
         notificationActions = SessionNotificationActions(this)
         setMediaNotificationProvider(notificationActions)
         libraryCallbacks = CarLibraryCallbacks(scope, CarStationLibrary(app), adapter,
@@ -138,6 +146,26 @@ internal class PlaybackSessionService : MediaLibraryService() {
         return START_NOT_STICKY
     }
 
+    // Handler uses uptime. The non-waking alarm also checks elapsed time after suspend.
+    private fun scheduleSleep(delayMillis: Long, checkDeadline: () -> Unit): ScheduledPlaybackTask {
+        val handler = Handler(Looper.getMainLooper())
+        val alarms = getSystemService(AlarmManager::class.java)
+        val callback = Runnable(checkDeadline)
+        val alarm = AlarmManager.OnAlarmListener { callback.run() }
+        handler.postDelayed(callback, delayMillis)
+        alarms.set(AlarmManager.ELAPSED_REALTIME, app.elapsedMillis() + delayMillis, "SleepTimer", alarm, handler)
+        return ScheduledPlaybackTask {
+            handler.removeCallbacks(callback)
+            alarms.cancel(alarm)
+        }
+    }
+
+    private fun stopSelection() {
+        app.playbackStopRevision++
+        timer.cancel()
+        libraryCallbacks.cancelSelection()
+    }
+
     override fun onTaskRemoved(rootIntent: Intent?) {
         if (!engine.state.value.playRequested) {
             engine.stop()
@@ -147,6 +175,8 @@ internal class PlaybackSessionService : MediaLibraryService() {
 
     override fun onDestroy() {
         closing = true
+        app.serviceTimer = null
+        timer.cancel()
         app.hasRetainedPlaybackSession = false
         scope.cancel()
         libraryCallbacks.cancelSelection()
@@ -310,8 +340,8 @@ internal class PlaybackSessionService : MediaLibraryService() {
 
             if (customCommand == PlaybackSessionProtocol.stopSelection) {
                 if (!args.isEmpty) return immediateFuture(SessionResult(SessionError.ERROR_BAD_VALUE))
+                stopSelection()
                 val applied = SettableFuture.create<SessionResult>()
-                libraryCallbacks.cancelSelection()
                 // Idle controllers may lack COMMAND_STOP while an authorized selection is queued.
                 engine.stopAndConfirm { applied.set(SessionResult(SessionResult.RESULT_SUCCESS)) }
                 return applied

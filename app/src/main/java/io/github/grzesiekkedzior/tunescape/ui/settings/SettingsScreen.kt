@@ -1,5 +1,6 @@
 package io.github.grzesiekkedzior.tunescape.ui.settings
 
+import io.github.grzesiekkedzior.tunescape.playback.SleepDeadline
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -57,6 +58,8 @@ internal fun SettingsScreen(
     onInteraction: ((StationInteraction) -> Unit)?,
     artwork: StationArtworkStore? = null,
     onArtwork: ((Boolean) -> Unit)? = null,
+    sleepDeadline: SleepDeadline? = null,
+    openTimer: () -> Unit = {},
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     var interactionExpanded by rememberSaveable { mutableStateOf(false) }
@@ -114,6 +117,10 @@ internal fun SettingsScreen(
         }
         Spacer(Modifier.height(12.dp))
         ScreenSectionHeader(stringResource(R.string.playback_settings))
+        SettingsLine(
+            stringResource(R.string.sleep_timer), remainingTime(sleepDeadline),
+            Modifier.testTag("sleep-timer").clickable(role = Role.Button, onClick = openTimer),
+        )
         val mode = settings.selectedInteraction
         val modeLabel = stringResource(mode.label)
         SettingsLine(

@@ -58,7 +58,10 @@ class MainActivity : ComponentActivity() {
         viewModelFactory {
             initializer {
                 val app = application as TuneScapeApplication
-                PlaybackViewModel({ SessionPlaybackController(app) }, { app.hasRetainedPlaybackSession })
+                PlaybackViewModel({ SessionPlaybackController(app) }, { app.hasRetainedPlaybackSession },
+                    serviceTimer = { app.serviceTimer }, deadline = app.sleepDeadline,
+                    stopRevision = { app.playbackStopRevision },
+                )
             }
         }
     }
@@ -128,7 +131,7 @@ class MainActivity : ComponentActivity() {
                 player.rowTapControl(id)
             } else player.rowControl(id)
             when (control) {
-                StationControl.Play -> favorites.playSaved(id, playback::play)
+                StationControl.Play -> favorites.playSaved(id, playback.deferredPlay())
                 null -> Unit
                 else -> {
                     favorites.cancelPlayLookup()
@@ -141,6 +144,7 @@ class MainActivity : ComponentActivity() {
             val popular by discover.state.collectAsStateWithLifecycle()
             val search by discover.searchState.collectAsStateWithLifecycle()
             val browse by catalog.state.collectAsStateWithLifecycle()
+            val deadline by (application as TuneScapeApplication).sleepDeadline.collectAsStateWithLifecycle()
             val player by playback.state.collectAsStateWithLifecycle()
             val settings by settingsRepository.state.collectAsStateWithLifecycle()
             val theme = ThemeSpecifications.resolve(settings.selectedTheme, isSystemInDarkTheme())
@@ -149,6 +153,8 @@ class MainActivity : ComponentActivity() {
                 TuneScapeAppShell(
                     navigation, popular = popular, onPopularRetry = discover::retry,
                     playback = player,
+                    sleepDeadline = deadline,
+                    onSleepTimer = playback::setSleepTimer,
                     settings = settings,
                     onSelectTheme = settingsRepository::selectTheme,
                     onSelectInteraction = settingsRepository::selectStationInteraction,

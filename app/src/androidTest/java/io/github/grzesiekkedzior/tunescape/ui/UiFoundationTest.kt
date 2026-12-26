@@ -306,6 +306,54 @@ class UiFoundationTest {
     }
 
     @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+    @Test
+    fun idleSettingsStartsReplacesAndCancelsServiceTimerAcrossRecreation() {
+        val app = instrumentation.targetContext.applicationContext as io.github.grzesiekkedzior.tunescape.PlaybackTestApplication
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            clickText("Settings")
+            click("sleep-timer") { it.viewIdResourceName == "sleep-timer" }
+            text("Off")
+            clickText("5 min")
+            clickText("Start")
+            node("five minute timer") { app.sleepDeadline.value != null && it.viewIdResourceName == "sleep-timer" }
+            val first = requireNotNull(app.sleepDeadline.value)
+            assertTrue(first.remainingSeconds(SystemClock.elapsedRealtime()) in 290L..300L)
+            assertFalse(app.hasRetainedPlaybackSession)
+            scenario.recreate()
+            assertEquals(first, app.sleepDeadline.value)
+            click("sleep-timer") { it.viewIdResourceName == "sleep-timer" }
+            clickText("15 min")
+            clickText("Replace")
+            node("replacement") { app.sleepDeadline.value?.elapsedMillis?.let { end ->
+                end >= first.elapsedMillis + 600_000L
+            } == true && it.viewIdResourceName == "sleep-timer" }
+            click("sleep-timer") { it.viewIdResourceName == "sleep-timer" }
+            clickText("Cancel timer")
+            node("inactive") { app.sleepDeadline.value == null && it.viewIdResourceName == "sleep-timer" }
+            assertFalse(app.hasRetainedPlaybackSession)
+        }
+    }
+
+    @Test
+    fun settingsAndPlayerShareTimerControlsAndHideInactiveIndicator() {
+        val model = AppViewModel()
+        model.primary(Primary.Settings)
+        show(UiFixture.content, model) { scenario ->
+            click("sleep-timer") { it.viewIdResourceName == "sleep-timer" }
+            clickText("15 min")
+            clickText("Start")
+            node("active timer") { it.text?.toString()?.matches(Regex("1[45]:[0-5][0-9]")) == true }
+            click("open-player") { it.viewIdResourceName == "open-player" }
+            click("sleep-indicator") { it.viewIdResourceName == "sleep-indicator" }
+            clickText("Replace")
+            click("sleep-indicator") { it.viewIdResourceName == "sleep-indicator" }
+            clickText("Cancel timer")
+            awaitLayoutFrame(scenario)
+            text("Now Playing")
+            assertTrue(visibleNodes().none { it.viewIdResourceName == "sleep-indicator" })
+        }
+    }
+
     private fun show(
         content: AppContent,
         navigation: AppViewModel = AppViewModel(),
@@ -326,7 +374,19 @@ class UiFoundationTest {
                     CompositionLocalProvider(LocalDensity provides Density(density.density, scale.floatValue)) {
                         TuneScapeTheme {
                             Box(Modifier.semantics { testTagsAsResourceId = true }) {
-                                TuneScapeAppShell(navigation, fixture.value, onStation, {}, onToggle, onStop)
+                                val timer = androidx.compose.runtime.remember {
+                                    mutableStateOf<io.github.grzesiekkedzior.tunescape.playback.SleepDeadline?>(null)
+                                }
+                                TuneScapeAppShell(navigation, fixture.value, onStation, {}, onToggle, onStop,
+                                    sleepDeadline = timer.value,
+                                    onSleepTimer = { minutes ->
+                                        timer.value = minutes?.let {
+                                            io.github.grzesiekkedzior.tunescape.playback.SleepDeadline(
+                                                android.os.SystemClock.elapsedRealtime() + it * 60_000L,
+                                            )
+                                        }
+                                    })
+
                             }
                         }
                     }

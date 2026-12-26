@@ -281,7 +281,20 @@ class PlaybackViewModelTest {
         }
     }
 
+    @Test
+    fun expiryRetiresPendingFavoriteAndBindingBeforeEitherCanPlay() = controlled {
+        val delayed = model.deferredPlay()
+        model.play(station("a"))
+        val owned = sessions.single()
+        revision++
+        delayed(station("b"))
+        owned.connection.value = Connection.Connected
+        model.state.first { it.station == null && owned.calls.isNotEmpty() }
+        assertEquals(listOf("close"), owned.calls)
+    }
+
     private class Fixture(caller: CoroutineScope) {
+        var revision = 0L
         val store = ViewModelStore()
         val sessions = mutableListOf<ConnectionFixture>()
         var retained = false
@@ -291,6 +304,8 @@ class PlaybackViewModelTest {
                     { ConnectionFixture().also(sessions::add) },
                     { retained },
                     CoroutineScope(caller.coroutineContext + SupervisorJob(caller.coroutineContext[Job])),
+
+                    stopRevision = { revision },
                 )
             }
         })[PlaybackViewModel::class]

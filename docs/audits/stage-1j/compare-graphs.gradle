@@ -1,0 +1,44 @@
+gradle.projectsEvaluated {
+    def target = gradle.rootProject.project(':app')
+    target.tasks.register('compareStageGraphs') {
+        doLast {
+            def output = new File(System.getProperty("stageDir"))
+            output.mkdirs()
+            def graph = { String key, configuration, boolean includeArtifacts ->
+                def lines = configuration.incoming.resolutionResult.allDependencies.collect { dep ->
+                    if (!(dep instanceof org.gradle.api.artifacts.result.ResolvedDependencyResult)) {
+                        throw new GradleException("Unresolved dependency in " + key)
+                    }
+                    dep.from.id.displayName + "\t" + dep.requested.displayName + "\t" + dep.selected.id.displayName
+                }.sort()
+                new File(output, key + ".txt").text = lines.join("\n") + "\n"
+                if (includeArtifacts) {
+                    def hashes = configuration.incoming.artifactView { view ->
+                        view.componentFilter { id -> id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier }
+                    }.artifacts.artifacts.collect { artifact ->
+                        def sha = java.security.MessageDigest.getInstance("SHA-256")
+                        artifact.file.withInputStream { input ->
+                            def block = new byte[65536]
+                            for (int count = input.read(block); count > 0; count = input.read(block)) {
+                                sha.update(block, 0, count)
+                            }
+                        }
+                        artifact.id.componentIdentifier.displayName + "\t" + artifact.file.name + "\t" + sha.digest().encodeHex()
+                    }.sort()
+                    new File(output, key + ".artifacts.tsv").text = hashes.join("\n") + "\n"
+                }
+            }
+            graph("appBuildscript", target.buildscript.configurations.classpath, false)
+            graph("rootBuildscript", gradle.rootProject.buildscript.configurations.classpath, false)
+            ["debug", "debugUnitTest", "debugAndroidTest", "release"].each { variant ->
+                ["CompileClasspath","RuntimeClasspath"].each { kind ->
+                    def key = variant + kind
+                    graph(key, target.configurations.getByName(key), true)
+                }
+            }
+            ["kotlinCompilerClasspath", "kotlinCompilerPluginClasspathDebug", "kotlinCompilerPluginClasspathRelease"].each {
+                graph(it, target.configurations.getByName(it), false)
+            }
+        }
+    }
+}

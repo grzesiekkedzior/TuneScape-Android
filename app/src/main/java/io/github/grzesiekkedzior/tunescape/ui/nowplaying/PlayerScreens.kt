@@ -19,6 +19,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import io.github.grzesiekkedzior.tunescape.playback.SleepDeadline
+import io.github.grzesiekkedzior.tunescape.ui.settings.SleepIndicator
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -163,6 +165,8 @@ internal fun NowPlaying(
     stop: (() -> Unit)?,
     animateWaveform: Boolean = false,
     allowExpandedFallback: Boolean = true,
+    sleepDeadline: SleepDeadline? = null,
+    openTimer: () -> Unit = {},
     persistentPane: Boolean = false,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().surfaceDetails(UiVisuals.components.nowPlaying, UiColors.divider)
@@ -172,6 +176,7 @@ internal fun NowPlaying(
             maxOf(Metrics.largeArtwork, maxHeight * .48f))
         Column(Modifier.fillMaxSize()) {
             DetailHeader(stringResource(R.string.now_playing), onBack, R.string.close_now_playing)
+            if (sleepDeadline != null) SleepIndicator(sleepDeadline, openTimer)
             if (persistentPane) {
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                     // The transport and waveform stay outside this independent details viewport.

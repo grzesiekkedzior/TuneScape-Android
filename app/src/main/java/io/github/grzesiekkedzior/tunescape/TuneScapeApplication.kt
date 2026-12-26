@@ -1,6 +1,10 @@
 package io.github.grzesiekkedzior.tunescape
 
 import android.app.Application
+import android.os.SystemClock
+import io.github.grzesiekkedzior.tunescape.playback.SleepDeadline
+import io.github.grzesiekkedzior.tunescape.playback.SleepTimer
+import kotlinx.coroutines.flow.MutableStateFlow
 import android.content.ComponentCallbacks2
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
@@ -16,6 +20,12 @@ import kotlinx.coroutines.SupervisorJob
 /** Composition root for shared settings, catalog, favorites, artwork and service-owned playback. */
 internal open class TuneScapeApplication : Application() {
     // Both the playback service and the Activity run on this process's main looper.
+    // Invalidate phone selections still awaiting a database lookup or controller binding.
+    var playbackStopRevision = 0L
+    var serviceTimer: SleepTimer? = null
+    val sleepDeadline = MutableStateFlow<SleepDeadline?>(null)
+    open fun elapsedMillis(): Long = SystemClock.elapsedRealtime()
+
     var hasRetainedPlaybackSession = false
 
     private val artwork = lazy { StationArtworkStore(cache = { cacheDir }, initiallyEnabled = false) }

@@ -391,6 +391,40 @@ class PlaybackSessionAndroidTest {
         }
     }
 
+    @Test
+    fun sleepDeadlineStopsSharedSessionAfterRecreationAndActivityClose() = runBlocking<Unit> {
+        withService { scenario, radio, engines ->
+            val server = radio.server()
+            server.enqueue(icyResponse("Night"))
+            val first = connect(scenario)
+            await(first) { it.phase == PlaybackPhase.Idle }
+            onMain { first.play(RadioStation("a", "Test station", radio.url(server, "live"))) }
+            await(first) { it.phase == PlaybackPhase.Playing }
+            val platform = platformController()
+            val observer = onMain {
+                requireNotNull(app.serviceTimer).start(5)
+                SessionPlaybackController(app)
+            }
+            try {
+                await(observer) { it.phase == PlaybackPhase.Playing }
+                val end = requireNotNull(app.sleepDeadline.value)
+                scenario.recreate()
+                assertEquals(end, app.sleepDeadline.value)
+                scenario.close()
+                onMain {
+                    app.timerElapsed = end.elapsedMillis
+                    assertTrue(requireNotNull(app.serviceTimer).expireIfDue())
+                }
+                await(observer) { it.phase == PlaybackPhase.Idle && it.station == null }
+                awaitCondition { onMain { engines.single().state.value.phase == PlaybackPhase.Idle } }
+                awaitCondition { platform.playbackState?.state != android.media.session.PlaybackState.STATE_PLAYING }
+                assertNull(app.sleepDeadline.value)
+            } finally {
+                onMain { app.timerElapsed = null; observer.close() }
+            }
+        }
+    }
+
     private suspend fun withService(
         test: suspend (ActivityScenario<MainActivity>, ControlledRadio, List<ExoPlayerPlaybackEngine>) -> Unit,
     ) {

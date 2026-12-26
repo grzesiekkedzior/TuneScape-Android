@@ -510,8 +510,41 @@ class PlaybackOperationsTest {
         override fun release() { releases++ }
     }
 
+    @Test
+    fun sleepExpiryStopsCurrentStationAfterPauseAndCancelsRetry() = withMachine { engine, output, clock ->
+        val timer = SleepTimer({ clock.elapsed }, clock::schedule, {}, engine::stop)
+        timer.start(5)
+        assertEquals(PlaybackState(), engine.state.value)
+        clock.advance(299_000)
+        engine.play(a)
+        engine.pause()
+        engine.resume()
+        engine.play(b)
+        engine.failed(output.current, PlaybackFailure(Kind.ConnectionFailure))
+        clock.advance(1_000)
+        assertEquals(PlaybackState(), engine.state.value)
+        clock.advance(60_000)
+        assertEquals(0, clock.pending)
+        assertEquals(PlaybackState(), engine.state.value)
+    }
+
+    @Test
+    fun sleepExpiryDuringBufferingRejectsLateAudio() = withMachine { engine, output, clock ->
+        val timer = SleepTimer({ clock.elapsed }, clock::schedule, {}, engine::stop)
+        timer.start(5)
+        clock.advance(299_999)
+        engine.play(a)
+        val generation = output.current
+        engine.opened(generation, StreamTransport.Http)
+        clock.advance(1)
+        advance(engine, generation)
+        assertEquals(PlaybackState(), engine.state.value)
+        assertEquals(0, clock.pending)
+    }
+
     private class Clock {
-        private var elapsed = 0L
+        var elapsed = 0L
+            private set
         private val timers = mutableListOf<Timer>()
         val lastAction: () -> Unit get() = timers.last().run
         val pending: Int get() = timers.count { !it.canceled }

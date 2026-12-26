@@ -22,6 +22,7 @@ internal class SessionPlayer(
     private val context: Context,
     private val owner: ExoPlayerPlaybackEngine,
     looper: Looper,
+    private val stopRequested: () -> Unit,
     private val transportRequested: () -> Unit,
 ) : SimpleBasePlayer(looper) {
     private var resolvedSelection: Pair<MediaItem, RadioStation>? = null
@@ -93,6 +94,7 @@ internal class SessionPlayer(
 
     override fun handleStop(): ListenableFuture<*> {
         transportRequested()
+        stopRequested()
         owner.stop()
         return immediateVoidFuture()
     }

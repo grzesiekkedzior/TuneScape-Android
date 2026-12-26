@@ -1,0 +1,10 @@
+> Task :app:minifyReleaseWithR8
+> Task :app:assembleRelease
+> Task :app:bundleRelease
+BUILD SUCCESSFUL in 4m 33s
+BUILD SUCCESSFUL in 15s
+> Task :app:minifyReleaseWithR8
+> Task :app:assembleRelease
+> Task :app:bundleRelease
+BUILD SUCCESSFUL in 5m 40s
+BUILD SUCCESSFUL in 9s

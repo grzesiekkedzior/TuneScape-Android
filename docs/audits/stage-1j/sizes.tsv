@@ -1,0 +1,6 @@
+File	BaselineBytes	CurrentBytes	Delta	SameOfflineOnline	SHA256
+app-debug.apk	17471651	17507987	36336	True	25c07b7ab0e6f1e5c29ad6720d57ca3e6ad83abd7bb22be3ac8d818b45cff911
+app-debug-androidTest.apk		2788405	n/a	True	e9811ac2fa14f87f08d38c9f24b406d27aee4c26ed3b1b533cbacf2d2deb13bc
+app-release-unsigned.apk	4748404	4768392	19988	True	9e10eed1f7abbcc2ef2cee0d394d303a811373ddf74569ee16018586fbe90801
+app-release.aab	7893602	7912214	18612	True	b122ccb9f592c969347fce242289ddfda2bbe5dfd138057f0dc3e407f4f2fc0b
+mapping.txt		44799904	n/a	True	b9b562e5ba71b2adf0a07357cbe9e03bc7d3f108ddbde4fe49101a2f5b049c14

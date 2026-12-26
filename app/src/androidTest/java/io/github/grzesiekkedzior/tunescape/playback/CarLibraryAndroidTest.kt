@@ -117,6 +117,48 @@ class CarLibraryAndroidTest {
     }
 
     @Test
+    fun browserPlaybackSharesPhoneDeadlineAndExplicitStopDisarmsIt() = runBlocking<Unit> {
+        fixture { fixture ->
+            val browser = browser()
+            try {
+                val item = children(browser, CarLibraryPolicy.POPULAR).first()
+                repeat(2) { fixture.firstServer.enqueue(tone()) }
+                main {
+                    requireNotNull(app.serviceTimer).start(5)
+                    browser.setMediaItem(item)
+                    browser.prepare()
+                    browser.play()
+                }
+                fixture.await(fixture.first.id, PlaybackPhase.Playing)
+                val end = requireNotNull(app.sleepDeadline.value)
+                main(browser::pause)
+                fixture.await(fixture.first.id, PlaybackPhase.Paused)
+                assertEquals(end, app.sleepDeadline.value)
+                main(browser::play)
+                fixture.await(fixture.first.id, PlaybackPhase.Playing)
+                main {
+                    app.timerElapsed = end.elapsedMillis
+                    requireNotNull(app.serviceTimer).expireIfDue()
+                    app.timerElapsed = null
+                }
+                fixture.await(null, PlaybackPhase.Idle)
+                awaitCondition { main { !browser.isPlaying && browser.currentMediaItem == null } }
+                assertNull(app.sleepDeadline.value)
+                main { requireNotNull(app.serviceTimer).start(15) }
+                fixture.secondServer.enqueue(tone())
+                val next = children(browser, CarLibraryPolicy.POPULAR)[1]
+                main { browser.setMediaItem(next); browser.prepare(); browser.play() }
+                fixture.await(fixture.second.id, PlaybackPhase.Playing)
+                main(browser::stop)
+                fixture.await(null, PlaybackPhase.Idle)
+                assertNull(app.sleepDeadline.value)
+            } finally {
+                main { app.timerElapsed = null; browser.release() }
+            }
+        }
+    }
+
+    @Test
     fun modernLibraryBrowsingFavoritesSearchAndTransportShareOneOwner() = runBlocking {
         val live = "Radio 🎶 ".repeat(40)
         assertEquals(sanitizeIcyTitle(live), safeCarText(live))
