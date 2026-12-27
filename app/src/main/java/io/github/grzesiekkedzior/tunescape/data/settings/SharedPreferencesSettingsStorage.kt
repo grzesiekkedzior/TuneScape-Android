@@ -34,7 +34,12 @@ internal class SharedPreferencesSettingsStorage(
     @WorkerThread
     override fun commitArtwork(enabled: Boolean): Boolean = commitValue(ARTWORK_ENABLED_KEY, enabled)
 
-    private fun commitValue(key: String, value: Any): Boolean {
+    @WorkerThread
+    fun readValue(key: String): Any? = preferences.all[key]
+
+    @WorkerThread
+    @Synchronized
+    fun commitValue(key: String, value: Any): Boolean {
         val editor = preferences.edit()
         // SharedPreferences can retain a failed edit in memory and include it in a later disk write.
         for ((dirtyKey, confirmedValue) in unconfirmed) {

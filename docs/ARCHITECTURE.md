@@ -430,7 +430,7 @@ Proposed dependencies require individual license verification and approval befor
 
 | 1N | Update Notification & Release Management |
 
-| 1O | Final Validation & Release Preparation |
+| 1O | Final Validation & Release Preparation (including public Android GitHub Releases verification) |
 
 Station tiles, widgets, recording, equalizer, alarm and additional themes are future-release candidates.
 
@@ -632,5 +632,17 @@ The store owns artwork generations, admission and cache maintenance. Disabling o
 
 Settings owns the saved About route and restores its scroll position. About handles nested
 back actions inside the existing pane. Local documents use the application assets and IO
-dispatcher. Only the two project buttons dispatch browser intents. The playback service,
+dispatcher. The project buttons and the explicit update Download action dispatch browser intents. The playback service,
 catalog and user stores have no dependency on this route. See [Stage 1M](stages/STAGE-1M.md).
+
+## Optional release checks
+
+[Stage 1N](stages/STAGE-1N.md) adds an application-scoped coordinator for the phone UI.
+Startup and About make zero update requests by default. The opt-in permits one foreground
+GitHub Releases request per 24 hours after a delay. A manual check bypasses that interval.
+The update client has its own fixed HTTPS endpoint and never follows redirects.
+GitHub can see the caller IP and the app version. A separate local preferences file
+stores consent, attempt time and the skipped version. The UI displays bounded plain text
+and sends only a validated Android release page to the browser on explicit action.
+The catalog, artwork and playback transports retain their separate policies.
+Stage 1O must verify the live endpoint after the Android repository becomes public.

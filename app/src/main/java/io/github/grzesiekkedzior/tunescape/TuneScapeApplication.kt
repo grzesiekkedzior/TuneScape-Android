@@ -1,6 +1,10 @@
 package io.github.grzesiekkedzior.tunescape
 
 import android.app.Application
+import io.github.grzesiekkedzior.tunescape.data.updates.GitHubReleases
+import io.github.grzesiekkedzior.tunescape.data.updates.UpdateCoordinator
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import android.os.SystemClock
 import io.github.grzesiekkedzior.tunescape.playback.SleepDeadline
 import io.github.grzesiekkedzior.tunescape.playback.SleepTimer
@@ -34,6 +38,16 @@ internal open class TuneScapeApplication : Application() {
 
     open val stationRepository: StationRepository by lazy {
         RadioBrowserStationRepository(BuildConfig.VERSION_NAME)
+    }
+
+    open val updates by lazy {
+        val storage = SharedPreferencesSettingsStorage(this, "tunescape_updates")
+        val releases by lazy { GitHubReleases() }
+        UpdateCoordinator(
+            CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+            storage::readValue, storage::commitValue,
+            { withContext(Dispatchers.IO) { releases.latest() } },
+        )
     }
 
     val history by lazy { RecentlyPlayedRepository(this) }

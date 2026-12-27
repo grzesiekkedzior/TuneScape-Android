@@ -1,6 +1,11 @@
 package io.github.grzesiekkedzior.tunescape.data.settings
 
 import android.content.Context
+import io.github.grzesiekkedzior.tunescape.data.updates.CheckResult
+import io.github.grzesiekkedzior.tunescape.data.updates.Release
+import io.github.grzesiekkedzior.tunescape.data.updates.UpdateCoordinator
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.delay
 import android.os.Build
 import android.os.StrictMode
 import androidx.test.core.app.ActivityScenario
@@ -193,6 +198,44 @@ class SettingsStorageAndroidTest {
         assertEquals(AppSettings(ThemeId.Nordic, StationInteraction.PlayButtonOnly), settings.state.value.confirmed)
         assertEquals(SettingsSource.Stored, settings.state.value.source)
         assertEquals(SettingsSource.Stored, settings.state.value.interactionSource)
+    }
+
+    @Test
+    fun updateOptInAndAutomaticAttemptSurviveRestartWithoutStartupTrafficByDefault() = runBlocking<Unit> {
+        val calls = AtomicInteger()
+        fun create(): UpdateCoordinator {
+            val storage = SharedPreferencesSettingsStorage(app, name)
+            return UpdateCoordinator(CoroutineScope(scope.coroutineContext + Dispatchers.Main.immediate),
+                storage::readValue, storage::commitValue, {
+                    calls.incrementAndGet()
+                    Release("v1.0.1", "Patch", "")
+                }, startupDelay = 50)
+        }
+        val updates = create()
+        app.testUpdates = updates
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                withTimeout(5000) { updates.state.first { !it.saving } }
+                delay(250)
+                assertFalse(updates.state.value.automatic)
+                assertEquals(0, calls.get())
+                scenario.onActivity { updates.setAutomatic(true) }
+                withTimeout(5000) { updates.state.first { it.result is CheckResult.Available } }
+                scenario.onActivity { updates.dismiss() }
+            }
+            val restored = create()
+            app.testUpdates = restored
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                assertTrue(withTimeout(5000) { restored.state.first { !it.saving } }.automatic)
+                delay(250)
+                assertEquals(1, calls.get())
+                scenario.onActivity { restored.setAutomatic(false) }
+                withTimeout(5000) { restored.state.first { !it.saving } }
+            }
+            assertFalse(withTimeout(5000) { create().state.first { !it.saving } }.automatic)
+        } finally {
+            app.testUpdates = null
+        }
     }
 
     private fun repository() = SettingsRepository(SharedPreferencesSettingsStorage(app, name), scope)

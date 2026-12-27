@@ -33,7 +33,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
-internal const val PROJECT_URL = "https://github.com/grzesiekkedzior/TuneScape-Android"
+internal const val PROJECT_URL = io.github.grzesiekkedzior.tunescape.data.updates.PROJECT_URL
 
 internal val notices = listOf(
     "credits.txt", "modules.txt", "androidx-LICENSE.txt", "source-attributions.txt",
@@ -61,6 +61,7 @@ internal fun AboutScreen(close: () -> Unit) {
                 R.string.privacy -> LazyColumn {
                     item { Paragraph(stringResource(R.string.privacy_details)) }
                 }
+                R.string.updates -> UpdateSettings()
                 R.string.license -> Documents(listOf("LICENSE"))
                 else -> Documents(notices)
             }
@@ -84,7 +85,7 @@ private fun AboutMenu(open: (Int) -> Unit) {
         }
         item { ProjectLink(R.string.project_source, PROJECT_URL) }
         item { ProjectLink(R.string.project_issue, "$PROJECT_URL/issues") }
-        items(listOf(R.string.license, R.string.third_party, R.string.privacy)) { title ->
+        items(listOf(R.string.license, R.string.third_party, R.string.privacy, R.string.updates)) { title ->
             SettingsLine(stringResource(title), if (title == R.string.license) stringResource(R.string.license_value) else "",
                 Modifier.clickable(role = Role.Button) { open(title) })
         }
@@ -95,15 +96,19 @@ private fun AboutMenu(open: (Int) -> Unit) {
 private fun ProjectLink(label: Int, url: String) {
     val context = LocalContext.current
     SettingsLine(stringResource(label), stringResource(R.string.app_name),
-        Modifier.clickable(role = Role.Button) {
-            try {
-                context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addCategory(Intent.CATEGORY_BROWSABLE))
-            } catch (_: ActivityNotFoundException) {
-                Toast.makeText(context, R.string.browser_missing, Toast.LENGTH_LONG).show()
-            } catch (_: SecurityException) {
-                Toast.makeText(context, R.string.browser_missing, Toast.LENGTH_LONG).show()
-            }
-        })
+        Modifier.clickable(role = Role.Button) { context.openProjectPage(url) })
+}
+
+internal fun android.content.Context.openProjectPage(url: String): Boolean {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addCategory(Intent.CATEGORY_BROWSABLE))
+        return true
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(this, R.string.browser_missing, Toast.LENGTH_LONG).show()
+    } catch (_: SecurityException) {
+        Toast.makeText(this, R.string.browser_missing, Toast.LENGTH_LONG).show()
+    }
+    return false
 }
 
 @Composable

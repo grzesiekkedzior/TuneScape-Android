@@ -6,5 +6,22 @@
     <string name="browser_missing">No browser could open this link.</string>
     <string name="third_party">Third-party licenses</string>
     <string name="read_failed">Unable to read the bundled document.</string>
-    <string name="privacy_details">TuneScape sends catalog requests, including search terms and filters, to Radio Browser. When you play a station, your device contacts its stream servers and may follow redirects. When artwork is enabled, TuneScape downloads images from external hosts and caches them locally. Each server can see your IP address and the requested resource.\n\nFavorites, listening history and settings are stored on your device. TuneScape includes no analytics or telemetry. Opening a project link sends the address to your browser.</string>
+    <string name="privacy_details">TuneScape sends catalog requests, including search terms and filters, to Radio Browser. When you play a station, your device contacts its stream servers and may follow redirects. When artwork is enabled, TuneScape downloads images from external hosts and caches them locally. Each server can see your IP address and the requested resource.\n\nFavorites, listening history and settings are stored on your device. TuneScape includes no analytics or telemetry. Update checks are off by default. Checking manually or enabling automatic checks sends GitHub your IP address, the app version and a request for the latest public release. Automatic checks run at most once every 24 hours while the app is open. Your preferences, last automatic attempt and skipped version stay in local settings. Opening a release or project link sends the address to your browser.</string>
+    <string name="updates">Updates</string>
+    <string name="installed_version">Installed version</string>
+    <string name="automatic_updates">Automatic update checks</string>
+    <string name="automatic_details">Check GitHub at startup, at most once a day. Downloads open in your browser.</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="checking_updates">Checking for updates…</string>
+    <string name="update_available">Update available</string>
+    <string name="latest_version">Latest version</string>
+    <string name="update_notes">What\'s new</string>
+    <string name="empty_notes">No release notes provided.</string>
+    <string name="update_current">You are up to date.</string>
+    <string name="update_failed">Unable to check for updates.</string>
+    <string name="update_later">Later</string>
+    <string name="update_skip">Skip version</string>
+    <string name="update_download">Download</string>
+    <string name="update_close">Close</string>
+    <string name="update_save_failed">Unable to save update settings. Please try again.</string>
 </resources>

@@ -1,6 +1,7 @@
 package io.github.grzesiekkedzior.tunescape
 
 import android.app.Activity
+import io.github.grzesiekkedzior.tunescape.data.updates.UpdateCoordinator
 import android.app.Application
 import android.content.Context
 import android.os.Build
@@ -105,6 +106,8 @@ class PlaybackTestRunner : AndroidJUnitRunner() {
 }
 
 internal class PlaybackTestApplication : TuneScapeApplication() {
+    @Volatile var testUpdates: UpdateCoordinator? = null
+    override val updates get() = testUpdates ?: super.updates
     var timerElapsed: Long? = null
     override fun elapsedMillis() = timerElapsed ?: super.elapsedMillis()
 

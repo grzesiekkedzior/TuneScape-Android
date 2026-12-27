@@ -1,6 +1,7 @@
 package io.github.grzesiekkedzior.tunescape
 
 import android.app.SearchManager
+import io.github.grzesiekkedzior.tunescape.ui.settings.UpdateDialog
 import android.graphics.Color
 import android.provider.MediaStore
 import android.os.Build
@@ -74,9 +75,17 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private val updates get() = (application as TuneScapeApplication).updates
+
+    override fun onStop() {
+        updates.setForeground(false)
+        super.onStop()
+    }
+
     override fun onStart() {
         super.onStart()
         playback.attachExisting()
+        updates.setForeground(true)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -153,6 +162,7 @@ class MainActivity : ComponentActivity() {
             val theme = ThemeSpecifications.resolve(settings.selectedTheme, isSystemInDarkTheme())
             LaunchedEffect(theme.systemBars) { updateSystemBars(theme.systemBars) }
             TuneScapeTheme(theme) {
+                UpdateDialog(updates)
                 TuneScapeAppShell(
                     navigation, popular = popular, onPopularRetry = discover::retry,
                     playback = player,

@@ -1,6 +1,8 @@
 package io.github.grzesiekkedzior.tunescape.playback
 
 import android.app.NotificationManager
+import io.github.grzesiekkedzior.tunescape.data.updates.Release
+import io.github.grzesiekkedzior.tunescape.data.updates.UpdateCoordinator
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
@@ -115,6 +117,81 @@ class ThemeAndroidTest {
     fun releaseSettings() {
         app.settingsRepositoryForTest = null
         settingsScope.cancel()
+    }
+
+    @Test
+    fun updateChecksKeepPlaybackAndSurviveRecreation() = runBlocking<Unit> {
+        val gate = CompletableDeferred<Unit>()
+        val count = AtomicInteger()
+        val updates = UpdateCoordinator(
+            CoroutineScope(settingsScope.coroutineContext + Dispatchers.Main.immediate),
+            { null }, { _, _ -> true }, {
+                when (count.incrementAndGet()) {
+                    1, 4 -> {
+                        gate.await()
+                        Release("v1.1.0", "TuneScape", "Improved station search and playback controls.")
+                    }
+                    2 -> Release("1.0.0", null, "")
+                    else -> null
+                }
+            },
+        )
+        app.testUpdates = updates
+        try {
+            withFixture { fixture, scenario ->
+                fixture.server.enqueue(tone("Studio opening", copies = 110, nextTitle = "Studio live session"))
+                ui.text(fixture.station.name)
+                awaitFavoriteHeart()
+                ui.click("Play")
+                await { fixture.snapshot()?.phase == PlaybackPhase.Playing }
+                val revision = fixture.snapshot()?.selectionRevision
+                val owner = playbackOwner(scenario)
+                ui.click("Settings")
+                ui.await {
+                    if (!ui.visible("About")) scrollSettings(ui.nodes().toList(), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                    ui.visible("About")
+                }
+                ui.click("About")
+                ui.await {
+                    if (!ui.visible("Updates")) scrollSettings(ui.nodes().toList(), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                    ui.visible("Updates")
+                }
+                ui.click("Updates")
+                ui.text("Automatic update checks")
+                ui.capture("settings", "stage-1n")
+                assertFalse(updates.state.value.automatic)
+                assertEquals(0, count.get())
+                ui.click("Check for updates")
+                ui.text("Checking for updates…")
+                if (InstrumentationRegistry.getArguments().getString("updateLayoutEvidence") != "true") {
+                    scenario.recreate()
+                    ui.text("Checking for updates…")
+                }
+                gate.complete(Unit)
+                ui.text("Skip version")
+                ui.capture("available", "stage-1n")
+                assertEquals(1, count.get())
+                ui.click("Skip version")
+                ui.click("Check for updates")
+                ui.text("You are up to date.")
+                ui.capture("current", "stage-1n")
+                ui.click("Close")
+                ui.click("Check for updates")
+                ui.text("Unable to check for updates.")
+                ui.capture("failure", "stage-1n")
+                ui.click("Close")
+                ui.click("Check for updates")
+                ui.text("Download")
+                ui.capture("playback", "stage-1n")
+                ui.click("Later")
+                assertEquals(revision, fixture.snapshot()?.selectionRevision)
+                assertEquals(PlaybackPhase.Playing, fixture.snapshot()?.phase)
+                assertEquals(owner, playbackOwner(scenario))
+                assertEquals(4, count.get())
+            }
+        } finally {
+            app.testUpdates = null
+        }
     }
 
     @Test
