@@ -118,6 +118,45 @@ class ThemeAndroidTest {
     }
 
     @Test
+    fun aboutKeepsPlaybackAndReadsOfflineDocuments() = runBlocking<Unit> {
+        withFixture { fixture, scenario ->
+            fixture.server.enqueue(tone("Studio opening", copies = 110, nextTitle = "Studio live session"))
+            ui.text(fixture.station.name)
+            awaitFavoriteHeart()
+            ui.click("Play")
+            await { fixture.snapshot()?.phase == PlaybackPhase.Playing }
+            val owner = playbackOwner(scenario)
+            val revision = fixture.snapshot()?.selectionRevision
+            ui.click("Settings")
+            ui.await {
+                if (!ui.visible("About")) scrollSettings(ui.nodes().toList(), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                ui.visible("About")
+            }
+            ui.click("About")
+            ui.text("Version " + io.github.grzesiekkedzior.tunescape.BuildConfig.VERSION_NAME)
+            ui.capture("about", "stage-1m")
+            ui.click("License")
+            ui.await { ui.nodes().any { it.text?.contains("GNU GENERAL PUBLIC LICENSE") == true } }
+            ui.capture("license", "stage-1m")
+            shell("input keyevent KEYCODE_BACK")
+            ui.click("Third-party licenses")
+            ui.text("credits.txt")
+            ui.capture("notices", "stage-1m")
+            shell("input keyevent KEYCODE_BACK")
+            ui.click("Privacy")
+            ui.await { ui.nodes().any { it.text?.contains("Radio Browser") == true } }
+            ui.capture("privacy", "stage-1m")
+            scenario.recreate()
+            ui.await { ui.nodes().any { it.text?.contains("Radio Browser") == true } }
+            ui.click("Back")
+            ui.click("Back")
+            ui.text("About")
+            assertEquals(revision, fixture.snapshot()?.selectionRevision)
+            assertEquals(PlaybackPhase.Playing, fixture.snapshot()?.phase)
+            assertEquals(owner, playbackOwner(scenario))
+        }
+    }
+    @Test
     fun durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners() = runBlocking<Unit> {
         val name = if (settingsEvidence) DEVICE_SETTINGS_FIXTURE else "stage1i2_stress_${UUID.randomUUID()}"
         val storage = TimedThemeStorage(SharedPreferencesSettingsStorage(app, name))

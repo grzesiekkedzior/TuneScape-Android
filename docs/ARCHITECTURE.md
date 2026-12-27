@@ -424,9 +424,9 @@ Proposed dependencies require individual license verification and approval befor
 
 | 1K | Recently Played |
 
-| 1L | Favorites Import/Export |
+| 1L | Favorites Import/Export (deferred) |
 
-| 1M | About |
+| 1M | About and licenses |
 
 | 1N | Update Notification & Release Management |
 
@@ -627,3 +627,10 @@ The store owns artwork generations, admission and cache maintenance. Disabling o
 ## Local listening history
 
 [Stage 1K](stages/STAGE-1K.md) uses the service engine's first confirmed playback per selection revision. The application owns the ordered SQLite history and publishes committed display rows through StateFlow. The History tab uses the catalog pane and reuses the saved-station lookup and player controls. History has its own no-backup database. Clearing it preserves the engine's recorded revision, the sleep deadline and the independent Favorites store. The car library retains its existing root.
+
+## About and licenses
+
+Settings owns the saved About route and restores its scroll position. About handles nested
+back actions inside the existing pane. Local documents use the application assets and IO
+dispatcher. Only the two project buttons dispatch browser intents. The playback service,
+catalog and user stores have no dependency on this route. See [Stage 1M](stages/STAGE-1M.md).

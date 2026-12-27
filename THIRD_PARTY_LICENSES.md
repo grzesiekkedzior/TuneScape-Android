@@ -237,3 +237,9 @@ The release selects Media3 Session `1.11.1`, AndroidX Lifecycle Service `2.10.0`
 
 The official `androidx.media3:media3-exoplayer-hls:1.11.1` module is published by the Android Open Source Project under Apache-2.0. Retain the source attribution and the existing [Apache-2.0 license text](docs/licenses/stage-1d1/Media3-1.11.1-Apache-2.0.txt). The audited AAR and source JAR carry no standalone NOTICE. Its existing ExoPlayer, AndroidX Annotation and Concurrent Futures dependencies retain their previously reviewed terms. The TuneScape source and original synthetic test fixtures remain GPL-3.0-only. [Published POM and artifact evidence](docs/audits/stage-1i4a1/dependency-audit.md)
 
+
+## Stage 1M offline redistribution
+
+The application packages the resolved release artifacts list with the shared Apache-2.0
+terms, Kotlin embedded notices, Public Suffix List source and MPL terms, and the original
+font notices. See [maintenance and audit scope](docs/stages/STAGE-1M.md).

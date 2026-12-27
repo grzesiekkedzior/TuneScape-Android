@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_version">Version %1$s</string>
+    <string name="project_owner">Developer · %1$s</string>
+    <string name="project_source">Source code</string>
+    <string name="project_issue">Report an issue</string>
+    <string name="browser_missing">No browser could open this link.</string>
+    <string name="third_party">Third-party licenses</string>
+    <string name="read_failed">Unable to read the bundled document.</string>
+    <string name="privacy_details">TuneScape sends catalog requests, including search terms and filters, to Radio Browser. When you play a station, your device contacts its stream servers and may follow redirects. When artwork is enabled, TuneScape downloads images from external hosts and caches them locally. Each server can see your IP address and the requested resource.\n\nFavorites, listening history and settings are stored on your device. TuneScape includes no analytics or telemetry. Opening a project link sends the address to your browser.</string>
+</resources>

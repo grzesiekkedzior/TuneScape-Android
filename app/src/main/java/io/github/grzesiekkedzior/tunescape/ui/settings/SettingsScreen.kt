@@ -63,13 +63,19 @@ internal fun SettingsScreen(
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     var interactionExpanded by rememberSaveable { mutableStateOf(false) }
+    var showAbout by rememberSaveable { mutableStateOf(false) }
+    val settingsScroll = rememberScrollState()
+    if (showAbout) {
+        AboutScreen { showAbout = false }
+        return
+    }
     val selected = settings.selectedTheme
     val shownTheme = stringResource(selected.label)
     val themeValue = if (settings.pendingTheme != null) stringResource(R.string.theme_saving, shownTheme) else shownTheme
     val appearance = stringResource(if (UiColors.isDark) R.string.theme_dark else R.string.appearance_light)
     val expansion = stringResource(if (expanded) R.string.theme_expanded else R.string.theme_collapsed)
     Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Metrics.margin)
+        Modifier.fillMaxWidth().verticalScroll(settingsScroll).padding(horizontal = Metrics.margin)
             .testTag("settings-screen").semantics { testTagsAsResourceId = true },
     ) {
         ScreenSectionHeader(stringResource(R.string.settings))
@@ -167,7 +173,8 @@ internal fun SettingsScreen(
             ArtworkSettings(settings, artwork, onArtwork)
             Spacer(Modifier.height(12.dp))
         }
-        ScreenSectionHeader(stringResource(R.string.about))
+        SettingsLine(stringResource(R.string.about), stringResource(R.string.app_name),
+            Modifier.clickable(role = Role.Button) { showAbout = true })
         SettingsLine(stringResource(R.string.license), stringResource(R.string.license_value))
         SettingsLine(stringResource(R.string.station_directory), stringResource(R.string.station_directory_value))
         SettingsLine(stringResource(R.string.privacy), stringResource(R.string.no_tracking))

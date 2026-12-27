@@ -14,7 +14,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "io.github.grzesiekkedzior.tunescape.PlaybackTestRunner"
     }
@@ -78,3 +78,33 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+
+val legalAssets = layout.buildDirectory.dir("generated/legalAssets")
+val releaseModules = configurations.matching { it.name == "releaseRuntimeClasspath" }.elements.map { it.single() }.flatMap {
+    it.incoming.artifacts.resolvedArtifacts
+}.map { artifacts ->
+    artifacts.mapNotNull { artifact ->
+        (artifact.id.componentIdentifier as? org.gradle.api.artifacts.component.ModuleComponentIdentifier)
+            ?.displayName
+    }.distinct().sorted()
+}
+
+val prepareLegalAssets = tasks.register<Sync>("prepareLegalAssets") {
+    into(legalAssets)
+    from(rootProject.file("LICENSE"))
+    from(rootProject.file("docs/licenses/stage-1b2a3")) {
+        include("androidx-LICENSE.txt", "public-suffix-*.txt", "source-attributions.txt")
+    }
+    from(rootProject.file("docs/audits/stage-1b2a2/notices")) {
+        include("kotlin-*.txt")
+        exclude("kotlin-NOTICE.txt")
+    }
+    val modules = releaseModules
+    inputs.property("modules", modules)
+    doLast {
+        destinationDir.resolve("modules.txt").writeText(modules.get().joinToString("\n"))
+    }
+}
+
+android.sourceSets["main"].assets.srcDir(legalAssets.get().asFile)
+tasks.named("preBuild").configure { dependsOn(prepareLegalAssets) }
