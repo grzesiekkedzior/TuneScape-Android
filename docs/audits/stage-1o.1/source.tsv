@@ -1,0 +1,122 @@
+AndroidManifest.xml	64
+MainActivity.kt	241	MainActivity@46	101,119,156,157,158,159,160,161,163
+TuneScapeApplication.kt	71	TuneScapeApplication@26	47,49
+data/artwork/ArtworkDecoder.kt	159	ArtworkVariant@12
+data/artwork/ArtworkDiskCache.kt	223	ArtworkDiskEntry@25,ArtworkDiskUsage@26,ArtworkDiskClear@27,ArtworkDiskCache@29	38,60,94,99,102,116
+data/artwork/ArtworkHttpClient.kt	199	ArtworkFailure@41,ArtworkException@42,EncodedArtwork@43,ArtworkHttpClient@55,ArtworkResponse@159	84,126,127,129,152
+data/artwork/ArtworkRequests.kt	108	ArtworkQueueStats@9,ArtworkRequests@19	63,68,72,87,94,104
+data/artwork/StationArtworkStore.kt	274	ArtworkStats@31,ArtworkClearResult@45,ArtworkStoreState@47,StationArtworkStore@57	84,118,140,162
+data/favorites/FavoriteRecord.kt	100	FavoriteRecord@25
+data/favorites/FavoritesRepository.kt	30	FavoritesAvailability@7,FavoriteResult@9,FavoriteCollection@13,FavoritesState@17,FavoritesRepository@24
+data/favorites/RecentlyPlayedRepository.kt	89	HistoryState@23,RecentlyPlayedRepository@28	32,51,52,53,72,73,86,87
+data/favorites/SqliteFavoritesRepository.kt	278	SqliteFavoritesRepository@32,FavoritesDatabase@235	34,53,99,101,115,116,132,153
+data/mapper/CatalogUrl.kt	61
+data/mapper/MappedBatch.kt	65	MappedBatch@10,RadioBrowserMappingException@29	37
+data/mapper/RadioBrowserCountryMapper.kt	26	RadioBrowserCountryMapper@8
+data/mapper/RadioBrowserStationMapper.kt	64	RadioBrowserStationMapper@10
+data/remote/DecodedBatch.kt	9	DecodedBatch@4
+data/remote/RadioBrowserApiClient.kt	253	RadioBrowserApiClient@31
+data/remote/RadioBrowserDecodingException.kt	14	RadioBrowserDecodingException@6
+data/remote/RadioBrowserJsonDecoder.kt	234	RadioBrowserJsonDecoder@25,RecordReader@121	46
+data/remote/RadioBrowserNetworkException.kt	29	RadioBrowserNetworkException@10
+data/remote/RadioBrowserNetworkPolicy.kt	25	RadioBrowserNetworkPolicy@8
+data/remote/RadioBrowserRemoteDataSource.kt	87	RadioBrowserRemoteDataSource@18
+data/remote/RadioBrowserServerDiscovery.kt	142	RadioBrowserServerDiscovery@22
+data/remote/RetryAfter.kt	43
+data/remote/dto/RadioBrowserCountryDto.kt	7	RadioBrowserCountryDto@4
+data/remote/dto/RadioBrowserStationDto.kt	15	RadioBrowserStationDto@4
+data/remote/dto/RadioBrowserTagDto.kt	3	RadioBrowserTagDto@3
+data/repository/RadioBrowserStationRepository.kt	75	RadioBrowserStationRepository@19
+data/repository/StationRepository.kt	43	StationRepository@18
+data/settings/SettingsRepository.kt	227	SettingsSource@14,SettingsState@16,SettingsStorage@35,SettingsRepository@45	62
+data/settings/SharedPreferencesSettingsStorage.kt	66	SharedPreferencesSettingsStorage@12	41
+data/updates/GitHubReleases.kt	105	Release@22,ReleaseSource@26,GitHubReleases@30	48,49
+data/updates/UpdateCoordinator.kt	135	CheckResult@18,UpdateState@25,UpdateCoordinator@33	49,51,66,71,73,82,96,98,123,128
+data/updates/Version.kt	14	Version@3
+model/AppSettings.kt	7	AppSettings@3
+model/Country.kt	22	Country@10
+model/RadioStation.kt	32	RadioStation@16
+model/StationInteraction.kt	6	StationInteraction@3
+model/StationPage.kt	36	StationPage@4,StationQuery@31
+model/StationTag.kt	22	StationTag@8
+model/ThemeId.kt	17	ThemeId@4
+playback/BoundedContainerInput.kt	275	BoundedContainerInput@43,OggHeaderPackets@173
+playback/CarControllerTrust.kt	52	CarControllerTrust@12
+playback/CarLibraryCallbacks.kt	188	CarLibraryCallbacks@29	45,53,54,99,166,169,173,178,185
+playback/CarLibraryPolicy.kt	63	CarLibraryPolicy@5,CarRequestGate@46
+playback/CarStationLibrary.kt	186	CarStationLibrary@32	94
+playback/ExoPlayerPlaybackEngine.kt	327	ExoPlayerPlaybackEngine@50	123,163,201,204,214,217
+playback/IcyRenderersFactory.kt	95	IcyRenderersFactory@24
+playback/PlaybackController.kt	14	PlaybackController@7
+playback/PlaybackFailureClassifier.kt	74
+playback/PlaybackMetadataPolicy.kt	29
+playback/PlaybackNetworkMonitor.kt	51	PlaybackNetworkMonitor@9
+playback/PlaybackOperations.kt	326	ScheduledPlaybackTask@13,PlaybackOutput@17,PlaybackOperations@25	121,183,255,271,284,290,291,292
+playback/PlaybackSessionProtocol.kt	137	PlaybackSessionProtocol@12
+playback/PlaybackSessionService.kt	415	PlaybackSessionService@53	54,97,111,116,160,166,180,182,185,186,194,196,202,243,357
+playback/PlaybackState.kt	88	PlaybackStation@6,PlaybackPhase@37,StreamTransport@39,PlaybackSuppression@41,PlaybackMetadata@43,FavoriteSelection@45,DecoderCodec@47,PlaybackStreamInfo@50,PlaybackFailure@58,PlaybackState@78
+playback/ProgressiveStreamExtractors.kt	175	ProgressiveStreamExtractors@22,PlaylistAwareMp3Extractor@33,LeadingAdtsExtractor@81,BoundedOggExtractor@95,BoundedFlacExtractor@109,BoundedFlacFrameOutput@140,BoundedContainerExtractor@164
+playback/SessionNotificationActions.kt	63	SessionNotificationActions@22
+playback/SessionPlaybackController.kt	162	PlaybackSessionConnection@26,SessionPlaybackController@35
+playback/SessionPlayer.kt	114	SessionPlayer@21
+playback/SleepTimer.kt	53	SleepDeadline@5,SleepTimer@10	22,32,49
+playback/stream/AudioHlsExtractors.kt	63	AudioHlsExtractors@20
+playback/stream/GuardedHlsDataSource.kt	161	HlsRange@19,GuardedHlsDataSources@48	92,112
+playback/stream/GuardedHlsPlaylists.kt	227	HlsResource@18,HlsAdmission@21,GuardedHlsPlaylists@46	26,30,34,40
+playback/stream/GuardedSocketFactory.kt	36	GuardedSocketFactory@12,CheckedStreamSocket@26
+playback/stream/HlsPayloadPolicy.kt	95	FragmentedAudioBounds@40
+playback/stream/PlaybackSourceResolver.kt	179	PlaybackSourceResolver@22,ResolvedStream@118,PreparedProgressive@124,ProgressiveHandoff@129	72,125,170
+playback/stream/PlaylistText.kt	99	PlaylistSignature@15
+playback/stream/PublicAddressPolicy.kt	52	PublicAddressPolicy@7
+playback/stream/StreamHttpClient.kt	264	StreamHttpClient@34,StreamCalls@173,HeaderDeadline@225	129,185,192,200,217,218,237,246,249,253,256
+playback/stream/StreamNetworkPolicy.kt	11	StreamNetworkPolicy@3
+playback/stream/StreamRedirectPolicy.kt	30	StreamRedirectPolicy@14
+playback/stream/StreamUrlPolicy.kt	84	StreamException@13,StreamUrlPolicy@17
+playback/stream/ValidatingDns.kt	86	StreamDnsException@20,ValidatingDns@27	69,79
+ui/components/DiscoveryComponents.kt	305
+ui/components/StationComponents.kt	269	Artwork@60,StationTapSlop@187,StationTapSlopNode@196
+ui/components/StationLogo.kt	40		25,32
+ui/components/UiIcon.kt	119	Glyph@35
+ui/discover/BrowseScreen.kt	112
+ui/discover/CountryDirectory.kt	138
+ui/discover/DiscoverCatalogViewModel.kt	206	BrowseRoute@31,BrowsePhase@54,BrowseSnapshot@67,DiscoverCatalogViewModel@77	79,99,124,154,161
+ui/discover/DiscoverScreen.kt	390		262,270
+ui/discover/DiscoverViewModel.kt	203	PopularUiState@27,CatalogError@37,DiscoverViewModel@40	42,61,70,96,97,126,171
+ui/discover/SearchUiState.kt	35	SearchQuery@15,SearchUiState@19
+ui/discover/StationPager.kt	131	StationRows@20,PageCursor@27,PageTail@29,PageIntent@39,StationListTarget@41,StationPager@48	60,79
+ui/favorites/FavoritesScreen.kt	98
+ui/favorites/FavoritesViewModel.kt	85	FavoritesViewModel@20	22,37,53,60,76
+ui/navigation/AdaptiveLayoutPolicy.kt	37	AdaptiveLayoutPolicy@4
+ui/navigation/TuneScapeAppShell.kt	481		131,136,137,138,147,165,269,270
+ui/navigation/UiState.kt	162	Primary@16,Category@20,Genre@24,Detail@52,NavigationState@60,AppViewModel@83,PlayerStatus@136,PlayerUi@148,AppContent@155
+ui/nowplaying/PlaybackWaveform.kt	145		106,125,130,134
+ui/nowplaying/PlayerScreens.kt	360
+ui/playback/PlaybackViewModel.kt	333	StationControl@30,PlaybackPresentation@32,PlaybackViewModel@56	59,83,182,272,274
+ui/settings/AboutScreen.kt	144		119
+ui/settings/ArtworkSettings.kt	126		49,52
+ui/settings/SettingsScreen.kt	224
+ui/settings/SleepTimerDialog.kt	100		38
+ui/settings/Updates.kt	121		38,73
+ui/theme/Design.kt	68	Metrics@10,ThemeTypography@43
+ui/theme/LastSignalTheme.kt	328	LastSignalTheme@41,MetalBounds@173,IndustrialIcons@286	314
+ui/theme/OdysseyTheme.kt	202	OdysseyTheme@35,OdysseyIcons@159	187
+ui/theme/TerminalTheme.kt	265	TerminalTheme@39,TerminalIcons@193,ReceiverDrawing@217
+ui/theme/Theme.kt	113	SystemBarAppearance@24,ThemeSpecification@27,ThemeSpecifications@33
+ui/theme/ThemePalettes.kt	160	TuneScapeColors@9,DesktopColors@43,ThemePalettes@56
+ui/theme/VisualStyle.kt	221	SurfaceTexture@42,SurfaceStyle@47,ChamferedCornerShape@90,ComponentStyles@112,FallbackArtwork@147,ArtworkStyle@152,GenreStyle@161,IconOutline@169,IconArtwork@174,IconStyle@179,ThemeVisuals@190
+ui/theme/WaveformStyle.kt	59	WaveformDrawing@14,WaveformStyle@19,DefaultWaveforms@28
+res/drawable/ic_launcher_background.xml	4
+res/mipmap-anydpi-v26/ic_launcher.xml	6
+res/mipmap-anydpi-v26/ic_launcher_round.xml	6
+res/values/about.xml	27
+res/values/colors.xml	10
+res/values/history.xml	11
+res/values/launcher_icons.xml	4
+res/values/sleep_timer.xml	11
+res/values/strings.xml	3
+res/values/themes.xml	8
+res/values/ui_strings.xml	181
+res/xml/automotive_app_desc.xml	4
+res/xml/backup_rules.xml	13
+res/xml/data_extraction_rules.xml	19
+res/xml/network_security_config.xml	11
