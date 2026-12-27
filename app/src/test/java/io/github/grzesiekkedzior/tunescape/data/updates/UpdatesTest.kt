@@ -3,7 +3,10 @@ package io.github.grzesiekkedzior.tunescape.data.updates
 import io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketFixture
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -119,6 +122,165 @@ class UpdatesTest {
             assertNull(updates.state.value.result)
             time += 86_400_000
         }
+    }
+
+    @Test
+    fun failedOptOutSuppressesUntilRetryAndRestartReadsOnlyConfirmedChoice() = runBlocking {
+        values["automatic_v1"] = true
+        var writable = false
+        val owner = UpdateCoordinator(this, values::get, { key, value ->
+            if (key == "automatic_v1" && !writable) false else {
+                values[key] = value
+                true
+            }
+        }, { calls++; response }, { time }, 1)
+        assertTrue(owner.ready().automatic)
+        owner.setForeground(true)
+        owner.setAutomatic(false)
+        assertFalse(owner.state.value.automatic)
+        assertEquals(false, owner.ready().unsavedAutomatic)
+        assertTrue(owner.state.value.confirmedAutomatic)
+        owner.setForeground(false)
+        owner.setForeground(true)
+        owner.manualCheck()
+        owner.available()
+        owner.skip()
+        withTimeout(3000) { while ("1.1.0" !in values.values) delay(1) }
+        assertEquals(1, calls)
+        assertTrue(coordinator().ready().automatic)
+        assertEquals(false, owner.state.value.unsavedAutomatic)
+        writable = true
+        owner.setAutomatic(false)
+        assertNull(owner.ready().unsavedAutomatic)
+        assertFalse(coordinator().ready().automatic)
+    }
+
+    @Test
+    fun failedOptInStaysOffAcrossOtherWritesAndRestartUntilRetry() = runBlocking {
+        val owner = UpdateCoordinator(this, values::get, { key, value ->
+            if (key == "automatic_v1" && values.isEmpty()) throw java.io.IOException()
+            values[key] = value
+            true
+        }, { calls++; response }, { time }, 1)
+        owner.ready()
+        owner.setForeground(true)
+        owner.setAutomatic(true)
+        assertEquals(true, owner.ready().unsavedAutomatic)
+        assertFalse(owner.state.value.automatic)
+        owner.manualCheck()
+        owner.available()
+        owner.skip()
+        withTimeout(3000) { while ("1.1.0" !in values.values) delay(1) }
+        assertFalse(coordinator().ready().automatic)
+        assertEquals(1, calls)
+        owner.setAutomatic(true)
+        assertTrue(owner.ready().confirmedAutomatic)
+        withTimeout(3000) { while (calls < 2) delay(1) }
+        assertTrue(coordinator().ready().automatic)
+        assertNull(owner.state.value.unsavedAutomatic)
+    }
+
+    @Test
+    fun futureAttemptReservesOneQuietDayAcrossRestartAndStillAllowsManual() = runBlocking {
+        values["automatic_v1"] = true
+        values["attempt_v1"] = Long.MAX_VALUE
+        val owner = coordinator()
+        owner.ready()
+        owner.setForeground(true)
+        withTimeout(3000) { while (values["attempt_v1"] != time) delay(1) }
+        assertEquals(0, calls)
+        owner.manualCheck()
+        owner.available()
+        owner.dismiss()
+        assertEquals(1, calls)
+        time += 86_399_999
+        val restart = coordinator(startupDelay = 0)
+        restart.ready()
+        restart.setForeground(true)
+        yield()
+        assertEquals(1, calls)
+        time++
+        restart.setForeground(true)
+        restart.available()
+        assertEquals(2, calls)
+    }
+
+    @Test
+    fun repeatedWallClockChangesUseElapsedIntervalAcrossProcessRestart() = runBlocking {
+        var uptime = 10L
+        var boot = 5
+        fun create() = UpdateCoordinator(this, values::get, { key, value ->
+            values[key] = value
+            true
+        }, { calls++; response }, { time }, 0, { uptime }, { boot })
+        val owner = create()
+        owner.ready()
+        owner.setForeground(true)
+        owner.setAutomatic(true)
+        owner.available()
+        owner.dismiss()
+        owner.setForeground(false)
+        val restored = create()
+        restored.ready()
+        for (wall in listOf(1L, Long.MAX_VALUE, 2L, 500_000_000L)) {
+            time = wall
+            restored.setForeground(true)
+            yield()
+            restored.setForeground(false)
+            assertEquals(1, calls)
+        }
+        uptime += 86_400_000
+        time = 3
+        restored.setForeground(true)
+        restored.available()
+        assertEquals(2, calls)
+        boot++
+        time = 1
+        val reboot = create()
+        reboot.ready()
+        reboot.setForeground(true)
+        withTimeout(3000) { while (values["attempt_v1"] != "1:$uptime:$boot") delay(1) }
+        assertEquals(2, calls)
+        reboot.setAutomatic(false)
+        reboot.ready()
+        uptime += 86_400_000
+        reboot.setForeground(true)
+        yield()
+        assertEquals(2, calls)
+    }
+
+    @Test
+    fun failedDisableCancelsInFlightAndSuppressesLateResponseEvenAfterForegroundReturn() = runBlocking {
+        values["automatic_v1"] = true
+        val entered = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        val finished = CompletableDeferred<Unit>()
+        val owner = UpdateCoordinator(this, values::get, { key, value ->
+            if (key == "automatic_v1") false else {
+                values[key] = value
+                true
+            }
+        }, {
+            calls++
+            entered.complete(Unit)
+            withContext(NonCancellable) { release.await() }
+            finished.complete(Unit)
+            response
+        }, { time }, 0)
+        owner.ready()
+        owner.setForeground(true)
+        withTimeout(3000) { entered.await() }
+        owner.setAutomatic(false)
+        assertFalse(owner.state.value.automatic)
+        release.complete(Unit)
+        withTimeout(3000) { finished.await() }
+        assertEquals(false, owner.ready().unsavedAutomatic)
+        time += 86_400_000
+        owner.setForeground(false)
+        owner.setForeground(true)
+        yield()
+        assertNull(owner.state.value.result)
+        assertEquals(1, calls)
     }
 
     private val values = ConcurrentHashMap<String, Any>()

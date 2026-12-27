@@ -169,6 +169,43 @@ class DiscoverSearchAndroidTest {
         }
     }
 
+    @Test
+    fun publicDraftWaitsThroughRecreationAndWarmReplacement() {
+        val repository = SearchFixture { emptyList() }
+        fun intentFor(name: String) = android.content.Intent(android.provider.MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
+            .setPackage(ui.app.packageName)
+            .putExtra(android.app.SearchManager.QUERY, name)
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        ui.app.stationRepositoryForTest = repository
+        try {
+            ActivityScenario.launch<MainActivity>(intentFor("Cold Radio")).use { scenario ->
+                ui.await { runCatching { ui.editor().text.toString() }.getOrNull() == "Cold Radio" }
+                SystemClock.sleep(650)
+                assertTrue(repository.queries.isEmpty())
+                scenario.recreate()
+                ui.await { runCatching { ui.editor().text.toString() }.getOrNull() == "Cold Radio" }
+                SystemClock.sleep(650)
+                assertTrue(repository.queries.isEmpty())
+                scenario.onActivity { it.startActivity(intentFor("Warm Radio")) }
+                ui.await { runCatching { ui.editor().text.toString() }.getOrNull() == "Warm Radio" }
+                SystemClock.sleep(650)
+                assertTrue(repository.queries.isEmpty())
+                ui.focusField()
+                ui.await { scenario.keyboardVisible() }
+                scenario.onActivity { activity ->
+                    val connection = checkNotNull(activity.currentFocus?.onCreateInputConnection(EditorInfo()))
+                    assertTrue(connection.performEditorAction(EditorInfo.IME_ACTION_SEARCH))
+                }
+                ui.await { repository.queries.isNotEmpty() }
+                SystemClock.sleep(650)
+                assertEquals(listOf("Warm Radio"), repository.queries.toList())
+                assertFalse(ui.app.hasRetainedPlaybackSession)
+            }
+        } finally {
+            ui.app.stationRepositoryForTest = null
+        }
+    }
+
     private fun withActivity(
         repository: SearchFixture,
         store: StationArtworkStore? = null,

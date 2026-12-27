@@ -1,6 +1,7 @@
 package io.github.grzesiekkedzior.tunescape
 
 import android.app.SearchManager
+import android.content.Intent
 import io.github.grzesiekkedzior.tunescape.ui.settings.UpdateDialog
 import android.graphics.Color
 import android.provider.MediaStore
@@ -88,13 +89,22 @@ class MainActivity : ComponentActivity() {
         updates.setForeground(true)
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        prefillSearch(intent)
+    }
+
+    private fun prefillSearch(intent: Intent) {
+        if (intent.action == MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH) {
+            intent.getStringExtra(SearchManager.QUERY)?.let(CarLibraryPolicy::searchQuery)?.let(navigation::prefill)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // A public search intent can prefill the phone form. Only authenticated session
         // commands may resolve and play a station without the user's confirmation.
-        if (savedInstanceState == null && intent.action == MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH) {
-            intent.getStringExtra(SearchManager.QUERY)?.let(CarLibraryPolicy::searchQuery)?.let(navigation::query)
-        }
+        if (savedInstanceState == null) prefillSearch(intent)
         // API 24–25 have white navigation icons. A fixed dark scrim keeps them visible on light themes.
         val navigationScrim = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) Color.DKGRAY else Color.TRANSPARENT
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(navigationScrim))
@@ -102,11 +112,10 @@ class MainActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 try {
                     navigation.state.map { it.catalogDestination }.distinctUntilChanged().collect {
-                        if (!it.isSearchActive) discover.setSearchRoute(it.searchQuery, active = false)
+                        discover.setSearchRoute(it.searchQuery, active = it.isSearchActive && !it.pendingExternal)
                         if (!it.isPopular) discover.setPopularActive(false)
                         catalog.activate(it.browseRoute)
                         if (it.isPopular) discover.setPopularActive(true)
-                        if (it.isSearchActive) discover.setSearchRoute(it.searchQuery, active = true)
                     }
                 } finally {
                     catalog.activate(null)
@@ -212,13 +221,14 @@ class MainActivity : ComponentActivity() {
                             navigation.state.value.catalogDestination.browseRoute == it.route
                         ) catalog.retry(it)
                     },
-                    onSearchSubmit = {
+                    onSearchSubmit = { query ->
                         val route = navigation.state.value.catalogDestination
-                        if (route.isSearchActive && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-                            route.searchQuery?.let {
-                                discover.setSearchRoute(it, active = true)
-                                discover.submitSearch(it)
-                            }
+                        if (route.isSearchActive && route.searchQuery == query &&
+                            lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                        ) {
+                            navigation.confirmSearch(query)
+                            discover.setSearchRoute(query, active = true)
+                            discover.submitSearch(query)
                         }
                     },
                     onSearchRetry = {

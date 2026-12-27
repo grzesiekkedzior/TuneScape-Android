@@ -64,6 +64,7 @@ internal data class NavigationState(
     val query: String = "",
     val tagQuery: String = "",
     val queryRevision: Long = 0,
+    val pendingExternal: Boolean = false,
 ) {
     val detail get() = details.lastOrNull()
     val catalogDestination get() = if (detail == Detail.NowPlaying) copy(details = details.dropLast(1)) else this
@@ -76,6 +77,7 @@ internal data class NavigationState(
 
     fun withSearchInput(input: String): NavigationState = copy(
         query = input,
+        pendingExternal = pendingExternal && input.isNotBlank(),
         queryRevision = if (input.trim() == query.trim()) queryRevision else queryRevision + 1,
     )
 }
@@ -90,6 +92,19 @@ internal class AppViewModel : ViewModel() {
 
     fun category(category: Category) = navigation.update {
         it.withSearchInput("").copy(primary = Primary.Discover, category = category, details = emptyList())
+    }
+
+    fun prefill(query: String) = navigation.update {
+        it.catalogDestination.copy(
+            primary = Primary.Discover,
+            query = query,
+            queryRevision = it.queryRevision + 1,
+            pendingExternal = true,
+        )
+    }
+
+    fun confirmSearch(query: SearchQuery) = navigation.update {
+        if (it.searchQuery == query) it.copy(pendingExternal = false) else it
     }
 
     fun query(query: String) = navigation.update {

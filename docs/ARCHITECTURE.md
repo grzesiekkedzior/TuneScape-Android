@@ -556,7 +556,7 @@ Artwork uses a dedicated direct HTTPS OkHttp client with audited stream URL, DNS
 
 ## Discover station-name search
 
-`AppViewModel` owns the station search input and its normalized revision. The Activity forwards route activation to `DiscoverViewModel`, which owns a separate query-keyed search StateFlow and cancels retired work. Eligible input debounces for 400 ms. Keyboard Search can start pending work immediately, and Retry applies to the current error. The application-scoped repository serves the first station-name page through the same bounded catalog transport. Popular and search use the same visible-row artwork consumer and preserve completed state independently across Activity recreation. Search terms are sent to Radio Browser and are kept in memory by the app. [Stage 1F.3](stages/STAGE-1F.3.md)
+`AppViewModel` owns the station search input and its normalized revision. The Activity forwards route activation to `DiscoverViewModel`, which owns a separate query-keyed search StateFlow and cancels retired work. Typed input debounces for 400 ms. Public search intents create an inactive draft with a fresh query revision. Edits to the draft keep it pending until keyboard submission or clearing. The Activity checks the displayed revision on submission. [Stage 1O.2A](stages/STAGE-1O.2A.md) Keyboard Search can start pending work immediately, and Retry applies to the current error. The application-scoped repository serves the first station-name page through the same bounded catalog transport. Popular and search use the same visible-row artwork consumer and preserve completed state independently across Activity recreation. Search terms are sent to Radio Browser and are kept in memory by the app. [Stage 1F.3](stages/STAGE-1F.3.md)
 
 ## Discover browse catalog
 
@@ -641,8 +641,14 @@ catalog and user stores have no dependency on this route. See [Stage 1M](stages/
 Startup and About make zero update requests by default. The opt-in permits one foreground
 GitHub Releases request per 24 hours after a delay. A manual check bypasses that interval.
 The update client has its own fixed HTTPS endpoint and never follows redirects.
-GitHub can see the caller IP and the app version. A separate local preferences file
-stores consent, attempt time and the skipped version. The UI displays bounded plain text
+GitHub can see the caller IP and the app version. [Stage 1O.2A](stages/STAGE-1O.2A.md)
+stores consent, the attempt reservation and the skipped version independently under
+the installation's no-backup directory. The old transferable settings lack provenance
+and require a fresh opt-in. Failed opt-out cancels automatic work for this process.
+The UI exposes retry and the restart consequence of the last confirmed value.
+Within a boot, elapsed time controls the interval across clock changes and restarts.
+When elapsed time cannot be compared and the old timestamp is in the future,
+a persisted replacement starts one quiet day before the next eligible foreground check. The UI displays bounded plain text
 and sends only a validated Android release page to the browser on explicit action.
 The catalog, artwork and playback transports retain their separate policies.
 Stage 1O must verify the live endpoint after the Android repository becomes public.

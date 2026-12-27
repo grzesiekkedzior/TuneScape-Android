@@ -54,6 +54,13 @@ internal fun UpdateSettings() {
             Switch(state.automatic, null, enabled = !state.saving)
         }
         ThemeDivider()
+        state.unsavedAutomatic?.let { requested ->
+            val message = if (state.confirmedAutomatic) R.string.update_disable_failed else R.string.update_enable_failed
+            Text(stringResource(message), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = UiColors.error)
+            TextButton(onClick = { updates.setAutomatic(requested) }) {
+                Text(stringResource(R.string.retry_update_save), color = UiColors.action)
+            }
+        }
         if (state.saveFailed) Text(stringResource(R.string.update_save_failed), color = UiColors.error)
         val checking = state.result == CheckResult.Checking
         Text(

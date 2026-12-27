@@ -178,4 +178,5 @@
     <string name="artwork_clear_confirm">Clear artwork cache?</string>
     <string name="artwork_clear_action">Clear cache</string>
     <string name="artwork_clear_cancel">Cancel</string>
+    <string name="confirm_station_search">Use Search on the keyboard to send this query to Radio Browser.</string>
 </resources>

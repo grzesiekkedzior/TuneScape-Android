@@ -120,6 +120,48 @@ class ThemeAndroidTest {
     }
 
     @Test
+    fun updateSaveErrorsExplainRestartAndAllowRetry() = runBlocking<Unit> {
+        val writes = AtomicInteger()
+        val updates = UpdateCoordinator(
+            CoroutineScope(settingsScope.coroutineContext + Dispatchers.Main.immediate),
+            { null }, { _, _ -> writes.incrementAndGet() % 2 == 0 }, { null },
+        )
+        app.testUpdates = updates
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                ui.click("Settings")
+                ui.await {
+                    if (!ui.visible("About")) scrollSettings(ui.nodes().toList(), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                    ui.visible("About")
+                }
+                ui.click("About")
+                ui.await {
+                    if (!ui.visible("Updates")) scrollSettings(ui.nodes().toList(), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                    ui.visible("Updates")
+                }
+                ui.click("Updates")
+                ui.click("Automatic update checks")
+                ui.text("Retry saving")
+                assertEquals(true, updates.state.value.unsavedAutomatic)
+                ui.capture("enable-failed", "stage-1o2a")
+                ui.click("Retry saving")
+                ui.await { updates.state.value.confirmedAutomatic }
+                ui.click("Automatic update checks")
+                ui.text("Retry saving")
+                scenario.recreate()
+                ui.text("Retry saving")
+                assertEquals(false, updates.state.value.unsavedAutomatic)
+                ui.capture("disable-failed", "stage-1o2a")
+                ui.click("Retry saving")
+                ui.await { !updates.state.value.confirmedAutomatic && !updates.state.value.saving }
+                assertNull(updates.state.value.unsavedAutomatic)
+            }
+        } finally {
+            app.testUpdates = null
+        }
+    }
+
+    @Test
     fun updateChecksKeepPlaybackAndSurviveRecreation() = runBlocking<Unit> {
         val gate = CompletableDeferred<Unit>()
         val count = AtomicInteger()

@@ -74,7 +74,7 @@ internal fun DiscoverScreen(
     onPopularRetry: () -> Unit = {},
     catalogRow: @Composable (RadioStation, Boolean) -> Unit = { station, _ -> stationRow(station) },
     search: SearchUiState? = null,
-    onSearchSubmit: () -> Unit = {},
+    onSearchSubmit: (SearchQuery) -> Unit = {},
     onSearchRetry: (SearchQuery) -> Unit = {},
     browse: BrowseSnapshot? = null,
     onBrowseRetry: (BrowseSnapshot) -> Unit = {},
@@ -92,7 +92,8 @@ internal fun DiscoverScreen(
         val focus = LocalFocusManager.current
         val searchField: @Composable () -> Unit = {
             StationSearchField(state.query, stringResource(R.string.search_stations), navigation::query,
-                Modifier.testTag("station-search"), onSearch = onSearchSubmit, onClear = { navigation.query("") })
+                Modifier.testTag("station-search"), onSearch = { state.searchQuery?.let(onSearchSubmit) },
+                onClear = { navigation.query("") })
         }
         val categories: @Composable () -> Unit = {
             DiscoverCategorySelector(state.category) { focus.clearFocus(); navigation.category(it) }
@@ -112,6 +113,7 @@ internal fun DiscoverScreen(
         val route = state.browseRoute
         key(state.category, detail?.javaClass) {
             when {
+                state.pendingExternal && state.isSearchActive -> EmptyState(stringResource(R.string.confirm_station_search))
                 search != null && state.isSearchActive && query != null -> key(query.revision) {
                     SearchResults(query, search, onSearchRetry, catalogRow) {
                         onStationPage(StationListTarget.Search(query), it)

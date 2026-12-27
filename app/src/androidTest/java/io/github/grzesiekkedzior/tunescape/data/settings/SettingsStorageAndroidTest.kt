@@ -1,6 +1,7 @@
 package io.github.grzesiekkedzior.tunescape.data.settings
 
 import android.content.Context
+import io.github.grzesiekkedzior.tunescape.data.updates.UpdateStorage
 import io.github.grzesiekkedzior.tunescape.data.updates.CheckResult
 import io.github.grzesiekkedzior.tunescape.data.updates.Release
 import io.github.grzesiekkedzior.tunescape.data.updates.UpdateCoordinator
@@ -44,6 +45,7 @@ class SettingsStorageAndroidTest {
         app.settingsRepositoryForTest = null
         scope.cancel()
         app.deleteSharedPreferences(name)
+        File(app.noBackupFilesDir, name).deleteRecursively()
     }
 
     @Test
@@ -204,9 +206,9 @@ class SettingsStorageAndroidTest {
     fun updateOptInAndAutomaticAttemptSurviveRestartWithoutStartupTrafficByDefault() = runBlocking<Unit> {
         val calls = AtomicInteger()
         fun create(): UpdateCoordinator {
-            val storage = SharedPreferencesSettingsStorage(app, name)
+            val storage = UpdateStorage(app, name)
             return UpdateCoordinator(CoroutineScope(scope.coroutineContext + Dispatchers.Main.immediate),
-                storage::readValue, storage::commitValue, {
+                storage::read, storage::commit, {
                     calls.incrementAndGet()
                     Release("v1.0.1", "Patch", "")
                 }, startupDelay = 50)
@@ -236,6 +238,37 @@ class SettingsStorageAndroidTest {
         } finally {
             app.testUpdates = null
         }
+    }
+
+    @Test
+    fun legacyRestoreCannotSeedOrReplaceInstallationPreferences() {
+        val legacy = app.getSharedPreferences(name, Context.MODE_PRIVATE)
+        val local = UpdateStorage(app, name)
+        assertNull(local.read("automatic_v1"))
+        assertTrue(legacy.edit().putBoolean("automatic_v1", true).putLong("attempt_v1", Long.MAX_VALUE)
+            .putString("skipped_v1", "3.0.0").commit())
+        for (key in legacy.all.keys) assertNull(local.read(key))
+        assertTrue(local.commit("automatic_v1", true))
+        assertTrue(legacy.edit().putBoolean("automatic_v1", false).commit())
+        assertEquals(true, UpdateStorage(app, name).read("automatic_v1"))
+        assertTrue(local.commit("automatic_v1", false))
+        assertTrue(legacy.edit().putBoolean("automatic_v1", true).commit())
+        assertEquals(false, UpdateStorage(app, name).read("automatic_v1"))
+        assertTrue(File(app.noBackupFilesDir, "$name/automatic_v1").isFile)
+    }
+
+    @Test
+    fun failedAtomicReplacementCannotLeakThroughSkipOrTimestamp() {
+        val storage = UpdateStorage(app, name)
+        assertTrue(storage.commit("automatic_v1", true))
+        val blocker = File(app.noBackupFilesDir, "$name/automatic_v1.tmp")
+        assertTrue(blocker.mkdir())
+        assertFalse(storage.commit("automatic_v1", false))
+        assertTrue(storage.commit("skipped_v1", "3.0.0"))
+        assertTrue(storage.commit("attempt_v1", 123L))
+        assertEquals(true, UpdateStorage(app, name).read("automatic_v1"))
+        assertTrue(storage.commit("automatic_v1", false))
+        assertEquals(false, UpdateStorage(app, name).read("automatic_v1"))
     }
 
     private fun repository() = SettingsRepository(SharedPreferencesSettingsStorage(app, name), scope)

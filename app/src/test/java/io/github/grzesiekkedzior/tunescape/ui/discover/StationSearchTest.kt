@@ -176,6 +176,45 @@ class StationSearchTest {
         assertEquals("fresh", (model.searchState.value as SearchUiState.Content).stations.single().id)
     }
 
+    @Test
+    fun externalDraftSurvivesReentryAndEditsUntilExplicitSubmission() = controlled {
+        val navigation = AppViewModel()
+        fun route() {
+            val state = navigation.state.value
+            model.setSearchRoute(state.searchQuery, state.isSearchActive && !state.pendingExternal)
+        }
+        navigation.prefill("Test Radio")
+        val original = requireNotNull(navigation.state.value.searchQuery)
+        route()
+        navigation.primary(Primary.Settings)
+        route()
+        navigation.back()
+        route()
+        navigation.query("Test Radio FM")
+        route()
+        navigation.query(" Test Radio ")
+        navigation.confirmSearch(original)
+        route()
+        yield()
+        assertTrue(gates.tryReceive().isFailure)
+        assertTrue(requests.tryReceive().isFailure)
+        val submitted = requireNotNull(navigation.state.value.searchQuery)
+        navigation.confirmSearch(submitted)
+        route()
+        model.submitSearch(submitted)
+        model.submitSearch(submitted)
+        assertEquals("Test Radio", requests.receive().arguments.first)
+        assertTrue(requests.tryReceive().isFailure)
+        navigation.prefill("Test Radio")
+        route()
+        navigation.query("")
+        navigation.query("Jazz")
+        route()
+        gates.receive().release.complete(Unit)
+        assertEquals("Jazz", requests.receive().arguments.first)
+        model.setSearchRoute(null, false)
+    }
+
     private fun controlled(block: suspend Fixture.() -> Unit) = runBlocking {
         val fixture = Fixture(this)
         try {

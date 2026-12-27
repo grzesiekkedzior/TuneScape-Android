@@ -108,7 +108,7 @@ internal fun TuneScapeAppShell(
     onPopularRetry: () -> Unit = {},
     stationArtwork: StationArtworkStore? = null,
     search: SearchUiState? = null,
-    onSearchSubmit: () -> Unit = {},
+    onSearchSubmit: (SearchQuery) -> Unit = {},
     onSearchRetry: (SearchQuery) -> Unit = {},
     browse: BrowseSnapshot? = null,
     onBrowseRetry: (BrowseSnapshot) -> Unit = {},
