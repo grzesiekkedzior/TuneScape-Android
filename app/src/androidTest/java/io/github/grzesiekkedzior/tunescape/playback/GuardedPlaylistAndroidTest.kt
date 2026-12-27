@@ -35,7 +35,9 @@ class GuardedPlaylistAndroidTest {
                 override fun dispatch(request: RecordedRequest): MockResponse = when (request.url.encodedPath) {
                     "/station" -> redirect("/edge/master")
                     "/edge/master" -> text(
-                        "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=64000,CODECS=\"mp4a.40.2\"\nmedia\n",
+                        "#EXTM3U\n#EXT-X-SESSION-DATA:DATA-ID=\"test.radio\",VALUE=\"Local\"\n" +
+                            "#EXT-X-INDEPENDENT-SEGMENTS\n" +
+                            "#EXT-X-STREAM-INF:BANDWIDTH=64000,FRAME-RATE=25,CODECS=\"mp4a.40.29\"\nmedia\n",
                     )
                     "/edge/media" -> {
                         val sequence = manifests.getAndIncrement()
@@ -339,6 +341,23 @@ class GuardedPlaylistAndroidTest {
                 assertEquals(503, final?.httpStatus)
                 assertEquals(List(4) { listOf("/root", "/list", "/segment") }.flatten(),
                     synchronized(requests) { requests.toList() })
+            }
+        }
+    }
+
+    @Test fun transientSegmentOutageRestartsAtStationAndRenders() = runBlocking {
+        ControlledRadio().use { radio ->
+            val server = radio.server()
+            server.enqueue(text(singleSegment("lost")))
+            server.enqueue(MockResponse(code = 503))
+            server.enqueue(text(singleSegment("available")))
+            server.enqueue(bytes(progressiveAsset("radio-tone.aac"), "audio/aac"))
+            withProgressiveEngine(radio) { engine, audio ->
+                onProgressiveMain { engine.play(station("recover", radio.url(server, "live"))) }
+                engine.awaitProgressive { it.phase == PlaybackPhase.Playing }
+                assertTrue(audio.awaitPosition() > 0)
+                assertEquals(listOf("/live", "/lost", "/live", "/available"),
+                    List(4) { server.takeRequest(5, TimeUnit.SECONDS)?.url?.encodedPath })
             }
         }
     }

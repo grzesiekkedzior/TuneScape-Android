@@ -117,6 +117,47 @@ class CarLibraryAndroidTest {
     }
 
     @Test
+    fun browserHlsRecordsOnlyRenderedStationAndStopsAtPhoneDeadline() = runBlocking<Unit> {
+        fixture { fixture ->
+            val browser = browser()
+            try {
+                app.history.clear().join()
+                val items = children(browser, CarLibraryPolicy.POPULAR)
+                val playlist = "#EXTM3U\n#EXT-X-TARGETDURATION:3\n#EXTINF:3,\npart.aac\n#EXT-X-ENDLIST\n"
+                fun manifest() = MockResponse.Builder().body(playlist).build()
+                fixture.secondServer.enqueue(manifest())
+                fixture.secondServer.enqueue(MockResponse(code = 404))
+                main { browser.setMediaItem(items[1]); browser.prepare(); browser.play() }
+                fixture.await(fixture.second.id, PlaybackPhase.Error)
+                app.history.load().join()
+                assertTrue(app.history.state.value.stations.isEmpty())
+
+                fixture.firstServer.enqueue(manifest())
+                fixture.firstServer.enqueue(MockResponse.Builder()
+                    .body(Buffer().write(progressiveAsset("radio-tone.aac"))).build())
+                main {
+                    requireNotNull(app.serviceTimer).start(5)
+                    browser.setMediaItem(items.first())
+                    browser.prepare()
+                    browser.play()
+                }
+                fixture.await(fixture.first.id, PlaybackPhase.Playing)
+                withTimeout(5_000) {
+                    app.history.state.first { it.stations.map { station -> station.id } == listOf(fixture.first.id) }
+                }
+                main {
+                    app.timerElapsed = requireNotNull(app.sleepDeadline.value).elapsedMillis
+                    requireNotNull(app.serviceTimer).expireIfDue()
+                }
+                fixture.await(null, PlaybackPhase.Idle)
+                awaitCondition { main { !browser.isPlaying && browser.currentMediaItem == null } }
+            } finally {
+                main { app.timerElapsed = null; browser.release() }
+            }
+        }
+    }
+
+    @Test
     fun browserPlaybackSharesPhoneDeadlineAndExplicitStopDisarmsIt() = runBlocking<Unit> {
         fixture { fixture ->
             val browser = browser()

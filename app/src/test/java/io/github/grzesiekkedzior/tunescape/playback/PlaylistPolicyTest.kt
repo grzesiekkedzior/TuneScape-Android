@@ -93,6 +93,21 @@ class PlaylistPolicyTest {
         validateHlsText(header + "#EXT-X-BYTERANGE:10@42" + "seg.aac", base)
     }
 
+    @Test fun sessionDataIsInlineAndMasterOnly() {
+        val metadata = "#EXT-X-SESSION-DATA:DATA-ID=\"test.radio\",VALUE=\"News, live\""
+        val master = listOf("#EXTM3U", "#EXT-X-STREAM-INF:BANDWIDTH=64000", "media")
+        validateHlsText(master.take(1) + metadata + master.drop(1), base)
+        assertKind(Kind.InvalidPlaylist) {
+            validateHlsText(listOf("#EXTM3U", metadata, "#EXT-X-TARGETDURATION:3", "#EXTINF:3,", "a"), base)
+        }
+        assertKind(Kind.UnsupportedHlsFeature) {
+            validateHlsText(master + "#EXT-X-SESSION-DATA:DATA-ID=\"id\",URI=\"external\"", base)
+        }
+        assertKind(Kind.UnsupportedHlsFeature) {
+            validateHlsText(listOf("#EXTM3U", "#EXT-X-STREAM-INF:BANDWIDTH=64000,FRAME-RATE=25", "v"), base)
+        }
+    }
+
     private fun assertKind(kind: Kind, action: () -> Unit) {
         assertEquals(kind, assertThrows(StreamException::class.java, action).failure.kind)
     }

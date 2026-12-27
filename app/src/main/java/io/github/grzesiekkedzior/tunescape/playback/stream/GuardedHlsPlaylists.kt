@@ -124,7 +124,7 @@ internal class GuardedHlsPlaylists(private val admission: HlsAdmission) : HlsPla
     }
 }
 
-private val masterTags = setOf("#EXT-X-STREAM-INF", "#EXT-X-MEDIA")
+private val masterTags = setOf("#EXT-X-STREAM-INF", "#EXT-X-MEDIA", "#EXT-X-SESSION-DATA")
 private val mediaTags = setOf("#EXTINF", "#EXT-X-TARGETDURATION", "#EXT-X-MEDIA-SEQUENCE",
     "#EXT-X-DISCONTINUITY", "#EXT-X-DISCONTINUITY-SEQUENCE", "#EXT-X-PROGRAM-DATE-TIME",
     "#EXT-X-MAP", "#EXT-X-BYTERANGE", "#EXT-X-ENDLIST", "#EXT-X-PLAYLIST-TYPE", "#EXT-X-GAP")
@@ -158,11 +158,21 @@ internal fun validateHlsText(lines: List<String>, base: HttpUrl) {
             "#EXT-X-KEY" -> {
                 if (attributes(value) != mapOf("METHOD" to "NONE")) throw StreamException(Kind.EncryptedStream)
             }
+            "#EXT-X-SESSION-DATA" -> {
+                // Inline station metadata is inert. Never admit external metadata resources.
+                val info = attributes(value)
+                if (info.keys.any { it !in setOf("DATA-ID", "VALUE", "LANGUAGE") }) {
+                    throw StreamException(Kind.UnsupportedHlsFeature)
+                }
+                if (info["DATA-ID"].isNullOrBlank() || "VALUE" !in info) throw StreamException(Kind.InvalidPlaylist)
+            }
             "#EXT-X-STREAM-INF", "#EXT-X-MEDIA" -> {
                 if (++variants > 32) throw StreamException(Kind.InvalidPlaylist)
                 val info = attributes(value)
                 val codecs = info["CODECS"]?.split(',').orEmpty()
-                if (info.keys.any { it in setOf("VIDEO", "RESOLUTION", "FRAME-RATE", "VIDEO-RANGE", "SUBTITLES",
+                // RTL advertises a frame rate even on its audio-only HE-AAC variant.
+                if ("FRAME-RATE" in info && (tag != "#EXT-X-STREAM-INF" || codecs.isEmpty()) ||
+                    info.keys.any { it in setOf("VIDEO", "RESOLUTION", "VIDEO-RANGE", "SUBTITLES",
                         "SUPPLEMENTAL-CODECS") } || info["CLOSED-CAPTIONS"]?.let { it != "NONE" } == true ||
                     codecs.any { MimeTypes.getTrackType(MimeTypes.getMediaMimeType(it.trim())) != C.TRACK_TYPE_AUDIO }
                 ) throw StreamException(Kind.UnsupportedHlsFeature)
