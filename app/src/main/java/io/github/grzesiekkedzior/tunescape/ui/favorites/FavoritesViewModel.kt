@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoriteResult
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
+import io.github.grzesiekkedzior.tunescape.data.favorites.RecentlyPlayedRepository
 import io.github.grzesiekkedzior.tunescape.model.RadioStation
 import io.github.grzesiekkedzior.tunescape.playback.FavoriteSelection
 import kotlinx.coroutines.CoroutineScope
@@ -19,6 +20,7 @@ import kotlinx.coroutines.launch
 internal class FavoritesViewModel(
     private val repository: FavoritesRepository,
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+    private val history: RecentlyPlayedRepository? = null,
 ) : ViewModel(scope) {
     val state = repository.state
     private val requests = MutableStateFlow(emptySet<String>())
@@ -37,15 +39,19 @@ internal class FavoritesViewModel(
 
     fun add(station: RadioStation) = request(station.id) { repository.add(station) }
 
+    fun addRecent(id: String) = request(id) {
+        history?.stationForPlayback(id)?.let { repository.add(it) } ?: FavoriteResult.Unavailable
+    }
+
     fun remove(stationId: String) = request(stationId) { repository.remove(stationId) }
 
     fun saveCurrent(selection: FavoriteSelection, save: suspend (FavoriteSelection) -> FavoriteResult) =
         request(selection.stationId) { save(selection) }
 
-    fun playSaved(stationId: String, play: (RadioStation) -> Unit) {
+    fun playSaved(stationId: String, recent: Boolean = false, play: (RadioStation) -> Unit) {
         cancelPlayLookup()
         playLookup = viewModelScope.launch {
-            val station = repository.stationForPlayback(stationId)
+            val station = if (recent) history?.stationForPlayback(stationId) else repository.stationForPlayback(stationId)
             if (station == null) feedback.value = FavoriteResult.Unavailable else play(station)
         }
     }

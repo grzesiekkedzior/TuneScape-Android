@@ -122,6 +122,7 @@ class CarLibraryAndroidTest {
             val browser = browser()
             try {
                 val item = children(browser, CarLibraryPolicy.POPULAR).first()
+                app.history.clear().join()
                 repeat(2) { fixture.firstServer.enqueue(tone()) }
                 main {
                     requireNotNull(app.serviceTimer).start(5)
@@ -130,12 +131,18 @@ class CarLibraryAndroidTest {
                     browser.play()
                 }
                 fixture.await(fixture.first.id, PlaybackPhase.Playing)
+                withTimeout(5_000) {
+                    app.history.state.first { it.stations.firstOrNull()?.id == fixture.first.id }
+                }
+                app.history.clear().join()
                 val end = requireNotNull(app.sleepDeadline.value)
                 main(browser::pause)
                 fixture.await(fixture.first.id, PlaybackPhase.Paused)
                 assertEquals(end, app.sleepDeadline.value)
                 main(browser::play)
                 fixture.await(fixture.first.id, PlaybackPhase.Playing)
+                app.history.load().join()
+                assertTrue(app.history.state.value.stations.isEmpty())
                 main {
                     app.timerElapsed = end.elapsedMillis
                     requireNotNull(app.serviceTimer).expireIfDue()

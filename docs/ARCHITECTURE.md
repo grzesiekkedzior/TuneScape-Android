@@ -623,3 +623,7 @@ The store owns artwork generations, admission and cache maintenance. Disabling o
 ## Playback sleep deadline
 
 [Stage 1J](stages/STAGE-1J.md) places the monotonic sleep deadline inside the existing playback service. The phone playback owner uses its verified controller binding and a main-thread process-local service reference. Only the service schedules expiration. Settings and Now Playing render the same deadline. Expiration retires pending selections and stops the common engine behind the MediaLibrarySession. The deadline is volatile and follows the service lifetime. Foreground promotion, paused-session retention, car permissions and the station catalog keep their existing policies.
+
+## Local listening history
+
+[Stage 1K](stages/STAGE-1K.md) uses the service engine's first confirmed playback per selection revision. The application owns the ordered SQLite history and publishes committed display rows through StateFlow. The History tab uses the catalog pane and reuses the saved-station lookup and player controls. History has its own no-backup database. Clearing it preserves the engine's recorded revision, the sleep deadline and the independent Favorites store. The car library retains its existing root.

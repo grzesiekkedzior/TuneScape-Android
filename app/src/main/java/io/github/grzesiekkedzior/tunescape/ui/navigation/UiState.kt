@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 internal enum class Primary(@StringRes val title: Int) {
-    Discover(R.string.discover), Favorites(R.string.favorites), Settings(R.string.settings)
+    Discover(R.string.discover), Favorites(R.string.favorites), History(R.string.history), Settings(R.string.settings)
 }
 
 internal enum class Category(@StringRes val title: Int) {

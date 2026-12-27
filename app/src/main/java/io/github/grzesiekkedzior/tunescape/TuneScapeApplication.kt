@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import android.content.ComponentCallbacks2
 import io.github.grzesiekkedzior.tunescape.data.artwork.StationArtworkStore
 import io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesRepository
+import io.github.grzesiekkedzior.tunescape.data.favorites.RecentlyPlayedRepository
 import io.github.grzesiekkedzior.tunescape.data.favorites.SqliteFavoritesRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserStationRepository
 import io.github.grzesiekkedzior.tunescape.data.repository.StationRepository
@@ -35,6 +36,7 @@ internal open class TuneScapeApplication : Application() {
         RadioBrowserStationRepository(BuildConfig.VERSION_NAME)
     }
 
+    val history by lazy { RecentlyPlayedRepository(this) }
     open val favoritesRepository: FavoritesRepository by lazy { SqliteFavoritesRepository(this) }
 
     open val settingsRepository: SettingsRepository by lazy {

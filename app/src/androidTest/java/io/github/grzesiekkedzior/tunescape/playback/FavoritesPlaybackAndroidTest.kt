@@ -61,6 +61,7 @@ class FavoritesPlaybackAndroidTest {
                 CatalogSocketFixture().use { catalog ->
                     val stream = radio.server()
                     stream.enqueue(toneResponse())
+                    stream.enqueue(toneResponse())
                     val mirror = catalog.server(MIRROR_A)
                     mirror.enqueue(MockResponse(code = 502))
                     mirror.enqueue(MockResponse(code = 503))
@@ -179,6 +180,24 @@ class FavoritesPlaybackAndroidTest {
                             ui.text("No favorite stations yet.")
                             capture("07-empty")
                             assertEquals(0, favorites.state.value.collection.ids.size)
+                            // Stop can retire the service. Allow a fresh owner for this independent selection.
+                            main { engine = null }
+                            ui.click("History")
+                            ui.text(first.name)
+                            clickRow(first.name, "Add to favorites")
+                            await { favorites.state.value.collection.ids == setOf(first.id) }
+                            clickRow(first.name, "Play")
+                            await { main { engine?.state?.value?.phase == PlaybackPhase.Playing } }
+                            assertEquals(2, stream.requestCount)
+                            ui.text("Now playing \u00b7 LIVE")
+                            ui.click("Clear history")
+                            ui.text("Clear listening history?")
+                            ui.click("Clear history")
+                            ui.text("Stations will appear here once playback starts.")
+                            assertEquals(PlaybackPhase.Playing, main { engine?.state?.value?.phase })
+                            assertEquals(setOf(first.id), favorites.state.value.collection.ids)
+                            ui.click("Stop")
+                            await { notifications().isEmpty() }
                             assertFalse(shell("logcat -d --pid ${Process.myPid()}").contains(first.streamUrl))
                         }
                     } finally {

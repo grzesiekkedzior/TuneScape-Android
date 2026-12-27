@@ -27,7 +27,7 @@ import kotlinx.coroutines.withContext
 
 internal const val FAVORITES_DATABASE_NAME = "favorites.db"
 private const val MAX_PENDING_MUTATIONS = 8
-private const val TABLE = "favorites"
+internal const val TABLE = "favorites"
 
 internal class SqliteFavoritesRepository(
     context: Context,
@@ -172,12 +172,12 @@ internal class SqliteFavoritesRepository(
         }
 }
 
-private val COLUMNS = arrayOf(
+internal val COLUMNS = arrayOf(
     "station_id", "name", "stream_url", "country_code", "country_name", "artwork_url",
     "tags_json", "catalog_codec", "catalog_bitrate_kbps", "payload_bytes",
 )
 
-private fun Cursor.record(): FavoriteRecord {
+internal fun Cursor.record(): FavoriteRecord {
     val id = getString(0)?.takeIf(String::isNotBlank) ?: invalidRecord()
     val name = getString(1)?.takeIf(String::isNotBlank) ?: invalidRecord()
     val source = getString(2)?.takeIf(String::isNotBlank) ?: invalidRecord()
@@ -205,7 +205,7 @@ private fun Cursor.record(): FavoriteRecord {
 
 private fun invalidRecord(): Nothing = throw SQLiteException("Invalid stored favorite")
 
-private fun FavoriteRecord.values() = ContentValues().apply {
+internal fun FavoriteRecord.values() = ContentValues().apply {
     put("station_id", station.id)
     put("name", station.name)
     put("stream_url", station.streamUrl)
@@ -221,7 +221,7 @@ private fun FavoriteRecord.values() = ContentValues().apply {
 private fun SQLiteDatabase.contains(id: String): Boolean =
     rawQuery("SELECT 1 FROM $TABLE WHERE station_id = ?", arrayOf(id)).use(Cursor::moveToFirst)
 
-private inline fun <T> SQLiteDatabase.transaction(action: SQLiteDatabase.() -> T): T {
+internal inline fun <T> SQLiteDatabase.transaction(action: SQLiteDatabase.() -> T): T {
     beginTransaction()
     try {
         val result = action()
@@ -232,7 +232,7 @@ private inline fun <T> SQLiteDatabase.transaction(action: SQLiteDatabase.() -> T
     }
 }
 
-private class FavoritesDatabase(
+internal class FavoritesDatabase(
     context: Context,
     file: File,
     private val corrupt: AtomicBoolean = AtomicBoolean(),

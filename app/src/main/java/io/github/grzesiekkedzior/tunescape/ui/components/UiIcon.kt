@@ -34,6 +34,7 @@ import io.github.grzesiekkedzior.tunescape.ui.theme.surfaceDetails
 // Local outline drawings on a 24-unit grid.
 internal enum class Glyph(outline: String, val solid: Boolean = false) {
     Search("M16.5 10 A6.5 6.5 0 1 1 3.5 10 A6.5 6.5 0 0 1 16.5 10 M15 15 L21 21"),
+    History("M3 11 A9 9 0 1 1 5 18 M3 5 V11 H9 M12 7 V12 L16 15"),
     Heart("M12 21 L3.7 12.9 C-2.8 6.7 6.6 0.4 12 6.6 C17.4 0.4 26.8 6.7 20.3 12.9 Z"),
     HeartOn("M12 21 L3.7 12.9 C-2.8 6.7 6.6 0.4 12 6.6 C17.4 0.4 26.8 6.7 20.3 12.9 Z", true),
     Play("M7 4 L21 12 L7 20 Z", true),

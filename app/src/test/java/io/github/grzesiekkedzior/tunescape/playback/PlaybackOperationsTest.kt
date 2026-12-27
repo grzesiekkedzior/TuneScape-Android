@@ -474,6 +474,40 @@ class PlaybackOperationsTest {
         metadata(generation, sanitizeIcyTitle(raw)?.let(::PlaybackMetadata))
     }
 
+    @Test
+    fun onlyFirstAdvancingOutputPerSelectionRecordsAcrossPhoneAndLibrary() = withMachine { engine, output, clock ->
+        val history = mutableListOf<String>()
+        engine.onPlaybackStarted = { history.add(it.id) }
+        engine.play(a)
+        val failed = output.current
+        engine.playingChanged(failed, true)
+        engine.failed(failed, PlaybackFailure(Kind.TlsHostname))
+        engine.advancing(failed)
+        assertTrue(history.isEmpty())
+
+        engine.selectFromLibrary(b)
+        engine.resume()
+        advance(engine, output.current)
+        assertEquals(listOf(b.id), history)
+        history.clear()
+        engine.buffering(output.current)
+        advance(engine, output.current)
+        engine.pause()
+        engine.resume()
+        advance(engine, output.current)
+        engine.networkChanged()
+        clock.advance(1_000)
+        advance(engine, output.current)
+        assertTrue(history.isEmpty())
+
+        engine.play(a)
+        advance(engine, output.current)
+        engine.stop()
+        engine.play(a)
+        advance(engine, output.current)
+        assertEquals(listOf(a.id, a.id), history)
+    }
+
     private fun advance(engine: PlaybackOperations, generation: Long) {
         engine.playingChanged(generation, true)
         engine.advancing(generation)

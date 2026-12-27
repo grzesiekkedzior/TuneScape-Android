@@ -78,7 +78,8 @@ import io.github.grzesiekkedzior.tunescape.ui.discover.PopularUiState
 import io.github.grzesiekkedzior.tunescape.ui.discover.SearchQuery
 import io.github.grzesiekkedzior.tunescape.ui.discover.SearchUiState
 import io.github.grzesiekkedzior.tunescape.ui.discover.StationListTarget
-import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesScreen
+import io.github.grzesiekkedzior.tunescape.ui.favorites.SavedStationsScreen
+import io.github.grzesiekkedzior.tunescape.data.favorites.RecentlyPlayedRepository
 import io.github.grzesiekkedzior.tunescape.ui.favorites.FavoritesViewModel
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.MiniPlayer
 import io.github.grzesiekkedzior.tunescape.ui.nowplaying.NowPlaying
@@ -123,6 +124,8 @@ internal fun TuneScapeAppShell(
     onSelectInteraction: ((StationInteraction) -> Unit)? = null,
     onSelectArtwork: ((Boolean) -> Unit)? = null,
     onTapStation: ((RadioStation) -> Unit)? = null,
+    history: RecentlyPlayedRepository? = null,
+    onHistoryPlayback: ((String, Boolean) -> Unit)? = null,
     onTapFavorite: ((String) -> Unit)? = null,
 ) {
     val state by navigation.state.collectAsStateWithLifecycle()
@@ -262,7 +265,29 @@ internal fun TuneScapeAppShell(
                                             AdaptiveLayoutPolicy.genreColumns((it - Metrics.margin * 2).value, density.fontScale)
                                         } ?: 2,
                                     )
-                                    state.primary == Primary.Favorites -> FavoritesScreen(
+                                    state.primary == Primary.History -> {
+                                        val recent = history?.state?.collectAsStateWithLifecycle()?.value
+                                        LaunchedEffect(history) { history?.load() }
+                                        SavedStationsScreen(
+                                            recent?.stations.orEmpty(),
+                                            recent?.availability ?: FavoritesAvailability.Ready,
+                                            onRetry = { history?.load() },
+                                            clearHistory = { history?.clear() },
+                                        ) { station, visible ->
+                                            val id = station.id
+                                            val heart: (() -> Unit)? = when {
+                                                favorites == null || !canChangeFavorite(id) -> null
+                                                id in favoriteIds -> { { favorites.remove(id) } }
+                                                else -> { { favorites.addRecent(id) } }
+                                            }
+                                            row(
+                                                station, stationLogo(stationArtwork, station.faviconUrl, visible), heart,
+                                                onHistoryPlayback?.let { play -> { play(id, false) } },
+                                                onHistoryPlayback?.let { play -> { play(id, true) } },
+                                            )
+                                        }
+                                    }
+                                    state.primary == Primary.Favorites -> SavedStationsScreen(
                                         favoriteState?.collection?.stations ?: content.favorites.map(RadioStation::rowIdentity),
                                         favoriteState?.availability ?: FavoritesAvailability.Ready,
                                         onRetry = { favorites?.retry() },
@@ -418,6 +443,7 @@ private fun BottomNavigation(selected: Primary, modifier: Modifier = Modifier, h
                 val glyph = when (destination) {
                     Primary.Discover -> Glyph.Discover
                     Primary.Favorites -> Glyph.Heart
+                    Primary.History -> Glyph.History
                     Primary.Settings -> Glyph.Gear
                 }
                 val active = selected == destination

@@ -68,6 +68,7 @@ internal class PlaybackSessionService : MediaLibraryService() {
     override fun onCreate() {
         super.onCreate()
         engine = app.createPlaybackEngine()
+        engine.observeStarts(app.history::record)
         trust = CarControllerTrust(packageManager)
         timer = SleepTimer(app::elapsedMillis, ::scheduleSleep, { app.sleepDeadline.value = it }) {
             stopSelection()

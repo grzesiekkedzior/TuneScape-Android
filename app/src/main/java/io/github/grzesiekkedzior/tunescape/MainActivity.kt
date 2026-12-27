@@ -67,7 +67,10 @@ class MainActivity : ComponentActivity() {
     }
     private val favorites by viewModels<FavoritesViewModel> {
         viewModelFactory {
-            initializer { FavoritesViewModel((application as TuneScapeApplication).favoritesRepository) }
+            initializer {
+                val app = application as TuneScapeApplication
+                FavoritesViewModel(app.favoritesRepository, history = app.history)
+            }
         }
     }
 
@@ -124,14 +127,14 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        fun playFavorite(id: String, fromRow: Boolean) {
+        fun playSaved(id: String, fromRow: Boolean, recent: Boolean = false) {
             val player = playback.state.value
             val control = if (fromRow) {
                 if (settingsRepository.state.value.selectedInteraction != StationInteraction.EntireRow) return
                 player.rowTapControl(id)
             } else player.rowControl(id)
             when (control) {
-                StationControl.Play -> favorites.playSaved(id, playback.deferredPlay())
+                StationControl.Play -> favorites.playSaved(id, recent, playback.deferredPlay())
                 null -> Unit
                 else -> {
                     favorites.cancelPlayLookup()
@@ -160,8 +163,10 @@ class MainActivity : ComponentActivity() {
                     onSelectInteraction = settingsRepository::selectStationInteraction,
                     onSelectArtwork = settingsRepository::selectArtwork,
                     favorites = favorites,
-                    onPlayFavorite = { id -> playFavorite(id, fromRow = false) },
-                    onTapFavorite = { id -> playFavorite(id, fromRow = true) },
+                    history = (application as TuneScapeApplication).history,
+                    onHistoryPlayback = { id, tap -> playSaved(id, tap, recent = true) },
+                    onPlayFavorite = { id -> playSaved(id, fromRow = false) },
+                    onTapFavorite = { id -> playSaved(id, fromRow = true) },
                     onSaveCurrentFavorite = { favorites.saveCurrent(it, playback::saveFavorite) },
                     onStationPlayback = { station -> playCatalog(station, fromRow = false) },
                     onTapStation = { station -> playCatalog(station, fromRow = true) },

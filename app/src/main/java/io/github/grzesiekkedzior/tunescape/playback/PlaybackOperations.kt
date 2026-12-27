@@ -30,6 +30,8 @@ internal class PlaybackOperations(
     private val snapshot = MutableStateFlow(PlaybackState())
     override val state = snapshot.asStateFlow()
 
+    var onPlaybackStarted: (RadioStation) -> Unit = {}
+    private var recordedRevision: Long? = null
     private var selected: RadioStation? = null
     private var active: Attempt? = null
     private var retry: ScheduledPlaybackTask? = null
@@ -252,6 +254,11 @@ internal class PlaybackOperations(
         if (!attempt.advancing || !attempt.isPlaying || snapshot.value.suppression != null) return
         attempt.watchdog?.cancel()
         attempt.watchdog = null
+        val revision = snapshot.value.selectionRevision
+        if (revision != null && revision != recordedRevision) {
+            recordedRevision = revision
+            selected?.let(onPlaybackStarted)
+        }
         phase(PlaybackPhase.Playing)
         if (attempt.stable == null) {
             attempt.stable = schedule(policy.stableMillis) {

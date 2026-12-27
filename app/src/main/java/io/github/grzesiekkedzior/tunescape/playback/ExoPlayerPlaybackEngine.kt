@@ -72,6 +72,10 @@ internal class ExoPlayerPlaybackEngine(
         ScheduledPlaybackTask { handler.removeCallbacks(runnable) }
     }, policy)
 
+    fun observeStarts(listener: (RadioStation) -> Unit) {
+        operations.onPlaybackStarted = listener
+    }
+
     override val state = operations.state
 
     private val networkMonitor: PlaybackNetworkMonitor =
