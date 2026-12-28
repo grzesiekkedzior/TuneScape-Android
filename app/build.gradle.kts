@@ -1,6 +1,20 @@
+buildscript {
+    dependencyLocking {
+        lockMode.set(LockMode.STRICT)
+    }
+    configurations.named("classpath") {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+    lockMode.set(LockMode.STRICT)
 }
 
 android {

@@ -1,6 +1,12 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 // Resolve the AGP plugin's JVM Guava independently of the app runtime.
 buildscript {
+    dependencyLocking {
+        lockMode.set(LockMode.STRICT)
+    }
+    configurations.named("classpath") {
+        resolutionStrategy.activateDependencyLocking()
+    }
     val guavaVersion = providers.gradleProperty("buildToolGuavaVersion").get()
     val checkerQualVersion = providers.gradleProperty("buildToolCheckerQualVersion").get()
     dependencies {

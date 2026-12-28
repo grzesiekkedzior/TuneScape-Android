@@ -26,6 +26,16 @@ pluginManagement {
         mavenCentral()
     }
 }
+buildscript {
+    dependencyLocking {
+        // Keep the settings plugin graph separate from the version catalog.
+        lockFile.set(layout.settingsDirectory.file("settings-plugins.lockfile"))
+        lockMode.set(LockMode.STRICT)
+    }
+    configurations.named("classpath") {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }

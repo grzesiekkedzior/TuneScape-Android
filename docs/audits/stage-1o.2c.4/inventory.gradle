@@ -1,0 +1,21 @@
+gradle.projectsEvaluated {
+    def app = gradle.rootProject.project(':app')
+    app.tasks.register('inventoryLocks') {
+        doLast {
+            def names = app.configurations.names.toList().sort()
+            names.each { name ->
+                def config = app.configurations.getByName(name)
+                if (config.canBeResolved) {
+                    println "RESOLVABLE\t$name"
+                    // This optional tool requests Kotlin 2.4.0 outside the verified graph.
+                    if (name == 'kotlinAbiValidationCompatClasspath') return
+                    config.incoming.resolutionResult.allDependencies.each { edge ->
+                        if (edge instanceof org.gradle.api.artifacts.result.UnresolvedDependencyResult) {
+                            throw edge.failure
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
