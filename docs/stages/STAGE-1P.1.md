@@ -1,16 +1,18 @@
 # Stage 1P.1 — Release Configuration & Signing
 
-**PASS WITH LIMITATIONS** · TuneScape Android 1.0.0 (1) · 2026-12-28 · **Open. Publication on hold.**
+**1P.1B · Open pending mandatory confirmations and explicit final owner acceptance. Publication on hold.**
 
-The unsigned release configuration is suitable for the owner's signing rehearsal. Two disposable identities passed local verification. The [mandatory 5B gate](STAGE-1O.2C.5B.md#mandatory-stage-1p1-check) remains **blocked** for production. The owner must review the actual Studio path before exposing a production key and verify the resulting APK against an independently recorded certificate.
+The owner retained the [verified production identity and private APK](../audits/stage-1p.1/signing.md#production-review) and confirmed custody of the key, password and recorded checksum. Both supplied digest strings differ from the evidence table. Confirm the recorded pair at handoff.
 
 | Decision | Result |
 | --- | --- |
-| Production configuration | Ready for manual signing preparation. No build change required. |
-| Test signing | PASS. SDK and AGP test outputs verified. Modified copies rejected. |
-| SC-07 and the four inherited findings | Partial evidence. Production provider selection, owner disposition and final signer proof outstanding. |
-| Production key / production APK | Creation pending owner / signing pending owner. No production fingerprint recorded. |
-| Stage 1P.2 | Blocked until owner acceptance, signing and gate closure. No 1P.2 work authorized here. |
+| Release APK | PASS. One pinned v2 signer, API 24–37 verification, both damaged copies rejected. |
+| SC-06 | 32 direct matches and one [explained revision substitution](../audits/stage-1p.1/README.md#1p1a--revision-isolation). Owner approved the timing exception for this APK only. Full independent comparison remains mandatory in 1P.2. |
+| SC-07 | Partial. Owner identity and checksum corroborated. Signing isolation, recovery, provenance and channel approval remain open. |
+| 5B | Owner approved the [four individual dispositions and both exceptions](../audits/stage-1p.1/assessment.md). Remaining privileged tool risks await acceptance. |
+| Stage 1P.2 | Blocked. Require gate closure, explicit owner acceptance and separate authorization. Stage 1L remains deferred. |
+
+**Future signing.** Enforce the original [5B pre-use review](STAGE-1O.2C.5B.md#mandatory-stage-1p1-check), disposable Studio rehearsal, provider evidence and pre-signing comparison. Reopen decisions on input changes.
 
 Started clean at `4643cafdb04f0a7603ef363f0ac89347ca0d4f59` on `feature/architecture-foundation`. The owner closed 1O.2C.5B and accepted 1O.3A–C with limitations. SourceForge is the first binary host. One owner-controlled APK signer covers direct updates. Stage 1L remains deferred.
 
@@ -26,9 +28,11 @@ This updates the [1O.3C register](STAGE-1O.3C.md#release-checklist) for direct A
 ### 1P.1 · Owner handoff
 
 - [x] Record SourceForge selection, final unsigned package, offline builds, entry comparison and disposable signer tests. Preserve the existing release variant.
-- [ ] Owner confirms title, `io.github.grzesiekkedzior.tunescape`, 1.0.0 (1), package ownership, prior builds and signer history, markets, Android registration, terms and costs. Resolve any existing production lineage before creating a key.
-- [ ] Review the [5B dispositions](../audits/stage-1o.2c.5b/README.md) for privileged use including AGP/Lint, Kotlin, Guava, bootstrap, detached resolution, local SDK and cache trust. SC-03–05 controls remain in force. Record each applicable SC-01/02 exception and owner decision. SC-09 stays maintenance.
-- [ ] Owner rehearses in the chosen Studio installation with an isolated key, resolves provider uncertainty and records four dispositions. Then create and back up the real key, sign privately and supply sanitized verification evidence. Require matching identity, intact payload and negative controls. Obtain explicit owner acceptance before closing.
+- [ ] Confirm TuneScape, io.github.grzesiekkedzior.tunescape, 1.0.0 (1), package ownership, prior builds and signing history, compatible lineage and the exact pair in signing.md.
+- [ ] Accept inherited 5B risks for privileged signing with reviewed inputs only, including remaining AGP/Lint findings, Kotlin deserialization, Guava CPU exposure, bootstrap, detached resolution, local SDK and cache trust. Maintain SC-03–05.
+- [x] Record owner signing, keytool comparison and custody statement. Independently check the APK, public certificate, manifest, recorded payload and negative controls.
+- [ ] Confirm trusted isolated signing conditions, two encrypted backups in separate locations (one offline), separate recovery access, successful offline restore with certificate match and verified private-key signing proof, and private retention of the exact R8 mapping if applicable. Resolve any incident before explicit final stage acceptance.
+- [ ] Confirm direct SourceForge distribution, markets, terms, costs and the [Developer Verification plan](../audits/stage-1p.1/sourceforge.md#direct-android-distribution) addressing the Studio warning.
 - [ ] Owner decides update routing, legacy HTTP disclosure before station selection (O-07), attribution, consent, contact and policy. Route any required product change through separate approval and revalidation.
 
 ### 1P.2 · Candidate, still deferred
@@ -39,6 +43,6 @@ This updates the [1O.3C register](STAGE-1O.3C.md#release-checklist) for direct A
 
 ### 1P.3 · Manual publication, still on hold
 
-- [ ] Owner approves the exact tested hashes, certificate, source revision, risks, rights, territories and public materials. Authorize the final tag and manual publication order separately. Verify public retrieval, mirrors, source access, checksums and update behavior and archive the decisions.
+- [ ] Require documented publisher verification, package registration and distribution eligibility in approved markets, cleared rights and GPL-3.0-only corresponding source with authenticated download directions before upload. Obtain final owner approval of tested hashes, certificate, source revision, risks and public materials. Authorize tag and manual publication order separately. Verify public retrieval, mirrors, source access, checksums and updates and archive evidence.
 
-Suggested commit after review: `docs: prepare SourceForge APK signing and record Stage 1P.1 checks`.
+Suggested commit after review: docs: record Stage 1P.1B signing decisions and outstanding owner confirmations

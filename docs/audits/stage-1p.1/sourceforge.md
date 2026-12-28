@@ -1,6 +1,6 @@
 # SourceForge release checklist · owner only
 
-**Planned first binary channel. Publication on hold.** Public APK downloads fit the selected model if the owner clears the following gates. Review the current rules again at release. No project, registration, upload, tag or public endpoint change was made during this audit.
+**Planned first binary channel. Publication on hold.** The owner observed the Android Developer Verification warning in Studio. Registration status is unconfirmed. Require evidence of publisher verification, package registration against the reviewed certificate and eligibility for the intended distribution and markets before publication. **Owner review required.** Public APK downloads fit the selected model if the owner clears the following gates. Review the current rules again at release. No project, registration, upload, tag or public endpoint change was made during this audit.
 
 ## Direct Android distribution
 

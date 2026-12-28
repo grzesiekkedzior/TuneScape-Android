@@ -1,6 +1,6 @@
 # Owner guide · sign the direct APK locally
 
-**Current stop point:** rehearse with a disposable key only. Confirm the [provider decisions](signing.md) and approve the host before creating the permanent identity. Keep publication on hold throughout this guide. [Android signing guide](https://developer.android.com/studio/publish/app-signing)
+**Current stop point:** Keep the [retained pair](signing.md#production-review) private pending [final handoff](../../stages/STAGE-1P.1.md#1p1--owner-handoff). The approved exceptions cover only the completed operation. Sections 1–3 document the original sequence. Preserve the existing key. Use a separate disposable identity for future provider rehearsals. [Android signing guide](https://developer.android.com/studio/publish/app-signing)
 
 ## 1. Prepare the machine
 
