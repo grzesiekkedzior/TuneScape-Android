@@ -1,0 +1,107 @@
+37
+x86_64
+Performing Incremental Install
+Performing Streamed Install
+Success
+enabled
+Starting: Intent { cmp=io.github.grzesiekkedzior.tunescape/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.grzesiekkedzior.tunescape/.MainActivity
+TotalTime: 3522
+WaitTime: 3531
+Complete
+
+Active default network: none
+  mCurrentFocus=Window{bc966b u0 io.github.grzesiekkedzior.tunescape/io.github.grzesiekkedzior.tunescape.MainActivity}
+UI hierchary dumped to: /data/local/tmp/view.xml
+/data/local/tmp/view.xml: 1 file pulled, 0 skipped. 5.8 MB/s (17456 bytes in 0.003s)
+TuneScape
+Search radio stations
+Popular
+Countries
+Genres
+Popular stations
+Could not reach the station directory.
+Retry
+Discover
+Favorites
+History
+Settings
+PID 4864 -> 4864
+disabled
+Starting: Intent { cmp=io.github.grzesiekkedzior.tunescape/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.grzesiekkedzior.tunescape/.MainActivity
+TotalTime: 1639
+WaitTime: 1708
+Complete
+Active default network: 103
+  mCurrentFocus=Window{61c4201 u0 io.github.grzesiekkedzior.tunescape/io.github.grzesiekkedzior.tunescape.MainActivity}
+UI hierchary dumped to: /data/local/tmp/view.xml
+/data/local/tmp/view.xml: 1 file pulled, 0 skipped. 14.6 MB/s (45081 bytes in 0.003s)
+TuneScape
+Search radio stations
+Popular
+Countries
+Genres
+Popular stations
+Classic Vinyl HD
+1930 · 1940
+MP3 · 320 kbps
+DJ DUGEM
+dance · easy listening
+MP3 · 128 kbps
+PID 5431 -> 5431
+disabled
+Starting: Intent { cmp=io.github.grzesiekkedzior.tunescape/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.grzesiekkedzior.tunescape/.MainActivity
+TotalTime: 1703
+WaitTime: 1762
+Complete
+Active default network: 103
+  mCurrentFocus=Window{8056c89 u0 io.github.grzesiekkedzior.tunescape/io.github.grzesiekkedzior.tunescape.MainActivity}
+UI hierchary dumped to: /data/local/tmp/view.xml
+/data/local/tmp/view.xml: 1 file pulled, 0 skipped. 14.5 MB/s (45081 bytes in 0.003s)
+TuneScape
+Search radio stations
+Popular
+Countries
+Genres
+Popular stations
+Classic Vinyl HD
+1930 · 1940
+MP3 · 320 kbps
+DJ DUGEM
+dance · easy listening
+MP3 · 128 kbps
+PID 5747 -> 5747
+enabled
+Starting: Intent { cmp=io.github.grzesiekkedzior.tunescape/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.grzesiekkedzior.tunescape/.MainActivity
+TotalTime: 1224
+WaitTime: 1242
+Complete
+Active default network: none
+  mCurrentFocus=Window{202b4b2 u0 io.github.grzesiekkedzior.tunescape/io.github.grzesiekkedzior.tunescape.MainActivity}
+UI hierchary dumped to: /data/local/tmp/view.xml
+/data/local/tmp/view.xml: 1 file pulled, 0 skipped. 3.8 MB/s (17456 bytes in 0.004s)
+TuneScape
+Search radio stations
+Popular
+Countries
+Genres
+Popular stations
+Could not reach the station directory.
+Retry
+Discover
+Favorites
+History
+Settings
+PID 5993 -> 5993
+
