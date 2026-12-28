@@ -21,13 +21,13 @@ The owner lost the opportunity to detect unexpected providers before giving priv
 
 **Approved SC-06 timing exception.** The inherited [pre-signing comparison](../stage-1o.2b/README.md) was incomplete. Accept the [revision-only result for the measured set](README.md#1p1a--revision-isolation) and missing historical archive for private retention. Carry full independent comparison into 1P.2 before candidate approval. A reconstructed baseline cannot establish historical A's unknown bytes.
 
-## 1P.1B · Remaining gates
+## 1P.1C · Owner decisions and remaining gates
 
 | Classification | Owner action and recommended boundary |
 | --- | --- |
-| Mandatory security blocker | Confirm package rights, prior signer continuity, trusted isolated signing conditions, protected recovery outcome and exact mapping retention where applicable. Resolve any conflict or incident first. |
-| Residual risk requiring explicit acceptance | Extend the [5B tool decisions](../stage-1o.2c.5b/README.md) to privileged use for reviewed inputs only, including remaining AGP/Lint rows, Kotlin deserialization, Guava CPU exposure, bootstrap, detached resolution, SDK and cache trust. Keep SC-03–05 controls. |
-| 1P.1 owner handoff | Confirm the remaining [checklist](../../stages/STAGE-1P.1.md#1p1--owner-handoff) decisions on channel, markets, terms, costs, registration plan, update routing, O-07, attribution, consent, contact and policy. Approve 1P.1 closure explicitly and authorize 1P.2 separately. |
+| Mandatory security blocker | First production signer and APK retention confirmed. Owner archived the APK and R8 mappings. Confirm package rights, isolated signing and protected recovery under the handoff checklist. Resolve any conflict or incident first. |
+| Owner accepted scoped risk | Extend the [5B tool decisions](../stage-1o.2c.5b/README.md) to privileged use for reviewed inputs only, including remaining AGP/Lint rows, Kotlin deserialization, Guava CPU exposure, bootstrap, detached resolution, SDK and cache trust. Keep SC-03–05 controls. |
+| 1P.1 owner handoff | Confirm the remaining [checklist](../../stages/STAGE-1P.1.md#1p1--owner-handoff) items covering terms, rights, attribution, reporting, consent, contacts and final materials. Approve 1P.1 closure explicitly and authorize 1P.2 separately. |
 | 1P.2 Release Candidate | Preserve SC-06 independent builds, exact candidate provenance and mapping checks, advisory refresh, device and update matrix, registration and channel eligibility review, rights, privacy and SC-08 source and notices rehearsal. |
 | 1P.3 publication | Require confirmed registration and eligibility for intended markets, rights and final owner authorization of tested bytes and source before upload. Authenticate checksums and provenance, verify mirrors and archive evidence. |
 | Routine maintenance | SC-09, upstream tool fixes through approved upgrades, Conscrypt compatibility on tool changes and periodic recovery checks. |

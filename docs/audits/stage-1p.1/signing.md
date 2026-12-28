@@ -34,7 +34,7 @@ Two separate disposable copies outside Git, SDK verify --verbose --print-certs. 
 
 For future operations require sanitized version and provider evidence for IDE generation, store access, certificate processing, Gradle workers, APK signing and verification. Resolve each relevant finding and inherited tool trust decision before use.
 
-**SC-07 · partial.** Pin and file digest confirmed. Require owner confirmation of signer history and package rights, protected recovery, isolated signing environment, exact mapping retention, approved channel identity and authenticated checksum and source provenance delivery before release. Custody confirmation alone does not demonstrate recovery.
+**SC-07 · partial.** Pin and file digest confirmed. The owner confirmed first-release history, retained this pair, archived the APK and R8 mappings and selected SourceForge. See the [remaining handoff requirements](../../stages/STAGE-1P.1.md#1p1--owner-handoff). Authenticated checksum and source provenance delivery remain mandatory before release.
 
 ## Two local exercises
 
