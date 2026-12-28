@@ -1,0 +1,260 @@
+scope	request	selection
+debugAndroidTestCompileClasspath	androidx.activity:activity-compose:1.8.0	androidx.activity:activity-compose:1.8.0
+debugAndroidTestCompileClasspath	androidx.compose:compose-bom:2026.02.01	androidx.compose:compose-bom:2026.02.01
+debugAndroidTestCompileClasspath	androidx.compose.material3:material3	androidx.compose.material3:material3:1.4.0
+debugAndroidTestCompileClasspath	androidx.compose.ui:ui	androidx.compose.ui:ui:1.10.4
+debugAndroidTestCompileClasspath	androidx.compose.ui:ui-graphics	androidx.compose.ui:ui-graphics:1.10.4
+debugAndroidTestCompileClasspath	androidx.compose.ui:ui-test-junit4	androidx.compose.ui:ui-test-junit4:1.10.4
+debugAndroidTestCompileClasspath	androidx.compose.ui:ui-test-manifest	androidx.compose.ui:ui-test-manifest:1.10.4
+debugAndroidTestCompileClasspath	androidx.compose.ui:ui-tooling	androidx.compose.ui:ui-tooling:1.10.4
+debugAndroidTestCompileClasspath	androidx.compose.ui:ui-tooling-preview	androidx.compose.ui:ui-tooling-preview:1.10.4
+debugAndroidTestCompileClasspath	androidx.core:core-ktx:1.10.1	androidx.core:core-ktx:1.10.1
+debugAndroidTestCompileClasspath	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+debugAndroidTestCompileClasspath	androidx.media3:media3-datasource-okhttp:1.11.1	androidx.media3:media3-datasource-okhttp:1.11.1
+debugAndroidTestCompileClasspath	androidx.media3:media3-exoplayer-hls:1.11.1	androidx.media3:media3-exoplayer-hls:1.11.1
+debugAndroidTestCompileClasspath	androidx.media3:media3-exoplayer:1.11.1	androidx.media3:media3-exoplayer:1.11.1
+debugAndroidTestCompileClasspath	androidx.media3:media3-session:1.11.1	androidx.media3:media3-session:1.11.1
+debugAndroidTestCompileClasspath	androidx.startup:startup-runtime:1.2.0	androidx.startup:startup-runtime:1.2.0
+debugAndroidTestCompileClasspath	androidx.test.espresso:espresso-core:3.5.1	androidx.test.espresso:espresso-core:3.5.1
+debugAndroidTestCompileClasspath	androidx.test.ext:junit:1.1.5	androidx.test.ext:junit:1.1.5
+debugAndroidTestCompileClasspath	com.google.code.gson:gson:2.15.0	com.google.code.gson:gson:2.15.0
+debugAndroidTestCompileClasspath	com.google.guava:guava:33.7.2-android	com.google.guava:guava:33.7.2-android
+debugAndroidTestCompileClasspath	com.squareup.okhttp3:mockwebserver3:5.5.1	com.squareup.okhttp3:mockwebserver3:5.5.1
+debugAndroidTestCompileClasspath	com.squareup.okhttp3:okhttp-tls:5.5.1	com.squareup.okhttp3:okhttp-tls:5.5.1
+debugAndroidTestCompileClasspath	com.squareup.okhttp3:okhttp:5.5.1	com.squareup.okhttp3:okhttp:5.5.1
+debugAndroidTestCompileClasspath	org.jetbrains.kotlin:kotlin-stdlib:2.4.21	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+debugAndroidTestCompileClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+debugAndroidTestCompileClasspath	project ':app'	project ':app'
+debugAndroidTestRuntimeClasspath	androidx.activity:activity-compose:{strictly 1.8.2}	androidx.activity:activity-compose:1.8.2
+debugAndroidTestRuntimeClasspath	androidx.activity:activity-ktx:{strictly 1.8.2}	androidx.activity:activity-ktx:1.8.2
+debugAndroidTestRuntimeClasspath	androidx.activity:activity:{strictly 1.8.2}	androidx.activity:activity:1.8.2
+debugAndroidTestRuntimeClasspath	androidx.annotation:annotation-experimental:{strictly 1.4.1}	androidx.annotation:annotation-experimental:1.4.1
+debugAndroidTestRuntimeClasspath	androidx.annotation:annotation-jvm:{strictly 1.10.0}	androidx.annotation:annotation-jvm:1.10.0
+debugAndroidTestRuntimeClasspath	androidx.annotation:annotation:{strictly 1.10.0}	androidx.annotation:annotation:1.10.0
+debugAndroidTestRuntimeClasspath	androidx.arch.core:core-common:{strictly 2.2.0}	androidx.arch.core:core-common:2.2.0
+debugAndroidTestRuntimeClasspath	androidx.arch.core:core-runtime:{strictly 2.2.0}	androidx.arch.core:core-runtime:2.2.0
+debugAndroidTestRuntimeClasspath	androidx.autofill:autofill:{strictly 1.0.0}	androidx.autofill:autofill:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.collection:collection-jvm:{strictly 1.5.0}	androidx.collection:collection-jvm:1.5.0
+debugAndroidTestRuntimeClasspath	androidx.collection:collection-ktx:{strictly 1.5.0}	androidx.collection:collection-ktx:1.5.0
+debugAndroidTestRuntimeClasspath	androidx.collection:collection:{strictly 1.5.0}	androidx.collection:collection:1.5.0
+debugAndroidTestRuntimeClasspath	androidx.compose:compose-bom:{strictly 2026.02.01}	androidx.compose:compose-bom:2026.02.01
+debugAndroidTestRuntimeClasspath	androidx.compose:compose-bom:2026.02.01	androidx.compose:compose-bom:2026.02.01
+debugAndroidTestRuntimeClasspath	androidx.compose.runtime:runtime-android:{strictly 1.10.4}	androidx.compose.runtime:runtime-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.runtime:runtime-annotation-android:{strictly 1.10.4}	androidx.compose.runtime:runtime-annotation-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.runtime:runtime-annotation:{strictly 1.10.4}	androidx.compose.runtime:runtime-annotation:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.runtime:runtime-retain-android:{strictly 1.10.4}	androidx.compose.runtime:runtime-retain-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.runtime:runtime-retain:{strictly 1.10.4}	androidx.compose.runtime:runtime-retain:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.runtime:runtime-saveable-android:{strictly 1.10.4}	androidx.compose.runtime:runtime-saveable-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.runtime:runtime-saveable:{strictly 1.10.4}	androidx.compose.runtime:runtime-saveable:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.runtime:runtime:{strictly 1.10.4}	androidx.compose.runtime:runtime:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-android:{strictly 1.10.4}	androidx.compose.ui:ui-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-geometry-android:{strictly 1.10.4}	androidx.compose.ui:ui-geometry-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-geometry:{strictly 1.10.4}	androidx.compose.ui:ui-geometry:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-graphics-android:{strictly 1.10.4}	androidx.compose.ui:ui-graphics-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-graphics:{strictly 1.10.4}	androidx.compose.ui:ui-graphics:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-test-junit4	androidx.compose.ui:ui-test-junit4:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-text-android:{strictly 1.10.4}	androidx.compose.ui:ui-text-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-text:{strictly 1.10.4}	androidx.compose.ui:ui-text:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-unit-android:{strictly 1.10.4}	androidx.compose.ui:ui-unit-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-unit:{strictly 1.10.4}	androidx.compose.ui:ui-unit:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-util-android:{strictly 1.10.4}	androidx.compose.ui:ui-util-android:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui-util:{strictly 1.10.4}	androidx.compose.ui:ui-util:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.compose.ui:ui:{strictly 1.10.4}	androidx.compose.ui:ui:1.10.4
+debugAndroidTestRuntimeClasspath	androidx.concurrent:concurrent-futures:{strictly 1.2.0}	androidx.concurrent:concurrent-futures:1.2.0
+debugAndroidTestRuntimeClasspath	androidx.core:core-ktx:{strictly 1.16.0}	androidx.core:core-ktx:1.16.0
+debugAndroidTestRuntimeClasspath	androidx.core:core-viewtree:{strictly 1.0.0}	androidx.core:core-viewtree:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.core:core:{strictly 1.16.0}	androidx.core:core:1.16.0
+debugAndroidTestRuntimeClasspath	androidx.customview:customview-poolingcontainer:{strictly 1.0.0}	androidx.customview:customview-poolingcontainer:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.documentfile:documentfile:{strictly 1.0.0}	androidx.documentfile:documentfile:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.dynamicanimation:dynamicanimation:{strictly 1.0.0}	androidx.dynamicanimation:dynamicanimation:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.emoji2:emoji2:{strictly 1.4.0}	androidx.emoji2:emoji2:1.4.0
+debugAndroidTestRuntimeClasspath	androidx.graphics:graphics-path:{strictly 1.0.1}	androidx.graphics:graphics-path:1.0.1
+debugAndroidTestRuntimeClasspath	androidx.interpolator:interpolator:{strictly 1.0.0}	androidx.interpolator:interpolator:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.legacy:legacy-support-core-utils:{strictly 1.0.0}	androidx.legacy:legacy-support-core-utils:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-common-jvm:{strictly 2.10.0}	androidx.lifecycle:lifecycle-common-jvm:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-common:{strictly 2.10.0}	androidx.lifecycle:lifecycle-common:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-livedata-core-ktx:{strictly 2.10.0}	androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-livedata-core:{strictly 2.10.0}	androidx.lifecycle:lifecycle-livedata-core:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-livedata:{strictly 2.10.0}	androidx.lifecycle:lifecycle-livedata:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-process:{strictly 2.10.0}	androidx.lifecycle:lifecycle-process:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-runtime-android:{strictly 2.10.0}	androidx.lifecycle:lifecycle-runtime-android:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-runtime-compose-android:{strictly 2.10.0}	androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-runtime-compose:{strictly 2.10.0}	androidx.lifecycle:lifecycle-runtime-compose:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-runtime-ktx-android:{strictly 2.10.0}	androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-runtime-ktx:{strictly 2.10.0}	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-runtime:{strictly 2.10.0}	androidx.lifecycle:lifecycle-runtime:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-viewmodel-android:{strictly 2.10.0}	androidx.lifecycle:lifecycle-viewmodel-android:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-viewmodel-ktx:{strictly 2.10.0}	androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-viewmodel-savedstate-android:{strictly 2.10.0}	androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-viewmodel-savedstate:{strictly 2.10.0}	androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.lifecycle:lifecycle-viewmodel:{strictly 2.10.0}	androidx.lifecycle:lifecycle-viewmodel:2.10.0
+debugAndroidTestRuntimeClasspath	androidx.loader:loader:{strictly 1.0.0}	androidx.loader:loader:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.localbroadcastmanager:localbroadcastmanager:{strictly 1.0.0}	androidx.localbroadcastmanager:localbroadcastmanager:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.print:print:{strictly 1.0.0}	androidx.print:print:1.0.0
+debugAndroidTestRuntimeClasspath	androidx.profileinstaller:profileinstaller:{strictly 1.4.0}	androidx.profileinstaller:profileinstaller:1.4.0
+debugAndroidTestRuntimeClasspath	androidx.savedstate:savedstate-android:{strictly 1.4.0}	androidx.savedstate:savedstate-android:1.4.0
+debugAndroidTestRuntimeClasspath	androidx.savedstate:savedstate-compose-android:{strictly 1.4.0}	androidx.savedstate:savedstate-compose-android:1.4.0
+debugAndroidTestRuntimeClasspath	androidx.savedstate:savedstate-compose:{strictly 1.4.0}	androidx.savedstate:savedstate-compose:1.4.0
+debugAndroidTestRuntimeClasspath	androidx.savedstate:savedstate-ktx:{strictly 1.4.0}	androidx.savedstate:savedstate-ktx:1.4.0
+debugAndroidTestRuntimeClasspath	androidx.savedstate:savedstate:{strictly 1.4.0}	androidx.savedstate:savedstate:1.4.0
+debugAndroidTestRuntimeClasspath	androidx.startup:startup-runtime:{strictly 1.2.0}	androidx.startup:startup-runtime:1.2.0
+debugAndroidTestRuntimeClasspath	androidx.test.espresso:espresso-core:3.5.1	androidx.test.espresso:espresso-core:3.5.1
+debugAndroidTestRuntimeClasspath	androidx.test.ext:junit:1.1.5	androidx.test.ext:junit:1.1.5
+debugAndroidTestRuntimeClasspath	androidx.tracing:tracing:{strictly 1.2.0}	androidx.tracing:tracing:1.2.0
+debugAndroidTestRuntimeClasspath	androidx.transition:transition:{strictly 1.6.0}	androidx.transition:transition:1.6.0
+debugAndroidTestRuntimeClasspath	androidx.versionedparcelable:versionedparcelable:{strictly 1.1.1}	androidx.versionedparcelable:versionedparcelable:1.1.1
+debugAndroidTestRuntimeClasspath	androidx.window:window-core-android:{strictly 1.5.0}	androidx.window:window-core-android:1.5.0
+debugAndroidTestRuntimeClasspath	androidx.window:window-core:{strictly 1.5.0}	androidx.window:window-core:1.5.0
+debugAndroidTestRuntimeClasspath	androidx.window:window:{strictly 1.5.0}	androidx.window:window:1.5.0
+debugAndroidTestRuntimeClasspath	com.google.guava:listenablefuture:{strictly 9999.0-empty-to-avoid-conflict-with-guava}	com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+debugAndroidTestRuntimeClasspath	com.squareup.okhttp3:mockwebserver3:5.5.1	com.squareup.okhttp3:mockwebserver3:5.5.1
+debugAndroidTestRuntimeClasspath	com.squareup.okhttp3:okhttp-android:{strictly 5.5.1}	com.squareup.okhttp3:okhttp-android:5.5.1
+debugAndroidTestRuntimeClasspath	com.squareup.okhttp3:okhttp-tls:5.5.1	com.squareup.okhttp3:okhttp-tls:5.5.1
+debugAndroidTestRuntimeClasspath	com.squareup.okhttp3:okhttp:{strictly 5.5.1}	com.squareup.okhttp3:okhttp:5.5.1
+debugAndroidTestRuntimeClasspath	com.squareup.okio:okio-jvm:{strictly 3.18.1}	com.squareup.okio:okio-jvm:3.18.1
+debugAndroidTestRuntimeClasspath	com.squareup.okio:okio:{strictly 3.18.1}	com.squareup.okio:okio:3.18.1
+debugAndroidTestRuntimeClasspath	org.jetbrains:annotations:{strictly 23.0.0}	org.jetbrains:annotations:23.0.0
+debugAndroidTestRuntimeClasspath	org.jetbrains.kotlin:kotlin-stdlib:{strictly 2.4.21}	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+debugAndroidTestRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-android:{strictly 1.9.0}	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+debugAndroidTestRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-bom:{strictly 1.9.0}	org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0
+debugAndroidTestRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:{strictly 1.9.0}	org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0
+debugAndroidTestRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-core:{strictly 1.9.0}	org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
+debugAndroidTestRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-serialization-bom:{strictly 1.7.3}	org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3
+debugAndroidTestRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:{strictly 1.7.3}	org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3
+debugAndroidTestRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-serialization-core:{strictly 1.7.3}	org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3
+debugAndroidTestRuntimeClasspath	org.jspecify:jspecify:{strictly 1.0.1}	org.jspecify:jspecify:1.0.1
+debugCompileClasspath	androidx.activity:activity-compose:1.8.0	androidx.activity:activity-compose:1.8.0
+debugCompileClasspath	androidx.compose:compose-bom:2026.02.01	androidx.compose:compose-bom:2026.02.01
+debugCompileClasspath	androidx.compose.material3:material3	androidx.compose.material3:material3:1.4.0
+debugCompileClasspath	androidx.compose.ui:ui	androidx.compose.ui:ui:1.10.4
+debugCompileClasspath	androidx.compose.ui:ui-graphics	androidx.compose.ui:ui-graphics:1.10.4
+debugCompileClasspath	androidx.compose.ui:ui-test-manifest	androidx.compose.ui:ui-test-manifest:1.10.4
+debugCompileClasspath	androidx.compose.ui:ui-tooling	androidx.compose.ui:ui-tooling:1.10.4
+debugCompileClasspath	androidx.compose.ui:ui-tooling-preview	androidx.compose.ui:ui-tooling-preview:1.10.4
+debugCompileClasspath	androidx.core:core-ktx:1.10.1	androidx.core:core-ktx:1.10.1
+debugCompileClasspath	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+debugCompileClasspath	androidx.media3:media3-datasource-okhttp:1.11.1	androidx.media3:media3-datasource-okhttp:1.11.1
+debugCompileClasspath	androidx.media3:media3-exoplayer-hls:1.11.1	androidx.media3:media3-exoplayer-hls:1.11.1
+debugCompileClasspath	androidx.media3:media3-exoplayer:1.11.1	androidx.media3:media3-exoplayer:1.11.1
+debugCompileClasspath	androidx.media3:media3-session:1.11.1	androidx.media3:media3-session:1.11.1
+debugCompileClasspath	androidx.startup:startup-runtime:1.2.0	androidx.startup:startup-runtime:1.2.0
+debugCompileClasspath	com.google.code.gson:gson:2.15.0	com.google.code.gson:gson:2.15.0
+debugCompileClasspath	com.google.guava:guava:33.7.2-android	com.google.guava:guava:33.7.2-android
+debugCompileClasspath	com.squareup.okhttp3:okhttp:5.5.1	com.squareup.okhttp3:okhttp:5.5.1
+debugCompileClasspath	org.jetbrains.kotlin:kotlin-stdlib:2.4.21	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+debugCompileClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+debugRuntimeClasspath	androidx.activity:activity-compose:1.8.0	androidx.activity:activity-compose:1.8.2
+debugRuntimeClasspath	androidx.compose:compose-bom:2026.02.01	androidx.compose:compose-bom:2026.02.01
+debugRuntimeClasspath	androidx.compose.material3:material3	androidx.compose.material3:material3:1.4.0
+debugRuntimeClasspath	androidx.compose.ui:ui	androidx.compose.ui:ui:1.10.4
+debugRuntimeClasspath	androidx.compose.ui:ui-graphics	androidx.compose.ui:ui-graphics:1.10.4
+debugRuntimeClasspath	androidx.compose.ui:ui-test-manifest	androidx.compose.ui:ui-test-manifest:1.10.4
+debugRuntimeClasspath	androidx.compose.ui:ui-tooling	androidx.compose.ui:ui-tooling:1.10.4
+debugRuntimeClasspath	androidx.compose.ui:ui-tooling-preview	androidx.compose.ui:ui-tooling-preview:1.10.4
+debugRuntimeClasspath	androidx.core:core-ktx:1.10.1	androidx.core:core-ktx:1.16.0
+debugRuntimeClasspath	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+debugRuntimeClasspath	androidx.media3:media3-datasource-okhttp:1.11.1	androidx.media3:media3-datasource-okhttp:1.11.1
+debugRuntimeClasspath	androidx.media3:media3-exoplayer-hls:1.11.1	androidx.media3:media3-exoplayer-hls:1.11.1
+debugRuntimeClasspath	androidx.media3:media3-exoplayer:1.11.1	androidx.media3:media3-exoplayer:1.11.1
+debugRuntimeClasspath	androidx.media3:media3-session:1.11.1	androidx.media3:media3-session:1.11.1
+debugRuntimeClasspath	androidx.startup:startup-runtime:1.2.0	androidx.startup:startup-runtime:1.2.0
+debugRuntimeClasspath	com.google.code.gson:gson:2.15.0	com.google.code.gson:gson:2.15.0
+debugRuntimeClasspath	com.google.guava:guava:33.7.2-android	com.google.guava:guava:33.7.2-android
+debugRuntimeClasspath	com.squareup.okhttp3:okhttp:5.5.1	com.squareup.okhttp3:okhttp:5.5.1
+debugRuntimeClasspath	org.jetbrains.kotlin:kotlin-stdlib:2.4.21	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+debugRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+debugUnitTestCompileClasspath	androidx.activity:activity-compose:1.8.0	androidx.activity:activity-compose:1.8.0
+debugUnitTestCompileClasspath	androidx.compose:compose-bom:2026.02.01	androidx.compose:compose-bom:2026.02.01
+debugUnitTestCompileClasspath	androidx.compose.material3:material3	androidx.compose.material3:material3:1.4.0
+debugUnitTestCompileClasspath	androidx.compose.ui:ui	androidx.compose.ui:ui:1.10.4
+debugUnitTestCompileClasspath	androidx.compose.ui:ui-graphics	androidx.compose.ui:ui-graphics:1.10.4
+debugUnitTestCompileClasspath	androidx.compose.ui:ui-test-manifest	androidx.compose.ui:ui-test-manifest:1.10.4
+debugUnitTestCompileClasspath	androidx.compose.ui:ui-tooling	androidx.compose.ui:ui-tooling:1.10.4
+debugUnitTestCompileClasspath	androidx.compose.ui:ui-tooling-preview	androidx.compose.ui:ui-tooling-preview:1.10.4
+debugUnitTestCompileClasspath	androidx.core:core-ktx:1.10.1	androidx.core:core-ktx:1.10.1
+debugUnitTestCompileClasspath	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+debugUnitTestCompileClasspath	androidx.media3:media3-datasource-okhttp:1.11.1	androidx.media3:media3-datasource-okhttp:1.11.1
+debugUnitTestCompileClasspath	androidx.media3:media3-exoplayer-hls:1.11.1	androidx.media3:media3-exoplayer-hls:1.11.1
+debugUnitTestCompileClasspath	androidx.media3:media3-exoplayer:1.11.1	androidx.media3:media3-exoplayer:1.11.1
+debugUnitTestCompileClasspath	androidx.media3:media3-session:1.11.1	androidx.media3:media3-session:1.11.1
+debugUnitTestCompileClasspath	androidx.startup:startup-runtime:1.2.0	androidx.startup:startup-runtime:1.2.0
+debugUnitTestCompileClasspath	com.google.code.gson:gson:2.15.0	com.google.code.gson:gson:2.15.0
+debugUnitTestCompileClasspath	com.google.guava:guava:33.7.2-android	com.google.guava:guava:33.7.2-android
+debugUnitTestCompileClasspath	com.squareup.okhttp3:mockwebserver3:5.5.1	com.squareup.okhttp3:mockwebserver3:5.5.1
+debugUnitTestCompileClasspath	com.squareup.okhttp3:okhttp-tls:5.5.1	com.squareup.okhttp3:okhttp-tls:5.5.1
+debugUnitTestCompileClasspath	com.squareup.okhttp3:okhttp:5.5.1	com.squareup.okhttp3:okhttp:5.5.1
+debugUnitTestCompileClasspath	junit:junit:4.13.2	junit:junit:4.13.2
+debugUnitTestCompileClasspath	org.jetbrains.kotlin:kotlin-stdlib:2.4.21	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+debugUnitTestCompileClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+debugUnitTestCompileClasspath	project ':app'	project ':app'
+debugUnitTestRuntimeClasspath	androidx.activity:activity-compose:1.8.0	androidx.activity:activity-compose:1.8.2
+debugUnitTestRuntimeClasspath	androidx.compose:compose-bom:2026.02.01	androidx.compose:compose-bom:2026.02.01
+debugUnitTestRuntimeClasspath	androidx.compose.material3:material3	androidx.compose.material3:material3:1.4.0
+debugUnitTestRuntimeClasspath	androidx.compose.ui:ui	androidx.compose.ui:ui:1.10.4
+debugUnitTestRuntimeClasspath	androidx.compose.ui:ui-graphics	androidx.compose.ui:ui-graphics:1.10.4
+debugUnitTestRuntimeClasspath	androidx.compose.ui:ui-test-manifest	androidx.compose.ui:ui-test-manifest:1.10.4
+debugUnitTestRuntimeClasspath	androidx.compose.ui:ui-tooling	androidx.compose.ui:ui-tooling:1.10.4
+debugUnitTestRuntimeClasspath	androidx.compose.ui:ui-tooling-preview	androidx.compose.ui:ui-tooling-preview:1.10.4
+debugUnitTestRuntimeClasspath	androidx.core:core-ktx:1.10.1	androidx.core:core-ktx:1.16.0
+debugUnitTestRuntimeClasspath	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+debugUnitTestRuntimeClasspath	androidx.media3:media3-datasource-okhttp:1.11.1	androidx.media3:media3-datasource-okhttp:1.11.1
+debugUnitTestRuntimeClasspath	androidx.media3:media3-exoplayer-hls:1.11.1	androidx.media3:media3-exoplayer-hls:1.11.1
+debugUnitTestRuntimeClasspath	androidx.media3:media3-exoplayer:1.11.1	androidx.media3:media3-exoplayer:1.11.1
+debugUnitTestRuntimeClasspath	androidx.media3:media3-session:1.11.1	androidx.media3:media3-session:1.11.1
+debugUnitTestRuntimeClasspath	androidx.startup:startup-runtime:1.2.0	androidx.startup:startup-runtime:1.2.0
+debugUnitTestRuntimeClasspath	com.google.code.gson:gson:2.15.0	com.google.code.gson:gson:2.15.0
+debugUnitTestRuntimeClasspath	com.google.guava:guava:33.7.2-android	com.google.guava:guava:33.7.2-android
+debugUnitTestRuntimeClasspath	com.squareup.okhttp3:mockwebserver3:5.5.1	com.squareup.okhttp3:mockwebserver3:5.5.1
+debugUnitTestRuntimeClasspath	com.squareup.okhttp3:okhttp-tls:5.5.1	com.squareup.okhttp3:okhttp-tls:5.5.1
+debugUnitTestRuntimeClasspath	com.squareup.okhttp3:okhttp:5.5.1	com.squareup.okhttp3:okhttp:5.5.1
+debugUnitTestRuntimeClasspath	junit:junit:4.13.2	junit:junit:4.13.2
+debugUnitTestRuntimeClasspath	org.jetbrains.kotlin:kotlin-stdlib:2.4.21	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+debugUnitTestRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+debugUnitTestRuntimeClasspath	project ':app'	project ':app'
+kotlinCompilerClasspath	org.jetbrains.kotlin:kotlin-build-tools-compat:2.4.21	org.jetbrains.kotlin:kotlin-build-tools-compat:2.4.21
+kotlinCompilerClasspath	org.jetbrains.kotlin:kotlin-build-tools-impl:2.4.21	org.jetbrains.kotlin:kotlin-build-tools-impl:2.4.21
+kotlinCompilerPluginClasspathDebug	org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:2.4.21	org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:2.4.21
+kotlinCompilerPluginClasspathRelease	org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:2.4.21	org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:2.4.21
+releaseCompileClasspath	androidx.activity:activity-compose:1.8.0	androidx.activity:activity-compose:1.8.0
+releaseCompileClasspath	androidx.compose:compose-bom:2026.02.01	androidx.compose:compose-bom:2026.02.01
+releaseCompileClasspath	androidx.compose.material3:material3	androidx.compose.material3:material3:1.4.0
+releaseCompileClasspath	androidx.compose.ui:ui	androidx.compose.ui:ui:1.10.4
+releaseCompileClasspath	androidx.compose.ui:ui-graphics	androidx.compose.ui:ui-graphics:1.10.4
+releaseCompileClasspath	androidx.compose.ui:ui-tooling-preview	androidx.compose.ui:ui-tooling-preview:1.10.4
+releaseCompileClasspath	androidx.core:core-ktx:1.10.1	androidx.core:core-ktx:1.10.1
+releaseCompileClasspath	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+releaseCompileClasspath	androidx.media3:media3-datasource-okhttp:1.11.1	androidx.media3:media3-datasource-okhttp:1.11.1
+releaseCompileClasspath	androidx.media3:media3-exoplayer-hls:1.11.1	androidx.media3:media3-exoplayer-hls:1.11.1
+releaseCompileClasspath	androidx.media3:media3-exoplayer:1.11.1	androidx.media3:media3-exoplayer:1.11.1
+releaseCompileClasspath	androidx.media3:media3-session:1.11.1	androidx.media3:media3-session:1.11.1
+releaseCompileClasspath	androidx.startup:startup-runtime:1.2.0	androidx.startup:startup-runtime:1.2.0
+releaseCompileClasspath	com.google.code.gson:gson:2.15.0	com.google.code.gson:gson:2.15.0
+releaseCompileClasspath	com.google.guava:guava:33.7.2-android	com.google.guava:guava:33.7.2-android
+releaseCompileClasspath	com.squareup.okhttp3:okhttp:5.5.1	com.squareup.okhttp3:okhttp:5.5.1
+releaseCompileClasspath	org.jetbrains.kotlin:kotlin-stdlib:2.4.21	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+releaseCompileClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+releaseRuntimeClasspath	androidx.activity:activity-compose:1.8.0	androidx.activity:activity-compose:1.8.2
+releaseRuntimeClasspath	androidx.compose:compose-bom:2026.02.01	androidx.compose:compose-bom:2026.02.01
+releaseRuntimeClasspath	androidx.compose.material3:material3	androidx.compose.material3:material3:1.4.0
+releaseRuntimeClasspath	androidx.compose.ui:ui	androidx.compose.ui:ui:1.10.4
+releaseRuntimeClasspath	androidx.compose.ui:ui-graphics	androidx.compose.ui:ui-graphics:1.10.4
+releaseRuntimeClasspath	androidx.compose.ui:ui-tooling-preview	androidx.compose.ui:ui-tooling-preview:1.10.4
+releaseRuntimeClasspath	androidx.core:core-ktx:1.10.1	androidx.core:core-ktx:1.16.0
+releaseRuntimeClasspath	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0	androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+releaseRuntimeClasspath	androidx.media3:media3-datasource-okhttp:1.11.1	androidx.media3:media3-datasource-okhttp:1.11.1
+releaseRuntimeClasspath	androidx.media3:media3-exoplayer-hls:1.11.1	androidx.media3:media3-exoplayer-hls:1.11.1
+releaseRuntimeClasspath	androidx.media3:media3-exoplayer:1.11.1	androidx.media3:media3-exoplayer:1.11.1
+releaseRuntimeClasspath	androidx.media3:media3-session:1.11.1	androidx.media3:media3-session:1.11.1
+releaseRuntimeClasspath	androidx.startup:startup-runtime:1.2.0	androidx.startup:startup-runtime:1.2.0
+releaseRuntimeClasspath	com.google.code.gson:gson:2.15.0	com.google.code.gson:gson:2.15.0
+releaseRuntimeClasspath	com.google.guava:guava:33.7.2-android	com.google.guava:guava:33.7.2-android
+releaseRuntimeClasspath	com.squareup.okhttp3:okhttp:5.5.1	com.squareup.okhttp3:okhttp:5.5.1
+releaseRuntimeClasspath	org.jetbrains.kotlin:kotlin-stdlib:2.4.21	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+releaseRuntimeClasspath	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0	org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+rootBuildscript	com.android.application:com.android.application.gradle.plugin:9.5.3	com.android.application:com.android.application.gradle.plugin:9.5.3
+rootBuildscript	com.google.guava:guava:33.7.2-jre	com.google.guava:guava:33.7.2-jre
+rootBuildscript	org.checkerframework:checker-qual:3.43.0	org.checkerframework:checker-qual:3.43.0
+rootBuildscript	org.jetbrains:annotations:{strictly 13.0}	org.jetbrains:annotations:13.0
+rootBuildscript	org.jetbrains.kotlin:kotlin-reflect:{strictly 2.4.21}	org.jetbrains.kotlin:kotlin-reflect:2.4.21
+rootBuildscript	org.jetbrains.kotlin:kotlin-stdlib:{strictly 2.4.21}	org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+rootBuildscript	org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.4.21	org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.4.21
