@@ -1,0 +1,10 @@
+> Task :app:assembleDebug UP-TO-DATE
+> Task :app:assembleDebugAndroidTest UP-TO-DATE
+> Task :app:testDebugUnitTest UP-TO-DATE
+> Task :app:assembleRelease
+> Task :app:lintDebug
+BUILD SUCCESSFUL in 1m 7s
+> Task :app:testDebugUnitTest
+BUILD SUCCESSFUL in 22s
+> Task :app:connectedDebugAndroidTest
+BUILD SUCCESSFUL in 28m 55s

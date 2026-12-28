@@ -1,0 +1,5 @@
+phase=before pss_kib=201018 fds=206 threads=52 stream_requests=1 stream_finished=0 advancing=1 rendered=49 artwork_requests=2 artwork_cancelled=0
+phase=after-navigation pss_kib=211749 fds=211 threads=54 stream_requests=1 stream_finished=0 advancing=1 rendered=595 artwork_requests=2 artwork_cancelled=0
+phase=after-replacements-and-recreation pss_kib=171889 fds=273 threads=61 stream_requests=21 stream_finished=20 advancing=21 rendered=1141 artwork_requests=12 artwork_cancelled=10
+phase=stopped pss_kib=164086 fds=220 threads=51 stream_requests=23 stream_finished=23 advancing=23 rendered=1187 artwork_requests=12 artwork_cancelled=10
+phase=fixture-closed pss_kib=156994 fds=158 threads=48

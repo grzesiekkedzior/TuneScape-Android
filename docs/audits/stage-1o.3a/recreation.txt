@@ -1,0 +1,27 @@
+12-28 16:40:01.558 I/wm_on_destroy_called
+12-28 16:40:01.576 I/wm_on_create_called
+12-28 16:40:01.583 I/wm_on_resume_called
+12-28 16:40:02.521 I/wm_on_resume_called
+12-28 16:40:04.665 I/wm_on_destroy_called
+12-28 16:40:05.080 I/wm_on_create_called
+12-28 16:40:05.084 I/wm_on_resume_called
+12-28 16:46:05.218 I/wm_relaunch_resume_activity
+12-28 16:46:05.300 I/wm_on_destroy_called
+12-28 16:46:05.332 I/wm_on_create_called
+12-28 16:46:05.342 I/wm_on_resume_called
+12-28 16:46:07.171 I/wm_on_destroy_called
+12-28 16:46:07.188 I/wm_on_create_called
+12-28 16:46:07.198 I/wm_on_resume_called
+12-28 16:46:25.939 I/wm_relaunch_resume_activity
+12-28 16:46:26.011 I/wm_on_destroy_called
+12-28 16:46:26.050 I/wm_on_create_called
+12-28 16:46:26.055 I/wm_on_resume_called
+12-28 16:46:26.632 I/wm_relaunch_resume_activity
+12-28 16:46:26.701 I/wm_on_destroy_called
+12-28 16:46:26.750 I/wm_on_create_called
+12-28 16:46:26.761 I/wm_on_resume_called
+12-28 16:46:40.901 I/wm_on_destroy_called
+12-28 16:40:04.890 I/TestRunner(11767): started: adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-28 16:46:40.946 I/TestRunner(11767): finished: adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-28 16:58:21.496 I/TestRunner(22715): started: adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-28 16:59:03.100 I/TestRunner(22715): finished: adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)

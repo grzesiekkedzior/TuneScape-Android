@@ -1,0 +1,80 @@
+RESOURCE sample=soak-before owners=1 calls=0 fd=145 fdTypes={anon=23, device=23, path=82, pipe=2, socket=15} threads=31 pssKb=174935 nativeBytes=17914112 javaBytes=43721872 cpuMs=8008 graphicsKb=0 threadTypes={binder=4, coroutine=3, media=2, network=1, other=20, render=1}
+READY mode=Soak60 phase=Playing screenInteractive=true
+SOAK seconds=60 phase=Playing active=1 buffers=2316 underruns=0 screenInteractive=true
+RESOURCE sample=soak-60 owners=1 calls=1 fd=188 fdTypes={anon=29, device=24, path=116, pipe=2, socket=17} threads=47 pssKb=184670 nativeBytes=18848944 javaBytes=43782192 cpuMs=13239 graphicsKb=0 threadTypes={binder=5, coroutine=3, media=9, network=5, other=24, render=1}
+SOAK seconds=120 phase=Playing active=1 buffers=4611 underruns=0 screenInteractive=true
+SOAK seconds=180 phase=Playing active=1 buffers=6910 underruns=0 screenInteractive=true
+SOAK seconds=240 phase=Playing active=1 buffers=9209 underruns=0 screenInteractive=true
+SOAK seconds=300 phase=Playing active=1 buffers=11504 underruns=0 screenInteractive=true
+RESOURCE sample=soak-300 owners=1 calls=1 fd=188 fdTypes={anon=29, device=24, path=116, pipe=2, socket=17} threads=47 pssKb=186024 nativeBytes=18857056 javaBytes=44052528 cpuMs=29134 graphicsKb=0 threadTypes={binder=5, coroutine=3, media=9, network=5, other=24, render=1}
+SOAK seconds=360 phase=Playing active=1 buffers=13804 underruns=0 screenInteractive=false
+SOAK seconds=420 phase=Playing active=1 buffers=16094 underruns=0 screenInteractive=false
+SOAK seconds=480 phase=Playing active=1 buffers=18396 underruns=0 screenInteractive=false
+SOAK seconds=540 phase=Playing active=1 buffers=20689 underruns=0 screenInteractive=false
+SOAK seconds=600 phase=Playing active=1 buffers=22991 underruns=0 screenInteractive=false
+RESOURCE sample=soak-600 owners=1 calls=1 fd=173 fdTypes={anon=20, device=18, path=119, pipe=2, socket=14} threads=49 pssKb=186465 nativeBytes=18718192 javaBytes=44577056 cpuMs=48008 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=25, render=1}
+SOAK seconds=660 phase=Playing active=1 buffers=25282 underruns=0 screenInteractive=false
+SOAK seconds=720 phase=Playing active=1 buffers=27584 underruns=0 screenInteractive=false
+SOAK seconds=780 phase=Playing active=1 buffers=29878 underruns=0 screenInteractive=false
+SOAK seconds=840 phase=Playing active=1 buffers=32179 underruns=0 screenInteractive=false
+SOAK seconds=900 phase=Playing active=1 buffers=34472 underruns=0 screenInteractive=false
+RESOURCE sample=soak-900 owners=1 calls=1 fd=172 fdTypes={anon=20, device=18, path=118, pipe=2, socket=14} threads=49 pssKb=186887 nativeBytes=18720560 javaBytes=44880160 cpuMs=66295 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=25, render=1}
+SOAK seconds=960 phase=Playing active=1 buffers=36773 underruns=0 screenInteractive=false
+SOAK seconds=1020 phase=Playing active=1 buffers=39064 underruns=0 screenInteractive=false
+SOAK seconds=1080 phase=Playing active=1 buffers=41365 underruns=0 screenInteractive=false
+SOAK seconds=1140 phase=Playing active=1 buffers=43667 underruns=0 screenInteractive=false
+SOAK seconds=1200 phase=Playing active=1 buffers=45956 underruns=0 screenInteractive=false
+RESOURCE sample=soak-1200 owners=1 calls=1 fd=173 fdTypes={anon=20, device=18, path=119, pipe=2, socket=14} threads=49 pssKb=186958 nativeBytes=18723808 javaBytes=45412688 cpuMs=84462 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=25, render=1}
+SOAK seconds=1260 phase=Playing active=1 buffers=48258 underruns=0 screenInteractive=false
+SOAK seconds=1320 phase=Playing active=1 buffers=50550 underruns=0 screenInteractive=false
+SOAK seconds=1380 phase=Playing active=1 buffers=52852 underruns=0 screenInteractive=false
+SOAK seconds=1440 phase=Playing active=1 buffers=55143 underruns=0 screenInteractive=false
+SOAK seconds=1500 phase=Playing active=1 buffers=57444 underruns=0 screenInteractive=false
+RESOURCE sample=soak-1500 owners=1 calls=1 fd=173 fdTypes={anon=20, device=18, path=119, pipe=2, socket=14} threads=49 pssKb=187561 nativeBytes=18725488 javaBytes=45613344 cpuMs=102506 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=25, render=1}
+SOAK seconds=1560 phase=Playing active=1 buffers=59735 underruns=0 screenInteractive=false
+SOAK seconds=1620 phase=Playing active=1 buffers=62032 underruns=0 screenInteractive=false
+SOAK seconds=1680 phase=Playing active=1 buffers=64336 underruns=0 screenInteractive=false
+SOAK seconds=1740 phase=Playing active=1 buffers=66627 underruns=0 screenInteractive=false
+SOAK seconds=1800 phase=Playing active=1 buffers=68930 underruns=0 screenInteractive=false
+RESOURCE sample=soak-1800 owners=1 calls=1 fd=173 fdTypes={anon=20, device=18, path=119, pipe=2, socket=14} threads=48 pssKb=187766 nativeBytes=18721056 javaBytes=45670688 cpuMs=120499 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=24, render=1}
+SOAK seconds=1860 phase=Playing active=1 buffers=71222 underruns=0 screenInteractive=false
+SOAK seconds=1920 phase=Playing active=1 buffers=73521 underruns=0 screenInteractive=false
+SOAK seconds=1980 phase=Playing active=1 buffers=75823 underruns=0 screenInteractive=false
+SOAK seconds=2040 phase=Playing active=1 buffers=78114 underruns=0 screenInteractive=false
+SOAK seconds=2100 phase=Playing active=1 buffers=80413 underruns=0 screenInteractive=false
+RESOURCE sample=soak-2100 owners=1 calls=1 fd=170 fdTypes={anon=20, device=18, path=116, pipe=2, socket=14} threads=49 pssKb=188051 nativeBytes=18724736 javaBytes=45953360 cpuMs=138250 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=25, render=1}
+SOAK seconds=2160 phase=Playing active=1 buffers=82704 underruns=0 screenInteractive=false
+SOAK seconds=2220 phase=Playing active=1 buffers=85007 underruns=0 screenInteractive=false
+SOAK seconds=2280 phase=Playing active=1 buffers=87298 underruns=0 screenInteractive=false
+SOAK seconds=2340 phase=Playing active=1 buffers=89600 underruns=0 screenInteractive=false
+SOAK seconds=2400 phase=Playing active=1 buffers=91896 underruns=0 screenInteractive=false
+RESOURCE sample=soak-2400 owners=1 calls=1 fd=173 fdTypes={anon=20, device=18, path=119, pipe=2, socket=14} threads=49 pssKb=187659 nativeBytes=18730896 javaBytes=46006560 cpuMs=156473 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=25, render=1}
+SOAK seconds=2460 phase=Playing active=1 buffers=94191 underruns=0 screenInteractive=false
+SOAK seconds=2520 phase=Playing active=1 buffers=96489 underruns=0 screenInteractive=false
+SOAK seconds=2580 phase=Playing active=1 buffers=98783 underruns=0 screenInteractive=true
+SOAK seconds=2640 phase=Playing active=1 buffers=101085 underruns=0 screenInteractive=true
+SOAK seconds=2700 phase=Playing active=1 buffers=103381 underruns=0 screenInteractive=true
+RESOURCE sample=soak-2700 owners=1 calls=1 fd=173 fdTypes={anon=20, device=18, path=119, pipe=2, socket=14} threads=48 pssKb=188033 nativeBytes=18725248 javaBytes=45969696 cpuMs=175650 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=24, render=1}
+SOAK seconds=2760 phase=Playing active=1 buffers=105674 underruns=0 screenInteractive=true
+SOAK seconds=2820 phase=Playing active=1 buffers=107974 underruns=0 screenInteractive=true
+SOAK seconds=2880 phase=Playing active=1 buffers=110267 underruns=0 screenInteractive=true
+SOAK seconds=2940 phase=Playing active=1 buffers=112570 underruns=0 screenInteractive=true
+SOAK seconds=3000 phase=Playing active=1 buffers=114861 underruns=0 screenInteractive=true
+RESOURCE sample=soak-3000 owners=1 calls=1 fd=173 fdTypes={anon=20, device=18, path=119, pipe=2, socket=14} threads=48 pssKb=188152 nativeBytes=18725568 javaBytes=46092576 cpuMs=193298 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=5, other=24, render=1}
+SOAK seconds=3060 phase=Playing active=1 buffers=117162 underruns=0 screenInteractive=true
+SOAK seconds=3120 phase=Playing active=1 buffers=119454 underruns=0 screenInteractive=true
+SOAK seconds=3180 phase=Playing active=1 buffers=121757 underruns=0 screenInteractive=true
+SOAK seconds=3240 phase=Playing active=1 buffers=124049 underruns=0 screenInteractive=true
+SOAK seconds=3300 phase=Playing active=1 buffers=126351 underruns=0 screenInteractive=true
+RESOURCE sample=soak-3300 owners=1 calls=1 fd=172 fdTypes={anon=20, device=18, path=118, pipe=2, socket=14} threads=50 pssKb=188347 nativeBytes=18742032 javaBytes=46424400 cpuMs=211136 graphicsKb=0 threadTypes={binder=7, coroutine=3, media=9, network=5, other=25, render=1}
+SOAK seconds=3360 phase=Playing active=1 buffers=128644 underruns=0 screenInteractive=true
+SOAK seconds=3420 phase=Playing active=1 buffers=130945 underruns=0 screenInteractive=true
+SOAK seconds=3480 phase=Playing active=1 buffers=133237 underruns=0 screenInteractive=true
+SOAK seconds=3540 phase=Playing active=1 buffers=135539 underruns=0 screenInteractive=true
+SOAK seconds=3600 phase=Playing active=1 buffers=137829 underruns=0 screenInteractive=true
+RESOURCE sample=soak-3600 owners=1 calls=1 fd=170 fdTypes={anon=20, device=18, path=116, pipe=2, socket=14} threads=50 pssKb=188387 nativeBytes=18744176 javaBytes=46350624 cpuMs=229298 graphicsKb=0 threadTypes={binder=7, coroutine=3, media=9, network=5, other=25, render=1}
+SOAK_COMPLETE milliseconds=3600041 requests=1 buffers=137840 transitions=0
+RESOURCE sample=soak-stopped owners=1 calls=0 fd=143 fdTypes={anon=18, device=18, path=92, pipe=2, socket=13} threads=49 pssKb=188061 nativeBytes=18630640 javaBytes=48177680 cpuMs=229478 graphicsKb=0 threadTypes={binder=7, coroutine=3, media=5, network=6, other=26, render=1}
+RESOURCE sample=soak-released owners=0 calls=0 fd=141 fdTypes={anon=16, device=18, path=92, pipe=2, socket=13} threads=43 pssKb=188584 nativeBytes=18615680 javaBytes=49664528 cpuMs=229565 graphicsKb=0 threadTypes={binder=7, coroutine=3, media=4, network=2, other=26, render=1}
+INSTRUMENTATION_RESULT: playbackLifecycleProbe=PASS
+INSTRUMENTATION_CODE: -1
