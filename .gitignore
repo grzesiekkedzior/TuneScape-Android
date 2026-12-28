@@ -21,8 +21,16 @@ local.properties
 # Signing keys and credentials
 *.jks
 *.keystore
+*.p12
+*.pfx
+*.pkcs12
+*.pk8
+*.key
+*.idsig
 keystore.properties
 key.properties
+signing.properties
+credentials.properties
 
 # Local environment
 .env

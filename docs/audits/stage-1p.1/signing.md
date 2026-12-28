@@ -1,0 +1,44 @@
+# Signing evidence · SC-07
+
+**Disposable tests passed. Production authorization blocked.** [Inherited requirement](../../stages/STAGE-1O.2C.5B.md#mandatory-stage-1p1-check) · [Input and output digests](hashes.tsv) · [Owner steps](owner.md)
+
+## Two local exercises
+
+Only generated, short-lived, self-signed RSA-2048 identities were used. Separate temporary JKS stores outside the repository, random process-only passwords, no personal subject, no supplied chain, no service. The temporary stores were removed in finally blocks. Test fingerprints below are excluded from the production trust record.
+
+1. SDK control. Temurin keytool 25.0.5.1 generated the 30-day key. Used Java with the SDK Build Tools 36.0.0 `lib/apksigner.jar` (CLI 0.9, SHA-256 `3716D9311E55D2B0918A2FD9D54BA9E406C5F6ABEEA700B287F11259BC163DEC`), default schemes, separate output, ephemeral environment input and unsigned A. The launcher reported a native-access warning. Verification with `verify --verbose --print-certs` returned 0 and matched the independent keytool certificate SHA-256 `91d8f43ceac27f65ec16a6460229b53280acf8dccf96bdc64b6a31d6941a336f`. One signer, v2 and v3 true. v1, v3.1, v4 and source stamp false in APK verification. A separate disposable idsig was generated. The ZIP retained the 209 original entries plus three JAR metadata files. Scheme reporting at min 24 is the criterion.
+2. Gradle release packaging. In the isolated 3C replay with matching credits, supplied a second 30-day test identity through AGP's injected signing properties in process environment only. Used `:app:assembleRelease --offline --no-build-cache --no-configuration-cache --no-daemon` with a single-use VM. The build completed in 68 s. AGP 9.5.3 with apksig 9.5.3 generated a single v2 signer. SDK verification returned 0, including a separate JBR 25.0.4.1 check. Both matched keytool SHA-256 `d8d8ea380b47b695436041bd4c34c823ff330b30fc0b7dbae10c1da9b4e36bb3`. All 209 entry digests were present in A except the earlier Git revision. v2 covers API 24 onward. This exercised the packaging boundary used by Studio. Studio's wizard, IDE certificate generator and actual owner environment still require observation.
+
+| Input to the same SDK verifier | Exit | Observed result |
+| --- | --- | --- |
+| Unsigned A | 1 | Missing META-INF/MANIFEST.MF |
+| SDK signed copy, single byte changed at offset 1024 | 1 | v3 integrity check, CHUNKED_SHA256 mismatch |
+| SDK signed copy, last 32 bytes removed | 1 | ApkFormatException, malformed ZIP |
+| AGP signed copy, single byte changed at offset 1024 | 1 | v2 integrity check, CHUNKED_SHA256 mismatch |
+
+Retested the SDK positive case through the batch launcher. Executed the PowerShell verification block in the owner guide with the test file and preset public inputs. The first draft used an array filter incorrectly. After correction the expected fingerprint passed and the ASCII checksum matched Get-FileHash. A substituted 64-zero fingerprint stopped the block. The JDK 25 native-access warning came from Conscrypt loading native code. APK verification with warnings treated as errors succeeded. Test copies were never installed. These controls demonstrate ordinary integrity rejection. They cannot rule out advisory-specific defects.
+
+## Provider evidence
+
+* Used `-Djava.security.debug=provider` for JCA selection and `-Xlog:class+load=info` for class origin. Retained only selected names and outcomes. Class loading alone establishes presence. Tool versions and inputs scope these observations. The JDK providers below report the runtime feature level 25.
+* Temurin keytool selected SunRsaSign for RSA generation and SHA384withRSA certificate signing. The SDK signing run loaded JavaKeyStore JKS, KeyProtector and X509Factory (SUN), also loading the PKCS12 implementation during format handling. SHA-256 came from SUN and SHA256withRSA signing and verification from SunRsaSign. The SDK verifier loaded X509Factory and used SunRsaSign for SHA256withRSA verification on the intact and changed samples. JBR also reported SunRsaSign verification. Conscrypt OpenSSLProvider loaded from the SDK JAR. No BC class appeared in the SDK sign or verification traces. JCA fingerprint displays include legacy digests. The trust comparison uses SHA-256.
+* The isolated Gradle daemon trace showed GradleKeystoreHelper, KeystoreHelper, SUN JavaKeyStore JKS and KeyProtector at 66.31 s, apksig V2SchemeSigner at 66.82 s, JcaSignerEngine then SunRsaSign RSACore private-operation classes at 66.85 s. X509Factory and SHA256withRSA classes were already loaded. Cached JcaSignerEngine uses JCA Signature.getInstance and initSign. V2SchemeVerifier uses CertificateFactory X.509 and initVerify. This supports a JDK path. The filtered daemon output did not confirm every JCA selection explicitly.
+* The same daemon loaded five BC classes. bcpg 1.86 supplied the OpenPGP fingerprint interface. bcpkix and bcprov 1.80.2 supplied OperatorException, OperatorCreationException, ConfigurableProvider and BouncyCastleProvider. No BC ASN.1 decoder, certificate path validator, composite verifier or RSA engine appeared in this daemon trace. Lint and other workers have separate class loaders and processes. The [build lock](../../../buildscript-gradle.lockfile) and [5B assessment](../stage-1o.2c.5b/README.md) remain applicable. The four findings concern tool inputs. No BC dependency was added to the release runtime.
+* One locally generated leaf per store. The verifier parses the APK signing block and DER X.509 certificate and checks the public-key signature and content digest. Owner pinning supplies identity. This workflow requires no external CA, PKIX path construction, composite certificate, external certificate import, lineage file, stamp, AAB, remote signing or uploaded private key. Debug keystore handling is outside the release path.
+
+## Four inherited findings
+
+[Original coordinates](../stage-1o.2b/advisories.tsv). Each row is conditionally excluded for the demonstrated local input. Each production decision remains pending.
+
+| Finding | Evidence and remaining condition |
+| --- | --- |
+| [GHSA-wg6q-6289-32hp](https://github.com/advisories/GHSA-wg6q-6289-32hp) · bcpkix | A single conventional RSA key and certificate avoid composite verification. Only operator exceptions observed from this JAR. Reassess composite keys, chain processing or different IDE code. |
+| [GHSA-9pwp-9qqc-pr26](https://github.com/advisories/GHSA-9pwp-9qqc-pr26) · bcprov | Name constraints concern certificate path validation. Neither the local self-signed identity nor pinned signer comparison delegates trust to an external issuing chain. Reopen for imported chains or PKIX validation. |
+| [GHSA-cggx-vw4r-j93f](https://github.com/advisories/GHSA-cggx-vw4r-j93f) · bcprov | RSA verification is relevant. The SDK trace selected SunRsaSign. AGP used a JCA engine and loaded Sun RSA code. Require explicit provider evidence for the actual signing and verification sessions. A digest mismatch alone cannot exclude this finding. |
+| [GHSA-qp49-qgx5-5m26](https://github.com/advisories/GHSA-qp49-qgx5-5m26) · bcprov | Certificate decoding occurs even with a single signer. JDK X.509 classes observed. No BC lazy sequence handling seen. Limit inputs to controlled stores and local builds. Stop for unexpected ASN.1 consumers or data from outside the approved build. |
+
+**Hold point.** Before production use, capture exact wizard, JVM, SDK, AGP and provider evidence with a disposable identity on the chosen host. Review generation, keystore recovery, certificate parsing, signing and verification independently. Use a local JVM class-loading trace and filtered provider selection or debugger inspection of provider names in the rehearsal. Include child workers and IDE processes. Avoid arguments, secret values, object dumps and unfiltered logs. Record any IDE-bundled BC version separately. If a provider remains unknown, suspend approval. For each applicable finding require a documented owner decision and review an approved upstream fix before changing tools. Repeat on input drift. Confirm actual production signer continuity and verification results before closing the gate.
+
+## Repository boundary
+
+Tracked-path scan found no keystore, private signing file or signing properties. No signing secret binding found in project Gradle scripts. `git check-ignore` confirmed nested JKS, keystore, key.properties, keystore.properties and environment exclusions. The additional ignore patterns cover common PKCS containers, key files, sidecars and local signing properties. These are safeguards against ordinary staging. Arbitrary names, tracked files, force adds, shell history, crash reports, caches and external systems remain outside this check. Repeat a name-only staged review before each commit. Keep keys, password records, mappings and trace logs outside the project. Only public test fingerprints and sanitized results belong here.
