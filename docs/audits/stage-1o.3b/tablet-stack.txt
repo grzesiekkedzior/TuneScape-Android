@@ -1,0 +1,4 @@
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timed out waiting for the search UI
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:329)
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await$default(DiscoverSearchAndroidTest.kt:323)
+	at io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest$adaptiveNativePaletteEvidence$1$1$1.invokeSuspend(ThemeAndroidTest.kt:980)

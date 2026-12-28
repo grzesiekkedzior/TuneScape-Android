@@ -1,0 +1,133 @@
+data.settings.SettingsStorageAndroidTest#processBoundaryProbeRestoresBothConfirmedSelections -e stage1i2aSettings seed
+Time: 0.14
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 1.5301773
+ui.ArtworkSettingsAndroidTest#processBoundaryRestoresArtworkDisabledBeforeVisibleRowsCanStartWork -e stage1i3Settings seed
+Time: 4.133
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 5.4439214
+data.settings.SettingsStorageAndroidTest#processBoundaryProbeRestoresBothConfirmedSelections -e stage1i2aSettings restore
+Time: 0.128
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 1.3953438
+ui.ArtworkSettingsAndroidTest#processBoundaryRestoresArtworkDisabledBeforeVisibleRowsCanStartWork -e stage1i3Settings restore
+Time: 4.422
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 5.9723652
+playback.FavoritesDeviceProbe#isolatedDurabilityResourcesAndPublicLifecycle -e favoritesProbe interrupt
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+Wall seconds 1.5619775
+12-28 18:39:32.930 15524 15539 I TuneScapeFavorites: interrupt=armed pid=15524 sidecar_bytes=4616
+playback.FavoritesDeviceProbe#isolatedDurabilityResourcesAndPublicLifecycle -e favoritesProbe reopen
+Time: 5.538
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 6.8809575
+ui.DiscoverPopularAndroidTest#navigationCancelsPendingHttpsCallAndReturnStartsOneNewRequest
+Time: 5.704
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 7.5872201
+ui.DiscoverSearchAndroidTest#separatesEmptyFromFailureAndRetryRecoversTheCurrentQuery
+Time: 5.214
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 6.8288005
+playback.CatalogPlaybackAndroidTest#lastSignalSwitchesKeepProgressiveAndHlsAudioOnOneOwner
+Time: 20.516
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 21.8194731
+playback.ThemeAndroidTest#adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation
+Time: 38.068
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 39.4321735
+phone-portrait reset reset 1
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport phone-portrait -e adaptivePalette system-dark -e adaptiveMode compact -e adaptiveOverview true -e sleepEvidence true
+Time: 71.781
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 72.9913711
+12-28 18:41:03.690 16397 16410 I TuneScapeThemeProbe: adaptive viewport=phone-portrait palette=system-dark width_dp=411 height_dp=914
+phone-landscape reset reset 1
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport phone-landscape -e adaptivePalette system-light -e adaptiveMode dual -e adaptiveOverview true -e sleepEvidence true
+Time: 81.296
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 82.5888513
+12-28 18:42:20.936 16632 16645 I TuneScapeThemeProbe: adaptive viewport=phone-landscape palette=system-light width_dp=914 height_dp=411
+short-phone-landscape 1800x900 420 1
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport short-phone-landscape -e adaptivePalette nordic -e adaptiveMode compact -e adaptiveOverview true -e sleepEvidence true
+Time: 9.856
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 11.1044904
+12-28 18:43:45.691 16828 16841 I TuneScapeThemeProbe: adaptive viewport=short-phone-landscape palette=nordic width_dp=686 height_dp=343
+small-portrait 720x1280 320 1
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport small-portrait -e adaptivePalette ivory -e adaptiveMode compact -e adaptiveOverview true -e sleepEvidence true
+Time: 8.485
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 9.8444899
+12-28 18:43:58.559 16996 17010 I TuneScapeThemeProbe: adaptive viewport=small-portrait palette=ivory width_dp=360 height_dp=640
+large-font-portrait 1280x1920 240 1.3
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport large-font-portrait -e adaptivePalette system-light -e adaptiveMode compact -e adaptiveOverview true -e sleepEvidence true
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timed out waiting for the search UI
+Error in adaptiveNativePaletteEvidence(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest):
+java.lang.IllegalStateException: Timed out waiting for the search UI
+Time: 15.284
+java.lang.IllegalStateException: Timed out waiting for the search UI
+FAILURES!!!
+Tests run: 1,  Failures: 1
+INSTRUMENTATION_CODE: -1
+Wall seconds 16.5238465
+12-28 18:44:11.531 17166 17180 I TuneScapeThemeProbe: adaptive viewport=large-font-portrait palette=system-light width_dp=853 height_dp=1280
+tablet-font-portrait 1280x1920 240 1.3
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport tablet-font-portrait -e adaptivePalette system-light -e adaptiveMode dual -e adaptiveOverview true -e sleepEvidence true
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timed out waiting for the search UI
+Error in adaptiveNativePaletteEvidence(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest):
+java.lang.IllegalStateException: Timed out waiting for the search UI
+Time: 338.466
+java.lang.IllegalStateException: Timed out waiting for the search UI
+FAILURES!!!
+Tests run: 1,  Failures: 1
+INSTRUMENTATION_CODE: -1
+Wall seconds 339.7759655
+12-28 18:44:56.342 17360 17374 I TuneScapeThemeProbe: adaptive viewport=tablet-font-portrait palette=system-light width_dp=853 height_dp=1280
+large-handset-portrait 1440x3040 480 1
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport large-handset-portrait -e adaptivePalette nordic -e adaptiveMode compact -e adaptiveOverview true -e sleepEvidence true
+Time: 190.67
+OK (1 test)
+INSTRUMENTATION_CODE: -1
+Wall seconds 192.1419608
+12-28 18:50:39.539 17650 17668 I TuneScapeThemeProbe: adaptive viewport=large-handset-portrait palette=nordic width_dp=480 height_dp=1013
+repeat-font-portrait 1280x1920 240 1.3
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport repeat-font-portrait -e adaptivePalette system-light -e adaptiveMode dual -e adaptiveOverview true -e sleepEvidence true
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timed out waiting for the search UI
+Error in adaptiveNativePaletteEvidence(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest):
+java.lang.IllegalStateException: Timed out waiting for the search UI
+Time: 128.428
+java.lang.IllegalStateException: Timed out waiting for the search UI
+FAILURES!!!
+Tests run: 1,  Failures: 1
+INSTRUMENTATION_CODE: -1
+Wall seconds 129.7172377
+12-28 18:54:17.853 17959 17972 I TuneScapeThemeProbe: adaptive viewport=repeat-font-portrait palette=system-light width_dp=853 height_dp=1280
+normal-tablet-portrait 1280x1920 240 1
+playback.ThemeAndroidTest#adaptiveNativePaletteEvidence -e adaptiveEvidence true -e adaptiveViewport normal-tablet-portrait -e adaptivePalette system-light -e adaptiveMode dual -e adaptiveOverview true -e sleepEvidence true
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timed out waiting for the search UI
+Error in adaptiveNativePaletteEvidence(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest):
+java.lang.IllegalStateException: Timed out waiting for the search UI
+Time: 342.011
+java.lang.IllegalStateException: Timed out waiting for the search UI
+FAILURES!!!
+Tests run: 1,  Failures: 1
+INSTRUMENTATION_CODE: -1
+Wall seconds 343.3495832
+12-28 18:58:29.119 19024 19040 I TuneScapeThemeProbe: adaptive viewport=normal-tablet-portrait palette=system-light width_dp=853 height_dp=1280

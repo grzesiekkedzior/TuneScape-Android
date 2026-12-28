@@ -1,0 +1,2 @@
+12-28 18:26:25.647  3641  3701 I TestRunner: started: adaptivePlayerKeepsCatalogOriginAndSingleAudioConnectionThroughRecreation(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-28 18:31:39.785  3641  3701 I TestRunner: started: separatesEmptyFromFailureAndRetryRecoversTheCurrentQuery(io.github.grzesiekkedzior.tunescape.ui.DiscoverSearchAndroidTest)

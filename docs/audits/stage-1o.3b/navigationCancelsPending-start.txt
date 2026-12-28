@@ -1,0 +1,7 @@
+12-28 18:29:40.351  3641  3701 I TestRunner: started: navigationCancelsPendingHttpsCallAndReturnStartsOneNewRequest(io.github.grzesiekkedzior.tunescape.ui.DiscoverPopularAndroidTest)
+  mCurrentFocus=Window{31ee087 u0 io.github.grzesiekkedzior.tunescape/io.github.grzesiekkedzior.tunescape.MainActivity}
+u0_a237       3641  3641   496   16819932 355116 0                   0 S dzior.tunescape
+u0_a237       3641  3703   496   16819932 355116 0                   0 S Instrumentation
+Total frames rendered: 17973
+Janky frames: 10998 (61.19%)
+Janky frames (legacy): 17919 (99.70%)

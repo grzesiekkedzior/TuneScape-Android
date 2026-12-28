@@ -1,0 +1,38 @@
+[assembleDebug]
+> Task :app:assembleDebug UP-TO-DATE
+BUILD SUCCESSFUL in 3s
+39 actionable tasks: 39 up-to-date
+[assembleDebugAndroidTest]
+> Task :app:assembleDebugAndroidTest UP-TO-DATE
+BUILD SUCCESSFUL in 3s
+55 actionable tasks: 55 up-to-date
+[assembleRelease]
+> Task :app:assembleRelease
+BUILD SUCCESSFUL in 3s
+52 actionable tasks: 4 executed, 48 up-to-date
+[connectedDebugAndroidTest]
+> Task :app:connectedDebugAndroidTest
+Running tests on devices: Medium_Phone_API_37.0(AVD) - 17
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (local Gradle cache)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+BUILD SUCCESSFUL in 24m 12s
+73 actionable tasks: 1 executed, 72 up-to-date
+[lintDebug]
+> Task :app:lintAnalyzeDebug UP-TO-DATE
+> Task :app:lintReportDebug UP-TO-DATE
+> Task :app:lintDebug
+BUILD SUCCESSFUL in 3s
+30 actionable tasks: 1 executed, 29 up-to-date
+[repeat]
+> Task :app:lintAnalyzeDebug
+> Task :app:testDebugUnitTest
+> Task :app:lintReportDebug
+> Task :app:lintDebug
+BUILD SUCCESSFUL in 2m 37s
+37 actionable tasks: 4 executed, 33 up-to-date
+[testDebugUnitTest]
+> Task :app:testDebugUnitTest UP-TO-DATE
+BUILD SUCCESSFUL in 3s
+28 actionable tasks: 28 up-to-date

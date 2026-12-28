@@ -1,0 +1,33 @@
+Starting: Intent { cmp=io.github.grzesiekkedzior.tunescape/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.grzesiekkedzior.tunescape/.MainActivity
+TotalTime: 1653
+WaitTime: 1657
+Complete
+TASK 10239:io.github.grzesiekkedzior.tunescape id=796 userId=0 displayId=0(type=INTERNAL)
+  ACTIVITY io.github.grzesiekkedzior.tunescape/.MainActivity 96a4ba5 pid=18342 userId=0 uid=10239 displayId=0(type=INTERNAL)
+      mCurrentConfig={1.3 310mcc260mnc [en_US] ldltr sw853dp w853dp h1280dp 240dpi xlrg compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 1920) mAppBounds=Rect(0, 0 - 1280, 1920) mMaxBounds=Rect(0, 0 - 1280, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 fontWeightAdjustment=0}
+    topResumedActivity=ActivityRecord{157961125 u0 io.github.grzesiekkedzior.tunescape/.MainActivity t796}
+      rootOfTask=true task=Task{a605f2b #796 type=standard A=10239:io.github.grzesiekkedzior.tunescape}
+  topDisplayFocusedRootTask=Task{a605f2b #796 type=standard A=10239:io.github.grzesiekkedzior.tunescape}
+TASK 10239:io.github.grzesiekkedzior.tunescape id=796 userId=0 displayId=0(type=INTERNAL)
+  ACTIVITY io.github.grzesiekkedzior.tunescape/.MainActivity 96a4ba5 pid=18342 userId=0 uid=10239 displayId=0(type=INTERNAL)
+      mCurrentConfig={1.3 310mcc260mnc [en_US] ldltr sw853dp w673dp h907dp 240dpi lrg compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(30, 180 - 1040, 1540) mAppBounds=Rect(30, 180 - 1040, 1540) mMaxBounds=Rect(0, 0 - 1280, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.3 fontWeightAdjustment=0}
+    topResumedActivity=ActivityRecord{157961125 u0 io.github.grzesiekkedzior.tunescape/.MainActivity t796}
+      rootOfTask=true task=Task{a605f2b #796 type=standard A=10239:io.github.grzesiekkedzior.tunescape}
+  topDisplayFocusedRootTask=Task{a605f2b #796 type=standard A=10239:io.github.grzesiekkedzior.tunescape}
+Starting: Intent { cmp=io.github.grzesiekkedzior.tunescape/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: io.github.grzesiekkedzior.tunescape/.MainActivity
+TotalTime: 67
+WaitTime: 81
+Complete
+TASK 10239:io.github.grzesiekkedzior.tunescape id=796 userId=0 displayId=0(type=INTERNAL)
+  ACTIVITY io.github.grzesiekkedzior.tunescape/.MainActivity 96a4ba5 pid=18342 userId=0 uid=10239 displayId=0(type=INTERNAL)
+      mCurrentConfig={1.3 310mcc260mnc [en_US] ldltr sw853dp w673dp h907dp 240dpi lrg compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(30, 180 - 1040, 1540) mAppBounds=Rect(30, 180 - 1040, 1540) mMaxBounds=Rect(0, 0 - 1280, 1920) mDisplayRotation=ROTATION_0 mWindowingMode=multi-window mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.3 fontWeightAdjustment=0}
+    topResumedActivity=ActivityRecord{157961125 u0 io.github.grzesiekkedzior.tunescape/.MainActivity t796}
+      rootOfTask=true task=Task{a605f2b #796 type=standard A=10239:io.github.grzesiekkedzior.tunescape}
+  topDisplayFocusedRootTask=Task{a605f2b #796 type=standard A=10239:io.github.grzesiekkedzior.tunescape}
