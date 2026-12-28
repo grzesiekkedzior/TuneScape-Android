@@ -431,6 +431,13 @@ Proposed dependencies require individual license verification and approval befor
 | 1N | Update Notification & Release Management |
 
 | 1O | Final Validation & Release Preparation (including public Android GitHub Releases verification) |
+| [1O.2C.5B](stages/STAGE-1O.2C.5B.md) | Final Build Security Review |
+| 1O.3A | Performance & Stability Audit |
+| 1O.3B | Compatibility & Final Regression |
+| 1O.3C | Release Compliance & Documentation |
+| 1P.1 | Release Configuration & Signing. [Mandatory Bouncy Castle provider and signing validation](stages/STAGE-1O.2C.5B.md#mandatory-stage-1p1-check) |
+| 1P.2 | Release Candidate |
+| 1P.3 | Publication 1.0.0 |
 
 Station tiles, widgets, recording, equalizer, alarm and additional themes are future-release candidates.
 
