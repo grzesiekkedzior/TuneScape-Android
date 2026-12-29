@@ -1,0 +1,101 @@
+Run	Package	Group	Entry	Change
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata-core.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-process.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime-compose.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.savedstate_savedstate-compose.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.savedstate_savedstate-ktx.version	changed
+online	Debug APK	other metadata / notices	META-INF/androidx.savedstate_savedstate.version	changed
+online	Debug APK	DEX	classes10.dex	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata-core.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-process.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime-compose.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.savedstate_savedstate-compose.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.savedstate_savedstate-ktx.version	changed
+offline	Debug APK	other metadata / notices	META-INF/androidx.savedstate_savedstate.version	changed
+offline	Debug APK	DEX	classes10.dex	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata-core.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-process.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime-compose.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.savedstate_savedstate-compose.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.savedstate_savedstate-ktx.version	changed
+online	Unsigned release APK	other metadata / notices	META-INF/androidx.savedstate_savedstate.version	changed
+online	Unsigned release APK	VCS metadata	META-INF/version-control-info.textproto	changed
+online	Unsigned release APK	other entries	assets/dexopt/baseline.prof	changed
+online	Unsigned release APK	DEX	classes.dex	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata-core.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-livedata.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-process.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime-compose.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-runtime.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.lifecycle_lifecycle-viewmodel.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.savedstate_savedstate-compose.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.savedstate_savedstate-ktx.version	changed
+offline	Unsigned release APK	other metadata / notices	META-INF/androidx.savedstate_savedstate.version	changed
+offline	Unsigned release APK	VCS metadata	META-INF/version-control-info.textproto	changed
+offline	Unsigned release APK	other entries	assets/dexopt/baseline.prof	changed
+offline	Unsigned release APK	DEX	classes.dex	changed
+online	Release AAB	other metadata / notices	BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb	changed
+online	Release AAB	other metadata / notices	BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map	changed
+online	Release AAB	other metadata / notices	BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof	changed
+online	Release AAB	other metadata / notices	BUNDLE-METADATA/com.android.tools/r8.json	changed
+online	Release AAB	DEX	base/dex/classes.dex	changed
+online	Release AAB	Android resources	base/resources.pb	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-livedata-core.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-livedata.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-process.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-runtime-compose.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-runtime.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-viewmodel.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.savedstate_savedstate-compose.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.savedstate_savedstate-ktx.version	changed
+online	Release AAB	other metadata / notices	base/root/META-INF/androidx.savedstate_savedstate.version	changed
+online	Release AAB	VCS metadata	base/root/META-INF/version-control-info.textproto	changed
+offline	Release AAB	other metadata / notices	BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb	changed
+offline	Release AAB	other metadata / notices	BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map	changed
+offline	Release AAB	other metadata / notices	BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof	changed
+offline	Release AAB	other metadata / notices	BUNDLE-METADATA/com.android.tools/r8.json	changed
+offline	Release AAB	DEX	base/dex/classes.dex	changed
+offline	Release AAB	Android resources	base/resources.pb	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-livedata-core.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-livedata.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-process.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-runtime-compose.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-runtime.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.lifecycle_lifecycle-viewmodel.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.savedstate_savedstate-compose.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.savedstate_savedstate-ktx.version	changed
+offline	Release AAB	other metadata / notices	base/root/META-INF/androidx.savedstate_savedstate.version	changed
+offline	Release AAB	VCS metadata	base/root/META-INF/version-control-info.textproto	changed

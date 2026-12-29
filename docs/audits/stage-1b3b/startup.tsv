@@ -1,0 +1,3 @@
+Trial	Environment	Window seconds	App UID RX delta bytes	App UID TX delta bytes	App trace markers	FontProvider query	App-to-Play Services Binder transactions	Wi-Fi IPv4 TCP/UDP packets	Radio Browser DNS matches	Radio Browser TLS SNI matches	Cold launch	Greeting	App crash
+A1	API 37 read-only existing AVD, fresh app install	30.000	0	0	37	none	0	31895	0	0	yes	Hello Android!	none observed
+I1	API 37 read-only existing AVD, idle device control	30.001	n/a	n/a	n/a	n/a	n/a	55341	0	0	n/a	n/a	n/a

@@ -1,0 +1,67 @@
+Status	Path
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverBrowseAndroidTest.kt
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverBrowseLiveProbe.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/remote/dto/RadioBrowserTagDto.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/model/StationTag.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/BrowseScreen.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverCatalogViewModel.kt
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/data/remote/BrowseRepositoryTest.kt
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverCatalogViewModelTest.kt
+Added	docs/audits/stage-1f4/README.md
+Added	docs/audits/stage-1f4/android-tests.tsv
+Added	docs/audits/stage-1f4/build.tsv
+Added	docs/audits/stage-1f4/dependency-graphs.tsv
+Added	docs/audits/stage-1f4/files.tsv
+Added	docs/audits/stage-1f4/lint.tsv
+Added	docs/audits/stage-1f4/merged-manifests.tsv
+Added	docs/audits/stage-1f4/observations.md
+Added	docs/audits/stage-1f4/package-inspection.tsv
+Added	docs/audits/stage-1f4/package-sizes.tsv
+Added	docs/audits/stage-1f4/public-browse.tsv
+Added	docs/audits/stage-1f4/regression-attempts.tsv
+Added	docs/audits/stage-1f4/screenshots/.gitignore
+Added	docs/audits/stage-1f4/screenshots/01-countries.png
+Added	docs/audits/stage-1f4/screenshots/02-country-detail.png
+Added	docs/audits/stage-1f4/screenshots/03-country-loading.png
+Added	docs/audits/stage-1f4/screenshots/04-country-error.png
+Added	docs/audits/stage-1f4/screenshots/05-genres.png
+Added	docs/audits/stage-1f4/screenshots/06-genre-detail.png
+Added	docs/audits/stage-1f4/screenshots/07-subgenre.png
+Added	docs/audits/stage-1f4/screenshots/08-tags.png
+Added	docs/audits/stage-1f4/screenshots/09-tag-detail.png
+Added	docs/audits/stage-1f4/screenshots/10-nested-search.png
+Added	docs/audits/stage-1f4/screenshots/11-nested-restored.png
+Added	docs/audits/stage-1f4/screenshots/12-recreated.png
+Added	docs/audits/stage-1f4/test-counts.tsv
+Added	docs/audits/stage-1f4/traffic.tsv
+Added	docs/stages/STAGE-1F.4.md
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-countries.png
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-country.png
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-genre.png
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-nested-search.png
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-production-country.png
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-rotation.png
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-subgenre.png
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-tag.png
+Local ignored evidence	docs/audits/stage-1f4/screenshots/live-tags.png
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/PlaybackTestRunner.kt
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverArtworkAndroidTest.kt
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverPopularAndroidTest.kt
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverSearchAndroidTest.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/mapper/RadioBrowserCountryMapper.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/remote/RadioBrowserApiClient.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/remote/RadioBrowserJsonDecoder.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/remote/RadioBrowserRemoteDataSource.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/repository/RadioBrowserStationRepository.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/repository/StationRepository.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/model/Country.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/DiscoveryComponents.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverScreen.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverViewModel.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/UiState.kt
+Modified	app/src/main/res/values/ui_strings.xml
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverViewModelTest.kt
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/discover/StationSearchTest.kt
+Modified	docs/ARCHITECTURE.md

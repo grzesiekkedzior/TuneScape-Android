@@ -1,0 +1,127 @@
+PASS malformed/scalar-0 (garbage)
+PASS malformed/scalar-1 (NaN)
+PASS malformed/scalar-2 (Infinity)
+PASS malformed/scalar-3 (-Infinity)
+PASS malformed/scalar-4 (01)
+PASS malformed/scalar-5 (+1)
+PASS malformed/scalar-6 (.1)
+PASS malformed/scalar-7 (1.)
+PASS malformed/scalar-8 (-.1)
+PASS malformed/scalar-9 (1e)
+PASS malformed/scalar-10 (1e+)
+PASS malformed/scalar-11 (1e-)
+PASS malformed/scalar-12 (/*x*/1)
+PASS malformed/scalar-13 (TRUE)
+PASS malformed/scalar-14 (nullx)
+PASS malformed/unescaped U+a
+PASS malformed/unescaped U+d
+PASS malformed/unescaped U+0
+PASS malformed/unescaped U+9
+PASS malformed/unescaped U+c
+PASS malformed/unescaped U+1f
+PASS malformed/comment
+PASS malformed/unquoted key
+PASS malformed/single-quoted string
+PASS malformed/trailing array comma
+PASS malformed/trailing object comma
+PASS malformed/missing comma
+PASS malformed/missing colon
+PASS malformed/concatenated
+PASS malformed/trailing garbage
+PASS malformed/empty
+PASS malformed/whitespace only
+PASS malformed/invalid escape
+PASS malformed/invalid Unicode escape
+PASS malformed/truncated string
+PASS malformed/truncated object
+PASS malformed/truncated array
+PASS malformed/unknown value
+PASS malformed/nested unknown value
+PASS malformed/nested unknown name
+PASS malformed/nested array
+PASS malformed/structurally rejected array
+PASS malformed/structurally rejected scalar
+PASS malformed/earlier duplicate value
+PASS malformed/later duplicate value
+PASS malformed/unknown duplicate previous value
+PASS observation/native skip accepts malformed nested string; validating traversal rejects it
+PASS valid/empty array
+PASS valid/stations
+PASS valid/country codes
+PASS valid/nested unknown fields
+PASS valid/escaped controls and quotes
+PASS valid/Unicode escapes
+PASS valid/Polish and multilingual
+PASS valid/numeric grammar
+PASS valid/whitespace null and Boolean
+PASS valid/1023-character numeric token
+PASS observation/1024-character numeric token hits reader bound
+PASS framing/native skip still requires explicit END_DOCUMENT
+PASS utf8/rejected malformed byte sequence 0
+PASS utf8/rejected malformed byte sequence 1
+PASS utf8/rejected malformed byte sequence 2
+PASS utf8/rejected malformed byte sequence 3
+PASS utf8/rejected malformed byte sequence 4
+PASS utf8/rejected malformed byte sequence 5
+PASS utf8/one initial BOM
+PASS utf8/double initial BOM
+PASS utf8/BOM after whitespace
+PASS utf8/BOM after document
+PASS utf8/BOM character inside a string
+PASS utf8/direct and escaped supplementary character preserved
+PASS unicode policy/escaped unpaired high surrogate
+PASS unicode policy/escaped unpaired low surrogate
+PASS unicode policy/escaped unpaired surrogate in property name
+PASS depth/31 shape 0 nativeSkip=false
+PASS depth/31 shape 0 nativeSkip=true
+PASS depth/31 shape 1 nativeSkip=false
+PASS depth/31 shape 1 nativeSkip=true
+PASS depth/31 shape 2 nativeSkip=false
+PASS depth/31 shape 2 nativeSkip=true
+PASS depth/31 shape 3 nativeSkip=false
+PASS depth/31 shape 3 nativeSkip=true
+PASS depth/31 shape 4 nativeSkip=false
+PASS depth/31 shape 4 nativeSkip=true
+PASS depth/32 shape 0 nativeSkip=false
+PASS depth/32 shape 0 nativeSkip=true
+PASS depth/32 shape 1 nativeSkip=false
+PASS depth/32 shape 1 nativeSkip=true
+PASS depth/32 shape 2 nativeSkip=false
+PASS depth/32 shape 2 nativeSkip=true
+PASS depth/32 shape 3 nativeSkip=false
+PASS depth/32 shape 3 nativeSkip=true
+PASS depth/32 shape 4 nativeSkip=false
+PASS depth/32 shape 4 nativeSkip=true
+PASS depth/33 shape 0 nativeSkip=false
+PASS depth/33 shape 0 nativeSkip=true
+PASS depth/33 shape 1 nativeSkip=false
+PASS depth/33 shape 1 nativeSkip=true
+PASS depth/33 shape 2 nativeSkip=false
+PASS depth/33 shape 2 nativeSkip=true
+PASS depth/33 shape 3 nativeSkip=false
+PASS depth/33 shape 3 nativeSkip=true
+PASS depth/33 shape 4 nativeSkip=false
+PASS depth/33 shape 4 nativeSkip=true
+PASS depth/30000 with nativeSkip=false
+PASS depth/30000 with nativeSkip=true
+PASS duplicates/bounded detection for stationuuid
+PASS duplicates/bounded detection for url
+PASS duplicates/bounded detection for url_resolved
+PASS duplicates/bounded detection for name
+PASS duplicates/bounded detection for bitrate
+PASS duplicates/unknown repeats consume every occurrence without tracking names
+PASS duplicates/detect equivalent escaped property name
+PASS primitive/distinct tokens and alignment after unexpected field types
+PASS observation/nextInt and nextString coerce without a token and lexical gate
+PASS primitive/integer token extraction and overflow without losing alignment
+PASS primitive/string token prevents Boolean and number coercion
+PASS bounds/1048576 bytes offset -1 large unknown string
+PASS bounds/1048576 bytes offset 0 large unknown string
+PASS bounds/1048576 bytes offset 1 large unknown string
+PASS bounds/1048576 malformed late in a large string
+PASS bounds/4194304 bytes offset -1 large unknown string
+PASS bounds/4194304 bytes offset 0 large unknown string
+PASS bounds/4194304 bytes offset 1 large unknown string
+PASS bounds/4194304 malformed late in a large string
+PASS bounds/large array and cancellation at record boundary
+Total passing checks: 126

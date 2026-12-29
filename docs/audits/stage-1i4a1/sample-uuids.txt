@@ -1,0 +1,27 @@
+# Fixed candidate set selected from Radio Browser format/name searches. The owner entries are queried separately.
+002859e6-fa1c-4ad8-8f4c-f204c42e36ae # Rondo Classic Klasu Pro
+32d9b810-a41d-45c9-8129-f5c5ad0be618 # Dave's Record Collection
+d0eee5d9-70c0-4b66-adb7-835553021983 # Żyrardio
+6ce8da92-859f-4f96-a5e4-503c1ddfbfbf # Classic Vinyl HD Opus
+5a6946a2-f02f-4fd1-a16b-558c90150041 # Deutschlandfunk Opus
+786d2939-00eb-479d-b3f0-f0f7673ea7e0 # Radio Paradise Rock Mix FLAC
+648b2abd-92a0-11e9-a605-52543be04c81 # Dance Wave Ogg
+54340297-7ceb-4ac0-80db-79bf534303ff # BDPST Rock lossless
+159e4625-43d8-4cda-b98c-819edfad8667 # Süper FM
+960d9241-0601-11e8-ae97-52543be04c81 # RMF FM AAC+
+3453d39d-ddc7-4995-a1a3-a0668d6da794 # Rádio Mix
+b3e6320b-0ffc-4d4e-a999-2467897b17e6 # Radyo Fenomen
+78012206-1aa1-11e9-a80b-52543be04c81 # MANGORADIO
+bceb7e71-3564-4cf6-aec6-3ba8adbe7e8a # Reggae Chill Cafe
+240d28b9-7858-48d2-a816-9cf8e1875fe8 # SWR3
+51775b57-e11a-40ef-8894-38b07d80bb73 # Europe 1
+c4077677-dc2f-11e9-a8ba-52543be04c81 # Heart 80s
+042d3140-227c-4fac-9387-4903b692d5f2 # RTL HLS
+02b19b6c-e106-47ac-9628-39c5c5b591ac # Kral FM HLS
+6a1440b2-e6f0-11e9-a96c-52543be04c81 # France Culture AAC
+9617a958-0601-11e8-ae97-52543be04c81 # Radio Paradise AAC HTTP
+4ad5bdc7-01e5-47c9-a1f9-751671b4707e # Capital UK AAC
+cc3e7596-3e86-4e70-88e6-12b18cf1f019 # esRadio AAC HQ comparative
+fe702991-5136-4db5-967a-aa406732de18 # esRadio MP3 comparative
+17edf96d-0b55-43da-bd72-79b45d0f0eb3 # Official esRadio MP3 URL
+fb0909b1-8aa9-4b0f-9b9b-d2a7043a1595 # Onda Cero Madrid Sur comparative

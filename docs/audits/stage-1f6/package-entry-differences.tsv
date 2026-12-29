@@ -1,0 +1,7 @@
+Mode	Artifact	Archive byte delta	Changed common entry content	Added entries	Removed entries
+online	app-debug.apk	-157167	classes4.dex; classes9.dex	0	0
+online	app-release-unsigned.apk	0	META-INF/version-control-info.textproto; assets/dexopt/baseline.prof; assets/dexopt/baseline.profm; classes.dex	0	0
+online	app-release.aab	75	BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof; BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm; BUNDLE-METADATA/com.android.tools/r8.json; base/dex/classes.dex; base/root/META-INF/version-control-info.textproto	0	0
+offline	app-debug.apk	0	classes4.dex; classes9.dex	0	0
+offline	app-release-unsigned.apk	0	assets/dexopt/baseline.prof; assets/dexopt/baseline.profm; classes.dex	0	0
+offline	app-release.aab	76	BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof; BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm; BUNDLE-METADATA/com.android.tools/r8.json; base/dex/classes.dex	0	0

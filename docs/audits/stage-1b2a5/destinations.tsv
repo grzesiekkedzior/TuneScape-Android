@@ -1,0 +1,17 @@
+Wi-Fi capture scope and font-related destination checks
+Public hostnames are listed only when a font-related name was observed in clear DNS or TLS SNI.
+The socket owner column uses a match of remote address, remote port and local port against ADB ss output.
+An observed device flow is not evidence of TuneScape ownership without a matching app UID or causal delegated trace.
+
+Trial	Wi-Fi IPv4 TCP/UDP packets	DNS query count	Font-related host	Name evidence	Protocol/port	IP-layer RX/TX bytes	First packet seconds from launch	Socket owner
+A1	37880	47	-	no font-related host observed	-	-	-	-
+A2	23752	35	-	no font-related host observed	-	-	-	-
+A3	39902	36	fonts.gstatic.com	TLS SNI	TCP/443	301850/4339	3.566	Google Play Services
+A4	163729	17	-	no font-related host observed	-	-	-	-
+F10	65370	16	-	no font-related host observed	-	-	-	-
+F7	52874	0	-	no font-related host observed	-	-	-	-
+F8	60156	10	-	no font-related host observed	-	-	-	-
+F9	67404	9	-	no font-related host observed	-	-	-	-
+I1	61934	19	fonts.gstatic.com	DNS address correlation only	UDP/443	302981/9401	10.270	unresolved
+I1	61934	19	fonts.gstatic.com	TLS SNI	TCP/443	6742/2709	7.150	Google Play Services
+I1	61934	19	fonts.gstatic.com	TLS SNI	TCP/443	5466/2365	7.387	unresolved

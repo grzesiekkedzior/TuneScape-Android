@@ -1,0 +1,10 @@
+Case	Attempt	Result	Seconds	Observation
+Adaptive player / MP3	1	FAIL	38.751	Poland was outside the shorter catalog viewport; the test attempted to click before revealing it.
+Adaptive player / MP3	2	FAIL	61.680	Jazz tile similarly required catalog-pane scrolling.
+Adaptive player / MP3	3	PASS	52.303	Actual rendered output, one owner/connection across rotation/recreation, two screen unlocks and reduced motion, catalog navigation, active Favorite removal, station switching, Pause/Resume/Stop.
+Adaptive MP3/HLS rotation	1	FAIL	28.460	The prior five portrait-length flings did not reach the required visible row on the shorter landscape list.
+Adaptive MP3/HLS rotation	2	PASS	53.048	Fourteen shorter landscape flings reached rows 17/18 for progressive and 16/17 for HLS. Same engine and selection revision, actual decoder output advanced through both orientations; progressive request count remained one.
+Adaptive search pagination	1	PASS	10.926	55 total records, exact offsets 0/50, query and catalog position retained through rotation and recreation.
+Native Dark (preliminary)	1	PASS	13.557	Eight native captures. Player artwork and header subsequently refined for short themed pane.
+Native detailed Dark (preliminary)	2	FAIL	~32	Keyboard screenshot succeeded. The exact station-name query was mistaken for a station label by the existing UI helper; use a distinct partial query for the delayed stream scenario.
+Adaptive player recreation helper	Final targeted	PASS	21.462	Final test APK, actual keyguard and normal animation setting. Existing lifecycle callback helper observes recreation while audio and waveform are active; all original assertions passed without external animator intervention.

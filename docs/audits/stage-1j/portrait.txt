@@ -1,0 +1,8 @@
+
+io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest:.
+
+Time: 46.582
+
+OK (1 test)
+
+

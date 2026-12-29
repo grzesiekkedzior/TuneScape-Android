@@ -1,0 +1,158 @@
+Run	Component	Registry	Lint JAR SHA-256
+Baseline	androidx.compose.material3:material3-android:1.4.0@aar	androidx/compose/material3/lint/Material3IssueRegistry.class	5c7c473b3b4570e061538a2ae7a0baf68c2a4ba1317cfbf179c4ecfb684e952b
+Baseline	androidx.compose.ui:ui-tooling-data-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.ui:ui-util-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.ui:ui-unit-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.foundation:foundation-layout-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.material:material-ripple-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.foundation:foundation-android:1.10.4@aar	androidx/compose/foundation/lint/FoundationIssueRegistry.class	deb278b4b8541128b6123b4c58e1f6ec756ef290abe0a09b5d5187ec9ac5b559
+Baseline	androidx.compose.animation:animation-core-android:1.10.4@aar	androidx/compose/animation/core/lint/AnimationCoreIssueRegistry.class	5868acb223271457c716401841d8292e85bdb746fb4ce33e9c9c028ade9c1bca
+Baseline	androidx.compose.animation:animation-android:1.10.4@aar	androidx/compose/animation/lint/AnimationIssueRegistry.class	56dfb979c24601d6326d40ba49905fa4f064d5b08aa690e6b0d2d64c7880c40e
+Baseline	androidx.compose.ui:ui-geometry-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.ui:ui-text-android:1.10.4@aar	androidx/compose/ui/text/lint/UiTextIssueRegistry.class	2144a67662b161596ae99ff1bfda5b4090a7e40c26f627e723043c944514f600
+Baseline	androidx.compose.ui:ui-tooling-preview-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.ui:ui-tooling-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.ui:ui-graphics-android:1.10.4@aar	androidx/compose/ui/graphics/lint/UiGraphicsIssueRegistry.class	48c9f23b9d6bbb49d0b6a98223348b4d1ff5428a77f7e14139836b6fb0024277
+Baseline	androidx.compose.ui:ui-android:1.10.4@aar	androidx/compose/ui/lint/UiIssueRegistry.class	e86a13036eb919d8066372d5a574851fd4e1a94e6679a4c9bc73db76860546f3
+Baseline	androidx.compose.ui:ui-test-manifest:1.10.4@aar	androidx/compose/ui/test/manifest/lint/TestManifestIssueRegistry.class	77bf8a8fdaae39dffdbc5cbb9eca5dbdd4351df0c3c7bde1470610ef81205bd4
+Baseline	androidx.activity:activity:1.8.0@aar	androidx/activity/lint/ActivityIssueRegistry.class	97157a9a219f80e03169c38a0cadf194cd95f72c13b8f6b496edbbd43ecc6bfc
+Baseline	androidx.activity:activity-compose:1.8.0@aar	androidx/activity/compose/lint/ActivityComposeIssueRegistry.class	acdf0ea794e495e3279bc58e9d9f14f52a19b7183de28a5fc6e5788b0511e305
+Baseline	androidx.activity:activity-ktx:1.8.0@aar	No lint artifact found	n/a
+Baseline	androidx.core:core:1.10.1@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-livedata-core:2.8.7@aar	androidx/lifecycle/lint/LiveDataCoreIssueRegistry.class	eada96b239b1e6f3f234cb48090f178ea448ccd3bb73ec89d6b54d068d12306d
+Baseline	androidx.lifecycle:lifecycle-viewmodel-android:2.8.7@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-runtime-android:2.8.7@aar	androidx/lifecycle/lint/LifecycleRuntimeIssueRegistry.class	3b272152fb3faabd7768860d76fbcdf50fda1da33f8b25aee32f7aa0f4cddb71
+Baseline	androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7@aar	No lint artifact found	n/a
+Baseline	androidx.core:core-ktx:1.10.1@aar	No lint artifact found	n/a
+Baseline	androidx.compose.runtime:runtime-annotation-android:1.10.4@aar	No lint artifact found	n/a
+Baseline	androidx.compose.runtime:runtime-retain-android:1.10.4@aar	androidx/compose/runtime/retain/lint/RetainIssueRegistry.class	423fd7f8f76ff23dc54a5e749e16d5fd2922f756eb228350b953dbe61e8fcc27
+Baseline	androidx.compose.runtime:runtime-saveable-android:1.10.4@aar	androidx/compose/runtime/saveable/lint/RuntimeSaveableIssueRegistry.class	55af4d3bf6634d2fad565fffa3e909cbfca42232394eb85f6f811be926bcd049
+Baseline	androidx.savedstate:savedstate-android:1.3.2@aar	No lint artifact found	n/a
+Baseline	androidx.savedstate:savedstate-ktx:1.3.2@aar	No lint artifact found	n/a
+Baseline	androidx.savedstate:savedstate-compose-android:1.3.2@aar	No lint artifact found	n/a
+Baseline	androidx.compose.runtime:runtime-android:1.10.4@aar	androidx/compose/runtime/lint/RuntimeIssueRegistry.class	683e751fb9742c7927a47fedd52299e955547c4dc83f3b7c6f871d6ed84c59ca
+Baseline	com.squareup.okhttp3:okhttp-android:5.5.1@aar	No lint artifact found	n/a
+Baseline	androidx.annotation:annotation-experimental:1.4.1@aar	androidx/annotation/experimental/lint/ExperimentalIssueRegistry.class	667d85bf84b61c8828b3c19859f7e251c4864910111181e6f6c93dee91e23b7e
+Baseline	androidx.versionedparcelable:versionedparcelable:1.1.1@aar	No lint artifact found	n/a
+Baseline	androidx.startup:startup-runtime:1.2.0@aar	androidx/startup/lint/StartupRuntimeIssueRegistry.class	04bcbdbe0d785b7d2e781b7051dd05146ecedd14a54fbb7b2feba1fbf785de8f
+Baseline	androidx.compose.material:material-android:1.10.4@aar	androidx/compose/material/lint/MaterialIssueRegistry.class	290fe49a6473237dabaeaafae3d1bce3ad13730b6b65ee20d88d865312011c4e
+Baseline	androidx.activity:activity:1.8.2@aar	androidx/activity/lint/ActivityIssueRegistry.class	97157a9a219f80e03169c38a0cadf194cd95f72c13b8f6b496edbbd43ecc6bfc
+Baseline	androidx.activity:activity-ktx:1.8.2@aar	No lint artifact found	n/a
+Baseline	androidx.activity:activity-compose:1.8.2@aar	androidx/activity/compose/lint/ActivityComposeIssueRegistry.class	acdf0ea794e495e3279bc58e9d9f14f52a19b7183de28a5fc6e5788b0511e305
+Baseline	androidx.emoji2:emoji2:1.4.0@aar	No lint artifact found	n/a
+Baseline	androidx.autofill:autofill:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.transition:transition:1.6.0@aar	No lint artifact found	n/a
+Baseline	androidx.window:window-core-android:1.5.0@aar	No lint artifact found	n/a
+Baseline	androidx.window:window:1.5.0@aar	No lint artifact found	n/a
+Baseline	androidx.graphics:graphics-path:1.0.1@aar	No lint artifact found	n/a
+Baseline	androidx.customview:customview-poolingcontainer:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.dynamicanimation:dynamicanimation:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.legacy:legacy-support-core-utils:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.loader:loader:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.4@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-livedata-core:2.9.4@aar	androidx/lifecycle/lint/LiveDataCoreIssueRegistry.class	c5225f0c78f1629adba788f55aff2e39ea5e3ad523a0a70c140f82f28d789d27
+Baseline	androidx.lifecycle:lifecycle-livedata:2.9.4@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-viewmodel:2.9.4@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-viewmodel-android:2.9.4@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.4@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.4@aar	No lint artifact found	n/a
+Baseline	androidx.core:core-ktx:1.16.0@aar	No lint artifact found	n/a
+Baseline	androidx.core:core:1.16.0@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-runtime-android:2.9.4@aar	androidx/lifecycle/lint/LifecycleRuntimeIssueRegistry.class	34bf6ea82a33bb863aaf29dc9e7969c3424e02f1497466a4e18f63a9aaa899ec
+Baseline	androidx.lifecycle:lifecycle-process:2.9.4@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4@aar	No lint artifact found	n/a
+Baseline	androidx.lifecycle:lifecycle-runtime-compose-android:2.9.4@aar	androidx/lifecycle/runtime/compose/lint/LifecycleRuntimeComposeIssueRegistry.class	67c425f8dca3a912c6439e69fd34a20ef36596371dc67011bbefe5f45a046052
+Baseline	androidx.profileinstaller:profileinstaller:1.4.0@aar	No lint artifact found	n/a
+Baseline	androidx.tracing:tracing:1.2.0@aar	No lint artifact found	n/a
+Baseline	androidx.interpolator:interpolator:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.documentfile:documentfile:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.print:print:1.0.0@aar	No lint artifact found	n/a
+Baseline	androidx.arch.core:core-runtime:2.2.0@aar	No lint artifact found	n/a
+Baseline	androidx.core:core-viewtree:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.compose.material3:material3-android:1.4.0@aar	androidx/compose/material3/lint/Material3IssueRegistry.class	5c7c473b3b4570e061538a2ae7a0baf68c2a4ba1317cfbf179c4ecfb684e952b
+Integrated	androidx.compose.ui:ui-tooling-data-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.ui:ui-util-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.ui:ui-unit-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.foundation:foundation-layout-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.material:material-ripple-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.foundation:foundation-android:1.10.4@aar	androidx/compose/foundation/lint/FoundationIssueRegistry.class	deb278b4b8541128b6123b4c58e1f6ec756ef290abe0a09b5d5187ec9ac5b559
+Integrated	androidx.compose.animation:animation-core-android:1.10.4@aar	androidx/compose/animation/core/lint/AnimationCoreIssueRegistry.class	5868acb223271457c716401841d8292e85bdb746fb4ce33e9c9c028ade9c1bca
+Integrated	androidx.compose.animation:animation-android:1.10.4@aar	androidx/compose/animation/lint/AnimationIssueRegistry.class	56dfb979c24601d6326d40ba49905fa4f064d5b08aa690e6b0d2d64c7880c40e
+Integrated	androidx.compose.ui:ui-geometry-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.ui:ui-text-android:1.10.4@aar	androidx/compose/ui/text/lint/UiTextIssueRegistry.class	2144a67662b161596ae99ff1bfda5b4090a7e40c26f627e723043c944514f600
+Integrated	androidx.compose.ui:ui-tooling-preview-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.ui:ui-tooling-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.ui:ui-graphics-android:1.10.4@aar	androidx/compose/ui/graphics/lint/UiGraphicsIssueRegistry.class	48c9f23b9d6bbb49d0b6a98223348b4d1ff5428a77f7e14139836b6fb0024277
+Integrated	androidx.compose.ui:ui-android:1.10.4@aar	androidx/compose/ui/lint/UiIssueRegistry.class	e86a13036eb919d8066372d5a574851fd4e1a94e6679a4c9bc73db76860546f3
+Integrated	androidx.compose.ui:ui-test-manifest:1.10.4@aar	androidx/compose/ui/test/manifest/lint/TestManifestIssueRegistry.class	77bf8a8fdaae39dffdbc5cbb9eca5dbdd4351df0c3c7bde1470610ef81205bd4
+Integrated	androidx.activity:activity:1.8.0@aar	androidx/activity/lint/ActivityIssueRegistry.class	97157a9a219f80e03169c38a0cadf194cd95f72c13b8f6b496edbbd43ecc6bfc
+Integrated	androidx.activity:activity-compose:1.8.0@aar	androidx/activity/compose/lint/ActivityComposeIssueRegistry.class	acdf0ea794e495e3279bc58e9d9f14f52a19b7183de28a5fc6e5788b0511e305
+Integrated	androidx.activity:activity-ktx:1.8.0@aar	No lint artifact found	n/a
+Integrated	androidx.core:core:1.10.1@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-livedata-core:2.8.7@aar	androidx/lifecycle/lint/LiveDataCoreIssueRegistry.class	eada96b239b1e6f3f234cb48090f178ea448ccd3bb73ec89d6b54d068d12306d
+Integrated	androidx.lifecycle:lifecycle-viewmodel-android:2.8.7@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-runtime-android:2.8.7@aar	androidx/lifecycle/lint/LifecycleRuntimeIssueRegistry.class	3b272152fb3faabd7768860d76fbcdf50fda1da33f8b25aee32f7aa0f4cddb71
+Integrated	androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7@aar	No lint artifact found	n/a
+Integrated	androidx.core:core-ktx:1.10.1@aar	No lint artifact found	n/a
+Integrated	androidx.compose.runtime:runtime-annotation-android:1.10.4@aar	No lint artifact found	n/a
+Integrated	androidx.compose.runtime:runtime-retain-android:1.10.4@aar	androidx/compose/runtime/retain/lint/RetainIssueRegistry.class	423fd7f8f76ff23dc54a5e749e16d5fd2922f756eb228350b953dbe61e8fcc27
+Integrated	androidx.compose.runtime:runtime-saveable-android:1.10.4@aar	androidx/compose/runtime/saveable/lint/RuntimeSaveableIssueRegistry.class	55af4d3bf6634d2fad565fffa3e909cbfca42232394eb85f6f811be926bcd049
+Integrated	androidx.savedstate:savedstate-android:1.3.2@aar	No lint artifact found	n/a
+Integrated	androidx.savedstate:savedstate-ktx:1.3.2@aar	No lint artifact found	n/a
+Integrated	androidx.savedstate:savedstate-compose-android:1.3.2@aar	No lint artifact found	n/a
+Integrated	androidx.compose.runtime:runtime-android:1.10.4@aar	androidx/compose/runtime/lint/RuntimeIssueRegistry.class	683e751fb9742c7927a47fedd52299e955547c4dc83f3b7c6f871d6ed84c59ca
+Integrated	androidx.media3:media3-datasource-okhttp:1.11.1@aar	No lint artifact found	n/a
+Integrated	com.squareup.okhttp3:okhttp-android:5.5.1@aar	No lint artifact found	n/a
+Integrated	androidx.media3:media3-exoplayer:1.11.1@aar	No lint artifact found	n/a
+Integrated	androidx.media3:media3-extractor:1.11.1@aar	No lint artifact found	n/a
+Integrated	androidx.media3:media3-container:1.11.1@aar	No lint artifact found	n/a
+Integrated	androidx.media3:media3-datasource:1.11.1@aar	No lint artifact found	n/a
+Integrated	androidx.media3:media3-decoder:1.11.1@aar	No lint artifact found	n/a
+Integrated	androidx.media3:media3-database:1.11.1@aar	No lint artifact found	n/a
+Integrated	androidx.media3:media3-common:1.11.1@aar	No lint artifact found	n/a
+Integrated	androidx.annotation:annotation-experimental:1.4.1@aar	androidx/annotation/experimental/lint/ExperimentalIssueRegistry.class	667d85bf84b61c8828b3c19859f7e251c4864910111181e6f6c93dee91e23b7e
+Integrated	androidx.versionedparcelable:versionedparcelable:1.1.1@aar	No lint artifact found	n/a
+Integrated	androidx.startup:startup-runtime:1.2.0@aar	androidx/startup/lint/StartupRuntimeIssueRegistry.class	04bcbdbe0d785b7d2e781b7051dd05146ecedd14a54fbb7b2feba1fbf785de8f
+Integrated	androidx.compose.material:material-android:1.10.4@aar	androidx/compose/material/lint/MaterialIssueRegistry.class	290fe49a6473237dabaeaafae3d1bce3ad13730b6b65ee20d88d865312011c4e
+Integrated	androidx.activity:activity:1.8.2@aar	androidx/activity/lint/ActivityIssueRegistry.class	97157a9a219f80e03169c38a0cadf194cd95f72c13b8f6b496edbbd43ecc6bfc
+Integrated	androidx.activity:activity-ktx:1.8.2@aar	No lint artifact found	n/a
+Integrated	androidx.activity:activity-compose:1.8.2@aar	androidx/activity/compose/lint/ActivityComposeIssueRegistry.class	acdf0ea794e495e3279bc58e9d9f14f52a19b7183de28a5fc6e5788b0511e305
+Integrated	androidx.emoji2:emoji2:1.4.0@aar	No lint artifact found	n/a
+Integrated	androidx.autofill:autofill:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.transition:transition:1.6.0@aar	No lint artifact found	n/a
+Integrated	androidx.window:window-core-android:1.5.0@aar	No lint artifact found	n/a
+Integrated	androidx.window:window:1.5.0@aar	No lint artifact found	n/a
+Integrated	androidx.graphics:graphics-path:1.0.1@aar	No lint artifact found	n/a
+Integrated	androidx.customview:customview-poolingcontainer:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.dynamicanimation:dynamicanimation:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.legacy:legacy-support-core-utils:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.loader:loader:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.4@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-livedata-core:2.9.4@aar	androidx/lifecycle/lint/LiveDataCoreIssueRegistry.class	c5225f0c78f1629adba788f55aff2e39ea5e3ad523a0a70c140f82f28d789d27
+Integrated	androidx.lifecycle:lifecycle-livedata:2.9.4@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-viewmodel:2.9.4@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-viewmodel-android:2.9.4@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.4@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.4@aar	No lint artifact found	n/a
+Integrated	androidx.core:core-ktx:1.16.0@aar	No lint artifact found	n/a
+Integrated	androidx.core:core:1.16.0@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-runtime-android:2.9.4@aar	androidx/lifecycle/lint/LifecycleRuntimeIssueRegistry.class	34bf6ea82a33bb863aaf29dc9e7969c3424e02f1497466a4e18f63a9aaa899ec
+Integrated	androidx.lifecycle:lifecycle-process:2.9.4@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4@aar	No lint artifact found	n/a
+Integrated	androidx.lifecycle:lifecycle-runtime-compose-android:2.9.4@aar	androidx/lifecycle/runtime/compose/lint/LifecycleRuntimeComposeIssueRegistry.class	67c425f8dca3a912c6439e69fd34a20ef36596371dc67011bbefe5f45a046052
+Integrated	androidx.profileinstaller:profileinstaller:1.4.0@aar	No lint artifact found	n/a
+Integrated	androidx.exifinterface:exifinterface:1.3.6@aar	No lint artifact found	n/a
+Integrated	androidx.tracing:tracing:1.2.0@aar	No lint artifact found	n/a
+Integrated	androidx.interpolator:interpolator:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.documentfile:documentfile:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.print:print:1.0.0@aar	No lint artifact found	n/a
+Integrated	androidx.arch.core:core-runtime:2.2.0@aar	No lint artifact found	n/a
+Integrated	androidx.core:core-viewtree:1.0.0@aar	No lint artifact found	n/a

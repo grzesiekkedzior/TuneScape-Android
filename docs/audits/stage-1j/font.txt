@@ -1,0 +1,2 @@
+scaled-font-portrait OK
+scaled-font-landscape OK

@@ -1,0 +1,21 @@
+Run	Gradle task	Result	Duration	D8 executed	R8 executed
+initial-online	clean	PASS	4s	n/a	n/a
+initial-online	assembleDebug	PASS	37s	yes	n/a
+initial-online	testDebugUnitTest	PASS	29s	n/a	n/a
+initial-online	lintDebug	PASS	1m 4s	n/a	n/a
+initial-online	assembleRelease	PASS	2m 14s	n/a	yes
+initial-online	bundleRelease	PASS	13s	n/a	n/a
+initial-online	connectedDebugAndroidTest	FAIL	1m 43s	n/a	n/a
+online	clean	PASS	4s	n/a	n/a
+online	assembleDebug	PASS	14s	yes	n/a
+online	testDebugUnitTest	PASS	44s	n/a	n/a
+online	lintDebug	PASS	38s	n/a	n/a
+online	assembleRelease	PASS	1m 29s	n/a	yes
+online	bundleRelease	PASS	7s	n/a	n/a
+online	connectedDebugAndroidTest	PASS	1m 37s	n/a	n/a
+offline	clean	PASS	29s	n/a	n/a
+offline	assembleDebug	PASS	47s	yes	n/a
+offline	testDebugUnitTest	PASS	35s	n/a	n/a
+offline	lintDebug	PASS	54s	n/a	n/a
+offline	assembleRelease	PASS	1m 42s	n/a	yes
+offline	bundleRelease	PASS	13s	n/a	n/a

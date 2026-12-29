@@ -1,0 +1,8 @@
+attempt	timestamp	phase	selections	engines	active_streams	connections	rendered	catalog	artwork	storage_handles	pss_kib	fds	threads
+final-visual	12-19 16:22:12.484	before	0	1	1	1	377	2	2	1	158776	203	51
+final-visual	12-19 16:22:36.947	cycle-1	9	1	1	1	1314	2	2	1	167807	209	52
+final-visual	12-19 16:22:44.783	cycle-2	18	1	1	1	1614	2	2	1	172186	212	53
+final-visual	12-19 16:22:51.641	cycle-3	27	1	1	1	1877	2	2	1	168522	204	53
+final-visual	12-19 16:22:55.907	after	27	1	1	1	2040	2	2	1	167185	192	53
+durable-settings	12-19 16:06:59.518	settings-before	0	1	1	1	404	1	2	1	155515	206	51
+durable-settings	12-19 16:07:15.156	settings-after	33	1	1	1	1002	1	2	1	160116	205	51

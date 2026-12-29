@@ -1,0 +1,34 @@
+debug
+Native libraries 4 licensing and notice entries 14 identical SHA-256 inventory True
+DEX files 16 test probe absent
+Permissions identical
+package: io.github.grzesiekkedzior.tunescape
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+uses-permission: name='android.permission.INTERNET'
+Production session descriptor and two browser actions verified
+E: automotiveApp (line=2)
+    E: uses (line=3)
+      A: name="media" (Raw: "media")
+release
+Native libraries 4 licensing and notice entries 14 identical SHA-256 inventory True
+DEX files 1 test probe absent
+Permissions identical
+package: io.github.grzesiekkedzior.tunescape
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+uses-permission: name='android.permission.INTERNET'
+Production session descriptor and two browser actions verified
+E: automotiveApp (line=2)
+    E: uses (line=3)
+      A: name="media" (Raw: "media")
+bundle
+Native libraries 4 licensing and notice entries 14 identical SHA-256 inventory True
+DEX files 1 test probe absent
+AAB base manifest bytes 10000

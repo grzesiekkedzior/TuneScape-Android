@@ -1,0 +1,15 @@
+# Security and privacy review
+
+| Boundary | Invariant and evidence |
+| --- | --- |
+| Catalog | Fixed HTTPS Radio Browser endpoints and validated mirror hostnames. The catalog TLS client keeps platform certificate and hostname verification, disables redirects, cookies and internal retries, and uses the existing DNS, attempt and decoded-body limits. The strict parser rejects malformed JSON and invalid UTF-8 before mapping. |
+| Artwork | Only eligible HTTPS URLs enter the visible-row store. Redirects use explicit validation, and all DNS answers and the actual socket address pass the public-destination rules. A failed hostname or trust check remains terminal. No test fixture CA is installed in Android or packaged with the app. |
+| Streams | HTTP and HTTPS progressive audio retain their existing policy. A public-destination check applies before routing and at connect time, with per-hop redirect validation and no HTTPS downgrade. HTTPS keeps normal TLS identity checks. An HTTP stream exposes traffic to network observers. The application network config permits cleartext for the approved stream feature and explicitly forbids it for the Radio Browser domain. |
+| Session | The media service is private, with foreground type mediaPlayback. Selection and argument-free Stop require the verified application UID and package. Trusted system controllers use the restricted adapter for transport. The media item and session snapshot carry display metadata. No external generic URI selection is exposed. |
+| Startup | A normal UI launch can request the public catalog and logos for visible stations. The process-local presence signal can restore an observer of legitimately active or paused playback. Process death discards that signal and station selection. |
+| Data minimization | No click reporting, advertising, analytics, tracking, paid SDK or mandatory Google Play Services. Search phrases are sent to Radio Browser for the requested search. Remote artwork and stream servers receive normal request metadata. EmojiCompat automatic initialization remains removed and Media3 platform diagnostics remain disabled. |
+| Audit artifacts | Production stream URLs, credentials, query strings, DNS payloads and serialized inputs are excluded from published evidence. Synthetic audio comes from the existing repository test assets. Public smoke checks record decoder activity and do not save audio. |
+
+Runtime evidence covers the resolved manifests, ordinary installed APK launches, controlled catalog and artwork requests, stream boundary cases, the session allowlist and real API 37 renderer output. Tests using loopback deliver only locally generated fixtures through their test-specific client routing. Packet-level per-destination attribution and legacy Android media-key attribution require separate evidence.
+
+[MediaSession architecture](../../stages/STAGE-1D.3.md) · [Artwork threat model](../stage-1f2a/threat-model.md) · [Privacy remediation](../../stages/STAGE-1B.2A.5.md) · [Previous playback review](../stage-1e/findings.md)

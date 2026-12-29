@@ -1,0 +1,138 @@
+Stage 1B.2A.3 candidate, Windows x64, API 37 emulator, baseline 51e4168196bcce70da131632d0e44f130dfad6a9
+Build, test and Lint tasks ran through the project Wrapper with --no-build-cache.
+
+[version]
+Gradle 9.9.3
+Launcher JVM:  25.0.5.1 (Eclipse Adoptium 25.0.5.1+2-LTS)
+Daemon JVM:    Compatible with Java 25, Eclipse Temurin, nativeImageCapable=false (from gradle/gradle-daemon-jvm.properties)
+
+[baseline]
+OBS daemon=25.0.5.1+2-LTS vendor=Eclipse Adoptium gradle=9.9.3 remote=null task-cache=false
+OBS debugRuntimeClasspath components=111
+OBS releaseRuntimeClasspath components=104
+OBS debugUnitTestRuntimeClasspath components=113
+OBS debugAndroidTestRuntimeClasspath components=110
+OBS kotlinCompilerClasspath components=15
+OBS kotlinCompilerPluginClasspathDebug components=2
+OBS kotlinCompilerPluginClasspathRelease components=2
+OBS rootBuildscript components=114
+OBS appBuildscript components=1
+OBS compileDebugKotlin jvmTarget=JVM_11
+OBS compileDebugKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.4.21.jar]
+OBS compileReleaseKotlin jvmTarget=JVM_11
+OBS compileReleaseKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.4.21.jar]
+OBS compileDebugJavaWithJavac javaTarget=11
+OBS compileReleaseJavaWithJavac javaTarget=11
+BUILD SUCCESSFUL in 4s
+5 actionable tasks: 3 executed, 2 up-to-date
+
+[candidate]
+OBS daemon=25.0.5.1+2-LTS vendor=Eclipse Adoptium gradle=9.9.3 remote=null task-cache=false
+OBS debugRuntimeClasspath components=117
+OBS releaseRuntimeClasspath components=110
+OBS debugUnitTestRuntimeClasspath components=119
+OBS debugAndroidTestRuntimeClasspath components=110
+OBS kotlinCompilerClasspath components=15
+OBS kotlinCompilerPluginClasspathDebug components=2
+OBS kotlinCompilerPluginClasspathRelease components=2
+OBS rootBuildscript components=114
+OBS appBuildscript components=1
+OBS compileDebugKotlin jvmTarget=JVM_11
+OBS compileDebugKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.4.21.jar]
+OBS compileReleaseKotlin jvmTarget=JVM_11
+OBS compileReleaseKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.4.21.jar]
+OBS compileDebugJavaWithJavac javaTarget=11
+OBS compileReleaseJavaWithJavac javaTarget=11
+BUILD SUCCESSFUL in 22s
+5 actionable tasks: 5 executed
+
+[clean]
+BUILD SUCCESSFUL in 3s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+[assembleDebug]
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+BUILD SUCCESSFUL in 56s
+36 actionable tasks: 36 executed
+Configuration cache entry stored.
+
+[testDebugUnitTest]
+> Task :app:testDebugUnitTest
+BUILD SUCCESSFUL in 29s
+25 actionable tasks: 7 executed, 18 up-to-date
+Configuration cache entry stored.
+
+[lintDebug]
+BUILD SUCCESSFUL in 38s
+27 actionable tasks: 9 executed, 18 up-to-date
+Configuration cache entry stored.
+
+[assembleRelease]
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+> Task :app:minifyReleaseWithR8
+BUILD SUCCESSFUL in 1m 3s
+49 actionable tasks: 48 executed, 1 up-to-date
+Configuration cache entry stored.
+
+[bundleRelease]
+> Task :app:minifyReleaseWithR8 UP-TO-DATE
+BUILD SUCCESSFUL in 5s
+49 actionable tasks: 9 executed, 40 up-to-date
+Configuration cache entry stored.
+
+[instrumentation]
+> Task :app:connectedDebugAndroidTest
+Running tests on devices: Medium_Phone_API_37.0(AVD) - 17
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+BUILD SUCCESSFUL in 21s
+68 actionable tasks: 31 executed, 37 up-to-date
+Configuration cache entry stored.
+
+[offline-clean]
+BUILD SUCCESSFUL in 3s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+[offline-build]
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+> Task :app:testDebugUnitTest
+> Task :app:minifyReleaseWithR8
+BUILD SUCCESSFUL in 38s
+107 actionable tasks: 104 executed, 3 up-to-date
+Configuration cache entry stored.
+
+[release-dependencies]
+BUILD SUCCESSFUL in 3s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+[JUnit XML]
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest tests=1 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.model.CountryTest tests=2 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest tests=5 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.ExampleInstrumentedTest.useAppContext tests=1 failures=0 errors=0 skipped=0
+
+[Lint online]
+Warning GradleDependency 6
+Warning NewerVersionAvailable 2
+Warning ObsoleteLintCustomCheck 1
+Warning RedundantLabel 1
+Warning UnusedResources 7
+A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.21 is available: 2.5.0
+A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0
+
+[Lint offline]
+Warning GradleDependency 3
+Warning ObsoleteLintCustomCheck 1
+Warning RedundantLabel 1
+Warning UnusedResources 7
+
+[Verified dependency cache]
+Verified 940 Gradle content keys
+
+[Online vs clean offline artifact SHA-256]
+debug 42d4492f87c1acb278fb0a34896c042f66f66a450419808e6df4c2701a9cab1c (equal)
+release 4da3430b4bb847e6a0d3bdbd9d061d8c8329db0f85474a60e0adbe0c3cb55984 (equal)
+aab c87b3c2a1073fb980499183d58044bb0c89cbab30af036b3207b3c8db0fdedde (equal)

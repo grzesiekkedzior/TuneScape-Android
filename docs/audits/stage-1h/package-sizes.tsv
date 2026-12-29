@@ -1,0 +1,7 @@
+Mode	Artifact	Baseline bytes	Stage bytes	Delta bytes	SHA-256	DEX files	R8 version	License, notice, native and raster entries	Test classes, tones and compiler Guava
+online	app-debug.apk	16716515	16769198	52683	8366fa7b1c32bd38b880200d9ca24693789c3ebc0a1b93bc1e9e46e70bf884e1	16		matched	absent
+online	app-release-unsigned.apk	4115558	4174750	59192	92a6eaab5416cdacd4da8a4b88fd06ebda58c92390b45e93917fedabbcc52945	1	9.5.29	matched	absent
+online	app-release.aab	7057907	7132777	74870	9c324eef9e7ec276731cd88958299ad26a35cdabf3d843322ab36d5dbecc4270	1	9.5.29	matched	absent
+offline	app-debug.apk	16716515	16769198	52683	8366fa7b1c32bd38b880200d9ca24693789c3ebc0a1b93bc1e9e46e70bf884e1	16		matched	absent
+offline	app-release-unsigned.apk	4115558	4174750	59192	92a6eaab5416cdacd4da8a4b88fd06ebda58c92390b45e93917fedabbcc52945	1	9.5.29	matched	absent
+offline	app-release.aab	7057907	7132777	74870	9c324eef9e7ec276731cd88958299ad26a35cdabf3d843322ab36d5dbecc4270	1	9.5.29	matched	absent

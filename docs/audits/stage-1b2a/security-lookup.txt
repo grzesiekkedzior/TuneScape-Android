@@ -1,0 +1,20 @@
+2026-12-04 — OSV exact-version batch query
+Endpoint: https://api.osv.dev/v1/querybatch
+Ecosystem: Maven
+The API returned no indexed entries for the exact pairs below.
+This result does not override the upstream findings in STAGE-1B.2A.md.
+
+com.squareup.okhttp3:okhttp:5.1.0
+com.squareup.okhttp3:okhttp-android:5.1.0
+com.squareup.okhttp3:okhttp-jvm:5.1.0
+com.squareup.okio:okio:3.15.0
+com.squareup.okio:okio-jvm:3.15.0
+org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3
+org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3
+org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3
+org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0
+org.jetbrains.kotlin:kotlin-stdlib:2.2.10
+androidx.startup:startup-runtime:1.2.0
+androidx.annotation:annotation-jvm:1.9.1

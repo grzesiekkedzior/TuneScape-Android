@@ -1,0 +1,39 @@
+offline clean=0 validation=0
+offline JVM {'tests': 290, 'errors': 0, 'failures': 0, 'skipped': 0} baseline 290 missing 0 added 0
+offline Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'GradleDependency'): 2, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+offline debug-manifest.xml same True
+offline release-manifest.xml same True
+offline app-debug.apk bytes 17089128 baseline 17089128 delta 0 sha256 9a44cb2e11ccda9545c654a119cf551def69f0d53ecf44b82410affb799808bf native and licenses identical True
+ added [] removed [] changed ['classes10.dex', 'classes13.dex']
+offline app-release-unsigned.apk bytes 4398565 baseline 4382181 delta 16384 sha256 02681eeabf9adf6681511c18ba34d81d119805b59266c6232b8a0da0250510c9 native and licenses identical True
+ added [] removed [] changed ['META-INF/version-control-info.textproto', 'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm', 'classes.dex']
+offline app-release.aab bytes 7489815 baseline 7486186 delta 3629 sha256 82c4ddcb094613a6257cabbcb00a33aed334ad2f344cff944aa46b64a424909f native and licenses identical True
+ added [] removed [] changed ['BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm', 'BUNDLE-METADATA/com.android.tools/r8.json', 'base/dex/classes.dex', 'base/root/META-INF/version-control-info.textproto']
+online clean=0 validation=0 auditResolved=0
+online JVM {'tests': 290, 'errors': 0, 'failures': 0, 'skipped': 0} baseline 290 missing 0 added 0
+online Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'AndroidGradlePluginVersion'): 1, ('Warning', 'GradleDependency'): 6, ('Warning', 'NewerVersionAvailable'): 3, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+online debug-manifest.xml same True
+online release-manifest.xml same True
+online app-debug.apk bytes 17089128 baseline 17089128 delta 0 sha256 9a44cb2e11ccda9545c654a119cf551def69f0d53ecf44b82410affb799808bf native and licenses identical True
+ added [] removed [] changed ['classes10.dex', 'classes13.dex']
+online app-release-unsigned.apk bytes 4398565 baseline 4382181 delta 16384 sha256 02681eeabf9adf6681511c18ba34d81d119805b59266c6232b8a0da0250510c9 native and licenses identical True
+ added [] removed [] changed ['META-INF/version-control-info.textproto', 'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm', 'classes.dex']
+online app-release.aab bytes 7489815 baseline 7486186 delta 3629 sha256 82c4ddcb094613a6257cabbcb00a33aed334ad2f344cff944aa46b64a424909f native and licenses identical True
+ added [] removed [] changed ['BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm', 'BUNDLE-METADATA/com.android.tools/r8.json', 'base/dex/classes.dex', 'base/root/META-INF/version-control-info.textproto']
+graphs 21 changed []
+
+Connected regression: full invocation exit 1; 183 discovered; Gradle XML 166 entries including synthetic runner failure; 151 passed, 12 expected skips, pagination failure, interrupted cancellation case.
+Final audited APK case ledger: 169 regular passes, 14 expected opt-in skips, 0 unresolved.
+Separate pagination retest: pass (25.046 s); interrupted HTTPS cancellation retest: pass (5.332 s).
+All 3 MiniPlayer cases on final offline APK: pass (30.792 s).
+aapt2 36.0.0 permissions identical for Debug and Release.
+package: io.github.grzesiekkedzior.tunescape
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+permission: io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+uses-permission: name='android.permission.INTERNET'
+R8 completed with MiniPlayer and MiniPlayerWaveform entries in the release mapping.
+Public catalog opt-in: one HTTPS TLS 1.3 request, HTTP 200, 50 mapped stations shown.
+Reference PNG SHA-256: AA4D6A25B6D2ACAAF66BC74EEE3A47E0CE94A4CD7F6AB47E7F97184D57B66A62

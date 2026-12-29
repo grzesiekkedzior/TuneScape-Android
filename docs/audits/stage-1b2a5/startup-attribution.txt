@@ -1,0 +1,53 @@
+App and device evidence collected from separate read-only API 37 emulator sessions.
+App trace marker count is from the production package PID. The UID counter includes delegated traffic.
+The 0x4006001 tag rows may overlap the total counters.
+Destination hostnames in the separate Wi-Fi report belong to device flows unless independently attributed.
+A3 and A4 use fresh-data AVD boots from the already installed image. F7–F10 also stop and disable Play Store in the disposable overlay.
+
+[A1] App PID trace verified.
+  Observed Startup markers: PlatformInitializer, ProcessLifecycleInitializer, ProfileInstallerInitializer, Startup
+  App FontProvider query: False
+  App-to-Play Services Binder transactions: 0
+  Startup exception in app crash log: False
+
+[A2] App PID trace verified.
+  Observed Startup markers: PlatformInitializer, ProcessLifecycleInitializer, ProfileInstallerInitializer, Startup
+  App FontProvider query: False
+  App-to-Play Services Binder transactions: 0
+  Startup exception in app crash log: False
+
+[A3] App PID trace not verified.
+  Observed Startup markers: none
+  App FontProvider query: not verified
+  App-to-Play Services Binder transactions: not verified
+  Startup exception in app crash log: False
+
+[A4] App PID trace verified.
+  Observed Startup markers: PlatformInitializer, ProcessLifecycleInitializer, ProfileInstallerInitializer, Startup
+  App FontProvider query: False
+  App-to-Play Services Binder transactions: 0
+  Startup exception in app crash log: False
+
+[F7] App PID trace verified.
+  Observed Startup markers: PlatformInitializer, ProcessLifecycleInitializer, ProfileInstallerInitializer, Startup
+  App FontProvider query: False
+  App-to-Play Services Binder transactions: 0
+  Startup exception in app crash log: False
+
+[F8] App PID trace verified.
+  Observed Startup markers: PlatformInitializer, ProcessLifecycleInitializer, ProfileInstallerInitializer, Startup
+  App FontProvider query: False
+  App-to-Play Services Binder transactions: 0
+  Startup exception in app crash log: False
+
+[F9] App PID trace verified.
+  Observed Startup markers: PlatformInitializer, ProcessLifecycleInitializer, ProfileInstallerInitializer, Startup
+  App FontProvider query: False
+  App-to-Play Services Binder transactions: 0
+  Startup exception in app crash log: False
+
+[F10] App PID trace verified.
+  Observed Startup markers: PlatformInitializer, ProcessLifecycleInitializer, ProfileInstallerInitializer, Startup
+  App FontProvider query: False
+  App-to-Play Services Binder transactions: 0
+  Startup exception in app crash log: False

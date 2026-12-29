@@ -1,0 +1,12 @@
+2026-12-28 13:41:53,399 Gradle sync failed in 1 s 483 ms. A build operation failed.
+2026-12-28 13:45:18,079 Gradle sync failed in 26 s 705 ms. A build operation failed.
+2026-12-28 13:55:28,593 Gradle sync failed in 5 s 454 ms. A build operation failed.
+2026-12-28 13:57:24,228 Gradle sync failed in 3 s 51 ms. Could not resolve all dependencies for configuration ':app:debugRuntimeClasspathCopy'.
+2026-12-28 13:58:37,838 Gradle sync failed in 1 s 679 ms. Dependency verification failed for configuration ':app:debugAndroidTestCompileClasspath'
+2026-12-28 14:01:58,916 Gradle sync failed in 1 s 647 ms. Dependency verification failed for configuration ':app:debugAndroidTestCompileClasspath'
+2026-12-28 14:05:30,290 Gradle sync failed in 1 s 722 ms. Dependency verification failed for configuration ':app:debugAndroidTestRuntimeClasspath'
+2026-12-28 14:07:13,391 Gradle sync failed in 1 s 949 ms. Dependency verification failed for configuration ':app:debugUnitTestRuntimeClasspath'
+2026-12-28 14:08:11,380 Gradle sync finished in 9 s 336 ms
+2026-12-28 14:09:37,629 Gradle sync finished in 1 s 964 ms
+2026-12-28 14:18:42,440 Gradle sync finished in 6 m 7 s 631 ms
+2026-12-28 14:22:15,157 Gradle sync finished in 1 m 20 s 772 ms

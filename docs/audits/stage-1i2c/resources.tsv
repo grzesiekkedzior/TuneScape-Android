@@ -1,0 +1,5 @@
+revision	resources	pss_kib	threads	fd	art_requests	art_decoded	art_active	art_peak	playback_requests	owners	active_calls	output	cpu_ms	wall_ms
+baseline	stations-200-whole-false-art-false-playing-true	160799	54	206	0	0	0	0	1	1	1	377	6259	9254
+baseline	stations-200-whole-true-art-false-playing-true	168559	53	209	0	0	0	0	1	1	1	736	7662	9516
+updated	stations-200-whole-false-art-false-playing-true	165207	55	207	0	0	0	0	1	1	1	370	9110	9235
+updated	stations-200-whole-true-art-false-playing-true	174197	55	207	0	0	0	0	1	1	1	732	9591	9378

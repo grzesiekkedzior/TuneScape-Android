@@ -1,0 +1,46 @@
+Wi-Fi capture scope and font-related destination checks
+Public hostnames are listed only when a font-related name was observed in clear DNS or TLS SNI.
+The socket owner column uses a match of remote address, remote port and local port against ADB ss output.
+An observed device flow is not evidence of TuneScape ownership without a matching app UID or causal delegated trace.
+
+Trial	Wi-Fi IPv4 TCP/UDP packets	DNS query count	Font-related host	Name evidence	Protocol/port	IP-layer RX/TX bytes	First packet seconds from launch	Socket owner
+A1	45107	16	fonts.gstatic.com	DNS address correlation only	UDP/443	3086682/26882	2.757	unresolved
+A1	45107	16	fonts.gstatic.com	DNS address correlation only	UDP/443	303126/8125	0.952	unresolved
+A2	5705	31	-	no font-related host observed	-	-	-	-
+A3	69090	36	fonts.gstatic.com	DNS address correlation only	UDP/443	303003/8129	26.133	unresolved
+A3	69090	36	fonts.gstatic.com	DNS address correlation only	TCP/443	6743/2813	22.857	Google Play Services
+B001	48257	16	fonts.gstatic.com	DNS address correlation only	UDP/443	303076/8254	4.263	unresolved
+B2	17528	39	-	no font-related host observed	-	-	-	-
+B3	32620	43	-	no font-related host observed	-	-	-	-
+C1	56409	11	fonts.gstatic.com	DNS address correlation only	TCP/443	302603/4726	4.559	Google Play Services
+C1	56409	11	fonts.gstatic.com	DNS address correlation only	UDP/443	239/2556	7.244	unresolved
+C2	53514	20	fonts.gstatic.com	DNS address correlation only	UDP/443	302926/8116	4.490	unresolved
+C3	55841	21	fonts.gstatic.com	DNS address correlation only	UDP/443	302982/8129	17.249	unresolved
+C3	55841	21	fonts.gstatic.com	TLS SNI	TCP/443	6744/2709	9.597	Google Play Services
+C4	19160	31	-	no font-related host observed	-	-	-	-
+C5	22548	17	fonts.gstatic.com	DNS address correlation only	UDP/443	2927507/24241	10.252	unresolved
+C5	22548	17	fonts.gstatic.com	DNS address correlation only	TCP/443	300753/5891	6.608	Google Play Services
+D1	60243	24	fonts.gstatic.com	DNS address correlation only	UDP/443	302996/8192	24.841	unresolved
+D1	60243	24	fonts.gstatic.com	TLS SNI	TCP/443	6823/2821	14.213	Google Play Services
+D2	67460	19	fonts.gstatic.com	DNS address correlation only	TCP/443	302723/5481	9.182	Google Play Services
+D2	67460	19	fonts.gstatic.com	DNS address correlation only	UDP/443	239/2556	18.160	unresolved
+D3	59924	20	fonts.gstatic.com	DNS address correlation only	UDP/443	303109/8129	21.122	unresolved
+D3	59924	20	fonts.gstatic.com	TLS SNI	TCP/443	6783/2717	11.149	Google Play Services
+D6	517	18	fonts.gstatic.com	DNS query only	-	-	-	unresolved
+E1	72290	35	fonts.gstatic.com	DNS address correlation only	UDP/443	302922/8139	22.367	unresolved
+E1	72290	35	fonts.gstatic.com	TLS SNI	TCP/443	6823/2781	14.435	Google Play Services
+E2	not verified	-	-	no app-session IPv4 coverage verified	-	-	-	-
+E4	75813	32	fonts.gstatic.com	DNS address correlation only	UDP/443	305559/9652	15.327	unresolved
+E4	75813	32	fonts.gstatic.com	TLS SNI	TCP/443	6702/2709	9.352	Google Play Services
+F1	23340	6	-	no font-related host observed	-	-	-	-
+F2	45964	2	-	no font-related host observed	-	-	-	-
+F3	28782	2	-	no font-related host observed	-	-	-	-
+F4	14288	3	-	no font-related host observed	-	-	-	-
+F5	56437	36	-	no font-related host observed	-	-	-	-
+F6	58564	30	-	no font-related host observed	-	-	-	-
+F7	1745	24	-	no font-related host observed	-	-	-	-
+F8	53487	8	-	no font-related host observed	-	-	-	-
+I1	71220	48	fonts.gstatic.com	DNS address correlation only	UDP/443	303000/8180	29.389	unresolved
+I1	71220	48	fonts.gstatic.com	DNS address correlation only	TCP/443	6743/2709	14.051	unresolved
+V1	54309	24	fonts.gstatic.com	TLS SNI	TCP/443	302724/6321	0.157	Google Play Services
+V1	54309	24	fonts.gstatic.com	DNS address correlation only	UDP/443	239/2556	6.700	unresolved

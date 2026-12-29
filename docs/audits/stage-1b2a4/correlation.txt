@@ -1,0 +1,27 @@
+Sanitized comparison of UID-accounted traffic and the matching local Wi-Fi captures.
+Times are seconds from the launch command (start of observation for idle).
+IP-layer bytes and packet counts are RX/TX. The font hostname for UDP is a DNS-address correlation.
+The socket owner for these UDP flows is unresolved. The FontLog process is verified using the PID.
+
+[A1] App bytes 3035562/26882
+  UDP/443 to address correlated with fonts.gstatic.com: 3086682/26882 bytes, 2433/335 packets, t=2.757–3.937s
+  Capture minus UID counters in bytes: 51120/0
+  Play Services FontLog download completion at t=3.214s from com.google.android.gms.
+
+[C5] App bytes 2927507/24241
+  UDP/443 to address correlated with fonts.gstatic.com: 2927507/24241 bytes, 2295/311 packets, t=10.252–15.769s
+  Capture minus UID counters in bytes: 0/0
+  Play Services FontLog download completion at t=16.090s from com.google.android.gms.persistent.
+
+[D1] GMS tag bytes 302996/8192
+  UDP/443 to address correlated with fonts.gstatic.com: 302996/8192 bytes, 242/70 packets, t=24.841–25.233s
+  Capture minus UID counters in bytes: 0/0
+  Play Services FontLog download completion at t=24.554s from com.google.android.gms.
+
+[I1] GMS tag bytes 303000/8180
+  UDP/443 to address correlated with fonts.gstatic.com: 303000/8180 bytes, 242/70 packets, t=29.389–29.813s
+  Capture minus UID counters in bytes: 0/0
+  Play Services FontLog download completion at t=29.529s from com.google.android.gms.
+
+One log event is listed per selected flow. The observed traffic may include other flows.
+Repeated background traffic under the same tag is visible in D1 and I1.

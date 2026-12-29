@@ -1,0 +1,25 @@
+Rollback to baseline commit 51e4168196bcce70da131632d0e44f130dfad6a9 on feature/architecture-foundation.
+appBuildscript: identical, SHA-256 9b18e87d41a19d92e6e8603c523c3c864ec7530c85ce426ad9e34e52948310b0
+debugAndroidTestRuntimeClasspath: identical, SHA-256 973518aa5a682be9506425146c081eb6cf159b3efcc2529aa7299b0769252473
+debugRuntimeClasspath: identical, SHA-256 b779f518617e5df58724bcd4f7ecceb65a78735a631ebc1afee6b89064c5535d
+debugUnitTestRuntimeClasspath: identical, SHA-256 4251e2a566d62099af911cadacb21f2c87fa25f56601f676a4e42d7181754810
+kotlinCompilerClasspath: identical, SHA-256 e15b2723a5160f999ba3149f630cfb3672e52cdc08173e06f4eee19476d2ef42
+kotlinCompilerPluginClasspathDebug: identical, SHA-256 7735a47ab510f4277aea29842a069ab2ac16e96a48d0792e8905f9a289c45884
+kotlinCompilerPluginClasspathRelease: identical, SHA-256 7735a47ab510f4277aea29842a069ab2ac16e96a48d0792e8905f9a289c45884
+releaseRuntimeClasspath: identical, SHA-256 e89659f4d09cfeab9822f5b29be30413152bd7ed2a181cfea4275238a19cbf99
+rootBuildscript: identical, SHA-256 a7885012d15ad43f27de02c6a9110dfe10731b7bb6e0b4cb70fd4af7ee147f8a
+Merged debug manifest: identical, SHA-256 33e3472789e1a2e08846094c5033dfcd8cd8bb02c67c6c5e15d7245250743369
+Merged release manifest: identical, SHA-256 f613c51861d72b59b42970240d852e64c813af5c076ba6e5a1f53d549b019aaa
+Restored the original bytes of the catalog and app build script. The application sources and Stage 1B.2A.2 toolchain have no Git changes.
+
+
+Post-rollback offline assembleDebug testDebugUnitTest assembleRelease bundleRelease: PASS.
+App output hashes measured at the restored baseline configuration:
+app-debug.apk e9aa668a76fc37eea703309c5a78f178b8c50aef8ff3dc61d9f1b623cc7d345e
+app-release-unsigned.apk ff73145b092f741b15f97e2bcf12578c3afa5fa903919c2629b07ddd5fad4191
+app-release.aab 345e99d46bf3f9458f68f67a35c4bd7c886df5e7ce99a15a8e8c1021c8b516cd
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest: tests=1, failures=0, errors=0, skipped=0
+io.github.grzesiekkedzior.tunescape.model.CountryTest: tests=2, failures=0, errors=0, skipped=0
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest: tests=5, failures=0, errors=0, skipped=0
+
+The debug APK matched the historical baseline. The rebuilt release APK and AAB had identical DEX entry contents to Stage 1B.2A.2. The release APK differed only in its version-control metadata entry. The AAB differed in that metadata and base/resources.pb. The post-rollback outputs carry none of the evaluated OkHttp, Okio or Serialization JSON classes.

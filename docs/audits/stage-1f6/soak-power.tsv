@@ -1,0 +1,12 @@
+Timestamp	Screen state	Powered	Deep idle	Light idle	Playback service	Fixture sample
+2026-12-10T21:48:28	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=720 phase=Playing active=1 buffers=27583 underruns=0 screenInteractive=false
+2026-12-10T21:53:28	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=1020 phase=Playing active=1 buffers=39067 underruns=0 screenInteractive=false
+2026-12-10T21:58:28	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=1320 phase=Playing active=1 buffers=50551 underruns=0 screenInteractive=false
+2026-12-10T22:03:29	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=1620 phase=Playing active=1 buffers=62033 underruns=0 screenInteractive=false
+2026-12-10T22:08:29	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=1920 phase=Playing active=1 buffers=73519 underruns=0 screenInteractive=false
+2026-12-10T22:13:29	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=2220 phase=Playing active=1 buffers=85006 underruns=0 screenInteractive=false
+2026-12-10T22:18:30	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=2520 phase=Playing active=1 buffers=96489 underruns=0 screenInteractive=false
+2026-12-10T22:23:30	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=2820 phase=Playing active=1 buffers=107975 underruns=0 screenInteractive=false
+2026-12-10T22:28:30	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=3120 phase=Playing active=1 buffers=119459 underruns=0 screenInteractive=false
+2026-12-10T22:33:31	Asleep	true	ACTIVE	ACTIVE	True	SOAK seconds=3420 phase=Playing active=1 buffers=130942 underruns=0 screenInteractive=false
+2026-12-10T22:36:01	Awake	true	ACTIVE	ACTIVE	False	SOAK seconds=3600 phase=Playing active=1 buffers=137834 underruns=0 screenInteractive=false

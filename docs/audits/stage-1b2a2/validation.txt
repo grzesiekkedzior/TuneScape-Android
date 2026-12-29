@@ -1,0 +1,188 @@
+Stage 1B.2A.2 | Windows x64 | baseline 21d913eba07c0e68df19e7bcd4551151a64441fa
+Condensed records from successful invocations in the isolated checkout. The online candidate build, test and Lint tasks used --no-build-cache --console=plain --warning-mode all. Configuration cache was enabled for normal builds.
+
+[version]
+Gradle 9.9.3
+Kotlin:        2.4.21
+Launcher JVM:  25.0.5.1 (Eclipse Adoptium 25.0.5.1+2-LTS)
+Daemon JVM:    Compatible with Java 25, Eclipse Temurin, nativeImageCapable=false (from gradle/gradle-daemon-jvm.properties)
+
+[jdk-gate]
+OBS daemon=25.0.5.1+2-LTS vendor=Eclipse Adoptium gradle=9.6.0 remote=null task-cache=false
+OBS compileDebugKotlin jvmTarget=JVM_11
+OBS compileDebugKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.2.10.jar]
+OBS compileReleaseKotlin jvmTarget=JVM_11
+OBS compileReleaseKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.2.10.jar]
+OBS compileDebugJavaWithJavac javaTarget=11
+OBS compileReleaseJavaWithJavac javaTarget=11
+BUILD SUCCESSFUL in 2m 7s
+5 actionable tasks: 5 executed
+
+[wrapper-pass1]
+BUILD SUCCESSFUL in 4s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+[wrapper-pass2]
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+BUILD SUCCESSFUL in 50s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+[intermediate-wrapper-warnings]
+The Configuration.setVisible(boolean) method has been deprecated. This is scheduled to be removed in Gradle 11. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.3/userguide/upgrading_version_9.html#deprecate-visible-property
+BUILD SUCCESSFUL in 36s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+[compiler]
+OBS daemon=25.0.5.1+2-LTS vendor=Eclipse Adoptium gradle=9.9.3 remote=null task-cache=false
+OBS compileDebugKotlin jvmTarget=JVM_11
+OBS compileDebugKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.4.21.jar]
+OBS compileReleaseKotlin jvmTarget=JVM_11
+OBS compileReleaseKotlin plugins=[kotlin-compose-compiler-plugin-embeddable-2.4.21.jar]
+OBS compileDebugJavaWithJavac javaTarget=11
+OBS compileReleaseJavaWithJavac javaTarget=11
+org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21
+BUILD SUCCESSFUL in 28s
+2 actionable tasks: 2 executed
+
+[clean]
+BUILD SUCCESSFUL in 1s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+[assembleDebug]
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+BUILD SUCCESSFUL in 1m 2s
+36 actionable tasks: 36 executed
+Configuration cache entry stored.
+
+[testDebugUnitTest]
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:testDebugUnitTest
+BUILD SUCCESSFUL in 9s
+25 actionable tasks: 7 executed, 18 up-to-date
+Configuration cache entry stored.
+
+[lintDebug]
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+BUILD SUCCESSFUL in 37s
+27 actionable tasks: 9 executed, 18 up-to-date
+Configuration cache entry stored.
+
+[assembleRelease]
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:minifyReleaseWithR8
+BUILD SUCCESSFUL in 1m 14s
+49 actionable tasks: 48 executed, 1 up-to-date
+Configuration cache entry stored.
+
+[bundleRelease]
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:minifyReleaseWithR8 UP-TO-DATE
+BUILD SUCCESSFUL in 10s
+49 actionable tasks: 9 executed, 40 up-to-date
+Configuration cache entry stored.
+
+[instrumentation]
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:connectedDebugAndroidTest
+Running tests on devices: Medium_Phone_API_37.0(AVD) - 17
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+BUILD SUCCESSFUL in 25s
+68 actionable tasks: 31 executed, 37 up-to-date
+Configuration cache entry stored.
+
+[offline-clean]
+BUILD SUCCESSFUL in 3s
+1 actionable task: 1 executed
+Configuration cache entry stored.
+
+[offline-build]
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:testDebugUnitTest
+> Task :app:minifyReleaseWithR8
+BUILD SUCCESSFUL in 31s
+107 actionable tasks: 104 executed, 3 up-to-date
+Configuration cache entry stored.
+
+[offline-repeat]
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:minifyReleaseWithR8 UP-TO-DATE
+> Task :app:testDebugUnitTest UP-TO-DATE
+BUILD SUCCESSFUL in 2s
+107 actionable tasks: 3 executed, 104 up-to-date
+Configuration cache entry reused.
+
+[lint-recheck]
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+BUILD SUCCESSFUL in 16s
+27 actionable tasks: 27 executed
+Configuration cache entry reused.
+
+[portable-jdk]
+OBS daemon=25.0.5.1+2-LTS vendor=Eclipse Adoptium gradle=9.9.3 remote=null task-cache=false
+BUILD SUCCESSFUL in 18s
+1 actionable task: 1 executed
+
+[JUnit XML: unit suites]
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest tests=1 failures=0 errors=0 skipped=0
+  addition_isCorrect
+io.github.grzesiekkedzior.tunescape.model.CountryTest tests=2 failures=0 errors=0 skipped=0
+  country rejects codes outside the uppercase alpha-2 format
+  country rejects a blank display name
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest tests=5 failures=0 errors=0 skipped=0
+  station rejects a blank name
+  station rejects a blank stream address
+  station rejects a blank identifier
+  station rejects zero and negative bitrates
+  station defaults to unknown bitrate and can clear a previously known bitrate
+
+[Connected test XML and cold launch]
+io.github.grzesiekkedzior.tunescape.ExampleInstrumentedTest.useAppContext tests=1 failures=0 errors=0 skipped=0
+Starting: Intent { cmp=io.github.grzesiekkedzior.tunescape/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.grzesiekkedzior.tunescape/.MainActivity
+TotalTime: 3328
+WaitTime: 3332
+Complete
+UI hierarchy: android.widget.TextView text=Hello Android! package=io.github.grzesiekkedzior.tunescape
+
+[Lint XML, online]
+Warning, GradleDependency 6
+Warning, NewerVersionAvailable 1
+Warning, ObsoleteLintCustomCheck 1
+Warning, RedundantLabel 1
+Warning, UnusedResources 7
+
+[Lint XML, offline]
+Warning, GradleDependency 3
+Warning, ObsoleteLintCustomCheck 1
+Warning, RedundantLabel 1
+Warning, UnusedResources 7
+
+[Kotlin class-file headers]
+debug count=10 major=55
+debugUnitTest count=3 major=55
+release count=10 major=55
+
+[Optimized release mapping]
+# compiler: R8
+# compiler_version: 9.5.29
+# min_api: 24
+
+[Artifacts, SHA-256 on both the online build and same-host clean offline rebuild]
+app-debug.apk 11790292 bytes e9aa668a76fc37eea703309c5a78f178b8c50aef8ff3dc61d9f1b623cc7d345e
+app-release-unsigned.apk 856117 bytes 5397d0fd92180b6392ef1695639334cd029f28ff0d2a3b54463f2f3a21e6f0a2
+app-release.aab 1931631 bytes a482cbdda6b5b062de380ad59ea8376ad0f9c64a5ade7deb87a28e7829a9bfab
+
+[Merged manifests, baseline and candidate SHA-256]
+debug 33e3472789e1a2e08846094c5033dfcd8cd8bb02c67c6c5e15d7245250743369
+release f613c51861d72b59b42970240d852e64c813af5c076ba6e5a1f53d549b019aaa

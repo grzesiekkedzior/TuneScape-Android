@@ -1,0 +1,37 @@
+Stage 1C test dependency audit
+
+The official parent-5.5.1 OkHttp release and Maven SCM metadata identify the
+published MockWebServer3 and OkHttp TLS sources. The binary and source JAR SHA-256
+values match the checksum fields in the publisher's Gradle module files. Maven
+Central's SHA-1 sidecars also match. See artifacts.tsv. The selected Gradle
+classpath binaries have the same SHA-256 values as the audited downloads.
+
+Both POMs declare the Apache License, Version 2.0. The archive scan found no
+separate LICENSE or NOTICE entries. Upstream license, copyright and source
+references are recorded in ../../licenses/stage-1c/README.md. The tagged license
+SHA-256 is cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.
+
+Published Gradle metadata declares Java 8 bytecode. MockWebServer3 depends on
+OkHttp 5.5.1 and Kotlin stdlib. OkHttp TLS depends on Kotlin stdlib, Okio 3.18.1
+and OkHttp 5.5.1. Gradle selects Kotlin stdlib 2.4.21 and the existing OkHttp
+Android 5.5.1 and Okio JVM 3.18.1 variants. The MockWebServer POM references
+OkHttp JVM for Maven consumers. AGP follows Gradle module metadata and selects
+the app's Android variants. The extra Android test runtime selections are the
+two test libraries and existing OkHttp and Okio coordinates previously supplied
+through the tested application. No independent cryptography provider resolves.
+The isolated JVM and API 37 handshake smoke tests passed before integration.
+
+OSV exact-version Maven queries returned 0 indexed matches for
+com.squareup.okhttp3:mockwebserver3:5.5.1
+com.squareup.okhttp3:okhttp-tls:5.5.1
+com.squareup.okhttp3:okhttp:5.5.1
+com.squareup.okhttp3:okhttp-jvm:5.5.1
+com.squareup.okhttp3:okhttp-android:5.5.1
+com.squareup.okio:okio:3.18.1
+com.squareup.okio:okio-jvm:3.18.1
+org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+
+The upstream OkHttp advisory page listed no published advisories.
+https://github.com/lysine-dev/okhttp/security/advisories
+https://github.com/lysine-dev/okhttp/releases/tag/parent-5.5.1
+An empty advisory result is limited to the queried sources and versions.

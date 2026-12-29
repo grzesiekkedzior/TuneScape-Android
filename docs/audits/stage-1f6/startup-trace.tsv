@@ -1,0 +1,9 @@
+From launch start ms	First trace marker	Thread
+0.0	ActivityManager launch begin	Activity manager
+89.502	ActivityThreadMain	Application main thread
+108.947	bindApplication	Application main thread
+514.055	Choreographer#doFrame	Application main thread
+514.331	activityStart	Application main thread
+546.697	performCreate	Application main thread
+613.283	activityResume	Application main thread
+1635.145	ActivityManager launch end	Activity manager

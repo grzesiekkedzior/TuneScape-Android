@@ -1,0 +1,20 @@
+Run	Severity	Category	Count
+Stage 1C historical	Warning	CheckResult	3
+Stage 1C historical	Warning	GradleDependency	6
+Stage 1C historical	Warning	NewerVersionAvailable	2
+Stage 1C historical	Warning	ObsoleteLintCustomCheck	1
+Stage 1C historical	Warning	RedundantLabel	1
+Stage 1C historical	Warning	UnusedResources	7
+Stage 1D.2 baseline reproduction	Warning	CheckResult	3
+Stage 1D.2 baseline reproduction	Warning	GradleDependency	6
+Stage 1D.2 baseline reproduction	Warning	NewerVersionAvailable	2
+Stage 1D.2 baseline reproduction	Warning	ObsoleteLintCustomCheck	1
+Stage 1D.2 baseline reproduction	Warning	RedundantLabel	1
+Stage 1D.2 baseline reproduction	Warning	UnusedResources	7
+Stage 1D.2 integrated	Warning	CheckResult	3
+Stage 1D.2 integrated	Warning	GradleDependency	6
+Stage 1D.2 integrated	Warning	InsecureBaseConfiguration	1
+Stage 1D.2 integrated	Warning	NewerVersionAvailable	3
+Stage 1D.2 integrated	Warning	ObsoleteLintCustomCheck	1
+Stage 1D.2 integrated	Warning	RedundantLabel	1
+Stage 1D.2 integrated	Warning	UnusedResources	7

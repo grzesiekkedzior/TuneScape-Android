@@ -1,0 +1,15 @@
+Run	Result	Instrumentation seconds	Observation
+focused-1	FAIL	28.657	7 passes, 1 failure. The seed fixture counted artwork in payload but did not insert its artwork column. The fixture was corrected.
+focused-2	PASS	63.909	8 passes (6 SQLite and 2 production-Activity cases)
+focused-3	PASS	62.753	8 passes (6 SQLite and 2 production-Activity cases)
+interrupt-1	EXPECTED PROCESS ABORT		PID 15807 killed during uncommitted transaction, SQLite sidecar 4616 bytes.
+reinstall-1	PASS		Same-package debug replacement with adb install -r.
+reopen-1	PASS	6.016	New PID 15857. One original committed record opened in airplane mode, without an active network.
+stress-1	PASS	12.447	300 add operations, close/reopen, removal, six list gestures, ten navigation cycles, five recreations.
+eviction-1	PASS	102.075	Selected station left the retained catalog window and was saved from Now Playing.
+cold-init-1	PASS		Existing startup StrictMode probe completed with zero violations from scoped application code.
+public-seed-1	PASS	6.182	Real Radio Browser catalog rows saved through the visible UI.
+public-play-1	PASS	9.613	Saved records loaded in a fresh process, played, removed during playback, and stopped.
+stress-2	PASS	10.104	300 add operations, close/reopen, removal, six list gestures, ten navigation cycles, five recreations.
+public-seed-2	PASS	6.269	Real Radio Browser catalog rows saved through the visible UI.
+public-play-2	PASS	9.544	Saved records loaded in a fresh process, played, removed during playback, and stopped.

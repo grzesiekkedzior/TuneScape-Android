@@ -1,0 +1,77 @@
+INSTRUMENTATION_STATUS: class=io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest:
+INSTRUMENTATION_STATUS: test=everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=kotlin.UninitializedPropertyAccessException: lateinit property focusManager has not been initialized
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport$lambda$0$3(MiniPlayerAndroidTest.kt:370)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.$r8$lambda$G4Eu4f4TmuIAmHU1xQ7kfbadWUk(MiniPlayerAndroidTest.kt:0)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest$$ExternalSyntheticLambda45.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+
+INSTRUMENTATION_STATUS: stream=
+Error in everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest):
+kotlin.UninitializedPropertyAccessException: lateinit property focusManager has not been initialized
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport$lambda$0$3(MiniPlayerAndroidTest.kt:370)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.$r8$lambda$G4Eu4f4TmuIAmHU1xQ7kfbadWUk(MiniPlayerAndroidTest.kt:0)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest$$ExternalSyntheticLambda45.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+
+INSTRUMENTATION_STATUS: test=everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 3.617
+There was 1 failure:
+1) everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest)
+kotlin.UninitializedPropertyAccessException: lateinit property focusManager has not been initialized
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport$lambda$0$3(MiniPlayerAndroidTest.kt:370)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest.$r8$lambda$G4Eu4f4TmuIAmHU1xQ7kfbadWUk(MiniPlayerAndroidTest.kt:0)
+	at io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest$$ExternalSyntheticLambda45.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2657)
+	at android.os.Handler.handleCallback(Handler.java:1095)
+	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+	at android.os.Handler.dispatchMessage(Handler.java:125)
+	at android.os.Looper.loopOnce(Looper.java:296)
+	at android.os.Looper.loop(Looper.java:397)
+	at android.app.ActivityThread.main(ActivityThread.java:9523)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

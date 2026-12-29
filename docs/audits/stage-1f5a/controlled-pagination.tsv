@@ -1,0 +1,61 @@
+Attempt	Observed values
+fixtures-1	query=Popular offset=0 limit=50 raw=50 mapped=48 rejected=2 page_duplicates=0 next=50 repository_ms=1
+fixtures-1	query=Popular offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=4178
+fixtures-1	query=Popular offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-1	query=jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=0
+fixtures-1	query=jazz offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=1
+fixtures-1	query=Popular offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-1	query=PL offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=0
+fixtures-1	query=PL offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-1	query=jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=1
+fixtures-1	query=jazz offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-2	query=Popular offset=0 limit=50 raw=50 mapped=48 rejected=2 page_duplicates=0 next=50 repository_ms=3
+fixtures-2	query=Popular offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=2918
+fixtures-2	query=Popular offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-2	query=jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=0
+fixtures-2	query=jazz offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=1
+fixtures-2	query=news offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-2	cancelled_search_appends=1
+fixtures-2	query=Popular offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-2	query=PL offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=0
+fixtures-2	query=PL offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-2	query=jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=0
+fixtures-2	query=jazz offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-2	query=smooth jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=1
+fixtures-2	query=smooth jazz offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=2
+fixtures-2	query=ambient offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=0
+fixtures-2	query=ambient offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-2	cancelled_navigation_appends=1
+fixtures-3	query=Popular offset=0 limit=50 raw=50 mapped=48 rejected=2 page_duplicates=0 next=50 repository_ms=1
+fixtures-3	query=Popular offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=7728
+fixtures-3	popular_gate_release_to_visible_ms=123
+fixtures-3	query=Popular offset=100 limit=50 raw=9 mapped=9 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-3	query=Popular offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-3	query=jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=1
+fixtures-3	query=jazz offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=0
+fixtures-3	query=news offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-3	cancelled_search_appends=1
+fixtures-3	query=Popular offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-3	query=PL offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=0
+fixtures-3	query=PL offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=1
+fixtures-3	query=jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=1
+fixtures-3	query=jazz offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-3	query=smooth jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=1
+fixtures-3	query=smooth jazz offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-3	query=ambient offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=0
+fixtures-3	query=ambient offset=50 limit=50 raw=5 mapped=5 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-3	cancelled_navigation_appends=1
+fixtures-4	query=Popular offset=0 limit=50 raw=50 mapped=48 rejected=2 page_duplicates=0 next=50 repository_ms=2
+fixtures-4	query=Popular offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=11111
+fixtures-4	popular_gate_release_to_visible_ms=156
+fixtures-4	query=Popular offset=100 limit=50 raw=9 mapped=9 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-4	retry_to_visible_ms=150
+fixtures-4	popular_retained_unique=106 cross_page_duplicates=1 artwork_requests=1 artwork_memory_hits=107 artwork_peak=1 before={pss_kib=129814 threads=27 fds=157} after={pss_kib=130310 threads=27 fds=161}
+fixtures-5	query=Popular offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=1
+fixtures-5	query=jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=1
+fixtures-5	query=jazz offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=0
+fixtures-6	query=Popular offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=1
+fixtures-6	query=jazz offset=0 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=50 repository_ms=1
+fixtures-6	query=jazz offset=50 limit=50 raw=50 mapped=50 rejected=0 page_duplicates=0 next=100 repository_ms=1
+fixtures-6	query=news offset=0 limit=50 raw=2 mapped=2 rejected=0 page_duplicates=0 next=null repository_ms=0
+fixtures-6	cancelled_search_appends=1

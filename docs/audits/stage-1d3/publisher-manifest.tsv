@@ -1,0 +1,5 @@
+Coordinate	AAR requirements	Manifest declarations	Native entries
+androidx.media3:media3-session:1.11.1	minCompileSdk=36 | minCompileSdkExtension=0 | minAndroidGradlePluginVersion=1.0.0	uses-sdk minSdkVersion=23 | activity name=androidx.media3.session.BluetoothValidationActivity, excludeFromRecents=true, exported=true, noHistory=true, permission=android.permission.BLUETOOTH_PRIVILEGED, theme=@android:style/Theme.NoDisplay	none
+androidx.media:media:1.7.0	minCompileSdk=34 | minCompileSdkExtension=0 | minAndroidGradlePluginVersion=1.0.0	uses-sdk minSdkVersion=19	none
+androidx.concurrent:concurrent-futures:1.2.0	n/a	none	none
+androidx.lifecycle:lifecycle-service:2.10.0	minCompileSdk=34 | minCompileSdkExtension=0 | minAndroidGradlePluginVersion=8.1.1	uses-sdk minSdkVersion=23	none

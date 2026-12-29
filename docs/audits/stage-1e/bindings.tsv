@@ -1,0 +1,4 @@
+Sample	Owners	Calls	FDs	Threads	PSS kB	Native allocated bytes	Cumulative CPU ms
+before	1	0	156	53	140714	18479168	11436
+during	1	0	156	53	141493	18512208	11600
+after	0	0	154	52	142317	18544448	11752

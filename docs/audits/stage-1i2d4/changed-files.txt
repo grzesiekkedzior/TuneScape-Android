@@ -1,0 +1,94 @@
+Stage 1I.2D.4 final working-tree inventory (M modified, ?? created)
+ M THIRD_PARTY_LICENSES.md
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/CatalogPlaybackAndroidTest.kt
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/ThemeAndroidTest.kt
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/MiniPlayerAndroidTest.kt
+ M app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/StationScrollProbe.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/model/ThemeId.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/DiscoveryComponents.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationComponents.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/UiIcon.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/nowplaying/PlayerScreens.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/settings/SettingsScreen.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/Theme.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemePalettes.kt
+ M app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/VisualStyle.kt
+ M app/src/main/res/values/ui_strings.xml
+ M app/src/test/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsRepositoryTest.kt
+ M app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemePalettesTest.kt
+ M docs/ARCHITECTURE.md
+?? app/src/main/assets/licenses/black-ops-one/FONTLOG.txt
+?? app/src/main/assets/licenses/black-ops-one/METADATA.pb
+?? app/src/main/assets/licenses/black-ops-one/OFL.txt
+?? app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/theme/LastSignalTheme.kt
+?? app/src/main/res/drawable-nodpi/last_signal_radio.webp
+?? app/src/main/res/font/black_ops_one.ttf
+?? docs/audits/stage-1i2d4/README.md
+?? docs/audits/stage-1i2d4/android-results.tsv
+?? docs/audits/stage-1i2d4/build-validation.txt
+?? docs/audits/stage-1i2d4/changed-files.txt
+?? docs/audits/stage-1i2d4/frame-runs.tsv
+?? docs/audits/stage-1i2d4/frame-summary.tsv
+?? docs/audits/stage-1i2d4/legacy-themes/classic/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/classic/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/classic/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/classic/04-settings.png
+?? docs/audits/stage-1i2d4/legacy-themes/cyberpunk/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/cyberpunk/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/cyberpunk/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/cyberpunk/04-settings.png
+?? docs/audits/stage-1i2d4/legacy-themes/dark/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/dark/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/dark/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/dark/04-settings.png
+?? docs/audits/stage-1i2d4/legacy-themes/graphite/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/graphite/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/graphite/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/graphite/04-settings.png
+?? docs/audits/stage-1i2d4/legacy-themes/ivory/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/ivory/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/ivory/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/ivory/04-settings.png
+?? docs/audits/stage-1i2d4/legacy-themes/nordic/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/nordic/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/nordic/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/nordic/04-settings.png
+?? docs/audits/stage-1i2d4/legacy-themes/obsidian/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/obsidian/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/obsidian/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/obsidian/04-settings.png
+?? docs/audits/stage-1i2d4/legacy-themes/states/landscape-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/states/large-font-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/system-dark/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/system-dark/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/system-dark/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/system-dark/04-settings.png
+?? docs/audits/stage-1i2d4/legacy-themes/system-light/01-discover.png
+?? docs/audits/stage-1i2d4/legacy-themes/system-light/02-favorites.png
+?? docs/audits/stage-1i2d4/legacy-themes/system-light/03-now-playing.png
+?? docs/audits/stage-1i2d4/legacy-themes/system-light/04-settings.png
+?? docs/audits/stage-1i2d4/resources.tsv
+?? docs/audits/stage-1i2d4/screenshots/01-popular.png
+?? docs/audits/stage-1i2d4/screenshots/02-countries.png
+?? docs/audits/stage-1i2d4/screenshots/03-country-results.png
+?? docs/audits/stage-1i2d4/screenshots/04-genres.png
+?? docs/audits/stage-1i2d4/screenshots/04b-subgenres.png
+?? docs/audits/stage-1i2d4/screenshots/05-search.png
+?? docs/audits/stage-1i2d4/screenshots/06-favorites.png
+?? docs/audits/stage-1i2d4/screenshots/07-mini-playing.png
+?? docs/audits/stage-1i2d4/screenshots/08-mini-paused.png
+?? docs/audits/stage-1i2d4/screenshots/09-now-playing-fixture.png
+?? docs/audits/stage-1i2d4/screenshots/10-now-playing-fallback.png
+?? docs/audits/stage-1i2d4/screenshots/10b-artwork-disabled.png
+?? docs/audits/stage-1i2d4/screenshots/11-settings.png
+?? docs/audits/stage-1i2d4/screenshots/12-theme-chooser.png
+?? docs/audits/stage-1i2d4/screenshots/13-error.png
+?? docs/audits/stage-1i2d4/screenshots/14-large-font.png
+?? docs/audits/stage-1i2d4/screenshots/15-landscape.png
+?? docs/audits/stage-1i2d4/theme-switch-samples.tsv
+?? docs/audits/stage-1i2d4/visual-comparison.tsv
+?? docs/audits/stage-1i2d4/waveform-lifecycle.tsv
+?? docs/design/assets/last-signal/README.md
+?? docs/design/assets/last-signal/radio-receiver-original.png
+?? docs/stages/STAGE-1I.2D.4.md

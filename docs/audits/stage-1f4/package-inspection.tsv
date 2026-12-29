@@ -1,0 +1,71 @@
+Mode	Package	Check	Result
+online	Unsigned release APK	Native libraries with matching CRC	4
+online	Unsigned release APK	Raster entries with matching CRC	11
+online	Unsigned release APK	License and notice entries with matching CRC	5
+online	Unsigned release APK	DiscoverBrowseLiveProbe	absent
+online	Unsigned release APK	DiscoverBrowseAndroidTest	absent
+online	Unsigned release APK	TuneScapeBrowseFixture	absent
+online	Unsigned release APK	TuneScapeBrowseLive	absent
+online	Unsigned release APK	Exact Unicode Tag Fixture	absent
+online	Unsigned release APK	mockwebserver3	absent
+online	Unsigned release APK	com/google/android/gms	absent
+online	Unsigned release APK	station-artwork-v1	present
+online	Unsigned release APK	image/png	present
+online	Unsigned release APK	image/webp	present
+online	Unsigned release APK	PlaybackSessionService	present
+online	Unsigned release APK	RadioBrowserStationRepository	present
+online	Unsigned release APK	/json/tags	present
+online	Unsigned release APK	tagExact	present
+online	Release AAB	Native libraries with matching CRC	4
+online	Release AAB	Raster entries with matching CRC	11
+online	Release AAB	License and notice entries with matching CRC	5
+online	Release AAB	DiscoverBrowseLiveProbe	absent
+online	Release AAB	DiscoverBrowseAndroidTest	absent
+online	Release AAB	TuneScapeBrowseFixture	absent
+online	Release AAB	TuneScapeBrowseLive	absent
+online	Release AAB	Exact Unicode Tag Fixture	absent
+online	Release AAB	mockwebserver3	absent
+online	Release AAB	com/google/android/gms	absent
+online	Release AAB	station-artwork-v1	present
+online	Release AAB	image/png	present
+online	Release AAB	image/webp	present
+online	Release AAB	PlaybackSessionService	present
+online	Release AAB	RadioBrowserStationRepository	present
+online	Release AAB	/json/tags	present
+online	Release AAB	tagExact	present
+online	R8 mapping	Compiler 9.5.29, min API 24	fb653befbb4a4a08e7ec42fa317de4980c254bb50cfe46f1e7d3cb5e1998842b
+offline	Unsigned release APK	Native libraries with matching CRC	4
+offline	Unsigned release APK	Raster entries with matching CRC	11
+offline	Unsigned release APK	License and notice entries with matching CRC	5
+offline	Unsigned release APK	DiscoverBrowseLiveProbe	absent
+offline	Unsigned release APK	DiscoverBrowseAndroidTest	absent
+offline	Unsigned release APK	TuneScapeBrowseFixture	absent
+offline	Unsigned release APK	TuneScapeBrowseLive	absent
+offline	Unsigned release APK	Exact Unicode Tag Fixture	absent
+offline	Unsigned release APK	mockwebserver3	absent
+offline	Unsigned release APK	com/google/android/gms	absent
+offline	Unsigned release APK	station-artwork-v1	present
+offline	Unsigned release APK	image/png	present
+offline	Unsigned release APK	image/webp	present
+offline	Unsigned release APK	PlaybackSessionService	present
+offline	Unsigned release APK	RadioBrowserStationRepository	present
+offline	Unsigned release APK	/json/tags	present
+offline	Unsigned release APK	tagExact	present
+offline	Release AAB	Native libraries with matching CRC	4
+offline	Release AAB	Raster entries with matching CRC	11
+offline	Release AAB	License and notice entries with matching CRC	5
+offline	Release AAB	DiscoverBrowseLiveProbe	absent
+offline	Release AAB	DiscoverBrowseAndroidTest	absent
+offline	Release AAB	TuneScapeBrowseFixture	absent
+offline	Release AAB	TuneScapeBrowseLive	absent
+offline	Release AAB	Exact Unicode Tag Fixture	absent
+offline	Release AAB	mockwebserver3	absent
+offline	Release AAB	com/google/android/gms	absent
+offline	Release AAB	station-artwork-v1	present
+offline	Release AAB	image/png	present
+offline	Release AAB	image/webp	present
+offline	Release AAB	PlaybackSessionService	present
+offline	Release AAB	RadioBrowserStationRepository	present
+offline	Release AAB	/json/tags	present
+offline	Release AAB	tagExact	present
+offline	R8 mapping	Compiler 9.5.29, min API 24	fb653befbb4a4a08e7ec42fa317de4980c254bb50cfe46f1e7d3cb5e1998842b

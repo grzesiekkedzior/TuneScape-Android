@@ -1,0 +1,55 @@
+Status	File	Screenshot SHA-256
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/PlaybackTestRunner.kt	
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/data/favorites/FavoritesStorageAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/CatalogPlaybackAndroidTest.kt	
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/FavoritesDeviceProbe.kt	
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/FavoritesPlaybackAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverPopularAndroidTest.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/TuneScapeApplication.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/favorites/FavoriteRecord.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/favorites/FavoritesRepository.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/favorites/SqliteFavoritesRepository.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/ExoPlayerPlaybackEngine.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackOperations.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackSessionProtocol.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackSessionService.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackState.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/SessionPlaybackController.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationComponents.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/favorites/FavoritesScreen.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/favorites/FavoritesViewModel.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/playback/PlaybackViewModel.kt	
+Modified	app/src/main/res/values/ui_strings.xml	
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/data/favorites/FavoriteRecordTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackOperationsTest.kt	
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/favorites/FavoritesViewModelTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/playback/PlaybackViewModelTest.kt	
+Modified	docs/ARCHITECTURE.md	
+Added	docs/audits/stage-1h/README.md	
+Added	docs/audits/stage-1h/android-tests.tsv	
+Added	docs/audits/stage-1h/build.tsv	
+Added	docs/audits/stage-1h/controlled-attempts.tsv	
+Added	docs/audits/stage-1h/dependency-graphs.tsv	
+Added	docs/audits/stage-1h/earlier-build-attempts.tsv	
+Added	docs/audits/stage-1h/files.tsv	
+Added	docs/audits/stage-1h/lint.tsv	
+Added	docs/audits/stage-1h/merged-manifests.tsv	
+Added	docs/audits/stage-1h/package-sizes.tsv	
+Added	docs/audits/stage-1h/persistence-decision.md	
+Added	docs/audits/stage-1h/public-playback.tsv	
+Added	docs/audits/stage-1h/regression-attempts.tsv	
+Added	docs/audits/stage-1h/resources.tsv	
+Added	docs/audits/stage-1h/screenshots/01-popular-before.png	aa9e9736a7d559249fa06c559b541409bde4aa1fbf54d1c4b4ccbef4d76f5779
+Added	docs/audits/stage-1h/screenshots/02-popular-saved.png	cba3fc6efb2deb2edc0bb039335465360a45e190b440dba8555e30a984b557e5
+Added	docs/audits/stage-1h/screenshots/03-favorites-list.png	81f0a5c887cd4afb83ceec7122e2ceaa9dadd95c6b81b809f527a05b733fa1df
+Added	docs/audits/stage-1h/screenshots/04-favorites-playing.png	a317800ded51e20ef4c54bf82eb7fcc5685c9d5812e9b4dbdf48266acc8610b7
+Added	docs/audits/stage-1h/screenshots/05-now-playing-saved.png	d51533de93a6545d28965f863a54ecdc8d28e21efc3a2d85ce78e1169204ae2f
+Added	docs/audits/stage-1h/screenshots/06-favorites-after-restart.png	f9ad050eb4aac485cb50345bb3e7b6bfba86517d3452e38d5c30a4ce82132858
+Added	docs/audits/stage-1h/screenshots/07-empty.png	eae894429a5669786c366db778bdceab53a4634753fbaaccbc30eb466d9e96dd
+Added	docs/audits/stage-1h/screenshots/08-artwork-fallback.png	81f0a5c887cd4afb83ceec7122e2ceaa9dadd95c6b81b809f527a05b733fa1df
+Added	docs/audits/stage-1h/screenshots/09-storage-error.png	ea7695575f4f7de3925bd4dcdbe55efe308be3c7ee843a2777b12953baa42918
+Added	docs/audits/stage-1h/screenshots/10-catalog-unavailable.png	a317800ded51e20ef4c54bf82eb7fcc5685c9d5812e9b4dbdf48266acc8610b7
+Added	docs/audits/stage-1h/test-counts.tsv	
+Added	docs/stages/STAGE-1H.md	

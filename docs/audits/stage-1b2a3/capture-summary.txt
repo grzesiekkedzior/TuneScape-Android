@@ -1,0 +1,4 @@
+Emulator -tcpdump startup-window summary (no payloads or addresses stored here)
+traffic.pcap: 30.898s, 0 capture records, {}
+control-traffic.pcap: 23.084s, 0 capture records, {}
+The Ethernet capture has no process attribution and does not account for all Android Wi-Fi UID counters.

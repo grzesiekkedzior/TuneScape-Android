@@ -1,0 +1,7 @@
+Variant	Change	Node	Value	Source
+debug	Added	uses-permission	android.permission.ACCESS_NETWORK_STATE	media3-exoplayer and media3-common 1.11.1
+debug	Added	uses-permission	android.permission.WAKE_LOCK	media3-exoplayer 1.11.1
+debug	Identical	package, SDKs, app attributes, providers, initializer metadata and components	n/a	n/a
+release	Added	uses-permission	android.permission.ACCESS_NETWORK_STATE	media3-exoplayer and media3-common 1.11.1
+release	Added	uses-permission	android.permission.WAKE_LOCK	media3-exoplayer 1.11.1
+release	Identical	package, SDKs, app attributes, providers, initializer metadata and components	n/a	n/a

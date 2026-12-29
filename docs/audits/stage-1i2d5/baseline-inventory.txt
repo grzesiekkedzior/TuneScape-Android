@@ -1,0 +1,22 @@
+HEAD eca224089b12ce78e74fbc04afccd605ca64a7f9
+JVM 297 {'tests': 297, 'errors': 0, 'failures': 0, 'skipped': 0}
+Android 205 Counter({'pass': 187, 'skip': 18})
+Android XML SHA-256 be14f1b1c70b322a3709f4f29cb120ba4c99a3a9bf1fd915e00413a3920c8e75
+app/src/main/res/font/black_ops_one.ttf 75224 838f00508ccefff4a6bbdb3c1c6899a77c7e225b72d9609584ba807026a3c538
+app/src/main/res/font/orbitron_bold.ttf 37648 d2cb79f9a755ef945bc53372090bbbd1913a22e7dada744842c7c68c76c47be9
+app/src/main/res/font/orbitron_medium.ttf 38336 bc96ab93d786e3417b92285b96cdfe40a3de263930ee99eebfd4e19a756df8d2
+app/src/main/res/font/vt323_regular.ttf 153116 cf4de751ada78ceac033dbe16a687742939995b77bc2a052ae17a4957958594d
+app/src/main/assets/licenses/black-ops-one/FONTLOG.txt 2009 67c8d65ac380e80470a10f12435c102c59a86baf352ba68d75f1c1c854006e90
+app/src/main/assets/licenses/black-ops-one/METADATA.pb 486 9d8357f95607b761dc996ecf8a95e21290cddcd5744b64273893d88770a7b13d
+app/src/main/assets/licenses/black-ops-one/OFL.txt 4399 8af83da84dd4299842f871285a88049352ab301ffa1f233d2595b29506158635
+app/src/main/assets/licenses/orbitron/AUTHORS.txt 285 6555f7c6adf0768c5901a808a8c701a1a4ffa358173ed7d3577baa812235599e
+app/src/main/assets/licenses/orbitron/CONTRIBUTORS.txt 503 409fc35a00f23fb7fc2d215ea3bbe1c0581288ec179c0d68c95eeb926cd9527c
+app/src/main/assets/licenses/orbitron/OFL.txt 4426 ab609b0e110d622435ff337cdf233288556e011bbf9bd0550be98846c0630819
+app/src/main/assets/licenses/vt323/AUTHOR.txt 340 63f1c23dbaef99fb6bf9b604f2ca18fd72be3eb6f61c78bc88b9bbf6accc99c7
+app/src/main/assets/licenses/vt323/CONTRIBUTORS.txt 635 e40720099af56ac23ee022c95b5568c955bd25c69f317596526e696a0f53e126
+app/src/main/assets/licenses/vt323/OFL.txt 4367 27d9af34210253e7ca1251fbace86c6f65b40031d6ce1a75493a1b2093631298
+app/src/main/res/drawable-nodpi/odyssey_receiver.webp 46886 ef50dde601a3804c8fd3d0f648941923c9b2d7172d885d77acf99eb66e21f150
+app/src/main/res/drawable-nodpi/last_signal_radio.webp 58518 524a16222c122c554a34aef661fa64e57893d5fcba1387850715e8f3121ab6f8
+1aac998d1d264dd09b41281593c91ab108506d9ed2cc32fb4d7d660bb24daa28 app\src\main\java\io\github\grzesiekkedzior\tunescape\ui\theme\LastSignalTheme.kt
+23c3cdea0ee170614a10a32112aab76b3d2bb1c5db8069b149f7f5db1efc5e8c app\src\main\java\io\github\grzesiekkedzior\tunescape\ui\theme\OdysseyTheme.kt
+c3cc479a881edfe8ae1ef60b51f6131b7f53aa37ac51dd7e26317c0a2ab90e48 app\src\main\java\io\github\grzesiekkedzior\tunescape\ui\theme\TerminalTheme.kt

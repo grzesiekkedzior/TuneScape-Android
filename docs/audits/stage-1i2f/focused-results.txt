@@ -1,0 +1,22 @@
+focused-1
+Time: 11.128
+OK (5 tests)
+focused-2
+INSTRUMENTATION_STATUS: stack=kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+Time: 152.857
+Tests run: 20,  Failures: 1
+focused-3
+adb.exe: device offline
+focused-4
+Time: 15.209
+OK (7 tests)
+search-test
+INSTRUMENTATION_STATUS: test=publicSearchIntentOnlyPrefillsValidatedStationNames
+INSTRUMENTATION_STATUS: test=publicSearchIntentOnlyPrefillsValidatedStationNames
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timed out waiting for the search UI
+Time: 35.037
+Tests run: 2,  Failures: 1
+metadata-fixed
+Time: 20.422
+OK (1 test)

@@ -1,0 +1,739 @@
+QSS source in TuneScapeCore/theme	Line	Selector	Property	Value
+Collection.qss	4	QWidget	selection-background-color	@selected
+Collection.qss	5	QWidget	selection-color	@text
+Collection.qss	7	StationDetailsDialog	background	@background
+Collection.qss	8	QLabel	background	transparent
+Collection.qss	9	"QLabel[secondaryText=""true""]"	color	@muted
+Collection.qss	11	QPushButton, QToolButton	background	@surface
+Collection.qss	12	QPushButton, QToolButton	color	@text
+Collection.qss	13	QPushButton, QToolButton	border-color	@line
+Collection.qss	16	QPushButton:hover:enabled, QToolButton:hover:enabled	background	@hover
+Collection.qss	17	QPushButton:hover:enabled, QToolButton:hover:enabled	border-color	@accent
+Collection.qss	21	QPushButton:pressed:enabled, QToolButton:pressed:enabled, QPushButton:checked:enabled, QToolButton:checked:enabled	background	@selected
+Collection.qss	22	QPushButton:pressed:enabled, QToolButton:pressed:enabled, QPushButton:checked:enabled, QToolButton:checked:enabled	color	@text
+Collection.qss	23	QPushButton:pressed:enabled, QToolButton:pressed:enabled, QPushButton:checked:enabled, QToolButton:checked:enabled	border-color	@accent
+Collection.qss	27	QPushButton:focus, QToolButton:focus, QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QTextEdit:focus, QPlainTextEdit:focus	border-color	@accent
+Collection.qss	31	QPushButton:disabled, QToolButton:disabled, QWidget#centralwidget QPushButton:disabled, QWidget#centralwidget QToolButton:disabled	background	@sidebar
+Collection.qss	32	QPushButton:disabled, QToolButton:disabled, QWidget#centralwidget QPushButton:disabled, QWidget#centralwidget QToolButton:disabled	color	@muted
+Collection.qss	33	QPushButton:disabled, QToolButton:disabled, QWidget#centralwidget QPushButton:disabled, QWidget#centralwidget QToolButton:disabled	border-color	@line
+Collection.qss	37	QWidget#centralwidget QPushButton:checked:enabled, QWidget#centralwidget QToolButton:checked:enabled	background	@selected
+Collection.qss	38	QWidget#centralwidget QPushButton:checked:enabled, QWidget#centralwidget QToolButton:checked:enabled	border-color	@accent
+Collection.qss	40	QWidget#centralwidget QPushButton#playPause	color	@accentText
+Collection.qss	42	QWidget#centralwidget QPushButton#playPause:disabled	background	@sidebar
+Collection.qss	43	QWidget#centralwidget QPushButton#playPause:disabled	border-color	@line
+Collection.qss	47	QWidget#centralwidget QPushButton#record:checked:enabled, QWidget#centralwidget QPushButton#record:pressed:enabled	color	@record
+Collection.qss	48	QWidget#centralwidget QPushButton#record:checked:enabled, QWidget#centralwidget QPushButton#record:pressed:enabled	border-color	@record
+Collection.qss	50	QWidget:disabled, QWidget#centralwidget QWidget:disabled	color	@muted
+Collection.qss	54	QLineEdit	border	1px solid @line
+Collection.qss	59	QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView, QTableWidget	background	@surface
+Collection.qss	60	QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView, QTableWidget	color	@text
+Collection.qss	61	QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView, QTableWidget	alternate-background-color	@hover
+Collection.qss	62	QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView, QTableWidget	selection-background-color	@selected
+Collection.qss	63	QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView, QTableWidget	selection-color	@text
+Collection.qss	64	QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView, QTableWidget	placeholder-text-color	@muted
+Collection.qss	65	QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView, QTableWidget	border-color	@line
+Collection.qss	68	QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled	background	@sidebar
+Collection.qss	69	QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled	color	@muted
+Collection.qss	71	QLabel:disabled	color	@muted
+Collection.qss	74	QAbstractItemView::item:hover	background	@hover
+Collection.qss	75	QAbstractItemView::item:selected	background	@selected
+Collection.qss	75	QAbstractItemView::item:selected	color	@text
+Collection.qss	76	QAbstractItemView::item:focus	border-color	@accent
+Collection.qss	78	QHeaderView, QHeaderView::section, QTableCornerButton::section	background	@surface
+Collection.qss	79	QHeaderView, QHeaderView::section, QTableCornerButton::section	color	@text
+Collection.qss	80	QHeaderView, QHeaderView::section, QTableCornerButton::section	border-color	@line
+Collection.qss	83	QHeaderView::section:hover, QHeaderView::section:checked	background	@hover
+Collection.qss	84	QHeaderView::section:hover, QHeaderView::section:checked	color	@text
+Collection.qss	86	QComboBox QAbstractItemView	background	@surface
+Collection.qss	86	QComboBox QAbstractItemView	color	@text
+Collection.qss	87	QTabWidget::pane	background	@background
+Collection.qss	87	QTabWidget::pane	border-color	@line
+Collection.qss	88	QTabBar::tab	background	@surface
+Collection.qss	88	QTabBar::tab	color	@muted
+Collection.qss	88	QTabBar::tab	border-color	@line
+Collection.qss	89	QTabBar::tab:selected	background	@selected
+Collection.qss	89	QTabBar::tab:selected	color	@text
+Collection.qss	89	QTabBar::tab:selected	border-color	@accent
+Collection.qss	90	QTabBar::tab:hover	background	@hover
+Collection.qss	90	QTabBar::tab:hover	color	@text
+Collection.qss	91	QTabBar::tab:disabled	background	@sidebar
+Collection.qss	91	QTabBar::tab:disabled	color	@muted
+Collection.qss	92	QMenuBar	background	@sidebar
+Collection.qss	92	QMenuBar	color	@text
+Collection.qss	93	QMenuBar::item:selected, QMenuBar::item:pressed	background	@selected
+Collection.qss	93	QMenuBar::item:selected, QMenuBar::item:pressed	color	@text
+Collection.qss	94	QMenuBar::item:disabled	color	@muted
+Collection.qss	96	QToolTip	background	@surface
+Collection.qss	97	QToolTip	color	@text
+Collection.qss	98	QToolTip	border	1px solid @line
+Collection.qss	100	QScrollBar	background	@sidebar
+Collection.qss	100	QScrollBar	border-color	@line
+Collection.qss	101	QScrollBar::handle	background	@line
+Collection.qss	101	QScrollBar::handle	border-color	@line
+Collection.qss	102	QScrollBar::handle:hover, QWidget#centralwidget QScrollBar::handle:hover	background	@accent
+Collection.qss	103	QScrollBar::add-page, QScrollBar::sub-page	background	@sidebar
+Collection.qss	105	QSlider::groove:horizontal, QSlider::groove:vertical, QSlider::add-page:horizontal, QSlider::add-page:vertical	background	@line
+Collection.qss	105	QSlider::groove:horizontal, QSlider::groove:vertical, QSlider::add-page:horizontal, QSlider::add-page:vertical	border-color	@line
+Collection.qss	106	QSlider::sub-page:horizontal, QSlider::sub-page:vertical	background	@accent
+Collection.qss	107	QSlider::handle:horizontal, QSlider::handle:vertical	background	@accent
+Collection.qss	107	QSlider::handle:horizontal, QSlider::handle:vertical	border-color	@accent
+Collection.qss	108	QSlider::handle:hover, QSlider::handle:focus	background	@text
+Collection.qss	109	QSlider::handle:disabled	background	@muted
+Collection.qss	109	QSlider::handle:disabled	border-color	@line
+Collection.qss	110	QProgressBar	background	@surface
+Collection.qss	110	QProgressBar	color	@text
+Collection.qss	110	QProgressBar	border-color	@line
+Collection.qss	111	QProgressBar::chunk	background	@selected
+Collection.qss	112	QCheckBox, QRadioButton, QGroupBox	background	transparent
+Collection.qss	112	QCheckBox, QRadioButton, QGroupBox	color	@text
+Collection.qss	112	QCheckBox, QRadioButton, QGroupBox	border-color	@line
+Collection.qss	113	QStatusBar	background	@sidebar
+Collection.qss	113	QStatusBar	color	@muted
+Collection.qss	114	QFrame#Frame	background	@background
+Collection.qss	114	QFrame#Frame	color	@text
+Collection.qss	120	QRadioButton::indicator	border	2px solid @muted
+Collection.qss	122	QRadioButton::indicator	background	@surface
+Collection.qss	127	QCheckBox::indicator	border	1px solid @muted
+Collection.qss	128	QCheckBox::indicator	background	@surface
+Collection.qss	131	QRadioButton::indicator:checked, QCheckBox::indicator:checked	background	@accent
+Collection.qss	132	QRadioButton::indicator:checked, QCheckBox::indicator:checked	border-color	@accent
+Collection.qss	136	QRadioButton::indicator:hover:enabled, QCheckBox::indicator:hover:enabled, QRadioButton::indicator:focus, QCheckBox::indicator:focus	border-color	@text
+Collection.qss	138	QRadioButton::indicator:disabled, QCheckBox::indicator:disabled	border-color	@muted
+Collection.qss	139	QRadioButton::indicator:disabled, QCheckBox::indicator:disabled	background	@sidebar
+Combinear.qss	26	QWidget	background-color	#3a3a3a
+Combinear.qss	27	QWidget	color	#fff
+Combinear.qss	28	QWidget	selection-background-color	#b78620
+Combinear.qss	29	QWidget	selection-color	#000
+Combinear.qss	37	QLabel	background-color	transparent
+Combinear.qss	38	QLabel	color	#fff
+Combinear.qss	46	QMenuBar	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(57, 57, 57, 255),stop:1 rgba(50, 50, 50, 255))
+Combinear.qss	47	QMenuBar	border	1px solid #000
+Combinear.qss	48	QMenuBar	color	#fff
+Combinear.qss	55	QMenuBar::item	background-color	transparent
+Combinear.qss	61	QMenuBar::item:selected	background-color	rgba(183, 134, 32, 20%)
+Combinear.qss	62	QMenuBar::item:selected	border	1px solid #b78620
+Combinear.qss	63	QMenuBar::item:selected	color	#fff
+Combinear.qss	70	QMenuBar::item:pressed	background-color	rgb(183, 134, 32)
+Combinear.qss	71	QMenuBar::item:pressed	border	1px solid #b78620
+Combinear.qss	72	QMenuBar::item:pressed	color	#fff
+Combinear.qss	81	QToolBar	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(69, 69, 69, 255),stop:1 rgba(58, 58, 58, 255))
+Combinear.qss	83	QToolBar	border-bottom	1px solid #4f4f4f
+Combinear.qss	84	QToolBar	border-left	1px solid #4f4f4f
+Combinear.qss	85	QToolBar	border-right	1px solid #4f4f4f
+Combinear.qss	92	QToolBar::separator	background-color	#2e2e2e
+Combinear.qss	100	QPushButton, QToolButton	background-color	qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #545454, stop:1 #3b3b3b)
+Combinear.qss	101	QPushButton, QToolButton	color	#ffffff
+Combinear.qss	102	QPushButton, QToolButton	border-color	#051a39
+Combinear.qss	105	QPushButton:hover:enabled, QToolButton:hover:enabled	background-color	#53492f
+Combinear.qss	106	QPushButton:hover:enabled, QToolButton:hover:enabled	border-color	#b78620
+Combinear.qss	107	QPushButton:hover:enabled, QToolButton:hover:enabled	color	#ffffff
+Combinear.qss	110	QPushButton:checked:enabled, QToolButton:checked:enabled	background-color	qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #4a4a4a, stop:1 #313131)
+Combinear.qss	111	QPushButton:checked:enabled, QToolButton:checked:enabled	border-color	#b78620
+Combinear.qss	112	QPushButton:checked:enabled, QToolButton:checked:enabled	color	#ffffff
+Combinear.qss	115	QPushButton:pressed:enabled, QToolButton:pressed:enabled	background-color	qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #4a4a4a, stop:1 #313131)
+Combinear.qss	116	QPushButton:pressed:enabled, QToolButton:pressed:enabled	border-color	#b78620
+Combinear.qss	117	QPushButton:pressed:enabled, QToolButton:pressed:enabled	color	#ffffff
+Combinear.qss	120	QPushButton:disabled, QToolButton:disabled	background-color	#404040
+Combinear.qss	121	QPushButton:disabled, QToolButton:disabled	border-color	#051a39
+Combinear.qss	122	QPushButton:disabled, QToolButton:disabled	color	#b0b0b0
+Combinear.qss	130	QLineEdit	background-color	#131313
+Combinear.qss	132	QLineEdit	border	1px solid #343434
+Combinear.qss	141	QPlainTextEdit	background-color	#131313
+Combinear.qss	143	QPlainTextEdit	border	1px solid #343434
+Combinear.qss	153	QTabBar::tab	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(84, 84, 84, 255),stop:1 rgba(59, 59, 59, 255))
+Combinear.qss	154	QTabBar::tab	color	#ffffff
+Combinear.qss	157	QTabBar::tab	border-color	#666
+Combinear.qss	166	QTabWidget::pane	background-color	red
+Combinear.qss	167	QTabWidget::pane	border	1px solid #666
+Combinear.qss	180	QTabBar::tab:first:!selected	background-color	#0c0c0d
+Combinear.qss	186	QTabBar::tab:!selected	color	#b1b1b1
+Combinear.qss	188	QTabBar::tab:!selected	background-color	#0c0c0d
+Combinear.qss	199	QTabBar::tab:!selected:hover	border-top-color	#b78620
+Combinear.qss	205	QComboBox	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(84, 84, 84, 255),stop:1 rgba(59, 59, 59, 255))
+Combinear.qss	206	QComboBox	border	1px solid #000
+Combinear.qss	208	QComboBox	color	#ffffff
+Combinear.qss	215	QComboBox:disabled	background-color	#404040
+Combinear.qss	216	QComboBox:disabled	color	#656565
+Combinear.qss	217	QComboBox:disabled	border-color	#051a39
+Combinear.qss	222	QComboBox:on	background-color	#b78620
+Combinear.qss	223	QComboBox:on	color	#000
+Combinear.qss	229	QComboBox QAbstractItemView	background-color	#383838
+Combinear.qss	230	QComboBox QAbstractItemView	color	#ffffff
+Combinear.qss	231	QComboBox QAbstractItemView	border	1px solid black
+Combinear.qss	232	QComboBox QAbstractItemView	selection-background-color	#b78620
+Combinear.qss	238	QComboBox::drop-down	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(57, 57, 57, 255),stop:1 rgba(50, 50, 50, 255))
+Combinear.qss	243	QComboBox::drop-down	border-left-color	black
+Combinear.qss	258	QSpinBox, QDateTimeEdit	background-color	#131313
+Combinear.qss	260	QSpinBox, QDateTimeEdit	border	1px solid #343434
+Combinear.qss	271	QSpinBox::up-button, QDateTimeEdit::up-button	background-color	#777777
+Combinear.qss	279	QSpinBox::up-button:hover, QDateTimeEdit::up-button:hover	background-color	#585858
+Combinear.qss	286	QSpinBox::up-button:pressed, QDateTimeEdit::up-button:pressed	background-color	#252525
+Combinear.qss	305	QSpinBox::down-button, QDateTimeEdit::down-button	background-color	#777777
+Combinear.qss	313	QSpinBox::down-button:hover, QDateTimeEdit::down-button:hover	background-color	#585858
+Combinear.qss	320	QSpinBox::down-button:pressed, QDateTimeEdit::down-button:pressed	background-color	#252525
+Combinear.qss	337	QGroupBox	border-color	#666666
+Combinear.qss	344	QGroupBox::title	background-color	transparent
+Combinear.qss	345	QGroupBox::title	color	#eee
+Combinear.qss	355	QHeaderView::section	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(60, 60, 60, 255),stop:1 rgba(50, 50, 50, 255))
+Combinear.qss	356	QHeaderView::section	border	1px solid #000
+Combinear.qss	357	QHeaderView::section	color	#fff
+Combinear.qss	364	QHeaderView::section:disabled	background-color	#525251
+Combinear.qss	365	QHeaderView::section:disabled	color	#656565
+Combinear.qss	370	QHeaderView::section:checked	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(60, 60, 60, 255),stop:1 rgba(50, 50, 50, 255))
+Combinear.qss	371	QHeaderView::section:checked	color	#fff
+Combinear.qss	377	QHeaderView::section:vertical:first, QHeaderView::section:vertical:only-one	border-top	1px solid #353635
+Combinear.qss	382	QHeaderView::section:vertical	border-top	1px solid #353635
+Combinear.qss	389	QHeaderView::section:horizontal:first, QHeaderView::section:horizontal:only-one	border-left	1px solid #353635
+Combinear.qss	394	QHeaderView::section:horizontal	border-left	1px solid #353635
+Combinear.qss	399	QTableCornerButton::section	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(60, 60, 60, 255),stop:1 rgba(50, 50, 50, 255))
+Combinear.qss	400	QTableCornerButton::section	border	1px solid #000
+Combinear.qss	401	QTableCornerButton::section	color	#fff
+Combinear.qss	408	QTreeView	alternate-background-color	#3a3a3a
+Combinear.qss	409	QTreeView	selection-color	#fff
+Combinear.qss	410	QTreeView	background-color	#2d2d2d
+Combinear.qss	411	QTreeView	border	1px solid gray
+Combinear.qss	413	QTreeView	color	#fff
+Combinear.qss	419	QTreeView::item:selected	color	#080a0f
+Combinear.qss	420	QTreeView::item:selected	background-color	#b78620
+Combinear.qss	426	QTreeView::item:!selected:hover	background-color	#262626
+Combinear.qss	428	QTreeView::item:!selected:hover	color	white
+Combinear.qss	446	QListView	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(83, 83, 83, 255),stop:0.293269 rgba(81, 81, 81, 255),stop:0.634615 rgba(79, 79, 79, 255),stop:1 rgba(83, 83, 83, 255))
+Combinear.qss	448	QListView	color	white
+Combinear.qss	451	QListView	border	1px solid gray
+Combinear.qss	456	QListView:disabled	background-color	#656565
+Combinear.qss	457	QListView:disabled	color	#1b1b1b
+Combinear.qss	458	QListView:disabled	border	1px solid #656565
+Combinear.qss	463	QListView::item	background-color	#2d2d2d
+Combinear.qss	469	QListView::item:alternate	background-color	#3a3a3a
+Combinear.qss	474	QListView::item:selected	background-color	#b78620
+Combinear.qss	475	QListView::item:selected	border	1px solid #b78620
+Combinear.qss	476	QListView::item:selected	color	#080a0f
+Combinear.qss	481	QListView::item:selected:!active	background-color	#b78620
+Combinear.qss	482	QListView::item:selected:!active	border	1px solid #b78620
+Combinear.qss	483	QListView::item:selected:!active	color	#080a0f
+Combinear.qss	488	QListView::item:selected:active	background-color	#b78620
+Combinear.qss	489	QListView::item:selected:active	border	1px solid #b78620
+Combinear.qss	490	QListView::item:selected:active	color	#080a0f
+Combinear.qss	494	QListView::item:hover	background-color	#262626
+Combinear.qss	496	QListView::item:hover	color	white
+Combinear.qss	502	QCheckBox	background-color	transparent
+Combinear.qss	509	QCheckBox::indicator	background-color	#323232
+Combinear.qss	518	QCheckBox::indicator:checked	background-color	#b78620
+Combinear.qss	519	QCheckBox::indicator:checked	border	1px solid #3a546e
+Combinear.qss	524	QCheckBox::indicator:unchecked:hover	border	1px solid #b78620
+Combinear.qss	529	QCheckBox:disabled	color	#656565
+Combinear.qss	535	QCheckBox::indicator:disabled	background-color	#656565
+Combinear.qss	536	QCheckBox::indicator:disabled	color	#656565
+Combinear.qss	537	QCheckBox::indicator:disabled	border	1px solid #656565
+Combinear.qss	544	QRadioButton	background-color	transparent
+Combinear.qss	550	QRadioButton::indicator:unchecked:hover	border	2px solid #b78620
+Combinear.qss	556	QRadioButton::indicator:checked	border	2px solid #b78620
+Combinear.qss	558	QRadioButton::indicator:checked	background-color	rgba(183,134,32,20%)
+Combinear.qss	566	QSlider::groove:horizontal	background-color	transparent
+Combinear.qss	572	QSlider::sub-page:horizontal	background-color	#b78620
+Combinear.qss	577	QSlider::add-page:horizontal	background-color	#131313
+Combinear.qss	582	QSlider::handle:horizontal	background-color	#b78620
+Combinear.qss	591	QSlider::handle:horizontal:hover	background-color	#d89e25
+Combinear.qss	597	QSlider::sub-page:horizontal:disabled	background-color	#bbb
+Combinear.qss	598	QSlider::sub-page:horizontal:disabled	border-color	#999
+Combinear.qss	603	QSlider::add-page:horizontal:disabled	background-color	#eee
+Combinear.qss	604	QSlider::add-page:horizontal:disabled	border-color	#999
+Combinear.qss	609	QSlider::handle:horizontal:disabled	background-color	#eee
+Combinear.qss	610	QSlider::handle:horizontal:disabled	border	1px solid #aaa
+Combinear.qss	617	QScrollBar:horizontal	border	1px solid #222222
+Combinear.qss	618	QScrollBar:horizontal	background-color	#3d3d3d
+Combinear.qss	625	QScrollBar::handle:horizontal	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(97, 97, 97, 255),stop:1 rgba(90, 90, 90, 255))
+Combinear.qss	626	QScrollBar::handle:horizontal	border	1px solid #2d2d2d
+Combinear.qss	632	QScrollBar::add-line:horizontal	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(97, 97, 97, 255),stop:1 rgba(90, 90, 90, 255))
+Combinear.qss	633	QScrollBar::add-line:horizontal	border	1px solid #2d2d2d
+Combinear.qss	641	QScrollBar::sub-line:horizontal	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(97, 97, 97, 255),stop:1 rgba(90, 90, 90, 255))
+Combinear.qss	642	QScrollBar::sub-line:horizontal	border	1px solid #2d2d2d
+Combinear.qss	669	QScrollBar:vertical	background-color	#3d3d3d
+Combinear.qss	671	QScrollBar:vertical	border	1px solid #2d2d2d
+Combinear.qss	677	QScrollBar::handle:vertical	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(97, 97, 97, 255),stop:1 rgba(90, 90, 90, 255))
+Combinear.qss	678	QScrollBar::handle:vertical	border	1px solid #2d2d2d
+Combinear.qss	684	QScrollBar::add-line:vertical	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(97, 97, 97, 255),stop:1 rgba(90, 90, 90, 255))
+Combinear.qss	685	QScrollBar::add-line:vertical	border	1px solid #2d2d2d
+Combinear.qss	693	QScrollBar::sub-line:vertical	background-color	qlineargradient(spread:repeat, x1:1, y1:0, x2:1, y2:1, stop:0 rgba(97, 97, 97, 255),stop:1 rgba(90, 90, 90, 255))
+Combinear.qss	694	QScrollBar::sub-line:vertical	border	1px solid #2d2d2d
+Combinear.qss	722	QProgressBar	border	1px solid #666666
+Combinear.qss	724	QProgressBar	color	#000
+Combinear.qss	730	QProgressBar::chunk	background-color	#b78620
+Combinear.qss	738	QTableView	alternate-background-color	transparent
+Combinear.qss	748	QRadioButton::indicator	border	2px solid #999999
+Combinear.qss	750	QRadioButton::indicator	background-color	#323232
+Combinear.qss	752	QRadioButton:disabled, QCheckBox:disabled	color	#b0b0b0
+Combinear.qss	753	QRadioButton::indicator:disabled	border-color	#b0b0b0
+Combinear.qss	753	QRadioButton::indicator:disabled	background-color	#323232
+Combinear.qss	755	QFrame#Frame QPushButton	border-color	#b78620
+Controls.qss	27	QFrame#Frame QDial	background-color	transparent
+Controls.qss	30	"QLabel[secondaryText=""true""]"	color	palette(mid)
+Controls.qss	31	StationDetailsDialog	background-color	palette(window)
+Cyberpunk.qss	9	QMainWindow, QWidget	background-color	#090b12
+Cyberpunk.qss	10	QMainWindow, QWidget	color	#e6fbff
+Cyberpunk.qss	16	QLabel	background-color	transparent
+Cyberpunk.qss	17	QLabel	color	#e6fbff
+Cyberpunk.qss	22	QPushButton, QToolButton	background-color	#f2d94e
+Cyberpunk.qss	23	QPushButton, QToolButton	color	#080a0f
+Cyberpunk.qss	24	QPushButton, QToolButton	border-color	#ffe600
+Cyberpunk.qss	27	QPushButton:hover:enabled, QToolButton:hover:enabled	background-color	#fff36a
+Cyberpunk.qss	28	QPushButton:hover:enabled, QToolButton:hover:enabled	border-color	#00eaff
+Cyberpunk.qss	29	QPushButton:hover:enabled, QToolButton:hover:enabled	color	#080a0f
+Cyberpunk.qss	32	QPushButton:checked:enabled, QToolButton:checked:enabled	background-color	#ffe600
+Cyberpunk.qss	33	QPushButton:checked:enabled, QToolButton:checked:enabled	border-color	#ff2bd6
+Cyberpunk.qss	34	QPushButton:checked:enabled, QToolButton:checked:enabled	color	#080a0f
+Cyberpunk.qss	37	QPushButton:pressed:enabled, QToolButton:pressed:enabled	background-color	#d6b800
+Cyberpunk.qss	38	QPushButton:pressed:enabled, QToolButton:pressed:enabled	border-color	#ff2bd6
+Cyberpunk.qss	39	QPushButton:pressed:enabled, QToolButton:pressed:enabled	color	#080a0f
+Cyberpunk.qss	42	QPushButton:disabled, QToolButton:disabled	background-color	#5f5a32
+Cyberpunk.qss	43	QPushButton:disabled, QToolButton:disabled	border-color	#ffe600
+Cyberpunk.qss	44	QPushButton:disabled, QToolButton:disabled	color	#e0dcbf
+Cyberpunk.qss	51	QLineEdit	border	1px solid #00eaff
+Cyberpunk.qss	55	QLineEdit	background-color	#0d1019
+Cyberpunk.qss	56	QLineEdit	color	#e6fbff
+Cyberpunk.qss	58	QLineEdit	selection-background-color	#ff2bd6
+Cyberpunk.qss	59	QLineEdit	selection-color	#ffffff
+Cyberpunk.qss	63	QLineEdit:hover	background-color	#111725
+Cyberpunk.qss	64	QLineEdit:hover	border-color	#59f4ff
+Cyberpunk.qss	68	QLineEdit:focus	background-color	#13101b
+Cyberpunk.qss	69	QLineEdit:focus	border-color	#ff2bd6
+Cyberpunk.qss	77	QTextEdit, QPlainTextEdit, QTextBrowser	border	1px solid #242a3a
+Cyberpunk.qss	81	QTextEdit, QPlainTextEdit, QTextBrowser	background-color	#0d1019
+Cyberpunk.qss	82	QTextEdit, QPlainTextEdit, QTextBrowser	color	#e6fbff
+Cyberpunk.qss	84	QTextEdit, QPlainTextEdit, QTextBrowser	selection-background-color	#ff2bd6
+Cyberpunk.qss	85	QTextEdit, QPlainTextEdit, QTextBrowser	selection-color	#ffffff
+Cyberpunk.qss	91	QTableView	selection-background-color	#3a245f
+Cyberpunk.qss	92	QTableView	selection-color	#ffe600
+Cyberpunk.qss	101	QTableView::item:hover	background-color	#25220e
+Cyberpunk.qss	102	QTableView::item:hover	color	#ffe600
+Cyberpunk.qss	106	QTableView::item:selected	background-color	#6f155f
+Cyberpunk.qss	107	QTableView::item:selected	color	#ffffff
+Cyberpunk.qss	113	QTableWidget	border	1px solid #242a3a
+Cyberpunk.qss	114	QTableWidget	background-color	#0b0e16
+Cyberpunk.qss	115	QTableWidget	alternate-background-color	#101521
+Cyberpunk.qss	117	QTableWidget	color	#dffcff
+Cyberpunk.qss	118	QTableWidget	gridline-color	#242a3a
+Cyberpunk.qss	120	QTableWidget	selection-background-color	#6f155f
+Cyberpunk.qss	121	QTableWidget	selection-color	#ffffff
+Cyberpunk.qss	132	QHeaderView::section	background-color	#121724
+Cyberpunk.qss	133	QHeaderView::section	color	#ffe600
+Cyberpunk.qss	136	QHeaderView::section	border-right	1px solid #293044
+Cyberpunk.qss	137	QHeaderView::section	border-bottom	1px solid #00eaff
+Cyberpunk.qss	143	QHeaderView::section:hover	background-color	#182333
+Cyberpunk.qss	144	QHeaderView::section:hover	color	#ff2bd6
+Cyberpunk.qss	148	QHeaderView::section:checked	background-color	#20162a
+Cyberpunk.qss	149	QHeaderView::section:checked	color	#ffe600
+Cyberpunk.qss	150	QHeaderView::section:checked	border-bottom	1px solid #ff2bd6
+Cyberpunk.qss	154	QTableCornerButton::section	background-color	#121724
+Cyberpunk.qss	157	QTableCornerButton::section	border-right	1px solid #293044
+Cyberpunk.qss	158	QTableCornerButton::section	border-bottom	1px solid #00eaff
+Cyberpunk.qss	164	QTreeView	border	1px solid #242a3a
+Cyberpunk.qss	165	QTreeView	background-color	#0b0e16
+Cyberpunk.qss	166	QTreeView	alternate-background-color	#101521
+Cyberpunk.qss	168	QTreeView	color	#dffcff
+Cyberpunk.qss	177	QTreeView::item:hover	background-color	#25220e
+Cyberpunk.qss	178	QTreeView::item:hover	color	#ffe600
+Cyberpunk.qss	182	QTreeView::item:selected	background-color	#6f155f
+Cyberpunk.qss	183	QTreeView::item:selected	color	#ffffff
+Cyberpunk.qss	189	QListView	border	1px solid #242a3a
+Cyberpunk.qss	190	QListView	background-color	#0b0e16
+Cyberpunk.qss	191	QListView	alternate-background-color	#101521
+Cyberpunk.qss	193	QListView	color	#dffcff
+Cyberpunk.qss	202	QListView::item:hover	background-color	#25220e
+Cyberpunk.qss	203	QListView::item:hover	color	#ffe600
+Cyberpunk.qss	207	QListView::item:selected	background-color	#6f155f
+Cyberpunk.qss	208	QListView::item:selected	color	#ffffff
+Cyberpunk.qss	215	QComboBox	border	1px solid #00eaff
+Cyberpunk.qss	219	QComboBox	background-color	#111522
+Cyberpunk.qss	220	QComboBox	color	#e6fbff
+Cyberpunk.qss	224	QComboBox:hover	border-color	#ff2bd6
+Cyberpunk.qss	225	QComboBox:hover	background-color	#172131
+Cyberpunk.qss	229	QComboBox:on	border-color	#ffe600
+Cyberpunk.qss	230	QComboBox:on	background-color	#1c1725
+Cyberpunk.qss	237	QComboBox::drop-down	border-left	1px solid #00eaff
+Cyberpunk.qss	239	QComboBox::drop-down	background-color	#111522
+Cyberpunk.qss	243	QComboBox QAbstractItemView	border	1px solid #00eaff
+Cyberpunk.qss	244	QComboBox QAbstractItemView	background-color	#0d1019
+Cyberpunk.qss	245	QComboBox QAbstractItemView	color	#e6fbff
+Cyberpunk.qss	247	QComboBox QAbstractItemView	selection-background-color	#6f155f
+Cyberpunk.qss	248	QComboBox QAbstractItemView	selection-color	#ffffff
+Cyberpunk.qss	257	QMenuBar	border-bottom	1px solid #00eaff
+Cyberpunk.qss	258	QMenuBar	background-color	#111522
+Cyberpunk.qss	259	QMenuBar	color	#e6fbff
+Cyberpunk.qss	264	QMenuBar::item	background-color	transparent
+Cyberpunk.qss	268	QMenuBar::item:selected	background-color	#25220e
+Cyberpunk.qss	269	QMenuBar::item:selected	color	#ffe600
+Cyberpunk.qss	273	QMenuBar::item:pressed	background-color	#6f155f
+Cyberpunk.qss	274	QMenuBar::item:pressed	color	#ffffff
+Cyberpunk.qss	280	QTabWidget::pane	border	1px solid #242a3a
+Cyberpunk.qss	281	QTabWidget::pane	background-color	#0b0e16
+Cyberpunk.qss	285	QTabBar::tab	border	1px solid #242a3a
+Cyberpunk.qss	289	QTabBar::tab	background-color	#111522
+Cyberpunk.qss	290	QTabBar::tab	color	#9db7bd
+Cyberpunk.qss	294	QTabBar::tab:selected	background-color	#172131
+Cyberpunk.qss	295	QTabBar::tab:selected	color	#ffe600
+Cyberpunk.qss	296	QTabBar::tab:selected	border-color	#00eaff
+Cyberpunk.qss	300	QTabBar::tab:hover	color	#ff2bd6
+Cyberpunk.qss	301	QTabBar::tab:hover	border-color	#ff2bd6
+Cyberpunk.qss	307	QGroupBox	border	1px solid #242a3a
+Cyberpunk.qss	311	QGroupBox	color	#e6fbff
+Cyberpunk.qss	319	QGroupBox::title	background-color	#090b12
+Cyberpunk.qss	320	QGroupBox::title	color	#ffe600
+Cyberpunk.qss	326	QCheckBox	background-color	transparent
+Cyberpunk.qss	327	QCheckBox	color	#e6fbff
+Cyberpunk.qss	334	QCheckBox::indicator	border	1px solid #00eaff
+Cyberpunk.qss	335	QCheckBox::indicator	background-color	#0d1019
+Cyberpunk.qss	339	QCheckBox::indicator:hover	border-color	#ffe600
+Cyberpunk.qss	343	QCheckBox::indicator:checked	border-color	#ff2bd6
+Cyberpunk.qss	344	QCheckBox::indicator:checked	background-color	#ffe600
+Cyberpunk.qss	350	QRadioButton	background-color	transparent
+Cyberpunk.qss	351	QRadioButton	color	#e6fbff
+Cyberpunk.qss	358	QRadioButton::indicator	border	1px solid #00eaff
+Cyberpunk.qss	361	QRadioButton::indicator	background-color	#0d1019
+Cyberpunk.qss	365	QRadioButton::indicator:hover	border-color	#ffe600
+Cyberpunk.qss	369	QRadioButton::indicator:checked	border	3px solid #ff2bd6
+Cyberpunk.qss	370	QRadioButton::indicator:checked	background-color	#ffe600
+Cyberpunk.qss	378	QSlider::groove:horizontal	background-color	#1e2635
+Cyberpunk.qss	382	QSlider::sub-page:horizontal	background-color	#00eaff
+Cyberpunk.qss	386	QSlider::add-page:horizontal	background-color	#1e2635
+Cyberpunk.qss	393	QSlider::handle:horizontal	border	1px solid #ff2bd6
+Cyberpunk.qss	396	QSlider::handle:horizontal	background-color	#ffe600
+Cyberpunk.qss	400	QSlider::handle:horizontal:hover	background-color	#fff36a
+Cyberpunk.qss	401	QSlider::handle:horizontal:hover	border-color	#00eaff
+Cyberpunk.qss	407	QDial	background-color	transparent
+Cyberpunk.qss	413	QProgressBar	border	1px solid #00eaff
+Cyberpunk.qss	416	QProgressBar	background-color	#0d1019
+Cyberpunk.qss	417	QProgressBar	color	#e6fbff
+Cyberpunk.qss	423	QProgressBar::chunk	background-color	#ffe600
+Cyberpunk.qss	433	QScrollBar:vertical	background-color	#090b12
+Cyberpunk.qss	440	QScrollBar::handle:vertical	background-color	#008c99
+Cyberpunk.qss	444	QScrollBar::handle:vertical:hover	background-color	#ffe600
+Cyberpunk.qss	465	QScrollBar:horizontal	background-color	#090b12
+Cyberpunk.qss	472	QScrollBar::handle:horizontal	background-color	#008c99
+Cyberpunk.qss	476	QScrollBar::handle:horizontal:hover	background-color	#ffe600
+Cyberpunk.qss	493	QSplitter::handle	background-color	#242a3a
+Cyberpunk.qss	497	QSplitter::handle:hover	background-color	#00eaff
+Cyberpunk.qss	503	QToolTip	border	1px solid #ffe600
+Cyberpunk.qss	504	QToolTip	background-color	#111522
+Cyberpunk.qss	505	QToolTip	color	#e6fbff
+Cyberpunk.qss	508	QRadioButton:disabled, QCheckBox:disabled	color	#9298a7
+Cyberpunk.qss	509	QRadioButton::indicator:disabled, QCheckBox::indicator:disabled	border-color	#5f6473
+Cyberpunk.qss	509	QRadioButton::indicator:disabled, QCheckBox::indicator:disabled	background-color	#242a3a
+Cyberpunk.qss	511	QFrame#Frame QPushButton	border-color	#ffe600
+Graphite.qss	3	QWidget	background-color	#202020
+Graphite.qss	4	QWidget	color	#F0F0F0
+Ivory.qss	3	QWidget	background-color	#F2EFE8
+Ivory.qss	4	QWidget	color	#38342E
+Light.qss	3	QWidget	background-color	#F0F0F0
+Light.qss	4	QWidget	color	#000000
+Light.qss	5	QWidget	selection-background-color	#D0E7FF
+Light.qss	6	QWidget	selection-color	#000000
+Light.qss	11	QLabel	background-color	transparent
+Light.qss	12	QLabel	color	#000000
+Light.qss	17	QMenuBar	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #E0E0E0, stop:1 #D0D0D0)
+Light.qss	18	QMenuBar	border	1px solid #CCCCCC
+Light.qss	19	QMenuBar	color	#000000
+Light.qss	23	QMenuBar::item	background-color	transparent
+Light.qss	27	QMenuBar::item:selected	background-color	rgba(80, 120, 200, 20%)
+Light.qss	28	QMenuBar::item:selected	border	1px solid #5078C8
+Light.qss	29	QMenuBar::item:selected	color	#000000
+Light.qss	33	QMenuBar::item:pressed	background-color	#5078C8
+Light.qss	34	QMenuBar::item:pressed	border	1px solid #5078C8
+Light.qss	35	QMenuBar::item:pressed	color	#000000
+Light.qss	41	QToolBar	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #E0E0E0, stop:1 #D0D0D0)
+Light.qss	43	QToolBar	border-bottom	1px solid #CCCCCC
+Light.qss	44	QToolBar	border-left	1px solid #CCCCCC
+Light.qss	45	QToolBar	border-right	1px solid #CCCCCC
+Light.qss	49	QToolBar::separator	background-color	#C0C0C0
+Light.qss	55	QPushButton, QToolButton	background-color	qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #e8e8e8)
+Light.qss	56	QPushButton, QToolButton	color	#000000
+Light.qss	57	QPushButton, QToolButton	border-color	#999999
+Light.qss	60	QPushButton:hover:enabled, QToolButton:hover:enabled	background-color	#dce2ef
+Light.qss	61	QPushButton:hover:enabled, QToolButton:hover:enabled	border-color	#5078c8
+Light.qss	62	QPushButton:hover:enabled, QToolButton:hover:enabled	color	#000000
+Light.qss	65	QPushButton:checked:enabled, QToolButton:checked:enabled	background-color	qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #d0d0d0, stop:1 #c0c0c0)
+Light.qss	66	QPushButton:checked:enabled, QToolButton:checked:enabled	border-color	#777777
+Light.qss	67	QPushButton:checked:enabled, QToolButton:checked:enabled	color	#000000
+Light.qss	70	QPushButton:pressed:enabled, QToolButton:pressed:enabled	background-color	qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #d0d0d0, stop:1 #c0c0c0)
+Light.qss	71	QPushButton:pressed:enabled, QToolButton:pressed:enabled	border-color	#777777
+Light.qss	72	QPushButton:pressed:enabled, QToolButton:pressed:enabled	color	#000000
+Light.qss	75	QPushButton:disabled, QToolButton:disabled	background-color	#f5f5f5
+Light.qss	76	QPushButton:disabled, QToolButton:disabled	border-color	#999999
+Light.qss	77	QPushButton:disabled, QToolButton:disabled	color	#707070
+Light.qss	84	QLineEdit	background-color	#FFFFFF
+Light.qss	85	QLineEdit	color	#000000
+Light.qss	86	QLineEdit	border	1px solid #CCCCCC
+Light.qss	92	QPlainTextEdit	background-color	#FFFFFF
+Light.qss	93	QPlainTextEdit	color	#000000
+Light.qss	94	QPlainTextEdit	border	1px solid #CCCCCC
+Light.qss	101	QTabBar::tab	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #E8E8E8)
+Light.qss	102	QTabBar::tab	color	#000000
+Light.qss	103	QTabBar::tab	border	1px solid #CCCCCC
+Light.qss	109	QTabWidget::pane	background-color	#F0F0F0
+Light.qss	110	QTabWidget::pane	border	1px solid #CCCCCC
+Light.qss	119	QTabBar::tab:first:!selected	background-color	#E0E0E0
+Light.qss	123	QTabBar::tab:!selected	color	#555555
+Light.qss	125	QTabBar::tab:!selected	background-color	#E0E0E0
+Light.qss	133	QTabBar::tab:!selected:hover	border-top-color	#5078C8
+Light.qss	138	QComboBox	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #E8E8E8)
+Light.qss	139	QComboBox	border	1px solid #999999
+Light.qss	141	QComboBox	color	#000000
+Light.qss	146	QComboBox:disabled	background-color	#F5F5F5
+Light.qss	147	QComboBox:disabled	color	#AAAAAA
+Light.qss	148	QComboBox:disabled	border-color	#999999
+Light.qss	152	QComboBox:on	background-color	#5078C8
+Light.qss	153	QComboBox:on	color	#000000
+Light.qss	157	QComboBox QAbstractItemView	background-color	#F0F0F0
+Light.qss	158	QComboBox QAbstractItemView	color	#000000
+Light.qss	159	QComboBox QAbstractItemView	border	1px solid #999999
+Light.qss	160	QComboBox QAbstractItemView	selection-background-color	#D0E7FF
+Light.qss	165	QComboBox::drop-down	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #E0E0E0, stop:1 #D0D0D0)
+Light.qss	169	QComboBox::drop-down	border-left	1px solid #999999
+Light.qss	181	QSpinBox, QDateTimeEdit	background-color	#FFFFFF
+Light.qss	182	QSpinBox, QDateTimeEdit	color	#000000
+Light.qss	183	QSpinBox, QDateTimeEdit	border	1px solid #CCCCCC
+Light.qss	192	QSpinBox::up-button, QDateTimeEdit::up-button	background-color	#DDDDDD
+Light.qss	199	QSpinBox::up-button:hover, QDateTimeEdit::up-button:hover	background-color	#CCCCCC
+Light.qss	204	QSpinBox::up-button:pressed, QDateTimeEdit::up-button:pressed	background-color	#BBBBBB
+Light.qss	219	QSpinBox::down-button, QDateTimeEdit::down-button	background-color	#DDDDDD
+Light.qss	226	QSpinBox::down-button:hover, QDateTimeEdit::down-button:hover	background-color	#CCCCCC
+Light.qss	231	QSpinBox::down-button:pressed, QDateTimeEdit::down-button:pressed	background-color	#BBBBBB
+Light.qss	245	QGroupBox	border	1px solid #CCCCCC
+Light.qss	251	QGroupBox::title	background-color	transparent
+Light.qss	252	QGroupBox::title	color	#000000
+Light.qss	261	QHeaderView::section	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #E0E0E0, stop:1 #D0D0D0)
+Light.qss	262	QHeaderView::section	border	1px solid #999999
+Light.qss	263	QHeaderView::section	color	#000000
+Light.qss	269	QHeaderView::section:disabled	background-color	#CCCCCC
+Light.qss	270	QHeaderView::section:disabled	color	#888888
+Light.qss	274	QHeaderView::section:checked	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #E0E0E0, stop:1 #D0D0D0)
+Light.qss	275	QHeaderView::section:checked	color	#000000
+Light.qss	280	QHeaderView::section:vertical:first, QHeaderView::section:vertical:only-one	border-top	1px solid #AAAAAA
+Light.qss	284	QHeaderView::section:vertical	border-top	1px solid #AAAAAA
+Light.qss	289	QHeaderView::section:horizontal:first, QHeaderView::section:horizontal:only-one	border-left	1px solid #AAAAAA
+Light.qss	293	QHeaderView::section:horizontal	border-left	1px solid #AAAAAA
+Light.qss	297	QTableCornerButton::section	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #E0E0E0, stop:1 #D0D0D0)
+Light.qss	298	QTableCornerButton::section	border	1px solid #999999
+Light.qss	299	QTableCornerButton::section	color	#000000
+Light.qss	305	QTreeView	alternate-background-color	#F0F0F0
+Light.qss	306	QTreeView	selection-color	#000000
+Light.qss	307	QTreeView	background-color	#FFFFFF
+Light.qss	308	QTreeView	border	1px solid #CCCCCC
+Light.qss	310	QTreeView	color	#000000
+Light.qss	315	QTreeView::item:selected	color	#000000
+Light.qss	316	QTreeView::item:selected	background-color	#D0E7FF
+Light.qss	321	QTreeView::item:!selected:hover	background-color	#E0E0E0
+Light.qss	323	QTreeView::item:!selected:hover	color	#000000
+Light.qss	338	QListView	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #FFFFFF, stop:1 #E8E8E8)
+Light.qss	339	QListView	border	1px solid #CCCCCC
+Light.qss	340	QListView	color	#000000
+Light.qss	346	QListView:disabled	background-color	#F5F5F5
+Light.qss	347	QListView:disabled	color	#888888
+Light.qss	348	QListView:disabled	border	1px solid #CCCCCC
+Light.qss	352	QListView::item	background-color	#FFFFFF
+Light.qss	357	QListView::item:alternate	background-color	#F0F0F0
+Light.qss	361	QListView::item:selected	background-color	#D0E7FF
+Light.qss	362	QListView::item:selected	border	1px solid #D0E7FF
+Light.qss	363	QListView::item:selected	color	#000000
+Light.qss	367	QListView::item:selected:!active	background-color	#D0E7FF
+Light.qss	368	QListView::item:selected:!active	border	1px solid #D0E7FF
+Light.qss	369	QListView::item:selected:!active	color	#000000
+Light.qss	373	QListView::item:selected:active	background-color	#D0E7FF
+Light.qss	374	QListView::item:selected:active	border	1px solid #D0E7FF
+Light.qss	375	QListView::item:selected:active	color	#000000
+Light.qss	379	QListView::item:hover	background-color	#E0E0E0
+Light.qss	381	QListView::item:hover	color	#000000
+Light.qss	386	QCheckBox	background-color	transparent
+Light.qss	387	QCheckBox	color	#333333
+Light.qss	392	QCheckBox::indicator	background-color	#E0E0E0
+Light.qss	393	QCheckBox::indicator	border	1px solid #AAAAAA
+Light.qss	400	QCheckBox::indicator:checked	background-color	#5078C8
+Light.qss	401	QCheckBox::indicator:checked	border	1px solid #5078C8
+Light.qss	405	QCheckBox::indicator:unchecked:hover	border	1px solid #5078C8
+Light.qss	409	QCheckBox:disabled	color	#AAAAAA
+Light.qss	413	QCheckBox::indicator:disabled	background-color	#AAAAAA
+Light.qss	414	QCheckBox::indicator:disabled	border	1px solid #AAAAAA
+Light.qss	419	QRadioButton	color	#333333
+Light.qss	420	QRadioButton	background-color	transparent
+Light.qss	424	QRadioButton::indicator:unchecked:hover	background-color	#CCCCCC
+Light.qss	425	QRadioButton::indicator:unchecked:hover	border	2px solid #5078C8
+Light.qss	430	QRadioButton::indicator:checked	border	2px solid #5078C8
+Light.qss	432	QRadioButton::indicator:checked	background-color	rgba(80, 120, 200, 20%)
+Light.qss	439	QSlider::groove:horizontal	background-color	transparent
+Light.qss	444	QSlider::sub-page:horizontal	background-color	#5078C8
+Light.qss	448	QSlider::add-page:horizontal	background-color	#FFFFFF
+Light.qss	452	QSlider::handle:horizontal	background-color	#5078C8
+Light.qss	460	QSlider::handle:horizontal:hover	background-color	#6699FF
+Light.qss	465	QSlider::sub-page:horizontal:disabled	background-color	#BBBBBB
+Light.qss	466	QSlider::sub-page:horizontal:disabled	border-color	#999999
+Light.qss	470	QSlider::add-page:horizontal:disabled	background-color	#EEEEEE
+Light.qss	471	QSlider::add-page:horizontal:disabled	border-color	#999999
+Light.qss	475	QSlider::handle:horizontal:disabled	background-color	#EEEEEE
+Light.qss	476	QSlider::handle:horizontal:disabled	border	1px solid #AAAAAA
+Light.qss	483	QScrollBar:horizontal	border	1px solid #CCCCCC
+Light.qss	484	QScrollBar:horizontal	background-color	#F0F0F0
+Light.qss	490	QScrollBar::handle:horizontal	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #DDDDDD, stop:1 #CCCCCC)
+Light.qss	491	QScrollBar::handle:horizontal	border	1px solid #BBBBBB
+Light.qss	496	QScrollBar::add-line:horizontal	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #DDDDDD, stop:1 #CCCCCC)
+Light.qss	497	QScrollBar::add-line:horizontal	border	1px solid #BBBBBB
+Light.qss	504	QScrollBar::sub-line:horizontal	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #DDDDDD, stop:1 #CCCCCC)
+Light.qss	505	QScrollBar::sub-line:horizontal	border	1px solid #BBBBBB
+Light.qss	529	QScrollBar:vertical	background-color	#F0F0F0
+Light.qss	531	QScrollBar:vertical	border	1px solid #BBBBBB
+Light.qss	536	QScrollBar::handle:vertical	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #DDDDDD, stop:1 #CCCCCC)
+Light.qss	537	QScrollBar::handle:vertical	border	1px solid #BBBBBB
+Light.qss	542	QScrollBar::add-line:vertical	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #DDDDDD, stop:1 #CCCCCC)
+Light.qss	543	QScrollBar::add-line:vertical	border	1px solid #BBBBBB
+Light.qss	550	QScrollBar::sub-line:vertical	background-color	qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #DDDDDD, stop:1 #CCCCCC)
+Light.qss	551	QScrollBar::sub-line:vertical	border	1px solid #BBBBBB
+Light.qss	575	QProgressBar	border	1px solid #CCCCCC
+Light.qss	577	QProgressBar	color	#000000
+Light.qss	582	QProgressBar::chunk	background-color	#5078C8
+Light.qss	589	QTableView	alternate-background-color	transparent
+Light.qss	599	QRadioButton::indicator	border	2px solid #aaaaaa
+Light.qss	601	QRadioButton::indicator	background-color	#ffffff
+Light.qss	603	QRadioButton:disabled, QCheckBox:disabled	color	#707070
+Light.qss	604	QRadioButton::indicator:disabled	border-color	#707070
+Light.qss	604	QRadioButton::indicator:disabled	background-color	#ffffff
+Light.qss	606	QFrame#Frame QPushButton	border-color	#5078c8
+LightTheme.qss	3	QPushButton, QToolButton	background-color	palette(button)
+LightTheme.qss	4	QPushButton, QToolButton	color	palette(button-text)
+LightTheme.qss	5	QPushButton, QToolButton	border-color	palette(mid)
+LightTheme.qss	8	QPushButton:hover:enabled, QToolButton:hover:enabled	background-color	palette(midlight)
+LightTheme.qss	9	QPushButton:hover:enabled, QToolButton:hover:enabled	border-color	palette(highlight)
+LightTheme.qss	10	QPushButton:hover:enabled, QToolButton:hover:enabled	color	palette(button-text)
+LightTheme.qss	13	QPushButton:checked:enabled, QToolButton:checked:enabled	background-color	palette(midlight)
+LightTheme.qss	14	QPushButton:checked:enabled, QToolButton:checked:enabled	border-color	palette(highlight)
+LightTheme.qss	15	QPushButton:checked:enabled, QToolButton:checked:enabled	color	palette(button-text)
+LightTheme.qss	18	QPushButton:pressed:enabled, QToolButton:pressed:enabled	background-color	palette(button)
+LightTheme.qss	19	QPushButton:pressed:enabled, QToolButton:pressed:enabled	border-color	palette(highlight)
+LightTheme.qss	20	QPushButton:pressed:enabled, QToolButton:pressed:enabled	color	palette(button-text)
+LightTheme.qss	23	QPushButton:disabled, QToolButton:disabled	background-color	palette(window)
+LightTheme.qss	24	QPushButton:disabled, QToolButton:disabled	border-color	palette(mid)
+LightTheme.qss	25	QPushButton:disabled, QToolButton:disabled	color	palette(mid)
+LightTheme.qss	31	QLineEdit	border	1px solid palette(mid)
+LightTheme.qss	33	QLineEdit	background-color	palette(base)
+LightTheme.qss	34	QLineEdit	color	palette(text)
+LightTheme.qss	35	QLineEdit	selection-background-color	palette(highlight)
+LightTheme.qss	36	QLineEdit	selection-color	palette(highlighted-text)
+LightTheme.qss	41	QFrame#Frame QPushButton	border-color	palette(highlight)
+MainWindow.qss	3	QWidget#centralwidget	background	@background
+MainWindow.qss	4	QWidget#centralwidget	color	@text
+MainWindow.qss	7	QWidget#centralwidget QWidget	background	transparent
+MainWindow.qss	8	QWidget#centralwidget QWidget	color	@text
+MainWindow.qss	9	QWidget#centralwidget QWidget	selection-background-color	@selected
+MainWindow.qss	10	QWidget#centralwidget QWidget	selection-color	@text
+MainWindow.qss	14	QWidget#centralwidget QFrame#brandBar, QWidget#centralwidget QFrame#sidebar, QWidget#centralwidget QFrame#playerBar	background	@sidebar
+MainWindow.qss	16	QWidget#centralwidget QFrame#brandBar	border-bottom	1px solid @line
+MainWindow.qss	17	QWidget#centralwidget QFrame#sidebar	border-right	1px solid @line
+MainWindow.qss	18	QWidget#centralwidget QFrame#sidebarDivider	background	@line
+MainWindow.qss	20	QWidget#centralwidget QFrame#playerBar	border	1px solid @line
+MainWindow.qss	25	QWidget#centralwidget QFrame#nowPlayingSidebar	border-left	1px solid @line
+MainWindow.qss	28	QWidget#centralwidget QFrame#stationPanel, QWidget#centralwidget QWidget#musicTab, QWidget#centralwidget QScrollArea#nowPlayingScroll	background	@background
+MainWindow.qss	44	QWidget#centralwidget QLabel#playerSubtitle, QWidget#centralwidget QLabel#album, QWidget#centralwidget QLabel#year, QWidget#centralwidget QLabel#brandVersion, QWidget#centralwidget QLabel#volumePercent	color	@muted
+MainWindow.qss	48	QWidget#centralwidget QLabel#cover, QWidget#centralwidget QLabel#playerArtwork	background	@surface
+MainWindow.qss	52	QWidget#centralwidget QLabel#streamBadge	border	1px solid @line
+MainWindow.qss	53	QWidget#centralwidget QLabel#streamBadge	background	@surface
+MainWindow.qss	55	QWidget#centralwidget QLabel#streamBadge	color	@muted
+MainWindow.qss	58	QWidget#centralwidget QLabel#recordLabel	color	@record
+MainWindow.qss	61	QWidget#centralwidget QPushButton, QWidget#centralwidget QToolButton	background	@surface
+MainWindow.qss	62	QWidget#centralwidget QPushButton, QWidget#centralwidget QToolButton	color	@text
+MainWindow.qss	63	QWidget#centralwidget QPushButton, QWidget#centralwidget QToolButton	border	1px solid @line
+MainWindow.qss	68	QWidget#centralwidget QPushButton:hover:enabled, QWidget#centralwidget QToolButton:hover:enabled	background	@hover
+MainWindow.qss	69	QWidget#centralwidget QPushButton:hover:enabled, QWidget#centralwidget QToolButton:hover:enabled	border-color	@accent
+MainWindow.qss	73	QWidget#centralwidget QPushButton:focus, QWidget#centralwidget QToolButton:focus, QWidget#centralwidget QLineEdit:focus, QWidget#centralwidget QComboBox:focus	border-color	@accent
+MainWindow.qss	76	QWidget#centralwidget QPushButton:pressed:enabled, QWidget#centralwidget QToolButton:pressed:enabled	background	@selected
+MainWindow.qss	77	QWidget#centralwidget QPushButton:pressed:enabled, QWidget#centralwidget QToolButton:pressed:enabled	color	@text
+MainWindow.qss	82	QWidget#centralwidget QScrollArea#quickTags, QWidget#centralwidget QWidget#quickTagsContents	background	transparent
+MainWindow.qss	84	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip	background	@surface
+MainWindow.qss	85	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip	color	@text
+MainWindow.qss	86	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip	border	1px solid @line
+MainWindow.qss	91	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:hover:enabled	background	@hover
+MainWindow.qss	92	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:hover:enabled	border-color	@accent
+MainWindow.qss	95	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:checked	background	@selected
+MainWindow.qss	96	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:checked	border-color	@accent
+MainWindow.qss	99	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:pressed:enabled	background	@hover
+MainWindow.qss	100	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:pressed:enabled	border-color	@text
+MainWindow.qss	103	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:disabled	background	@surface
+MainWindow.qss	104	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:disabled	color	@muted
+MainWindow.qss	105	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:disabled	border-color	@line
+MainWindow.qss	107	QWidget#centralwidget QScrollArea#quickTags QPushButton#quickTagChip:focus	border-color	@text
+MainWindow.qss	110	QWidget#centralwidget QScrollArea#quickTags QScrollBar:horizontal	background	transparent
+MainWindow.qss	117	QWidget#centralwidget QScrollArea#quickTags QScrollBar::handle:horizontal	background	@line
+MainWindow.qss	119	QWidget#centralwidget QScrollArea#quickTags QScrollBar::handle:horizontal:hover	background	@muted
+MainWindow.qss	123	QWidget#centralwidget QScrollArea#quickTags QScrollBar::add-page:horizontal, QWidget#centralwidget QScrollArea#quickTags QScrollBar::sub-page:horizontal	background	transparent
+MainWindow.qss	125	QDialog#updateDialog	background	@background
+MainWindow.qss	125	QDialog#updateDialog	color	@text
+MainWindow.qss	126	QDialog#updateDialog QLabel	color	@muted
+MainWindow.qss	127	QDialog#updateDialog QLabel#message	color	@text
+MainWindow.qss	129	QDialog#updateDialog QPushButton	background	@surface
+MainWindow.qss	129	QDialog#updateDialog QPushButton	color	@text
+MainWindow.qss	129	QDialog#updateDialog QPushButton	border	1px solid @line
+MainWindow.qss	132	QDialog#updateDialog QPushButton:hover:enabled	background	@hover
+MainWindow.qss	133	QDialog#updateDialog QPushButton:pressed:enabled	background	@selected
+MainWindow.qss	134	QDialog#updateDialog QPushButton:focus	border-color	@text
+MainWindow.qss	135	QDialog#updateDialog QPushButton#download	border-color	@accent
+MainWindow.qss	135	QDialog#updateDialog QPushButton#download	background	@selected
+MainWindow.qss	136	QDialog#updateDialog QPushButton#download:hover:enabled	background	@hover
+MainWindow.qss	140	QMenu, QWidget#centralwidget QMenu	background	@surface
+MainWindow.qss	141	QMenu, QWidget#centralwidget QMenu	color	@text
+MainWindow.qss	142	QMenu, QWidget#centralwidget QMenu	border	1px solid @line
+MainWindow.qss	153	QMenu::item	background	transparent
+MainWindow.qss	156	QMenu::item:checked	background	@hover
+MainWindow.qss	157	QMenu::item:selected:enabled	background	@selected
+MainWindow.qss	157	QMenu::item:selected:enabled	color	@text
+MainWindow.qss	158	QMenu::item:disabled	color	@muted
+MainWindow.qss	161	QMenu::separator	background	@line
+MainWindow.qss	165	QWidget#centralwidget QPushButton#playPause	background	@accent
+MainWindow.qss	166	QWidget#centralwidget QPushButton#playPause	border	1px solid @accent
+MainWindow.qss	168	QWidget#centralwidget QPushButton#playPause	color	white
+MainWindow.qss	170	QWidget#centralwidget QPushButton#playPause:hover:enabled	border	2px solid white
+MainWindow.qss	171	QWidget#centralwidget QPushButton#playPause:pressed:enabled	border	3px solid white
+MainWindow.qss	176	QWidget#centralwidget QPushButton#volume	background	transparent
+MainWindow.qss	177	QWidget#centralwidget QPushButton#volume	border-color	transparent
+MainWindow.qss	181	QWidget#centralwidget QTreeView#treeView	background	@sidebar
+MainWindow.qss	187	QWidget#centralwidget QTreeView#treeView::branch	background	transparent
+MainWindow.qss	193	QWidget#centralwidget QTreeView#treeView::item, QWidget#centralwidget QPushButton#countriesButton, QWidget#centralwidget QPushButton#stationInfoButton, QWidget#centralwidget QPushButton#licensesButton	background	transparent
+MainWindow.qss	194	QWidget#centralwidget QTreeView#treeView::item, QWidget#centralwidget QPushButton#countriesButton, QWidget#centralwidget QPushButton#stationInfoButton, QWidget#centralwidget QPushButton#licensesButton	color	@text
+MainWindow.qss	195	QWidget#centralwidget QTreeView#treeView::item, QWidget#centralwidget QPushButton#countriesButton, QWidget#centralwidget QPushButton#stationInfoButton, QWidget#centralwidget QPushButton#licensesButton	border	1px solid transparent
+MainWindow.qss	205	QWidget#centralwidget QTreeView#treeView::item:hover, QWidget#centralwidget QPushButton#countriesButton:hover, QWidget#centralwidget QPushButton#stationInfoButton:hover, QWidget#centralwidget QPushButton#licensesButton:hover	background	@hover
+MainWindow.qss	211	QWidget#centralwidget QTreeView#treeView::item:selected, QWidget#centralwidget QPushButton#countriesButton:checked, QWidget#centralwidget QPushButton#stationInfoButton:checked, QWidget#centralwidget QPushButton#licensesButton:checked	color	@text
+MainWindow.qss	212	QWidget#centralwidget QTreeView#treeView::item:selected, QWidget#centralwidget QPushButton#countriesButton:checked, QWidget#centralwidget QPushButton#stationInfoButton:checked, QWidget#centralwidget QPushButton#licensesButton:checked	background	@selected
+MainWindow.qss	213	QWidget#centralwidget QTreeView#treeView::item:selected, QWidget#centralwidget QPushButton#countriesButton:checked, QWidget#centralwidget QPushButton#stationInfoButton:checked, QWidget#centralwidget QPushButton#licensesButton:checked	border-color	@accent
+MainWindow.qss	219	QWidget#centralwidget QLineEdit, QWidget#centralwidget QComboBox	border	1px solid @line
+MainWindow.qss	221	QWidget#centralwidget QLineEdit, QWidget#centralwidget QComboBox	background	@surface
+MainWindow.qss	225	QWidget#centralwidget QLineEdit, QWidget#centralwidget QComboBox	placeholder-text-color	@muted
+MainWindow.qss	228	QWidget#centralwidget QComboBox QAbstractItemView	background	@surface
+MainWindow.qss	229	QWidget#centralwidget QComboBox QAbstractItemView	border	1px solid @line
+MainWindow.qss	231	QWidget#centralwidget QTabWidget::pane	background	@background
+MainWindow.qss	234	QWidget#centralwidget QTableView	background	@background
+MainWindow.qss	235	QWidget#centralwidget QTableView	alternate-background-color	@hover
+MainWindow.qss	236	QWidget#centralwidget QTableView	color	@text
+MainWindow.qss	240	QWidget#centralwidget QTableView::item	background	transparent
+MainWindow.qss	241	QWidget#centralwidget QHeaderView	background	@surface
+MainWindow.qss	243	QWidget#centralwidget QHeaderView::section	background	transparent
+MainWindow.qss	244	QWidget#centralwidget QHeaderView::section	color	@text
+MainWindow.qss	252	QWidget#centralwidget QTextBrowser	background	@background
+MainWindow.qss	253	QWidget#centralwidget QTextBrowser	color	@muted
+MainWindow.qss	257	QWidget#centralwidget QTextBrowser#description	border-top	1px solid @line
+MainWindow.qss	262	QWidget#centralwidget QScrollBar:vertical	background	transparent
+MainWindow.qss	267	QWidget#centralwidget QScrollBar::handle:vertical	background	@line
+MainWindow.qss	277	QWidget#centralwidget QSlider	background	transparent
+MainWindow.qss	282	QWidget#centralwidget QSlider::groove:horizontal	background	@line
+MainWindow.qss	284	QWidget#centralwidget QSlider::sub-page:horizontal	background	@accent
+MainWindow.qss	285	QWidget#centralwidget QSlider::add-page:horizontal	background	@line
+MainWindow.qss	289	QWidget#centralwidget QSlider::handle:horizontal	border	1px solid @accent
+MainWindow.qss	291	QWidget#centralwidget QSlider::handle:horizontal	background	white
+MainWindow.qss	293	QWidget#centralwidget QSlider::handle:horizontal:focus	border	2px solid @accent
+MainWindow.qss	294	QStatusBar#statusbar	background	@sidebar
+MainWindow.qss	294	QStatusBar#statusbar	color	@muted
+MainWindow.qss	296	QStatusBar#statusbar QWidget#catalogProgress, QWidget#catalogProgress QLabel	background	@sidebar
+MainWindow.qss	297	QStatusBar#statusbar QWidget#catalogProgress, QWidget#catalogProgress QLabel	color	@muted
+MainWindow.qss	301	QPushButton#cancelCatalogRequest	background	@surface
+MainWindow.qss	302	QPushButton#cancelCatalogRequest	color	@text
+MainWindow.qss	303	QPushButton#cancelCatalogRequest	border	1px solid @line
+MainWindow.qss	308	QPushButton#cancelCatalogRequest:hover, QPushButton#cancelCatalogRequest:focus	border-color	@accent
+Nordic.qss	3	QWidget	background-color	#2E3440
+Nordic.qss	4	QWidget	color	#ECEFF4
+Obsidian.qss	3	QWidget	background-color	#141414
+Obsidian.qss	4	QWidget	color	#F1E9DF

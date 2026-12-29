@@ -1,0 +1,56 @@
+Stage 1B.5 sanitized validation
+Baseline: 731728585162cdb4bd677a99de705b1a544188b7
+Branch: feature/architecture-foundation
+
+Toolchain
+JDK Temurin 25.0.5.1+2, Gradle and Wrapper 9.9.3, AGP 9.5.3, D8/R8 9.5.29
+Kotlin and Compose compiler 2.4.21, Compose BOM 2026.02.01, JVM target 11
+SDK minimum/compile/target: 24/37/37
+
+Online Gradle exit codes with --no-build-cache
+clean 0, assembleDebug 0, testDebugUnitTest 0, lintDebug 0,
+assembleRelease 0, bundleRelease 0, connectedDebugAndroidTest 0
+The release log records execution of :app:minifyReleaseWithR8.
+Mapping header: compiler R8, version 9.5.29, min_api 24.
+
+JUnit reports
+JVM: 99 existing, 23 new, 122 total, 0 failures, 0 errors, 0 skipped.
+New tests: 9 repository, 7 concurrency and cancellation, 7 shared pipeline.
+API 37: 23 existing, 8 new, 31 total, 0 failures, 0 errors, 0 skipped.
+New tests: 7 shared pipeline and 1 main-thread invocation.
+The controlled bytes and application-interceptor fixtures used no real sockets.
+
+Online Lint: 0 errors and 20 warnings, identical to the accepted baseline.
+CheckResult 3, GradleDependency 6, NewerVersionAvailable 2,
+ObsoleteLintCustomCheck 1, RedundantLabel 1, UnusedResources 7.
+
+Online packages (bytes, SHA-256)
+Debug APK 12675126 348ff002194e4b2072157894c74459dc404634cc0527b932f0d2b4080fcda328
+Unsigned release APK 1555327 32beeb33d36999e4e7bf9397f94dc94d4de962ccfec9a7d84b7e43138efa577d
+Release AAB 2645246 186244d201b0cf88aa3fb55ee83fd29dce6fe5e5a03a571d1c4e879c3add20db
+
+Clean offline Gradle exit codes with --offline --no-build-cache
+clean 0, assembleDebug 0, testDebugUnitTest 0, lintDebug 0,
+assembleRelease 0, bundleRelease 0. Instrumentation ran with the online build.
+Offline JVM: 122 total, 0 failures, 0 errors, 0 skipped.
+Offline Lint: 0 errors, 15 warnings. R8 executed in assembleRelease.
+All three package SHA-256 values match the online outputs on this host.
+
+Resolved graph and manifests
+All 23 graph, artifact and merged main manifest exports matched Stage 1B.4 byte for byte.
+Debug merged main manifest SHA-256 eee2bc996873dae8557fbaf581230acd13f8c9a5577fb3b40efad9584b412201
+Release merged main manifest SHA-256 e84cb9a183e3d1e522151c54bff67941e6719c21dada5be2e6d7175861892792
+
+Startup privacy, existing API 37 emulator in read-only mode
+A1: cold launch of the online debug APK. Greeting Hello Android! verified.
+30.001 seconds, app UID added 0 RX bytes and 0 TX bytes.
+App trace: 40 app markers, 0 app FontProvider queries,
+0 app-to-Play Services Binder transactions. No app crash or initialization exception observed.
+Active Wi-Fi route: 67481 device IPv4 TCP/UDP packets,
+0 Radio Browser DNS queries, 0 matching TLS SNI.
+One device font-related TLS hostname candidate had no app attribution.
+I1 independent idle control: 30.001 seconds, 20143 device Wi-Fi IPv4 TCP/UDP packets,
+0 Radio Browser DNS queries, 0 matching TLS SNI. Play Services enabled in both sessions.
+
+API 24 runtime and independent F-Droid build remain unverified.
+The optional Android live catalog probe was not run.

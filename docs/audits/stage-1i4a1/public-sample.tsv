@@ -1,0 +1,30 @@
+UUID	Station	Country	Catalog codec	Catalog bitrate	Catalog HLS	Resolved catalog URL	HTTP statuses	Last network error	TLS	Bytes	Container or playlist	Codec	Profile
+f689bded-29d7-41f4-866d-55e0e18591db	Onda Cero Madrid	ES	AAC	128	1	https://atres-live.ondacero.es/live/ondacero/bitrate_1.m3u8	302 / 302 / 302 / 200		TLSv1.3	184	HLS		
+80f3ff2f-3098-4471-b8a0-7e1bdd55ea13	esRadio Madrid	ES	MP3	56	0	http://livestreaming3.esradio.fm/stream64.mp3	200			32768	mp3	mp3	
+08b873e3-b047-4239-9c21-f97827f87df7	esRadio Madrid	ES	AAC+	56	0	https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-med.aac	200		TLSv1.3	32768	aac	aac	HE-AACv2
+002859e6-fa1c-4ad8-8f4c-f204c42e36ae	Rondo Classic Klasu Pro	FI	FLAC	0	0	https://iradio.fi/klasupro.flac	200		TLSv1.3	32768	flac	flac	
+32d9b810-a41d-45c9-8129-f5c5ad0be618	Dave's Record Collection	US	FLAC	0	0	http://music.daveking.com:8000/	200			32768	flac	flac	
+d0eee5d9-70c0-4b66-adb7-835553021983	Żyrardio	PL	FLAC	0	0	https://radio.hszyr.space/	502		TLSv1.3	0			
+6ce8da92-859f-4f96-a5e4-503c1ddfbfbf	Classic Vinyl HD Opus	US	OGG	192	0	https://icecast.walmradio.com:8443/classic_opus	200		TLSv1.2	32768	ogg	opus	
+5a6946a2-f02f-4fd1-a16b-558c90150041	Deutschlandfunk | DLF | OPUS 24k	DE	OGG	24	0	https://st01.sslstream.dlf.de/dlf/01/low/opus/stream.opus?[redacted]	302 / 200		TLSv1.3	32768	ogg	opus	
+786d2939-00eb-479d-b3f0-f0f7673ea7e0	Radio Paradise Rock Mix FLAC	US	OGG	1441	0	https://stream.radioparadise.com/rock-flac	200		TLSv1.3	32768			
+648b2abd-92a0-11e9-a605-52543be04c81	Dance Wave!		OGG	160	0	https://dancewave.online/dance.ogg	302	ValueError	TLSv1.3	0			
+54340297-7ceb-4ac0-80db-79bf534303ff	BDPST ROCK Rádió (Hi-Fi / Lossless / FLAC)	HU	OGG	0	0	http://s2.audiostream.hu:8091/bdpstrock_FLAC	200			32768			
+159e4625-43d8-4cda-b98c-819edfad8667	Süper FM	TR	AAC+	64	0	http://22353.live.streamtheworld.com/SUPER_FMAAC_SC	503			137	text		
+960d9241-0601-11e8-ae97-52543be04c81	RMF FM	PL	AAC+	48	0	http://195.150.20.9/RMFFM48	200			32768	aac	aac	HE-AACv2
+3453d39d-ddc7-4995-a1a3-a0668d6da794	Rádio Mix 106.3 FM	BR	AAC+	64	0	https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac	302 / 200		TLSv1.3	32768	aac	aac	HE-AAC
+b3e6320b-0ffc-4d4e-a999-2467897b17e6	Radyo Fenomen	TR	AAC+	56	0	https://live.radyofenomen.com/fenomen/128/icecast.audio	200		TLSv1.2	32768	aac	aac	LC
+78012206-1aa1-11e9-a80b-52543be04c81	MANGORADIO	DE	MP3	128	0	https://mangoradio.stream.laut.fm/mangoradio	200		TLSv1.3	32768	mp3	mp3	
+bceb7e71-3564-4cf6-aec6-3ba8adbe7e8a	REGGAE CHILL CAFE	CA	MP3	128	0	https://maggie.torontocast.com:2020/stream/reggaechillcafe	200		TLSv1.3	32768	mp3	mp3	
+240d28b9-7858-48d2-a816-9cf8e1875fe8	SWR3	DE	MP3	128	0	https://liveradio.swr.de/sw282p3/swr3/play.mp3	302 / 302 / 200		TLSv1.3	32768	mp3	mp3	
+51775b57-e11a-40ef-8894-38b07d80bb73	Europe 1	FR	MP3	128	0	https://europe1.lmn.fm/europe1.mp3	200		TLSv1.3	32768	mp3	mp3	
+c4077677-dc2f-11e9-a8ba-52543be04c81	Heart 80s	GB	MP3	128	0	https://media-ssl.musicradio.com/Heart80sMP3	200		TLSv1.3	32768	mp3	mp3	
+042d3140-227c-4fac-9387-4903b692d5f2	RTL	FR	AAC	64	1	https://live.m6radio.quortex.io/[redacted]/grouprtl/national/short/audio-64000/index.m3u8	302 / 200		TLSv1.3	544	HLS		
+02b19b6c-e106-47ac-9628-39c5c5b591ac	KRAL FM	TR	AAC	128	1	https://dygedge2.radyotvonline.net/kralfm/playlist.m3u8	200		TLSv1.2	211	HLS		
+6a1440b2-e6f0-11e9-a96c-52543be04c81	France Culture	FR	AAC	192	0	http://icecast.radiofrance.fr/franceculture-hifi.aac	200			32768	aac	aac	LC
+9617a958-0601-11e8-ae97-52543be04c81	Radio Paradise Main Mix (EU) 320k AAC	US	AAC	320	0	http://stream-uk1.radioparadise.com/aac-320	200			32768	aac	aac	LC
+4ad5bdc7-01e5-47c9-a1f9-751671b4707e	CAPITAL - The UK's No.1 Hit Music Station	GB	AAC	48	0	https://media-ssl.musicradio.com/CapitalUK	200		TLSv1.3	32768	aac	aac	HE-AAC
+cc3e7596-3e86-4e70-88e6-12b18cf1f019	EsRadio (AAC HQ)	ES	AAC+	56	0	https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-high.aac	200		TLSv1.3	32768	aac	aac	HE-AACv2
+fe702991-5136-4db5-967a-aa406732de18	esRadio	ES	MP3	56	0	https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-high.mp3	200		TLSv1.3	32768	mp3	mp3	
+17edf96d-0b55-43da-bd72-79b45d0f0eb3	EsRadio	ES	MP3	56	0	https://libertaddigital-radio-live1.flumotion.com/libertaddigital/ld-live1-low.mp3	200		TLSv1.3	32768	mp3	mp3	
+fb0909b1-8aa9-4b0f-9b9b-d2a7043a1595	Onda Cero Madrid Sur	ES	AAC	128	1	https://radio-atres-live.ondacero.es/api/livestream-redirect/OC_MADRID_SURAAC.m3u8	302 / 302 / 200		TLSv1.3	195	HLS		

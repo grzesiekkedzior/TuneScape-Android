@@ -1,0 +1,39 @@
+Status	Path
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverSearchAndroidTest.kt
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/StationSearchLiveProbe.kt
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/SearchUiState.kt
+Added	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/discover/StationSearchTest.kt
+Added	docs/audits/stage-1f3/README.md
+Added	docs/audits/stage-1f3/android-tests.tsv
+Added	docs/audits/stage-1f3/build.tsv
+Added	docs/audits/stage-1f3/dependency-graphs.tsv
+Added	docs/audits/stage-1f3/files.tsv
+Added	docs/audits/stage-1f3/lint.tsv
+Added	docs/audits/stage-1f3/merged-manifests.tsv
+Added	docs/audits/stage-1f3/observations.md
+Added	docs/audits/stage-1f3/package-inspection.tsv
+Added	docs/audits/stage-1f3/package-sizes.tsv
+Added	docs/audits/stage-1f3/regression-attempts.tsv
+Added	docs/audits/stage-1f3/screenshots/.gitignore
+Added	docs/audits/stage-1f3/screenshots/01-popular.png
+Added	docs/audits/stage-1f3/screenshots/02-input-with-keyboard.png
+Added	docs/audits/stage-1f3/screenshots/03-search-loading.png
+Added	docs/audits/stage-1f3/screenshots/04-search-results.png
+Added	docs/audits/stage-1f3/screenshots/05-search-empty.png
+Added	docs/audits/stage-1f3/screenshots/06-search-error.png
+Added	docs/audits/stage-1f3/screenshots/07-popular-restored.png
+Added	docs/audits/stage-1f3/screenshots/08-search-after-recreation.png
+Added	docs/audits/stage-1f3/test-counts.tsv
+Added	docs/audits/stage-1f3/traffic.tsv
+Added	docs/stages/STAGE-1F.3.md
+Local ignored evidence	docs/audits/stage-1f3/screenshots/live-production-results.png
+Local ignored evidence	docs/audits/stage-1f3/screenshots/live-rotation.png
+Local ignored evidence	docs/audits/stage-1f3/screenshots/live-search-results.png
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/DiscoveryComponents.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverScreen.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/discover/DiscoverViewModel.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/UiState.kt
+Modified	app/src/main/res/values/ui_strings.xml
+Modified	docs/ARCHITECTURE.md

@@ -1,0 +1,4 @@
+Attempt	Mode	Outcome	Observation	Raw evidence
+Visual draft	offline	Interrupted	The clean Debug build passed. The run was interrupted to keep transport controls visible after native screenshot review.	build-visual-draft.tsv
+First validation after responsive change	offline	Failed	Debug assembly and JVM passed. Kotlin FIR crashed while Lint analyzed the instrumented test source.	offline-lint-first.log
+Lint retry	offline	Passed	Lint and the test APK completed under the same toolchain and detector configuration.	lint-and-android-retry.log

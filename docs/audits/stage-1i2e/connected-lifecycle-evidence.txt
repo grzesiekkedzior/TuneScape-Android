@@ -1,0 +1,71 @@
+12-22 21:06:00.998 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:06:01.982 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:06:04.187 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:06:05.074 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:06:07.242 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:06:08.606 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:06:12.439 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:06:13.261 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:06:16.570 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-22 21:06:17.468 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-22 21:06:39.245 15400 15413 I TuneScapeThemeInventory: adaptive_rotation hls=false wide_rendered=44
+12-22 21:06:47.612 15400 15413 I TuneScapeThemeInventory: adaptive_rotation hls=false scroll_rows=[29, 30, 0]
+12-22 21:06:48.578 15400 15413 I TuneScapeThemeInventory: adaptive_rotation hls=false compact_rendered=400
+12-22 21:06:50.847 15400 15413 I TuneScapeThemeInventory: adaptive_rotation hls=true wide_rendered=48
+12-22 21:06:58.346 15400 15413 I TuneScapeThemeInventory: adaptive_rotation hls=true scroll_rows=[25, 26, 27, 0]
+12-22 21:06:58.954 15400 15413 I TuneScapeThemeInventory: adaptive_rotation hls=true compact_rendered=398
+12-22 21:07:17.053 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:07:17.836 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:07:20.423 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:07:21.216 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:07:23.800 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:07:24.596 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:07:28.947 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:07:29.660 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:07:33.168 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-22 21:07:33.980 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-22 21:07:50.017 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:07:50.956 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:07:53.074 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:07:53.872 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:07:56.223 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:07:57.270 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:08:00.106 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:08:00.882 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:08:03.705 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-22 21:08:04.535 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-22 21:09:13.005 15400 15413 I TuneScapeUxProbe: row_taps=3 heart_taps=2 engine_owners=1 stream_requests=4 catalog_calls=1 pss_kib=206235 fds=227 threads=69
+12-22 21:09:31.295 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:09:32.106 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:09:34.392 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:09:35.311 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:09:37.409 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:09:38.137 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:09:41.284 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:09:42.029 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:09:44.942 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-22 21:09:45.789 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-22 21:10:05.201 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:10:05.971 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:10:08.242 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:10:08.980 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:10:11.516 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:10:12.310 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:10:15.387 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-22 21:10:16.119 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-22 21:10:18.878 15400 15413 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-22 21:10:19.617 15400 15413 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-22 21:15:27.774 15400 15413 I TuneScapeThemeProbe: adaptive_waveform=two_unlocks_and_reduced_motion_pass
+12-22 21:17:23.198 15400 15413 I TuneScapeThemeFeedback: theme=system system_dark=false focus=true press=true actions=0
+12-22 21:17:24.727 15400 15413 I TuneScapeThemeFeedback: theme=dark system_dark=false focus=true press=true actions=0
+12-22 21:17:26.331 15400 15413 I TuneScapeThemeFeedback: theme=classic system_dark=false focus=true press=true actions=0
+12-22 21:17:27.935 15400 15413 I TuneScapeThemeFeedback: theme=cyberpunk system_dark=false focus=true press=true actions=0
+12-22 21:17:29.539 15400 15413 I TuneScapeThemeFeedback: theme=nordic system_dark=false focus=true press=true actions=0
+12-22 21:17:31.125 15400 15413 I TuneScapeThemeFeedback: theme=graphite system_dark=false focus=true press=true actions=0
+12-22 21:17:32.737 15400 15413 I TuneScapeThemeFeedback: theme=ivory system_dark=false focus=true press=true actions=0
+12-22 21:17:34.369 15400 15413 I TuneScapeThemeFeedback: theme=obsidian system_dark=false focus=true press=true actions=0
+12-22 21:17:36.460 15400 15413 I TuneScapeThemeFeedback: theme=last_signal system_dark=false focus=true press=true actions=0
+12-22 21:17:37.937 15400 15413 I TuneScapeThemeFeedback: theme=odyssey system_dark=false focus=true press=true actions=0
+12-22 21:17:39.449 15400 15413 I TuneScapeThemeFeedback: theme=phosphor system_dark=false focus=true press=true actions=0
+12-22 21:17:40.874 15400 15413 I TuneScapeThemeFeedback: theme=amber system_dark=false focus=true press=true actions=0
+12-22 21:17:42.331 15400 15413 I TuneScapeThemeFeedback: theme=system system_dark=true focus=true press=true actions=0

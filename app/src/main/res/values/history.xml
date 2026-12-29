@@ -1,0 +1,11 @@
+<resources>
+    <string name="history">History</string>
+    <string name="recently_played">Recently Played</string>
+    <string name="empty_history">Stations will appear here once playback starts.</string>
+    <string name="clear_history">Clear history</string>
+    <string name="confirm_history">Clear listening history?</string>
+    <string name="history_detail">This removes all recently played stations from this device. Playback and favorites will be preserved.</string>
+    <string name="history_cancel">Cancel</string>
+    <string name="history_loading">Loading history&#8230;</string>
+    <string name="history_unavailable">History is unavailable.</string>
+</resources>

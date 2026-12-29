@@ -1,0 +1,5 @@
+185528 01-empty.png Total frames rendered: 2125
+185547 01-empty.png Total frames rendered: 2681
+185558 01-empty.png 02-playing.png Total frames rendered: 3022
+185609 01-empty.png 02-playing.png Total frames rendered: 3338
+185620 01-empty.png 02-playing.png Total frames rendered: 3665

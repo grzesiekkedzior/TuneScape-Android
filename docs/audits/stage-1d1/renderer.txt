@@ -1,0 +1,5 @@
+API 37. Muted synthetic original tone; no public network probe.
+malformed_media=rejected refused_endpoint_ms=18
+release rendered_output_buffers=36
+rendered mp3_ms=249 resumed_ms=379 aac_ms=190 sink_events=3 decoders=c2.android.mp3.decoder,c2.android.aac.decoder icy=true
+stop_during_prepare=cancelled_call_and_failure_event

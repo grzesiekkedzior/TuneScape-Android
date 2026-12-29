@@ -1,0 +1,8 @@
+Scenario	Elapsed ms	Rendered UI frames	Process CPU ms	PSS KiB	FDs	Threads
+Visible Now Playing motion	3002	146	3785	168415	213	54
+App background with playback	3001	0	519	157104	180	55
+First screen-off inactive window	3002	0	425	159700	182	52
+Second screen-off inactive window	3000	0	435	160523	181	53
+Station interaction stress				159290	223	53
+Theme ownership before 32 selections				176246	208	67
+Theme ownership after 32 selections				175003	201	64

@@ -1,0 +1,20 @@
+Security refresh, 2026-12-06
+
+POST https://api.osv.dev/v1/querybatch, ecosystem Maven
+Exact coordinates and indexed results:
+com.google.code.gson:gson 2.15.0: 0
+com.google.errorprone:error_prone_annotations 2.50.0: 0
+org.jetbrains.kotlinx:kotlinx-serialization-core 1.7.3: 0
+org.jetbrains.kotlinx:kotlinx-serialization-core-jvm 1.7.3: 0
+org.jetbrains.kotlinx:kotlinx-serialization-bom 1.7.3: 0
+
+No published advisories listed on the following project advisory pages:
+https://github.com/google/gson/security/advisories
+https://github.com/google/error-prone/security/advisories
+https://github.com/Kotlin/kotlinx.serialization/security/advisories
+
+The previously assessed CVE-2022-25647 does not apply to the selected Gson version
+or the streaming token path. Earlier review: ../stage-1b3a/osv-results.txt.
+The exact Gson 2.15.0 skipValue validation gap remains and the production decoder
+uses validating typed traversal. The byte and depth caps bound remote input.
+An empty result from an advisory source is limited to that source's coverage.

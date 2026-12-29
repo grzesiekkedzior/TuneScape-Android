@@ -1,0 +1,13 @@
+Check	Scope	Executed	Passed	Failed	Skipped or deferred	Evidence
+Accepted Stage 1I.3	Historical baseline, not a new execution	410 regular	410	0	14 opt-ins	../stage-1i3/test-counts.tsv
+Offline Debug build	Committed root assembleDebug and assembleDebugAndroidTest	2 tasks	2	0	Incremental results	baseline-build.log (local Gradle directory)
+Offline Debug rebuild	Isolated copy and audit-only instrumentation overlay	2 tasks	2	0	Application Debug APK SHA-256 matched accepted build	probe-build.log (local Gradle directory)
+JVM	Offline testDebugUnitTest --rerun	276	276	0	0	jvm-rerun.log and JUnit XML
+Existing Android	Targeted playback, service and guarded catalog API 37	39	39	0	Other accepted cases and opt-ins deferred	targeted-android.log (local Gradle directory)
+Controlled audit on Android	Playlist and DNS cases, decoder inventory and direct Media3 code check	3	3	0	None	android-evidence.log
+Public Android ordinary lookup	Three exact directory endpoints	3 diagnostic executions	3 recorded	0 harness errors	Three application failures reproduced	android-evidence.log
+Public Android comparative lookup	Two addresses with secure numerical DNS comparison, then bounded PCM/status recheck	4 diagnostic executions	4 recorded	0 harness errors	Initial MP3 sampler had insufficient counters. AAC reached post-DNS watchdog; bounded PCM recheck confirmed MP3 output	android-evidence.log
+Public host HTTP	Three owner entries and 26 additional records	29	29 recorded	0 harness errors	502, 503 and one redirect ended without identification	public-observations.json
+Qt Desktop controlled probe	Three exact records and one backend attestation replay	4	4 with decoded PCM and advance	0	Historical Desktop process and exact physical-phone case not inspected	desktop-evidence.log
+Candidate HLS	Independent Google Maven metadata, archive and D8 estimate	1	1	0	No final AAB/APK delta measured	dependency-audit.md
+Full Android regression, Lint and Release	Scope retained from accepted Stage 1I.3	0	0	0	Only targeted Android and Debug builds rerun	../stage-1i3/README.md

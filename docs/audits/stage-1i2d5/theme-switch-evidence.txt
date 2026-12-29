@@ -1,0 +1,5 @@
+12-21 21:26:55.383  8772  8785 I TuneScapeThemeProbe: phase=before selections=0 engines=1 active_streams=1 connections=1 rendered=377 catalog=2 artwork=2 storage_handles=1 pss_kib=160814 fds=204 threads=52
+12-21 21:27:25.151  8772  8785 I TuneScapeThemeProbe: phase=cycle-1 selections=12 engines=1 active_streams=1 connections=1 rendered=1517 catalog=2 artwork=2 storage_handles=1 pss_kib=178836 fds=206 threads=51
+12-21 21:27:35.593  8772  8785 I TuneScapeThemeProbe: phase=cycle-2 selections=24 engines=1 active_streams=1 connections=1 rendered=1916 catalog=2 artwork=2 storage_handles=1 pss_kib=173416 fds=205 threads=53
+12-21 21:27:45.137  8772  8785 I TuneScapeThemeProbe: phase=cycle-3 selections=36 engines=1 active_streams=1 connections=1 rendered=2281 catalog=2 artwork=2 storage_handles=1 pss_kib=178459 fds=202 threads=54
+12-21 21:27:49.193  8772  8785 I TuneScapeThemeProbe: phase=after selections=36 engines=1 active_streams=1 connections=1 rendered=2437 catalog=2 artwork=2 storage_handles=1 pss_kib=176617 fds=191 threads=52

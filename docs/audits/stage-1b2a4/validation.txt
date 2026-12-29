@@ -1,0 +1,47 @@
+Build results from the isolated diagnostic checkouts. All six commands used --no-build-cache.
+
+[C]
+assembleDebug: BUILD SUCCESSFUL in 11s
+testDebugUnitTest: > Task :app:testDebugUnitTest | BUILD SUCCESSFUL in 5s
+lintDebug: BUILD SUCCESSFUL in 19s
+assembleRelease: > Task :app:minifyReleaseWithR8 | BUILD SUCCESSFUL in 34s
+bundleRelease: > Task :app:minifyReleaseWithR8 UP-TO-DATE | BUILD SUCCESSFUL in 4s
+connectedDebugAndroidTest: BUILD SUCCESSFUL in 9s
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest tests=1 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.model.CountryTest tests=2 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest tests=5 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.ExampleInstrumentedTest.useAppContext tests=1 failures=0 errors=0 skipped=0
+Lint Error: 0
+Lint Fatal: 0
+Lint Warning: 17
+
+[D]
+assembleDebug: BUILD SUCCESSFUL in 2s
+testDebugUnitTest: > Task :app:testDebugUnitTest | BUILD SUCCESSFUL in 3s
+lintDebug: BUILD FAILED in 1s
+assembleRelease: > Task :app:minifyReleaseWithR8 | BUILD SUCCESSFUL in 22s
+bundleRelease: > Task :app:minifyReleaseWithR8 UP-TO-DATE | BUILD SUCCESSFUL in 2s
+connectedDebugAndroidTest: BUILD SUCCESSFUL in 18s
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest tests=1 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.model.CountryTest tests=2 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest tests=5 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.ExampleInstrumentedTest.useAppContext tests=1 failures=0 errors=0 skipped=0
+Lint Error: 1
+Lint Fatal: 0
+Lint Warning: 17
+Lint MissingClass: Class referenced in the manifest, `androidx.startup.InitializationProvider`, was not found in the project or the libraries
+
+[D-visibility]
+assembleDebug: BUILD SUCCESSFUL in 1m 33s
+testDebugUnitTest: > Task :app:testDebugUnitTest | BUILD SUCCESSFUL in 23s
+lintDebug: BUILD SUCCESSFUL in 33s
+assembleRelease: > Task :app:minifyReleaseWithR8 | BUILD SUCCESSFUL in 1m 11s
+bundleRelease: > Task :app:minifyReleaseWithR8 UP-TO-DATE | BUILD SUCCESSFUL in 8s
+connectedDebugAndroidTest: BUILD SUCCESSFUL in 1m 11s
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest tests=1 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.model.CountryTest tests=2 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest tests=5 failures=0 errors=0 skipped=0
+io.github.grzesiekkedzior.tunescape.ExampleInstrumentedTest.useAppContext tests=1 failures=0 errors=0 skipped=0
+Lint Error: 0
+Lint Fatal: 0
+Lint Warning: 17

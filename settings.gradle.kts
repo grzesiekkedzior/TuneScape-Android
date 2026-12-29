@@ -1,14 +1,39 @@
 pluginManagement {
+    // Daemon JVM criteria select a vendor and Java major version only.
+    check(System.getProperty("java.vendor") == "Eclipse Adoptium" &&
+        System.getProperty("java.runtime.version") == "25.0.5.1+2-LTS"
+    ) {
+        "TuneScape requires Eclipse Temurin 25.0.5.1+2. Select it as the Gradle JDK."
+    }
     repositories {
-        google {
-            content {
-                includeGroupByRegex("com\\.android.*")
-                includeGroupByRegex("com\\.google.*")
-                includeGroupByRegex("androidx.*")
+        exclusiveContent {
+            forRepository { google() }
+            filter {
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("androidx")
+            }
+        }
+        exclusiveContent {
+            forRepository { gradlePluginPortal() }
+            filter {
+                includeModule(
+                    "org.gradle.toolchains.foojay-resolver-convention",
+                    "org.gradle.toolchains.foojay-resolver-convention.gradle.plugin"
+                )
+                includeModule("org.gradle.toolchains", "foojay-resolver")
             }
         }
         mavenCentral()
-        gradlePluginPortal()
+    }
+}
+buildscript {
+    dependencyLocking {
+        // Keep the settings plugin graph separate from the version catalog.
+        lockFile.set(layout.settingsDirectory.file("settings-plugins.lockfile"))
+        lockMode.set(LockMode.STRICT)
+    }
+    configurations.named("classpath") {
+        resolutionStrategy.activateDependencyLocking()
     }
 }
 plugins {
@@ -17,7 +42,13 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google()
+        exclusiveContent {
+            forRepository { google() }
+            filter {
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("androidx")
+            }
+        }
         mavenCentral()
     }
 }

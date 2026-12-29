@@ -1,0 +1,105 @@
+API 37 emulator, 2026-12-16. Selected diagnostic tags with timestamp and process IDs omitted.
+
+Public exact-match catalog observations
+sample=esradio-mp3 catalog=exact_uuid phase=Playing startup_ms=2493 rendered=30 pos_ms=213 decoder=c2.android.mp3.decoder manifests=0 segments=0 bytes=0 failure=null
+sample=onda-madrid catalog=exact_uuid phase=Playing startup_ms=5997 rendered=260 pos_ms=206 decoder=c2.android.aac.decoder manifests=4 segments=1 bytes=161728 failure=null
+sample=onda-madrid pause=true resume=Playing
+sample=esradio-aac catalog=exact_uuid phase=Playing startup_ms=1663 rendered=17 pos_ms=217 decoder=c2.android.aac.decoder manifests=0 segments=0 bytes=0 failure=null
+sample=onda-sur catalog=exact_uuid phase=Playing startup_ms=4885 rendered=241 pos_ms=215 decoder=c2.android.aac.decoder manifests=4 segments=1 bytes=167003 failure=null
+sample=onda-sur pause=true resume=Playing
+sample=kral catalog=exact_uuid phase=Playing startup_ms=4055 rendered=278 pos_ms=206 decoder=c2.android.aac.decoder manifests=4 segments=1 bytes=161540 failure=null
+sample=kral pause=true resume=Playing
+stop=true owners_created=1
+
+Controlled HLS and traditional playlist decoder evidence
+case=hls-alternate-discontinuity decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=791 pos_ms=3329 input=179 output=167
+case=audio-ts.m3u8 decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=video/mp2t rate=48000 channels=2 codecs=mp4a.40.2 startup_ms=431 pos_ms=208 input=48 output=37
+case=hls-live-refresh decoder=c2.android.aac.decoder startup_ms=493 pos_ms=-107 manifests=5 segments=5 output=175
+case=hls-to-progressive decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=0 pos_ms=283 input=40 output=33
+case=audio-mp4.m3u8 decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4 rate=48000 channels=2 codecs=mp4a.40.2 startup_ms=487 pos_ms=206 input=45 output=37
+case=m3u decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=353 pos_ms=271 input=36 output=33
+case=pls decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=424 pos_ms=283 input=37 output=33
+case=hls-byterange decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=378 pos_ms=202 input=41 output=33
+
+Selected Stage 1I.4A.2 progressive format regression observations
+case=audio-ts.m3u8 decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=video/mp2t rate=48000 channels=2 codecs=mp4a.40.2 startup_ms=339 pos_ms=226 input=49 output=37
+case=hls-to-progressive decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=0 pos_ms=294 input=40 output=33
+case=audio-mp4.m3u8 decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4 rate=48000 channels=2 codecs=mp4a.40.2 startup_ms=462 pos_ms=213 input=46 output=37
+case=m3u decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=362 pos_ms=270 input=36 output=33
+case=pls decoder=c2.android.mp3.decoder mime=audio/mpeg container=audio/mpeg rate=44100 channels=1 codecs=null startup_ms=408 pos_ms=287 input=37 output=33
+case=hls-byterange decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=385 pos_ms=218 input=42 output=34
+case=slow-adts-zero-icy decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=860 pos_ms=212 input=41 output=34
+case=flac.ogg-https decoder=c2.android.flac.decoder mime=audio/flac container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=298 pos_ms=284 input=12 output=8
+case=opus.ogg-http decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=214 pos_ms=370 input=54 output=47
+case=icy-absent decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=470 pos_ms=220 input=43 output=35
+case=icy-negative decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=419 pos_ms=212 input=42 output=34
+case=icy-malformed decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=410 pos_ms=202 input=43 output=33
+case=icy-empty decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=426 pos_ms=218 input=45 output=34
+case=icy-oversized-title decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=416 pos_ms=208 input=45 output=34
+case=icy-malformed-title decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=44100 channels=1 codecs=mp4a.40.2 startup_ms=422 pos_ms=215 input=45 output=34
+case=he-v1.aac-https decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=2 codecs=mp4a.40.2 startup_ms=1023 pos_ms=215 input=23 output=17
+case=vorbis.ogg-https decoder=c2.android.vorbis.decoder mime=audio/vorbis container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=284 pos_ms=287 input=46 output=40
+case=native.flac-https decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=384 pos_ms=280 input=12 output=8
+case=he-v2.aac-https decoder=c2.android.aac.decoder mime=audio/mp4a-latm container=audio/mp4a-latm rate=22050 channels=1 codecs=mp4a.40.2 startup_ms=694 pos_ms=209 input=23 output=17
+case=opus.ogg-https decoder=c2.android.opus.decoder mime=audio/opus container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=279 pos_ms=356 input=53 output=46
+case=native.flac-http decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=336 pos_ms=283 input=12 output=8
+case=he-v2-sniff legacy_bytes=131076 current_bytes=618
+case=reconnection-pause-resume-switch decoder=c2.android.flac.decoder mime=audio/flac container=audio/flac rate=48000 channels=2 codecs=null startup_ms=0 pos_ms=285 input=12 output=8
+case=vorbis.ogg-http decoder=c2.android.vorbis.decoder mime=audio/vorbis container=audio/ogg rate=48000 channels=2 codecs=null startup_ms=243 pos_ms=285 input=48 output=40
+
+HLS and progressive stress
+RESOURCE sample=hls-play-stop-30 owners=1 calls=0 fd=242 fdTypes={anon=29, device=24, path=173, pipe=2, socket=14} threads=65 pssKb=150037 nativeBytes=20224288 javaBytes=15409440 cpuMs=12880 graphicsKb=0 threadTypes={binder=9, coroutine=3, media=7, network=9, other=34, render=1}
+sample=hls-play-stop-30 manifests=31 segments=31 response_bytes=4225123 dns_workers=2
+RESOURCE sample=hls-cancels-10 owners=1 calls=0 fd=218 fdTypes={anon=27, device=24, path=151, pipe=2, socket=14} threads=61 pssKb=147245 nativeBytes=20035216 javaBytes=10191040 cpuMs=13003 graphicsKb=0 threadTypes={binder=9, coroutine=3, media=5, network=9, other=34, render=1}
+sample=hls-cancels-10 manifests=31 segments=31 response_bytes=4225123 dns_workers=2
+RESOURCE sample=hls-cancels-20 owners=1 calls=0 fd=218 fdTypes={anon=27, device=24, path=151, pipe=2, socket=14} threads=54 pssKb=147869 nativeBytes=20168544 javaBytes=13136272 cpuMs=13152 graphicsKb=0 threadTypes={binder=9, coroutine=3, media=5, network=9, other=27, render=1}
+sample=hls-cancels-20 manifests=31 segments=31 response_bytes=4225123 dns_workers=2
+RESOURCE sample=hls-idle owners=1 calls=0 fd=218 fdTypes={anon=27, device=24, path=151, pipe=2, socket=14} threads=53 pssKb=146625 nativeBytes=20085936 javaBytes=8810688 cpuMs=13184 graphicsKb=0 threadTypes={binder=9, coroutine=3, media=5, network=9, other=26, render=1}
+sample=hls-idle manifests=31 segments=31 response_bytes=4225123 dns_workers=2
+RESOURCE sample=hls-released owners=0 calls=0 fd=197 fdTypes={anon=14, device=18, path=151, pipe=2, socket=12} threads=46 pssKb=146343 nativeBytes=19855152 javaBytes=8421568 cpuMs=13526 graphicsKb=0 threadTypes={binder=9, coroutine=3, media=4, network=3, other=26, render=1}
+RESOURCE sample=hls-server-closed owners=0 calls=0 fd=194 fdTypes={anon=14, device=18, path=151, pipe=2, socket=9} threads=45 pssKb=146059 nativeBytes=19818064 javaBytes=9924800 cpuMs=13660 graphicsKb=0 threadTypes={binder=9, coroutine=3, media=4, network=2, other=26, render=1}
+switches=30 play_stop=30 preparation_cancel=20 hls_median_ms=375 progressive_median_ms=232 max_cancel_ms=3 dns_workers=0
+
+HLS background and screen-off
+RESOURCE sample=hls-screen-off owners=1 calls=1 fd=177 fdTypes={anon=20, device=18, path=120, pipe=6, socket=13} threads=60 pssKb=153407 nativeBytes=19181552 javaBytes=11266320 cpuMs=6810 graphicsKb=0 threadTypes={binder=7, coroutine=3, media=11, network=8, other=30, render=1}
+sample=hls-screen-off interactive=false refreshed=2 segments=1 rendered=296
+
+Final APK repeat for the public catalog, stress and background probes
+sample=esradio-mp3 catalog=exact_uuid phase=Playing startup_ms=2521 rendered=30 pos_ms=219 decoder=c2.android.mp3.decoder manifests=0 segments=0 bytes=0 failure=null
+sample=onda-madrid catalog=exact_uuid phase=Playing startup_ms=6381 rendered=260 pos_ms=220 decoder=c2.android.aac.decoder manifests=4 segments=1 bytes=161823 failure=null
+sample=onda-madrid pause=true resume=Playing
+sample=esradio-aac catalog=exact_uuid phase=Playing startup_ms=1593 rendered=17 pos_ms=209 decoder=c2.android.aac.decoder manifests=0 segments=0 bytes=0 failure=null
+sample=onda-sur catalog=exact_uuid phase=Playing startup_ms=4499 rendered=245 pos_ms=212 decoder=c2.android.aac.decoder manifests=4 segments=1 bytes=178393 failure=null
+sample=onda-sur pause=true resume=Playing
+sample=kral catalog=exact_uuid phase=Playing startup_ms=4076 rendered=273 pos_ms=206 decoder=c2.android.aac.decoder manifests=4 segments=1 bytes=161500 failure=null
+sample=kral pause=true resume=Playing
+stop=true owners_created=1
+RESOURCE sample=hls-before owners=1 calls=0 fd=144 fdTypes={anon=23, device=24, path=81, pipe=2, socket=14} threads=35 pssKb=137484 nativeBytes=17926832 javaBytes=11433728 cpuMs=7270 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=2, network=1, other=22, render=1}
+sample=hls-before manifests=0 segments=0 response_bytes=0 dns_workers=0
+RESOURCE sample=hls-active-progressive owners=1 calls=0 fd=187 fdTypes={anon=29, device=25, path=117, pipe=2, socket=14} threads=54 pssKb=147891 nativeBytes=18975552 javaBytes=15844720 cpuMs=8747 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=9, network=7, other=28, render=1}
+sample=hls-active-progressive manifests=0 segments=0 response_bytes=67031 dns_workers=1
+RESOURCE sample=hls-active-list owners=1 calls=0 fd=195 fdTypes={anon=29, device=25, path=125, pipe=2, socket=14} threads=61 pssKb=151209 nativeBytes=19387648 javaBytes=19810288 cpuMs=9163 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=10, network=9, other=32, render=1}
+sample=hls-active-list manifests=1 segments=1 response_bytes=134132 dns_workers=2
+RESOURCE sample=hls-switches-10 owners=1 calls=0 fd=237 fdTypes={anon=29, device=24, path=168, pipe=2, socket=14} threads=62 pssKb=148998 nativeBytes=19664816 javaBytes=15703712 cpuMs=11035 graphicsKb=0 threadTypes={binder=8, coroutine=3, media=9, network=9, other=32, render=1}
+sample=hls-switches-10 manifests=6 segments=6 response_bytes=871823 dns_workers=2
+RESOURCE sample=hls-switches-20 owners=1 calls=0 fd=251 fdTypes={anon=29, device=24, path=182, pipe=2, socket=14} threads=64 pssKb=149416 nativeBytes=19889536 javaBytes=15368368 cpuMs=12296 graphicsKb=0 threadTypes={binder=8, coroutine=3, media=9, network=9, other=34, render=1}
+sample=hls-switches-20 manifests=11 segments=11 response_bytes=1542483 dns_workers=2
+RESOURCE sample=hls-switches-30 owners=1 calls=0 fd=250 fdTypes={anon=29, device=24, path=181, pipe=2, socket=14} threads=59 pssKb=147462 nativeBytes=19864640 javaBytes=12981536 cpuMs=13803 graphicsKb=0 threadTypes={binder=9, coroutine=3, media=9, network=9, other=28, render=1}
+sample=hls-switches-30 manifests=16 segments=16 response_bytes=2213143 dns_workers=2
+RESOURCE sample=hls-play-stop-10 owners=1 calls=0 fd=231 fdTypes={anon=27, device=24, path=164, pipe=2, socket=14} threads=56 pssKb=146322 nativeBytes=19775120 javaBytes=10713648 cpuMs=15612 graphicsKb=0 threadTypes={binder=9, coroutine=3, media=7, network=9, other=26, render=1}
+sample=hls-play-stop-10 manifests=21 segments=21 response_bytes=2883803 dns_workers=2
+RESOURCE sample=hls-play-stop-20 owners=1 calls=0 fd=239 fdTypes={anon=29, device=24, path=170, pipe=2, socket=14} threads=66 pssKb=145692 nativeBytes=19888544 javaBytes=15876480 cpuMs=17160 graphicsKb=0 threadTypes={binder=10, coroutine=3, media=5, network=9, other=34, render=1}
+sample=hls-play-stop-20 manifests=26 segments=26 response_bytes=3554463 dns_workers=2
+RESOURCE sample=hls-play-stop-30 owners=1 calls=0 fd=241 fdTypes={anon=29, device=24, path=172, pipe=2, socket=14} threads=61 pssKb=148262 nativeBytes=20122832 javaBytes=13673936 cpuMs=19089 graphicsKb=0 threadTypes={binder=10, coroutine=3, media=5, network=9, other=28, render=1}
+sample=hls-play-stop-30 manifests=31 segments=31 response_bytes=4225123 dns_workers=2
+RESOURCE sample=hls-cancels-10 owners=1 calls=0 fd=210 fdTypes={anon=27, device=24, path=143, pipe=2, socket=14} threads=56 pssKb=145605 nativeBytes=20079680 javaBytes=16016848 cpuMs=19309 graphicsKb=0 threadTypes={binder=10, coroutine=3, media=5, network=9, other=28, render=1}
+sample=hls-cancels-10 manifests=31 segments=31 response_bytes=4225123 dns_workers=2
+RESOURCE sample=hls-cancels-20 owners=1 calls=0 fd=210 fdTypes={anon=27, device=24, path=143, pipe=2, socket=14} threads=54 pssKb=146621 nativeBytes=20199344 javaBytes=9679040 cpuMs=19439 graphicsKb=0 threadTypes={binder=10, coroutine=3, media=5, network=9, other=26, render=1}
+sample=hls-cancels-20 manifests=31 segments=31 response_bytes=4225123 dns_workers=2
+RESOURCE sample=hls-idle owners=1 calls=0 fd=210 fdTypes={anon=27, device=24, path=143, pipe=2, socket=14} threads=54 pssKb=147501 nativeBytes=20224400 javaBytes=11489472 cpuMs=19483 graphicsKb=0 threadTypes={binder=10, coroutine=3, media=5, network=9, other=26, render=1}
+sample=hls-idle manifests=31 segments=31 response_bytes=4225123 dns_workers=2
+RESOURCE sample=hls-released owners=0 calls=0 fd=189 fdTypes={anon=14, device=18, path=143, pipe=2, socket=12} threads=47 pssKb=145785 nativeBytes=19934032 javaBytes=8396992 cpuMs=20458 graphicsKb=0 threadTypes={binder=10, coroutine=3, media=4, network=3, other=26, render=1}
+RESOURCE sample=hls-server-closed owners=0 calls=0 fd=186 fdTypes={anon=14, device=18, path=143, pipe=2, socket=9} threads=46 pssKb=145897 nativeBytes=19910896 javaBytes=7487680 cpuMs=20741 graphicsKb=0 threadTypes={binder=10, coroutine=3, media=4, network=1, other=26, render=1}
+switches=30 play_stop=30 preparation_cancel=20 hls_median_ms=399 progressive_median_ms=251 max_cancel_ms=6 dns_workers=0
+RESOURCE sample=hls-screen-off owners=1 calls=1 fd=177 fdTypes={anon=20, device=18, path=121, pipe=5, socket=13} threads=60 pssKb=146593 nativeBytes=19237568 javaBytes=11942896 cpuMs=8445 graphicsKb=0 threadTypes={binder=6, coroutine=3, media=11, network=9, other=30, render=1}
+sample=hls-screen-off interactive=false refreshed=2 segments=2 rendered=295

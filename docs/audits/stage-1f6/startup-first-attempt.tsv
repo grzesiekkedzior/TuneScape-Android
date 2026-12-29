@@ -1,0 +1,41 @@
+Pair	Requested	Android launch state	Status	Total ms	Wait ms	Host ms	Process	Services
+1	cold	COLD	ok	1659	1662	1703	new	0
+1	warm	unknown	unknown			46	same	0
+2	cold	COLD	ok	1612	1615	1687	new	0
+2	warm	unknown	unknown			47	same	0
+3	cold	COLD	ok	1552	1555	1641	new	0
+3	warm	unknown	unknown			47	same	0
+4	cold	COLD	ok	1573	1576	1671	new	0
+4	warm	unknown	unknown			31	same	0
+5	cold	COLD	ok	1772	1775	1860	new	0
+5	warm	unknown	unknown			47	same	0
+6	cold	COLD	ok	1769	1772	1875	new	0
+6	warm	unknown	unknown			63	same	0
+7	cold	COLD	ok	1519	1523	1609	new	0
+7	warm	unknown	unknown			47	same	0
+8	cold	COLD	ok	1596	1604	1672	new	0
+8	warm	unknown	unknown			78	same	0
+9	cold	COLD	ok	1531	1535	1609	new	0
+9	warm	unknown	unknown			47	same	0
+10	cold	COLD	ok	1529	1531	1609	new	0
+10	warm	unknown	unknown			46	same	0
+11	cold	COLD	ok	1507	1509	1578	new	0
+11	warm	unknown	unknown			63	same	0
+12	cold	COLD	ok	1493	1501	1593	new	0
+12	warm	unknown	unknown			32	same	0
+13	cold	COLD	ok	1514	1516	1609	new	0
+13	warm	unknown	unknown			47	same	0
+14	cold	COLD	ok	1565	1568	1625	new	0
+14	warm	unknown	unknown			46	same	0
+15	cold	COLD	ok	1527	1531	1609	new	0
+15	warm	unknown	unknown			62	same	0
+16	cold	COLD	ok	1616	1618	1703	new	0
+16	warm	unknown	unknown			47	same	0
+17	cold	COLD	ok	1590	1593	1672	new	0
+17	warm	unknown	unknown			47	same	0
+18	cold	COLD	ok	1641	1647	1734	new	0
+18	warm	unknown	unknown			47	same	0
+19	cold	COLD	ok	1634	1637	1735	new	0
+19	warm	unknown	unknown			47	same	0
+20	cold	COLD	ok	1652	1654	1734	new	0
+20	warm	unknown	unknown			46	same	0

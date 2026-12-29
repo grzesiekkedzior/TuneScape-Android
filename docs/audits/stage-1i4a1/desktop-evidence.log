@@ -1,0 +1,4 @@
+case=onda-madrid qt=6.12.0 result=decoded-and-advanced elapsed_ms=3735 error=0 buffers=27 frames=27648 sample_rate=48000 position_ms=533
+case=esradio-mp3 qt=6.12.0 result=decoded-and-advanced elapsed_ms=1487 error=0 buffers=23 frames=26496 sample_rate=44100 position_ms=548
+case=esradio-aac qt=6.12.0 result=decoded-and-advanced elapsed_ms=2194 error=0 buffers=13 frames=26624 sample_rate=44100 position_ms=510
+case=onda-backend qt=6.12.0 result=decoded-and-advanced elapsed_ms=3006 error=0 buffers=28 frames=28672 sample_rate=48000 position_ms=554 ffmpeg_plugin_loaded=1 avformat_63_loaded=1

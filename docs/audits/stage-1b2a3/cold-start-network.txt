@@ -1,0 +1,61 @@
+API 37, existing Medium_Phone_API_37.0 AVD, fresh read-only session per run.
+Before and after: dumpsys netstats --poll then dumpsys netstats detail.
+Only aggregate UID counters and status are kept in this report.
+
+[Candidate, first launch, Play Services enabled]
+App UID 10235, INTERNET requested: True
+Status: ok
+LaunchState: COLD
+TotalTime: 10000
+Before: no app UID traffic-counter row
+Before: history tags none
+After: rxBytes=3012391 rxPackets=2048 txBytes=21596 txPackets=368
+After: history tags 0x0, 0x4006001
+
+[Baseline, first control, Play Services enabled]
+App UID 10235, INTERNET requested: False
+Status: ok
+LaunchState: COLD
+TotalTime: 4548
+Before: no app UID traffic-counter row
+Before: history tags none
+After: no app UID traffic-counter row
+After: history tags none
+
+[Baseline, settled control, Play Services enabled]
+App UID 10235, INTERNET requested: False
+Status: ok
+LaunchState: COLD
+TotalTime: 4641
+Before: no app UID traffic-counter row
+Before: history tags none
+After: no app UID traffic-counter row
+After: history tags none
+
+[Candidate, Google Play Services disabled for disposable emulator session]
+App UID 10235, INTERNET requested: True
+Status: ok
+LaunchState: COLD
+TotalTime: 6622
+Before: no app UID traffic-counter row
+Before: history tags none
+After: no app UID traffic-counter row
+After: history tags none
+
+[Candidate, settled repeat, Play Services enabled]
+App UID 10235, INTERNET requested: True
+Status: ok
+LaunchState: COLD
+TotalTime: 3799
+Before: no app UID traffic-counter row
+Before: history tags none
+After: rxBytes=3132093 rxPackets=2457 txBytes=23106 txPackets=307
+After: history tags 0x0, 0x4006001
+
+Control APK matched the Stage 1B.2A.2 debug SHA-256 e9aa668a76fc37eea703309c5a78f178b8c50aef8ff3dc61d9f1b623cc7d345e.
+The candidate greeting was confirmed by the UI hierarchy. The candidate crash buffer was empty in the first and disabled-Play-Services runs.
+Both a settled baseline run and a settled candidate run logged the Google Play Services FontsProvider in the system.
+The existing EmojiCompat initializer can request a downloadable font. That is a possible explanation, with no destination or network process conclusively attributed by this audit.
+The emulator Ethernet packet capture exposed no records in either of the instrumented startup windows. It did not account for the WLAN UID traffic.
+UID counters can include requests delegated to system services. No OkHttp HTTP call exists in the candidate app source.
+Conclusion: traffic billed to the app UID is reproducible with the candidate on this emulator when Play Services is enabled. The startup traffic gate remains blocked.

@@ -1,0 +1,96 @@
+Supplemental verification of official checksums, baseline caches and exact alternatives.
+
+=== org.jetbrains.kotlin:kotlin-stdlib:2.2.10 ===
+published SHA-256 result: Response status code does not indicate success: 404 (Not Found).
+same SHA-256 as pre-existing Gradle cache: True
+
+=== org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 ===
+published SHA-256 match: True
+same SHA-256 as pre-existing Gradle cache: True
+
+=== org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0 ===
+published SHA-256 match: True
+same SHA-256 as pre-existing Gradle cache: True
+
+=== org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3 ===
+published SHA-256 match: True
+same SHA-256 as pre-existing Gradle cache: True
+
+=== androidx.annotation:annotation-jvm:1.9.1 ===
+published SHA-256 match: True
+same SHA-256 as pre-existing Gradle cache: True
+
+=== androidx.startup:startup-runtime:1.1.1 ===
+published SHA-256 match: True
+same SHA-256 as pre-existing Gradle cache: True
+
+=== androidx.startup:startup-runtime:1.2.0 ===
+published SHA-256 match: True
+comparison with baseline cache unavailable
+
+=== Alternative intake only: com.squareup.okhttp3:okhttp:4.12.1 ===
+POM license: The Apache Software License, Version 2.0
+POM SCM: https://github.com/square/okhttp
+POM dependency: com.squareup.okio:okio:3.6.0 [compile]
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21 [compile]
+repository: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/4.12.1/okhttp-4.12.1.jar
+SHA-256: 86706f20171c58167b4acca46a66a4039d6b7927543b5ed944b7311c3cb52de0
+Android manifest present: False
+
+=== Alternative intake only: com.squareup.okhttp3:okhttp-android:5.5.1 ===
+POM license: The Apache Software License, Version 2.0
+POM SCM: https://github.com/lysine-dev/okhttp
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.1.21 [compile]
+POM dependency: com.squareup.okio:okio-jvm:3.18.1 [compile]
+POM dependency: androidx.annotation:annotation-jvm:1.10.0 [runtime]
+POM dependency: androidx.startup:startup-runtime:1.2.0 [runtime]
+repository: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-android/5.5.1/okhttp-android-5.5.1.aar
+SHA-256: ce00fd7751cf7e4f28ba73a0287b3cc0c62b8b83f038e428592eeef189513ee1
+Android manifest present: True
+AndroidManifest.xml:
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="okhttp.okhttp3" >
+
+    <uses-sdk android:minSdkVersion="21" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge" >
+            <meta-data
+                android:name="okhttp3.internal.platform.PlatformInitializer"
+                android:value="androidx.startup" />
+        </provider>
+    </application>
+
+</manifest>
+META-INF/com/android/build/gradle/aar-metadata.properties:
+aarFormatVersion=1.0
+aarMetadataVersion=1.0
+minCompileSdk=37
+minCompileSdkExtension=0
+minAndroidGradlePluginVersion=1.0.0
+coreLibraryDesugaringEnabled=false
+
+=== Alternative intake only: com.squareup.okio:okio-jvm:3.18.1 ===
+POM license: The Apache Software License, Version 2.0
+POM SCM: https://github.com/lysine-dev/okio/
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.1.21 [compile]
+repository: https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.18.1/okio-jvm-3.18.1.jar
+SHA-256: b97b640557a650d15411f2be29aef558c4e422a83653cb18ba494311dbed18be
+Android manifest present: False
+
+=== Alternative intake only: org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.12.0 ===
+POM license: Apache-2.0
+POM SCM: https://github.com/Kotlin/kotlinx.serialization
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:2.4.10 [compile]
+POM dependency: org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.12.0 [compile]
+repository: https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.12.0/kotlinx-serialization-json-jvm-1.12.0.jar
+SHA-256: 879eb73e46cb63253ab0fa7cca4448f5c96bca1a16ff377abcb71ebab60e0631
+Android manifest present: False

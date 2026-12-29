@@ -1,0 +1,18 @@
+Mode	Task	Result	Elapsed
+online	connectedDebugAndroidTest attempt 1	FAILED	4m 57s
+online	connectedDebugAndroidTest attempt 2	FAILED	3m 34s
+online	connectedDebugAndroidTest attempt 3	SUCCESSFUL	3m 12s
+online	assembleDebug	SUCCESSFUL	5s
+online	assembleRelease	SUCCESSFUL	6s
+online	auditResolved	SUCCESSFUL	7s
+online	bundleRelease	SUCCESSFUL	5s
+online	clean	SUCCESSFUL	5s
+online	lintDebug	SUCCESSFUL	40s
+online	testDebugUnitTest	SUCCESSFUL	30s
+offline	assembleDebug	SUCCESSFUL	34s
+offline	assembleRelease	SUCCESSFUL	1m 44s
+offline	auditResolved	SUCCESSFUL	8s
+offline	bundleRelease	SUCCESSFUL	10s
+offline	clean	SUCCESSFUL	17s
+offline	lintDebug	SUCCESSFUL	57s
+offline	testDebugUnitTest	SUCCESSFUL	43s

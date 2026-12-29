@@ -1,0 +1,29 @@
+Attempt	Observed evidence
+public-aac-1	startup=idle playback_owners=0
+public-aac-1	sample=aac id=040fa36f-0ddf-4a56-95eb-73af08bd509c scheme=https catalog_codec=AAC result=Playing transport=Https failure=null status=null mime=audio/mp4a-latm advancing_delta=1 play_ms=3521
+public-aac-1	sample=aac now_playing=true ui_metadata=true visible_metadata_changes=0 notification=true origin_restored=true
+public-aac-1	pause=true resume=true background=true stop=true rendered_buffers=382
+public-aac-2	startup=idle playback_owners=0
+public-aac-2	sample=aac id=040fa36f-0ddf-4a56-95eb-73af08bd509c result=row_not_observed
+public-aac-2	sample=aac id=040fa36f-0ddf-4a56-95eb-73af08bd509c scheme=https catalog_codec=AAC result=Playing transport=Https failure=null status=null mime=audio/mp4a-latm advancing_delta=1 play_ms=3623 selection=viewmodel
+public-aac-3	startup=idle playback_owners=0
+public-aac-3	sample=aac id=040fa36f-0ddf-4a56-95eb-73af08bd509c result=row_not_observed
+public-aac-3	sample=aac id=040fa36f-0ddf-4a56-95eb-73af08bd509c scheme=https catalog_codec=AAC result=Playing transport=Https failure=null status=null mime=audio/mp4a-latm advancing_delta=1 play_ms=3460 selection=viewmodel
+public-aac-3	sample=aac now_playing=true ui_metadata=true visible_metadata_changes=0 mini_metadata=true notification=true origin_restored=true
+public-aac-3	pause=true resume=true background=true stop=true rendered_buffers=380 notification_removed=true
+public-combined-1	startup=idle playback_owners=0
+public-combined-1	sample=https-mp3 id=d1a54d2e-623e-4970-ab11-35f7b56c5ec3 scheme=https catalog_codec=MP3 result=Playing transport=Https failure=null status=null mime=audio/mpeg advancing_delta=1 play_ms=2038
+public-combined-1	sample=https-mp3 now_playing=true ui_metadata=true visible_metadata_changes=0 notification=true origin_restored=true
+public-combined-1	search_preserved_playback=true
+public-combined-1	sample=http-mp3 id=34ecfa4e-5157-4d57-a399-b0b6d83504c8 scheme=http catalog_codec=MP3 result=Playing transport=Http failure=null status=null mime=audio/mpeg advancing_delta=1 play_ms=961
+public-combined-1	sample=http-mp3 now_playing=true ui_metadata=false visible_metadata_changes=0 notification=true origin_restored=true
+public-combined-1	sample=aac id=040fa36f-0ddf-4a56-95eb-73af08bd509c result=row_not_observed
+public-combined-1	pause=true resume=true background=true stop=true rendered_buffers=1545
+public-combined-2	startup=idle playback_owners=0
+public-combined-2	sample=https-mp3 id=d1a54d2e-623e-4970-ab11-35f7b56c5ec3 scheme=https catalog_codec=MP3 result=Playing transport=Https failure=null status=null mime=audio/mpeg advancing_delta=1 play_ms=1905 selection=row
+public-combined-2	sample=https-mp3 now_playing=true ui_metadata=true visible_metadata_changes=0 mini_metadata=true notification=true origin_restored=true
+public-combined-2	search_preserved_playback=true
+public-combined-2	sample=http-mp3 id=34ecfa4e-5157-4d57-a399-b0b6d83504c8 scheme=http catalog_codec=MP3 result=Playing transport=Http failure=null status=null mime=audio/mpeg advancing_delta=1 play_ms=979 selection=row
+public-combined-2	sample=http-mp3 now_playing=true ui_metadata=false visible_metadata_changes=0 mini_metadata=false notification=true origin_restored=true
+public-combined-2	sample=aac id=040fa36f-0ddf-4a56-95eb-73af08bd509c result=row_not_observed
+public-combined-2	pause=true resume=true background=true stop=true rendered_buffers=1551 notification_removed=true

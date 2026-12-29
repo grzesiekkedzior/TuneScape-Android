@@ -1,0 +1,13 @@
+INSTRUMENTATION_RESULT: playbackLifecycleProbe=PASS
+INSTRUMENTATION_CODE: -1
+elapsed=57.8869823
+PASS batch=play-stop completed=50
+PASS batch=switch completed=50
+PASS batch=pause-resume completed=30
+PASS batch=rapid-replacement completed=20
+PASS batch=stop-during-connection completed=20
+PASS batch=stop-during-reconnect completed=1 audioAdvances=152
+PASS batch=recover-after-reset completed=1
+PASS batch=exhaust-reconnect-budget completed=1
+RESOURCE sample=final-idle owners=0 calls=0 fd=343 fdTypes={anon=40, device=24, path=92, pipe=2, socket=185} threads=66 pssKb=156999 nativeBytes=20482912 javaBytes=11964816 cpuMs=33748 graphicsKb=0 threadTypes={binder=10, coroutine=3, media=4, network=23, other=25, render=1}
+RESOURCE sample=fixture-closed owners=0 calls=0 fd=133 fdTypes={anon=14, device=18, path=90, pipe=2, socket=9} threads=56 pssKb=153155 nativeBytes=19939040 javaBytes=10203008 cpuMs=34127 graphicsKb=0 threadTypes={binder=11, coroutine=3, media=4, network=1, other=25, render=1}

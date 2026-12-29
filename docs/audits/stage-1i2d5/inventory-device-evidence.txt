@@ -1,0 +1,34 @@
+12-21 21:22:59.840  6422  6435 I TuneScapeThemeInventory: hls=false cycle=0 pss_kib=159941 graphics_kib=0 threads=56 fds=207 engines=1 rendered=76 progressive=1 manifests=0 segments=0 catalog=1 active_calls=1
+12-21 21:23:04.746  6422  6435 I TuneScapeThemeInventory: hls=false cycle=1 pss_kib=162441 graphics_kib=0 threads=53 fds=207 engines=1 rendered=267 progressive=1 manifests=0 segments=0 catalog=1 active_calls=1
+12-21 21:23:08.391  6422  6435 I TuneScapeThemeInventory: hls=false cycle=2 pss_kib=168165 graphics_kib=0 threads=53 fds=206 engines=1 rendered=404 progressive=1 manifests=0 segments=0 catalog=1 active_calls=1
+12-21 21:23:11.928  6422  6435 I TuneScapeThemeInventory: hls=false cycle=3 pss_kib=163175 graphics_kib=0 threads=53 fds=206 engines=1 rendered=542 progressive=1 manifests=0 segments=0 catalog=1 active_calls=1
+12-21 21:23:21.397  6422  6435 I TuneScapeThemeInventory: hls=true cycle=0 pss_kib=171244 graphics_kib=0 threads=75 fds=212 engines=1 rendered=92 progressive=0 manifests=2 segments=3 catalog=1 active_calls=0
+12-21 21:23:24.652  6422  6435 I TuneScapeThemeInventory: hls=true cycle=1 pss_kib=171260 graphics_kib=0 threads=65 fds=216 engines=1 rendered=233 progressive=0 manifests=3 segments=3 catalog=1 active_calls=0
+12-21 21:23:27.898  6422  6435 I TuneScapeThemeInventory: hls=true cycle=2 pss_kib=164966 graphics_kib=0 threads=69 fds=213 engines=1 rendered=372 progressive=0 manifests=4 segments=6 catalog=1 active_calls=0
+12-21 21:23:31.215  6422  6435 I TuneScapeThemeInventory: hls=true cycle=3 pss_kib=170782 graphics_kib=0 threads=71 fds=214 engines=1 rendered=515 progressive=0 manifests=5 segments=6 catalog=1 active_calls=0
+12-21 21:24:02.243  6827  6840 I TuneScapeSettingsProbe: action=seed theme=system system_dark=false pid=6827 uptime_ms=1031034 favorites=1
+12-21 21:24:07.655  6897  6911 I TuneScapeSettingsProbe: action=restore theme=system system_dark=false pid=6897 uptime_ms=1036446 favorites=1
+12-21 21:24:13.733  6973  6997 I TuneScapeSettingsProbe: action=seed theme=system system_dark=true pid=6973 uptime_ms=1042524 favorites=1
+12-21 21:24:19.073  7052  7065 I TuneScapeSettingsProbe: action=restore theme=system system_dark=true pid=7052 uptime_ms=1047864 favorites=1
+12-21 21:24:25.978  7127  7141 I TuneScapeSettingsProbe: action=seed theme=dark system_dark=false pid=7127 uptime_ms=1054769 favorites=1
+12-21 21:24:31.427  7197  7210 I TuneScapeSettingsProbe: action=restore theme=dark system_dark=false pid=7197 uptime_ms=1060218 favorites=1
+12-21 21:24:37.363  7268  7281 I TuneScapeSettingsProbe: action=seed theme=classic system_dark=false pid=7268 uptime_ms=1066154 favorites=1
+12-21 21:24:42.698  7335  7349 I TuneScapeSettingsProbe: action=restore theme=classic system_dark=false pid=7335 uptime_ms=1071490 favorites=1
+12-21 21:24:48.757  7405  7418 I TuneScapeSettingsProbe: action=seed theme=cyberpunk system_dark=false pid=7405 uptime_ms=1077548 favorites=1
+12-21 21:24:54.180  7473  7487 I TuneScapeSettingsProbe: action=restore theme=cyberpunk system_dark=false pid=7473 uptime_ms=1082971 favorites=1
+12-21 21:24:59.885  7547  7560 I TuneScapeSettingsProbe: action=seed theme=nordic system_dark=false pid=7547 uptime_ms=1088676 favorites=1
+12-21 21:25:17.475  7615  7629 I TuneScapeSettingsProbe: action=restore theme=nordic system_dark=false pid=7615 uptime_ms=1106266 favorites=1
+12-21 21:25:23.536  7734  7747 I TuneScapeSettingsProbe: action=seed theme=graphite system_dark=false pid=7734 uptime_ms=1112327 favorites=1
+12-21 21:25:28.895  7803  7816 I TuneScapeSettingsProbe: action=restore theme=graphite system_dark=false pid=7803 uptime_ms=1117686 favorites=1
+12-21 21:25:34.880  7882  7895 I TuneScapeSettingsProbe: action=seed theme=ivory system_dark=false pid=7882 uptime_ms=1123671 favorites=1
+12-21 21:25:40.358  7951  7964 I TuneScapeSettingsProbe: action=restore theme=ivory system_dark=false pid=7951 uptime_ms=1129149 favorites=1
+12-21 21:25:46.295  8023  8036 I TuneScapeSettingsProbe: action=seed theme=obsidian system_dark=false pid=8023 uptime_ms=1135087 favorites=1
+12-21 21:25:51.672  8093  8106 I TuneScapeSettingsProbe: action=restore theme=obsidian system_dark=false pid=8093 uptime_ms=1140463 favorites=1
+12-21 21:25:59.592  8165  8179 I TuneScapeSettingsProbe: action=seed theme=last_signal system_dark=false pid=8165 uptime_ms=1148383 favorites=1
+12-21 21:26:05.774  8233  8246 I TuneScapeSettingsProbe: action=restore theme=last_signal system_dark=false pid=8233 uptime_ms=1154566 favorites=1
+12-21 21:26:12.150  8304  8317 I TuneScapeSettingsProbe: action=seed theme=odyssey system_dark=false pid=8304 uptime_ms=1160941 favorites=1
+12-21 21:26:17.470  8374  8387 I TuneScapeSettingsProbe: action=restore theme=odyssey system_dark=false pid=8374 uptime_ms=1166261 favorites=1
+12-21 21:26:23.609  8448  8461 I TuneScapeSettingsProbe: action=seed theme=phosphor system_dark=false pid=8448 uptime_ms=1172400 favorites=1
+12-21 21:26:28.869  8517  8530 I TuneScapeSettingsProbe: action=restore theme=phosphor system_dark=false pid=8517 uptime_ms=1177660 favorites=1
+12-21 21:26:34.905  8591  8605 I TuneScapeSettingsProbe: action=seed theme=amber system_dark=false pid=8591 uptime_ms=1183696 favorites=1
+12-21 21:26:40.302  8658  8671 I TuneScapeSettingsProbe: action=restore theme=amber system_dark=false pid=8658 uptime_ms=1189093 favorites=1

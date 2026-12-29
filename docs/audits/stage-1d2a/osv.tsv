@@ -1,0 +1,9 @@
+Coordinate	Published advisory matches
+com.google.errorprone:error_prone_annotations:2.50.0	none
+com.google.guava:failureaccess:1.0.3	none
+com.google.guava:guava:33.7.2-jre	none
+com.google.j2objc:j2objc-annotations:3.1	none
+org.checkerframework:checker-qual:2.5.8	none
+org.jspecify:jspecify:1.0.1	none
+com.google.guava:guava:33.4.0-jre	GHSA-xxph-c9ww-hj94
+com.google.guava:guava:33.7.2-android	none

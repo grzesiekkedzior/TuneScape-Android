@@ -1,0 +1,3 @@
+Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases	Emulator configuration
+1	FAILED	3m 24s	91	1	0	5	countrySelectionAndLocalSearchDisplayMatchingFixtureRows	AVD TuneScape_Stage1F4 (rebooted, isolated) | API 37, 1095x2190, 480 dpi, 4 emulator cores, portrait | Window, transition and animator scales 0 | Standard test selection, public and visual export opt-ins disabled | No other builds during instrumentation
+2	SUCCESSFUL	3m 18s	92	0	0	5	none	AVD TuneScape_Stage1F4 (rebooted, isolated) | API 37, 1095x2190, 480 dpi, 4 emulator cores, portrait | Window, transition and animator scales 0 | Standard test selection, public and visual export opt-ins disabled | No other builds during instrumentation

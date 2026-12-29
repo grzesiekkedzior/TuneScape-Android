@@ -1,0 +1,6 @@
+phase	selections	engines	active_streams	connections	rendered	catalog	artwork	storage_handles	pss_kib	fds	threads
+before	0	1	1	1	378	2	2	1	160695	207	49
+cycle-1	8	1	1	1	1056	2	2	1	159248	207	49
+cycle-2	16	1	1	1	1265	2	2	1	164975	204	49
+cycle-3	24	1	1	1	1485	2	2	1	161904	202	50
+after	24	1	1	1	1573	2	2	1	159179	190	50

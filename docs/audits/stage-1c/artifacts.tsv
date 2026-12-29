@@ -1,0 +1,9 @@
+Artifact	Bytes	SHA-256	Maven Central sidecar	Publisher URL
+mockwebserver3-5.5.1.jar	71298	0a93a4882bd8a7c5c707146d143cb73e7acb29a20f5f75a9767400d19368421c	SHA1	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver3/5.5.1/mockwebserver3-5.5.1.jar
+mockwebserver3-5.5.1-sources.jar	27749	78dd785fb27a437e43c7b3eeedc2519f02872eb48803c1ee533f9d4933baf2d6	SHA1	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver3/5.5.1/mockwebserver3-5.5.1-sources.jar
+mockwebserver3-5.5.1.pom	1882	c37e2d3701e917d929d969e65850c414d95f981bdf0d1c5ed05475ccec1cd146	SHA1	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver3/5.5.1/mockwebserver3-5.5.1.pom
+mockwebserver3-5.5.1.module	3647	d3e9eb16c3205ee73e7239d51f0323112d9605fe47777e3730517ca53aad1a42	SHA1	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver3/5.5.1/mockwebserver3-5.5.1.module
+okhttp-tls-5.5.1.jar	119675	d3b9a5ccc7849a06fd607214954eae907b316e45c02bfd27e77c0c57a8a5319e	SHA1	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-tls/5.5.1/okhttp-tls-5.5.1.jar
+okhttp-tls-5.5.1-sources.jar	38811	3f2bf7a43f414d3e535de00bd84f12db668168468591f464f226e42d6b814c73	SHA1	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-tls/5.5.1/okhttp-tls-5.5.1-sources.jar
+okhttp-tls-5.5.1.pom	2053	85fc3a7ef2d6e2d190fa504004ef5f42d2ff85a1169b135bc7470bf552b5a2eb	SHA1	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-tls/5.5.1/okhttp-tls-5.5.1.pom
+okhttp-tls-5.5.1.module	3774	6f676084352e9a028ade2e1e8601e51c64c302fa08322b010d93feec0a507368	SHA1	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-tls/5.5.1/okhttp-tls-5.5.1.module

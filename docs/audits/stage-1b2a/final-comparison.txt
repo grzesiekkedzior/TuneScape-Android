@@ -1,0 +1,6 @@
+Final comparison with the unchanged Gradle configuration.
+debugRuntimeClasspath MATCH (offline resolution exit 0)
+releaseRuntimeClasspath MATCH (offline resolution exit 0)
+debugUnitTestRuntimeClasspath MATCH (offline resolution exit 0)
+debugAndroidTestRuntimeClasspath MATCH (offline resolution exit 0)
+Selected attributes/variants MATCH (offline resolution exit 0)

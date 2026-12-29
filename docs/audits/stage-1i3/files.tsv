@@ -1,0 +1,52 @@
+Status	File	Screenshot SHA-256
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/PlaybackTestRunner.kt	
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkMaintenanceAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsStorageAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/CatalogPlaybackAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/ThemeAndroidTest.kt	
+Added	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/ArtworkSettingsAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverPopularAndroidTest.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/TuneScapeApplication.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkDiskCache.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkRequests.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/artwork/StationArtworkStore.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsRepository.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/data/settings/SharedPreferencesSettingsStorage.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/model/AppSettings.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationLogo.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt	
+Added	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/settings/ArtworkSettings.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/settings/SettingsScreen.kt	
+Modified	app/src/main/res/values/ui_strings.xml	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/data/artwork/ArtworkRequestsTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/data/settings/SettingsRepositoryTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/theme/ThemePalettesTest.kt	
+Modified	docs/ARCHITECTURE.md	
+Added	docs/audits/stage-1i3/README.md	
+Added	docs/audits/stage-1i3/android-tests.tsv	
+Added	docs/audits/stage-1i3/build.tsv	
+Added	docs/audits/stage-1i3/dependency-graphs.tsv	
+Added	docs/audits/stage-1i3/files.tsv	
+Added	docs/audits/stage-1i3/lint.tsv	
+Added	docs/audits/stage-1i3/manual-verification.md	
+Added	docs/audits/stage-1i3/merged-manifests.tsv	
+Added	docs/audits/stage-1i3/package-sizes.tsv	
+Added	docs/audits/stage-1i3/regression-attempts.tsv	
+Added	docs/audits/stage-1i3/resources.tsv	
+Added	docs/audits/stage-1i3/runtime-verification.tsv	
+Added	docs/audits/stage-1i3/screenshots/artwork-clear-confirmation.png	1beb57e1d1ded561b49f8ea4743041375254d2b9cc25b3937a6e047d6090964e
+Added	docs/audits/stage-1i3/screenshots/artwork-clear-failure.png	76eb8ed5e74b2e259097d5b663eba81c47e82edbf511d9becd4c680911014bc6
+Added	docs/audits/stage-1i3/screenshots/artwork-cleared-empty.png	22ab28221cf2e0acbb0b99448df8775ed05816c1bebc9e55ebc12fbb53c7913e
+Added	docs/audits/stage-1i3/screenshots/artwork-disabled-favorites-and-mini.png	d21b5f278339d08ff6599cb0470bbb2ce97d3a495cff0668c244d79889827d0e
+Added	docs/audits/stage-1i3/screenshots/artwork-disabled-now-playing.png	968925ac72f4b468e00e2e5ea5e5d371d9218978e7f2afa4470bb69e9d039296
+Added	docs/audits/stage-1i3/screenshots/artwork-disabled.png	0f04b31edd5992d5676de39e6538c012b6f2c5062f78fc85fd4bf5353a353853
+Added	docs/audits/stage-1i3/screenshots/artwork-enabled-populated.png	9b3ebd9c3a65b3d37abee1398ee033d105952656ccc8cc01bb55956713c46880
+Added	docs/audits/stage-1i3/screenshots/artwork-ivory.png	c23c3e45cc025dc4f2a3fe81167f96538141481b4b8d398e26d30948653b4b20
+Added	docs/audits/stage-1i3/screenshots/artwork-landscape.png	de2c74dddfc59c1bbcfb4301fb4d57f6c72971af14ae2239f7f78a3e80b0fea3
+Added	docs/audits/stage-1i3/screenshots/artwork-large-font.png	f667b0b7bcbc023e18db37805c6ed5b7aa6713dea1fb8cbc68cc30b8cc3809bd
+Added	docs/audits/stage-1i3/screenshots/artwork-maintenance-in-progress.png	e9036cb50fe44d31557604a7aa90f50861a58a366040569491f9f9f8ffe1ad55
+Added	docs/audits/stage-1i3/screenshots/station-list-logos.png	bbe686ef3a9452886098ae8db2265c174e27f5814446dfbaa0f5816b154a6502
+Added	docs/audits/stage-1i3/screenshots/station-list-placeholders.png	2f6bae4dcfcb4647e2a3c9d9df543ed225780c5c6098a6a35fec063dc3c2cf94
+Added	docs/audits/stage-1i3/test-counts.tsv	
+Added	docs/stages/STAGE-1I.3.md	

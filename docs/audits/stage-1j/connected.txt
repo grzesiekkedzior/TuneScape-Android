@@ -1,0 +1,5 @@
+> Task :app:connectedDebugAndroidTest
+Running tests on devices: Medium_Phone_API_37.0(AVD) - 17
+BUILD SUCCESSFUL in 13m 45s
+assumption 21
+pass 205

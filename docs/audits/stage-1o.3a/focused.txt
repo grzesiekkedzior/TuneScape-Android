@@ -1,0 +1,39 @@
+ArtworkAndroidTest.log
+Time: 0.016
+1) initializationError(io.github.grzesiekkedzior.tunescape.ui.ArtworkAndroidTest)
+Tests run: 1,  Failures: 1
+CatalogPlaybackAndroidTest.log
+Time: 33.68
+OK (1 test)
+DiscoverArtworkAndroidTest.log
+Time: 12.99
+OK (2 tests)
+DiscoverSearchAndroidTest.log
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timed out waiting for the search UI
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:329)
+	at io.github.grzesiekkedzior.tunescape.ui.DiscoverSearchAndroidTest.separatesEmptyFromFailureAndRetryRecoversTheCurrentQuery$lambda$0(DiscoverSearchAndroidTest.kt:117)
+	at io.github.grzesiekkedzior.tunescape.ui.SearchUiDriver.await(DiscoverSearchAndroidTest.kt:329)
+	at io.github.grzesiekkedzior.tunescape.ui.DiscoverSearchAndroidTest.separatesEmptyFromFailureAndRetryRecoversTheCurrentQuery$lambda$0(DiscoverSearchAndroidTest.kt:117)
+Time: 28.217
+1) separatesEmptyFromFailureAndRetryRecoversTheCurrentQuery(io.github.grzesiekkedzior.tunescape.ui.DiscoverSearchAndroidTest)
+ArtworkAndroidTest-second.log
+Time: 5.849
+OK (6 tests)
+DiscoverSearchAndroidTest-second.log
+Time: 18.377
+OK (4 tests)
+search-1.log
+Time: 4.562
+OK (1 test)
+search-2.log
+Time: 4.585
+OK (1 test)
+search-3.log
+Time: 4.627
+OK (1 test)
+search-class.log
+Time: 18.598
+OK (4 tests)
+adaptive.log
+Time: 41.67
+OK (1 test)

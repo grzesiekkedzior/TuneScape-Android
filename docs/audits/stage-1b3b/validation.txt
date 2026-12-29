@@ -1,0 +1,47 @@
+Stage 1B.3B build and JUnit results
+Baseline: 990a95959936dbbbf4c236834e9856ad53a45401, feature/architecture-foundation.
+Toolchain: Temurin 25.0.5.1+2, Gradle Wrapper 9.9.3, AGP 9.5.3, D8/R8 9.5.29.
+Kotlin and Compose compiler 2.4.21, Compose BOM 2026.02.01, JVM targets 11.
+Android SDK: min 24, compile 37, target 37.
+Each listed Gradle command used --no-build-cache. The second build started
+with --offline clean, and all its subsequent commands also used --offline.
+
+Task                         Online exit  Clean offline exit
+clean                        0            0
+assembleDebug                0            0
+testDebugUnitTest            0            0
+lintDebug                    0            0
+assembleRelease              0            0
+bundleRelease                0            0
+connectedDebugAndroidTest    0            not run
+
+JVM JUnit XML                Tests  Failures  Errors  Skips
+Existing suites                 49         0       0      0
+Shared parser corpus            15         0       0      0
+Reader and cancellation          5         0       0      0
+Remote data source               9         0       0      0
+Total online                    78         0       0      0
+Total clean offline             78         0       0      0
+
+API 37 instrumentation XML  Tests  Failures  Errors  Skips
+Existing app context             1         0       0      0
+Shared parser corpus            15         0       0      0
+Total                           16         0       0      0
+
+Lint warning ID                 Baseline online   Final online   Final offline
+CheckResult                                   0              3               3
+GradleDependency                              6              6               3
+NewerVersionAvailable                         2              2               0
+ObsoleteLintCustomCheck                       1              1               1
+RedundantLabel                                1              1               1
+UnusedResources                               7              7               7
+Total warnings                               17             20              15
+Total errors                                  0              0               0
+The new CheckResult findings mark intentional consumption of discarded JSON
+tokens through nextName, nextString and nextBoolean. No suppressions were added.
+
+Both online and offline assembleRelease logs show :app:minifyReleaseWithR8
+executed. The mapping header records compiler R8, version 9.5.29, min_api 24.
+The debug APK, unsigned release APK and release AAB matched by SHA-256 online
+and offline on this host. API 24 runtime and an independent F-Droid build
+remain unverified. The optional live probe was not run.

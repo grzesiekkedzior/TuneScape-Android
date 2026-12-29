@@ -1,0 +1,20 @@
+Post-validation emulator settings
+animator_duration_scale=null
+window_animation_scale=1.0
+transition_animation_scale=1.0
+lock_disabled=true
+font_scale=1.0
+Physical size: 1080x2400
+Physical density: 420
+lock 0
+[ ] com.android.internal.display.cutout.emulation.corner
+[ ] com.android.internal.display.cutout.emulation.double
+[ ] com.android.internal.display.cutout.emulation.hole
+[ ] com.android.internal.display.cutout.emulation.tall
+[ ] com.android.internal.systemui.navbar.threebutton
+[ ] com.android.internal.systemui.navbar.twobutton
+[ ] com.android.internal.display.cutout.emulation.emu01
+[ ] com.android.internal.display.cutout.emulation.waterfall
+[ ] com.android.internal.systemui.navbar.transparent
+[x] com.android.internal.systemui.navbar.gestural
+Emulator shut down after validation.

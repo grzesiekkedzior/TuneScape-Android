@@ -1,0 +1,8 @@
+API	Runtime or image	Boundary	Runtime status	Requirement
+24	No image or device attached	Minimum SDK, legacy media keys, BitmapFactory	NOT RUN	Approved API 24 system image for a locally supported ABI or an API 24 physical device
+27	No image or device attached	Last BitmapFactory release in the supported range and legacy media keys	NOT RUN	Approved API 27 system image for a locally supported ABI or an API 27 physical device
+28	No image or device attached	First ImageDecoder release and framework media trust	NOT RUN	Approved API 28 system image for a locally supported ABI or an API 28 physical device
+33	No image or device attached	Media-session notification behavior	NOT RUN	Approved API 33 system image for a locally supported ABI or an API 33 physical device
+34–36	No image or device attached	Modern media foreground-service and audio-focus policy	NOT RUN	Approved API 34 or later representative system image or physical device
+37	TuneScape_Stage1F4, Google Play x86_64 image revision 7	Primary runtime, ImageDecoder, notification and foreground service	PASS for recorded startup, playback, cache and Android regression checks	Installed disposable AVD; emulated screen-off coverage
+Physical	No physical device or accessory attached	Audio routes, Bluetooth, unplugged Doze, hardware suspend, Wi-Fi and cellular	PENDING OWNER	ADB-authorized physical Android device, wired and Bluetooth audio accessories and applicable connectivity

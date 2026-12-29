@@ -1,0 +1,37 @@
+Mode	Package	DEX or native marker	Count
+online	Debug APK	PlaybackSessionService;	1
+online	Debug APK	ExoPlayerPlaybackEngine;	1
+online	Debug APK	MediaSessionService;	2
+online	Debug APK	com/google/android/gms/	0
+online	Debug APK	native shared libraries	4
+online	Debug APK	test runner, server or fixture markers	0
+offline	Debug APK	PlaybackSessionService;	1
+offline	Debug APK	ExoPlayerPlaybackEngine;	1
+offline	Debug APK	MediaSessionService;	2
+offline	Debug APK	com/google/android/gms/	0
+offline	Debug APK	native shared libraries	4
+offline	Debug APK	test runner, server or fixture markers	0
+online	Unsigned release APK	PlaybackSessionService;	1
+online	Unsigned release APK	ExoPlayerPlaybackEngine;	1
+online	Unsigned release APK	MediaSessionService;	1
+online	Unsigned release APK	com/google/android/gms/	0
+online	Unsigned release APK	native shared libraries	4
+online	Unsigned release APK	test runner, server or fixture markers	0
+offline	Unsigned release APK	PlaybackSessionService;	1
+offline	Unsigned release APK	ExoPlayerPlaybackEngine;	1
+offline	Unsigned release APK	MediaSessionService;	1
+offline	Unsigned release APK	com/google/android/gms/	0
+offline	Unsigned release APK	native shared libraries	4
+offline	Unsigned release APK	test runner, server or fixture markers	0
+online	Release AAB	PlaybackSessionService;	1
+online	Release AAB	ExoPlayerPlaybackEngine;	1
+online	Release AAB	MediaSessionService;	1
+online	Release AAB	com/google/android/gms/	0
+online	Release AAB	native shared libraries	4
+online	Release AAB	test runner, server or fixture markers	0
+offline	Release AAB	PlaybackSessionService;	1
+offline	Release AAB	ExoPlayerPlaybackEngine;	1
+offline	Release AAB	MediaSessionService;	1
+offline	Release AAB	com/google/android/gms/	0
+offline	Release AAB	native shared libraries	4
+offline	Release AAB	test runner, server or fixture markers	0

@@ -1,0 +1,17 @@
+theme	mode	path	artwork	runs	moved	frames	jank	jank_pct	p50_us	p95_us	p99_us	row_commits	ui_us	dropped
+dark	button	turn	disabled	3	3	125	64	51.2	50110	67921	69411	51	1128953	0
+dark	button	vertical	disabled	3	3	98	67	68.37	38330	68979	84582	39	883706	0
+dark	button	turn	enabled	3	3	116	62	53.45	37370	68322	68519	59	719805	0
+dark	button	vertical	enabled	3	3	135	56	41.48	46493	68803	85468	74	1097862	0
+dark	whole	turn	disabled	3	3	145	64	44.14	50765	69124	81192	48	1133610	0
+dark	whole	vertical	disabled	3	3	137	62	45.26	50919	69572	118689	43	1052354	0
+dark	whole	turn	enabled	3	3	116	72	62.07	56952	134679	336936	67	1093637	0
+dark	whole	vertical	enabled	3	3	128	81	63.28	42238	118235	145024	50	1067717	0
+last_signal	button	turn	disabled	3	3	96	74	77.08	51821	101214	105942	39	887808	0
+last_signal	button	vertical	disabled	3	3	90	77	85.56	53093	135813	252172	39	1171314	0
+last_signal	button	turn	enabled	3	3	105	81	77.14	52799	118246	121157	59	748834	0
+last_signal	button	vertical	enabled	3	3	102	81	79.41	51016	84521	84883	51	652546	0
+last_signal	whole	turn	disabled	3	3	120	83	69.17	51907	101897	118364	39	887721	0
+last_signal	whole	vertical	disabled	3	3	115	88	76.52	67531	127893	143147	38	947983	0
+last_signal	whole	turn	enabled	3	3	116	89	76.72	55944	118207	132219	51	982683	0
+last_signal	whole	vertical	enabled	3	3	110	87	79.09	62576	185086	271608	51	1044519	0

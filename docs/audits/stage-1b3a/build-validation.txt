@@ -1,0 +1,32 @@
+Isolated application build, all six commands with --no-build-cache.
+The original application files and production dependency configuration were untouched.
+The diagnostic greeting called JsonReader on a fixed local string; the visible greeting stayed the same.
+assembleDebug: BUILD SUCCESSFUL in 36s
+testDebugUnitTest: BUILD SUCCESSFUL in 7s
+lintDebug: BUILD SUCCESSFUL in 11s
+assembleRelease: BUILD SUCCESSFUL in 1m 16s
+  :app:minifyReleaseWithR8 executed.
+bundleRelease: BUILD SUCCESSFUL in 8s
+connectedDebugAndroidTest: BUILD SUCCESSFUL in 24s
+
+Test XML suites:
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserApiClientTest 27 passed.
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserServerDiscoveryTest 11 passed.
+io.github.grzesiekkedzior.tunescape.data.remote.RetryAfterTest 3 passed.
+io.github.grzesiekkedzior.tunescape.ExampleUnitTest 1 passed.
+io.github.grzesiekkedzior.tunescape.model.CountryTest 2 passed.
+io.github.grzesiekkedzior.tunescape.model.RadioStationTest 5 passed.
+io.github.grzesiekkedzior.tunescape.StrictGsonIsolationTest 1 passed.
+io.github.grzesiekkedzior.tunescape.ExampleInstrumentedTest.useAppContext passed on API 37.
+io.github.grzesiekkedzior.tunescape.StrictGsonIsolationTest.executesSyntheticCorpus passed on API 37.
+
+Lint: 0 errors, 17 warnings.
+Both diagnostic tests ran the same corpus and verified all 126 assertions.
+Java/Kotlin JVM target 11 and SDK 24/37/37. API 24 runtime unavailable.
+OBS daemon=25.0.5.1+2-LTS vendor=Eclipse Adoptium gradle=9.9.3 remote=null task-cache=false
+R8 mapping version: 9.5.29 (min API 24).
+
+Package	Bytes	SHA-256	Packaged Gson descriptor	Reachability probe marker
+app-debug.apk	12642242	428abe4428a2c2ed809cd83239345ad61f84b9d705df058a8ae8fd0a5d407909	True	True
+app-release-unsigned.apk	1538907	7d2bcb9a62906739a5133e6949fa6ecc7fe3b27490d02a8947321cf904f09e98	True	True
+app-release.aab	2628222	51fac6c55807da2081ab83068cd800f7c571a08d09b019d158f89c0441194ef8	True	True

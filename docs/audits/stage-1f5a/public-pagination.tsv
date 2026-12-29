@@ -1,0 +1,16 @@
+attempt	query	offset	limit	mirrors	attempts	status	tls	body_bytes	raw	mapped	rejected	duplicates	next	repository_ms	visible	retained	cross_duplicates	request_to_visible_ms	error	result
+public-1	popular	0	50	de1.api.radio-browser.info	1	200	TLSv1.3	60731	50	50	0	0	50	2291	content	50		2542		
+public-1	popular	50	50	de1.api.radio-browser.info	1	200	TLSv1.3	59757	50	50	0	0	100	422	appended	100	0	6712		
+public-1	search:jazz	0	50	de1.api.radio-browser.info	1	200	TLSv1.3	60914	50	50	0	0	50	281	content	50		867		
+public-1	search:jazz	50	50	de1.api.radio-browser.info	1	502	TLSv1.3	0						141					RadioBrowserNetworkException	
+public-1	country:AL	0	50	de1.api.radio-browser.info	1	200	TLSv1.3	56330	50	50	0	0	50	447	content	50		570		
+public-1	country:AL	50	50	de1.api.radio-browser.info	1	200	TLSv1.3	55082	50	50	0	0	100	462	appended	100	0	1708		
+public-1	tag:rock	0	50	de1.api.radio-browser.info	1	200	TLSv1.3	64571	50	50	0	0	50	333	content	50		553		
+public-1	tag:rock	50	50	de1.api.radio-browser.info	1	200	TLSv1.3	64198	50	50	0	0	100	585	appended	100	0	3857		
+public-2	popular	0																		cancelled
+public-2	search:jazz	0	50	de1.api.radio-browser.info	1	503	TLSv1.3	0						693					RadioBrowserNetworkException	
+public-3	popular	0																		cancelled
+public-3	search:radio	0	50	de1.api.radio-browser.info	1	502	TLSv1.3	0						803					RadioBrowserNetworkException	
+public-4	popular	0																		cancelled
+public-4	search:radio	0	50	de1.api.radio-browser.info	1	200	TLSv1.3	76885	50	46	4	0	50	4667	content	46		4854		
+public-4	search:radio	50	50	de1.api.radio-browser.info	1	200	TLSv1.3	83254	50	50	0	0	100	3564	appended	96	0	8907		

@@ -1,0 +1,20 @@
+Apache-2.0
+AndroidX and Compose — The Android Open Source Project and contributors
+Media3 Common includes Sonic Library — Copyright (C) 2010 Bill Cox, Sonic Library
+Gson — Google Inc., The Android Open Source Project and Gson authors
+Error Prone — The Error Prone Authors
+Guava and FailureAccess — The Guava Authors. Copyright 2011 Google Inc. All Rights Reserved.
+JSpecify — Copyright 2018-2020 The JSpecify Authors. Copyright 2022 The JSpecify Authors.
+Kotlin, Annotations, Coroutines and Serialization — JetBrains s.r.o. and contributors
+OkHttp and Okio — Square, Inc., Block, Inc., OkHttp and Okio authors and contributors
+
+Public Suffix List · MPL-2.0
+https://raw.githubusercontent.com/lysine-dev/okhttp/parent-5.5.1/okhttp/src/jvmTest/resources/okhttp3/internal/publicsuffix/public_suffix_list.dat
+
+Black Ops One · SIL OFL 1.1
+Sorkin Type Co (2011–2012). Reserved names “Black Ops” and “Black Ops One”.
+
+Orbitron Medium and Bold · SIL OFL 1.1
+Copyright 2018 The Orbitron Project Authors. Reserved name “Orbitron”.
+
+VT323 · SIL OFL 1.1

@@ -1,0 +1,9 @@
+revision	mode	path	runs	moved	frames	jank	jank_pct	p50_us	p95_us	p99_us	row_commits	ui_us	dropped
+baseline	button	turn	3	3	105	70	66.67	41162	68877	84708	42	873697	0
+baseline	button	vertical	3	3	102	72	70.59	50719	70472	84946	45	1176383	0
+baseline	whole	turn	3	3	110	71	64.55	42342	67480	68683	44	743871	0
+baseline	whole	vertical	3	3	114	73	64.04	47721	68506	118568	45	853551	0
+updated	button	turn	3	3	107	69	64.49	39004	68349	69096	42	795252	0
+updated	button	vertical	3	3	113	72	63.72	51506	84759	100732	53	1420120	0
+updated	whole	turn	3	3	131	67	51.15	48834	68446	71797	51	897197	0
+updated	whole	vertical	3	3	133	62	46.62	51133	69840	117897	55	1105745	0

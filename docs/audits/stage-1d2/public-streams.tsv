@@ -1,0 +1,3 @@
+Initial scheme	Playback scheme	Port category	Outcome	Duration ms	Format	Failure	Independent renderer event and positive buffer count	ICY	Stop closed
+http	http	default	played	2457	mp3	none	false	true	true
+https	https	default	played	2240	mp3	none	false	true	true

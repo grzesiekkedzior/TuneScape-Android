@@ -1,0 +1,8 @@
+Merged main manifest digests, byte-compared with the Stage 1B.3A production baseline.
+debug SHA-256 eee2bc996873dae8557fbaf581230acd13f8c9a5577fb3b40efad9584b412201
+  permissions android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Startup metadata androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer, okhttp3.internal.platform.PlatformInitializer
+release SHA-256 e84cb9a183e3d1e522151c54bff67941e6719c21dada5be2e6d7175861892792
+  permissions android.permission.INTERNET, io.github.grzesiekkedzior.tunescape.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  Startup metadata androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer, okhttp3.internal.platform.PlatformInitializer
+Identical manifest: same components, authorities, exports and policies.

@@ -1,0 +1,14 @@
+Mode	Task	Gradle result	Duration
+online	assembleDebug	SUCCESSFUL	33s
+online	assembleRelease	SUCCESSFUL	1m 47s
+online	bundleRelease	SUCCESSFUL	8s
+online	clean	SUCCESSFUL	4s
+online	connectedDebugAndroidTest	SUCCESSFUL	3m 54s
+online	lintDebug	SUCCESSFUL	1m 12s
+online	testDebugUnitTest	SUCCESSFUL	40s
+offline	assembleDebug	SUCCESSFUL	45s
+offline	assembleRelease	SUCCESSFUL	1m 40s
+offline	bundleRelease	SUCCESSFUL	13s
+offline	clean	SUCCESSFUL	6s
+offline	lintDebug	SUCCESSFUL	1m 13s
+offline	testDebugUnitTest	SUCCESSFUL	52s

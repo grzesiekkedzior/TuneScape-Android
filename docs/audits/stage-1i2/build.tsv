@@ -1,0 +1,31 @@
+Source	Mode	Task	Exit	Seconds
+Stage 1I.1A	offline	clean	0	13
+Stage 1I.1A	offline	assembleDebug	0	36
+Stage 1I.1A	offline	testDebugUnitTest	0	36
+Stage 1I.1A	offline	lintDebug	0	25
+Stage 1I.1A	offline	assembleRelease	0	80
+Stage 1I.1A	offline	bundleRelease	0	11
+Stage 1I.1A	online	clean	0	13
+Stage 1I.1A	online	assembleDebug	0	29
+Stage 1I.1A	online	testDebugUnitTest	0	37
+Stage 1I.1A	online	lintDebug	0	69
+Stage 1I.1A	online	assembleRelease	0	91
+Stage 1I.1A	online	bundleRelease	0	11
+Stage 1I.1A	online	assembleDebugAndroidTest	0	36
+Stage 1I.1A	online	auditResolved	0	15
+Stage 1I.2	offline	clean	0	13
+Stage 1I.2	offline	assembleDebug	0	27
+Stage 1I.2	offline	testDebugUnitTest	0	39
+Stage 1I.2	offline	lintDebug	0	65
+Stage 1I.2	offline	assembleRelease	0	109
+Stage 1I.2	offline	bundleRelease	0	15
+Stage 1I.2	online	clean	0	15
+Stage 1I.2	online	assembleDebug	0	39
+Stage 1I.2	online	testDebugUnitTest	0	39
+Stage 1I.2	online	lintDebug	0	66
+Stage 1I.2	online	assembleRelease	0	110
+Stage 1I.2	online	bundleRelease	0	9
+Stage 1I.2	online	assembleDebugAndroidTest	0	36
+Stage 1I.2	online	auditResolved	0	14
+Stage 1I.2	offline	testDebugUnitTest (final inventory)	0	30
+Stage 1I.2	online	testDebugUnitTest (final inventory)	0	27

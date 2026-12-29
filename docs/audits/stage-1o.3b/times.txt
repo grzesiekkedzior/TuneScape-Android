@@ -1,0 +1,7 @@
+assembleDebug 0 4.077009
+testDebugUnitTest 0 3.6124981
+lintDebug 0 3.608831
+assembleRelease 0 3.7064049
+assembleDebugAndroidTest 0 4.3323271
+repeat 0 157.7996892
+connectedDebugAndroidTest 0 1452.6388325

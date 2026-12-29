@@ -1,0 +1,10 @@
+Original R8 class	Mapped class	Release APK DEX	Release AAB DEX
+androidx.media3.datasource.okhttp.OkHttpDataSource	androidx.media3.datasource.okhttp.a	present	present
+androidx.media3.exoplayer.ExoPlayerImpl	androidx.media3.exoplayer.d	present	present
+androidx.media3.exoplayer.audio.MediaCodecAudioRenderer	q90	present	present
+androidx.media3.exoplayer.source.ProgressiveMediaPeriod	pn0	present	present
+androidx.media3.extractor.mp3.Mp3Extractor	androidx.media3.extractor.mp3.a	present	present
+androidx.media3.extractor.ts.AdtsExtractor	androidx.media3.extractor.ts.a	present	present
+io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine	io.github.grzesiekkedzior.tunescape.playback.ExoPlayerPlaybackEngine	present	present
+io.github.grzesiekkedzior.tunescape.playback.stream.StreamHttpClient	io.github.grzesiekkedzior.tunescape.playback.stream.StreamHttpClient	present	present
+com.google.common.net.InetAddresses	com.google.common.net.InetAddresses	present	present

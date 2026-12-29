@@ -1,0 +1,26 @@
+Base revision 875648c6e46adb75970fcbd03596f98036ce70ba
+Tracked edit list and additions, production 11, verification 8
+JVM accepted 308 offline 316 online 316
+JVM removed 0 new 8 online/offline mismatches 0
+Android baseline 222 runner 226
+Full Android runner output
+Time: 983.847
+
+OK (226 tests)
+
+
+INSTRUMENTATION_CODE: -1
+New JVM cases
+sleepExpiryDuringBufferingRejectsLateAudio
+sleepExpiryStopsCurrentStationAfterPauseAndCancelsRetry
+cancellationAndServiceTeardownInvalidateQueuedDelivery
+inactiveUntilStartedAndOnlySupportedIntervalsAreAccepted
+remainingRoundsUpAndLateWakeStopsOnce
+replacementAtExpiryGetsFullNewDuration
+sameTickReplacementRejectsObsoleteCallbackAtDeadline
+expiryRetiresPendingFavoriteAndBindingBeforeEitherCanPlay
+New Android cases
+browserPlaybackSharesPhoneDeadlineAndExplicitStopDisarmsIt
+sleepDeadlineStopsSharedSessionAfterRecreationAndActivityClose
+idleSettingsStartsReplacesAndCancelsServiceTimerAcrossRecreation
+settingsAndPlayerShareTimerControlsAndHideInactiveIndicator

@@ -1,0 +1,56 @@
+Run	Scope	Class	ClassLoader type	Code-source JAR	SHA-256
+candidate	agp	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+candidate	agp	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+candidate	app-script	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+candidate	app-script	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+candidate	compose	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+candidate	compose	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+candidate	foojay	com.google.common.collect.ImmutableList	n/a	not visible	n/a
+candidate	gradle	com.android.tools.r8.R8	n/a	not visible	n/a
+candidate	gradle	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+candidate	observed lint worker	com.android.tools.lint.LintCliClient	java.net.URLClassLoader	lint-32.5.3.jar	59ee09b4973e80d4e7e26eb80ae88521ca4f0288528a53b28d382e57759df508
+candidate	observed lint worker	com.android.tools.lint.client.api.JarFileIssueRegistry	java.net.URLClassLoader	lint-api-32.5.3.jar	6b6943f4f6321ad44eb634739f0a67e7991255394d748b4243b999735a29c529
+candidate	observed lint worker	com.google.common.collect.ImmutableList	java.net.URLClassLoader	guava-33.4.0-jre.jar	b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538
+candidate	observed lint worker	com.google.common.collect.MapMakerInternalMap	java.net.URLClassLoader	guava-33.4.0-jre.jar	b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538
+candidate	observed lint worker	org.jetbrains.kotlin.analysis.api.KaSession	java.net.URLClassLoader	kotlin-compiler-32.5.3.jar	5cd8d9d8076fa1b811c81b1704c2c5d70bb3d5b0819fe36b78c1d71a78ea8883
+candidate	observed task class	androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry	com.intellij.util.lang.UrlClassLoader	not provided by loader	n/a
+candidate	observed task class	com.android.tools.r8.D8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+candidate	observed task class	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+candidate	root-script	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+candidate	root-script	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+lint-probe	agp	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-probe	agp	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.4.0-jre.jar	b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538
+lint-probe	app-script	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-probe	app-script	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.4.0-jre.jar	b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538
+lint-probe	compose	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-probe	compose	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.4.0-jre.jar	b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538
+lint-probe	foojay	com.google.common.collect.ImmutableList	n/a	not visible	n/a
+lint-probe	gradle	com.android.tools.r8.R8	n/a	not visible	n/a
+lint-probe	gradle	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+lint-probe	observed lint worker	com.android.tools.lint.LintCliClient	java.net.URLClassLoader	lint-32.5.3.jar	59ee09b4973e80d4e7e26eb80ae88521ca4f0288528a53b28d382e57759df508
+lint-probe	observed lint worker	com.android.tools.lint.client.api.JarFileIssueRegistry	java.net.URLClassLoader	lint-api-32.5.3.jar	6b6943f4f6321ad44eb634739f0a67e7991255394d748b4243b999735a29c529
+lint-probe	observed lint worker	com.google.common.collect.ImmutableList	java.net.URLClassLoader	guava-33.4.0-jre.jar	b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538
+lint-probe	observed lint worker	com.google.common.collect.MapMakerInternalMap	java.net.URLClassLoader	guava-33.4.0-jre.jar	b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538
+lint-probe	observed lint worker	org.jetbrains.kotlin.analysis.api.KaSession	java.net.URLClassLoader	kotlin-compiler-32.5.3.jar	5cd8d9d8076fa1b811c81b1704c2c5d70bb3d5b0819fe36b78c1d71a78ea8883
+lint-probe	observed task class	androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry	com.intellij.util.lang.UrlClassLoader	not provided by loader	n/a
+lint-probe	observed task class	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-probe	root-script	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-probe	root-script	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.4.0-jre.jar	b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538
+lint-tool	agp	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-tool	agp	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+lint-tool	app-script	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-tool	app-script	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+lint-tool	compose	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-tool	compose	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+lint-tool	foojay	com.google.common.collect.ImmutableList	n/a	not visible	n/a
+lint-tool	gradle	com.android.tools.r8.R8	n/a	not visible	n/a
+lint-tool	gradle	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+lint-tool	observed lint worker	com.android.tools.lint.LintCliClient	java.net.URLClassLoader	lint-32.5.3.jar	59ee09b4973e80d4e7e26eb80ae88521ca4f0288528a53b28d382e57759df508
+lint-tool	observed lint worker	com.android.tools.lint.client.api.JarFileIssueRegistry	java.net.URLClassLoader	lint-api-32.5.3.jar	6b6943f4f6321ad44eb634739f0a67e7991255394d748b4243b999735a29c529
+lint-tool	observed lint worker	com.google.common.collect.ImmutableList	java.net.URLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+lint-tool	observed lint worker	com.google.common.collect.MapMakerInternalMap	java.net.URLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+lint-tool	observed lint worker	org.jetbrains.kotlin.analysis.api.KaSession	java.net.URLClassLoader	kotlin-compiler-32.5.3.jar	5cd8d9d8076fa1b811c81b1704c2c5d70bb3d5b0819fe36b78c1d71a78ea8883
+lint-tool	observed task class	androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry	com.intellij.util.lang.UrlClassLoader	not provided by loader	n/a
+lint-tool	observed task class	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-tool	root-script	com.android.tools.r8.R8	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	builder-9.5.3.jar	840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+lint-tool	root-script	com.google.common.collect.ImmutableList	org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader	guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c

@@ -1,0 +1,55 @@
+Run	Package	Marker	Count
+online	Debug APK	Lifecycle	269
+online	Debug APK	Media3 ExoPlayer	1365
+online	Debug APK	Catalog implementation	47
+online	Debug APK	Android Guava	2239
+online	Debug APK	Kotlin compiler	0
+online	Debug APK	JRE-only Guava marker	0
+online	Debug APK	Fixture, test server or agent classes	0
+online	Debug APK	Native shared libraries	4
+online	Debug APK	Native entry differences from baseline	0
+offline	Debug APK	Lifecycle	269
+offline	Debug APK	Media3 ExoPlayer	1365
+offline	Debug APK	Catalog implementation	47
+offline	Debug APK	Android Guava	2239
+offline	Debug APK	Kotlin compiler	0
+offline	Debug APK	JRE-only Guava marker	0
+offline	Debug APK	Fixture, test server or agent classes	0
+offline	Debug APK	Native shared libraries	4
+offline	Debug APK	Native entry differences from baseline	0
+online	Unsigned release APK	Lifecycle	8
+online	Unsigned release APK	Media3 ExoPlayer	37
+online	Unsigned release APK	Catalog implementation	47
+online	Unsigned release APK	Android Guava	2226
+online	Unsigned release APK	Kotlin compiler	0
+online	Unsigned release APK	JRE-only Guava marker	0
+online	Unsigned release APK	Fixture, test server or agent classes	0
+online	Unsigned release APK	Native shared libraries	4
+online	Unsigned release APK	Native entry differences from baseline	0
+offline	Unsigned release APK	Lifecycle	8
+offline	Unsigned release APK	Media3 ExoPlayer	37
+offline	Unsigned release APK	Catalog implementation	47
+offline	Unsigned release APK	Android Guava	2226
+offline	Unsigned release APK	Kotlin compiler	0
+offline	Unsigned release APK	JRE-only Guava marker	0
+offline	Unsigned release APK	Fixture, test server or agent classes	0
+offline	Unsigned release APK	Native shared libraries	4
+offline	Unsigned release APK	Native entry differences from baseline	0
+online	Release AAB	Lifecycle	8
+online	Release AAB	Media3 ExoPlayer	37
+online	Release AAB	Catalog implementation	47
+online	Release AAB	Android Guava	2226
+online	Release AAB	Kotlin compiler	0
+online	Release AAB	JRE-only Guava marker	0
+online	Release AAB	Fixture, test server or agent classes	0
+online	Release AAB	Native shared libraries	4
+online	Release AAB	Native entry differences from baseline	0
+offline	Release AAB	Lifecycle	8
+offline	Release AAB	Media3 ExoPlayer	37
+offline	Release AAB	Catalog implementation	47
+offline	Release AAB	Android Guava	2226
+offline	Release AAB	Kotlin compiler	0
+offline	Release AAB	JRE-only Guava marker	0
+offline	Release AAB	Fixture, test server or agent classes	0
+offline	Release AAB	Native shared libraries	4
+offline	Release AAB	Native entry differences from baseline	0

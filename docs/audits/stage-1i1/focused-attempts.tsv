@@ -1,0 +1,13 @@
+Run	Scope	Result	Elapsed	Pass	Fail	Skip	Observation
+first-build	Debug Kotlin compilation	FAILED	54s				Inline Color cannot be a Kotlin vararg. Replaced with a typed list.
+second-build	Debug assembly and JVM	SUCCESSFUL	54s				Compiled and passed the JVM cases.
+focused-build	Android test assembly	FAILED	14s				Two test catalog doubles initially omitted required repository operations.
+focused-2	Dedicated emulator	UNEXECUTED					Test APK assembled. The prior emulator was not running. Reopened the existing project-owned AVD.
+focused-3	Android instrumented	FAIL	46.749	1	3	0	The driver mismatched the joined Mini Player title and checked state. Search states passed.
+focused-4	Android instrumented	FAIL	0.3	0	4	0	The attempted Compose test rule invoked the pinned Espresso input injector, which could not initialize on API 37. The supported UiAutomation driver was restored.
+focused-5	Android instrumented	FAIL	32.831	1	3	0	Driver needed to identify the checked radio row, wait for the Search heart and use a retryable HTTP status.
+focused-6	Android instrumented	FAIL	58.291	0	4	0	Resource IDs alone were insufficient for the current Compose accessibility tree. The driver now also resolves row labels and bounds.
+focused-7	Android instrumented	FAIL	41.879	3	1	0	All three regular cases passed. The stress case initially used the wrong Close Now Playing label.
+focused-8	Android instrumented	FAIL	40.45	0	1	0	The stress driver needed to scroll Settings to Obsidian when the active Mini Player reduced the viewport.
+focused-9	Android instrumented	PASS	45.682	1	0	0	Completed 24 switches, stable engine and stream, StrictMode, and native capture export.
+cold-init	Previous startup StrictMode opt-in	PASS					App-attributed cold initialization probe succeeded.

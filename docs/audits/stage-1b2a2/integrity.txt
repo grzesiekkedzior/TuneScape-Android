@@ -1,0 +1,35 @@
+Stage 1B.2A.2 | Download and generator evidence | Windows x64
+
+Temurin JDK 25.0.5.1+2
+Official release: https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2
+Archive: https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip
+Published checksum: the same URL with .sha256.txt appended.
+Archive length: 141295462 bytes
+SHA-256 (release API digest, official sidecar and locally hashed ZIP all matched):
+849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b
+The verified ZIP was extracted into a dedicated user-local directory. No installer ran.
+release file: IMPLEMENTOR="Eclipse Adoptium", JAVA_RUNTIME_VERSION="25.0.5.1+2-LTS"
+release file: SOURCE=".:git:1513e3f76ff3", BUILD_SOURCE="git:8d9fd6fa96e5066571a13823b07c2934e5958d8b"
+legal/java.base/LICENSE SHA-256: 4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726
+The JDK contains GPL version 2, the Classpath Exception, the assembly exception and module-specific notices in legal/.
+
+Gradle binary distributions and Wrapper JARs
+Publisher index: https://gradle.org/release-checksums/
+Distribution URL pattern: https://services.gradle.org/distributions/gradle-VERSION-bin.zip
+Publisher SHA-256 sidecars: gradle-VERSION-bin.zip.sha256 and gradle-VERSION-wrapper.jar.sha256
+File / provenance                               Verified SHA-256
+9.6.0 baseline distribution ZIP                 bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01
+Baseline repository JAR (official 9.1.0 JAR)     76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3
+9.6.0 JAR generated in the first Wrapper pass   497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7
+9.9.3 candidate distribution ZIP                4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+9.9.3 JAR generated in the second Wrapper pass  621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8
+9.9.3 Gradle revision                           0dd6ee0b627383856db81ba6635c3fc6718160ce
+
+Generated files from the validated checkout (SHA-256 over the working-tree bytes)
+gradlew                         a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59
+gradlew.bat                     f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16
+gradle-wrapper.properties       e0e1ce118e9872fe4222e76770a810bddb951a3eb40631ba09e78c4a3dc95447
+
+Both distributions were fetched over HTTPS and hashed before use. The official 9.6.0 distribution generated the intermediate Wrapper. The checksum-pinned intermediate Wrapper fetched 9.9.3 and ran the Wrapper task again. Both passes used:
+wrapper --gradle-version 9.9.3 --distribution-type bin --gradle-distribution-sha256-sum 4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+Reviewed both generated launch scripts, executable Git mode for gradlew, the HTTPS distribution URL, pinned digest and URL validation. The seven transferred build files matched the isolated candidate byte for byte.

@@ -1,0 +1,21 @@
+Final connected Android regression
+Command: connectedDebugAndroidTest
+Gradle outcome: BUILD SUCCESSFUL, exit 0, 27m 53s
+XML cases: 205
+Regular passed: 187 (179 preserved, 8 new)
+Expected opt-in skips: 18 (16 preserved, 2 new)
+Failures: 0
+Errors: 0
+Full XML SHA-256: be14f1b1c70b322a3709f4f29cb120ba4c99a3a9bf1fd915e00413a3920c8e75
+Final Debug APK SHA-256: 50c6f1b09204b007dc464270b889a9e014a831f6fbb981aaed2b78e8b40600f2
+Final Android test APK SHA-256: d49ea213c81ab5cee6a6b4e29b547c41b0ebb87704d38a5caaf6966ad4c8cfae
+
+Two historical animated-loading UI-driver waits required temporary animator_duration_scale=0 on the emulator. The original null setting was restored immediately after each stalled case finished. See connected-infrastructure-recovery.txt for exact timestamps.
+
+Gradle removed test instrumentation after the full invocation. The first targeted follow-up attempt executed no cases. After reinstalling the byte-verified final APKs, the four cases overlapping those interventions were repeated individually at the original animator setting:
+PASS 4.556s DiscoverPopularAndroidTest.navigationCancelsPendingHttpsCallAndReturnStartsOneNewRequest
+PASS 3.861s DiscoverSearchAndroidTest.separatesEmptyFromFailureAndRetryRecoversTheCurrentQuery
+PASS 7.224s DiscoverSearchAndroidTest.rendersSearchWithKeyboardAndSharedArtworkThenRestoresPopularOnClear
+PASS 4.977s MiniPlayerAndroidTest.odysseyRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale
+
+These are separate results and do not replace the full connected invocation. No production code, existing assertions or test source changed during the final connected invocation or the normal-setting repetitions. The complete case inventory and separately executed opt-ins are recorded in android-results.tsv.

@@ -1,0 +1,186 @@
+Class	Case	Stage 1I.2C	Stage 1I.2D.1	Attempts
+io.github.grzesiekkedzior.tunescape.ExampleInstrumentedTest	useAppContext	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkAndroidTest	boundsDiskEvictsLeastRecentlyReadAndCleansInterruptedWrites	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkAndroidTest	decodesSupportedFormatsWithAlphaAndSafelySamplesTheThumbnail	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkAndroidTest	negativeCacheExpiresAndConcurrentLoadsOfOtherKeysRemainUsable	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkAndroidTest	rejectsInvalidUnsupportedTruncatedOversizedAndMislabeledContent	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkAndroidTest	repeatedHttpsArtworkLoadsReleaseSlotsAndKeepDecodedAndDiskReuseBounded	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkAndroidTest	usesMemoryThenDiskAcrossStoresAndRevalidatesCorruptedOrExpiredEntries	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkMaintenanceAndroidTest	boundedCandidateAndMaintenanceStressMakesNoArtworkRequestsWhileDisabled	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkMaintenanceAndroidTest	clearSerializesWithAtomicRenameAndRejectsAnInvalidatedReplacement	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkMaintenanceAndroidTest	clearingDuringDecodeRejectsLateBitmapAndKeepsTheDecoderPermit	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkMaintenanceAndroidTest	concurrentClearsShareOneMaintenanceAndUseTheLatestPreferenceAfterward	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkMaintenanceAndroidTest	disableAndClearRetireSharedDownloadsAndPreserveDiskUntilExplicitClear	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkMaintenanceAndroidTest	disablingDuringSecureDnsCancelsTheLookupAndNeverReachesPublication	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.artwork.ArtworkMaintenanceAndroidTest	measuresAndClearsOnlyOwnedFilesAndReportsAnUnsafeEntry	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesStorageAndroidTest	concurrentInsertsAndAnIdempotentAddEnforceTheRealCountLimit	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesStorageAndroidTest	concurrentInsertsEnforceTheRealPayloadLimitAndRemovalFreesSpace	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesStorageAndroidTest	corruptDatabaseIsPreservedAcrossFailedOpenAndRetry	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesStorageAndroidTest	openingReadingAndWritingFromMainHaveNoApplicationDiskViolations	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesStorageAndroidTest	persistsOrderingAndStableIdentityAcrossOpenAndKeepsSidecarsUnderNoBackup	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.favorites.FavoritesStorageAndroidTest	unsupportedSchemaAndMalformedStoredRowsSurviveReopen	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserMapperPlatformTest	acceptsDnsIpv4Ipv6AndInternationalizedHostsWithoutRewriting	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserMapperPlatformTest	constructsTheExistingDomainModelAndPreservesSignedUrlText	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserMapperPlatformTest	normalizesUnicodeTagsAndCodecIndependentlyOfDefaultLocale	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserMapperPlatformTest	rejectsMalformedUrlsWithoutRepairingTheAuthority	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserMapperPlatformTest	rejectsUnknownAndExceptionalCountryCodesWithoutRejectingTheStation	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserMapperPlatformTest	resolvesEnglishNamesAndUsesOneCountryPolicyForBothEndpoints	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.mapper.RadioBrowserMapperPlatformTest	usesTheOriginalUrlWhenTheResolvedUrlIsMissingOrInvalid	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketMainThreadTest	productionRepositoryCanCallLoopbackHttpsFromAndroidMain	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketPipelineTest	allOperationsUseProductionHttpsRequestsAndOnePersistentConnection	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketPipelineTest	cancelsAfterBodyStartsWithoutStoppingAnIndependentRequest	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketPipelineTest	enforcesDecodedGzipBoundsAndClosesEveryCall	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketPipelineTest	preservesValidEmptyPagesAndRejectsDecoderAndMappingFailuresWithoutRetry	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketPipelineTest	propagatesTerminalHttpStatusWithNoCookiesOrSecondaryRequest	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketPipelineTest	rejectsHostnameMismatchAndDoesNotTryAnotherMirror	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.CatalogSocketPipelineTest	rejectsUntrustedCertificateAndDoesNotTryAnotherMirror	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	acceptsValidUnknownValuesAndUnescapesKnownStrings	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	checksBothByteCapsAndValidatesLargeDiscardedStrings	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	enforcesDepthIncludingRootOnKnownUnknownAndDiscardedValues	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	exposesTheGsonNumericTokenBoundaryWithoutDoubleConversion	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	mapsCompleteDtosAndPreservesIncompleteRecords	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	preservesOrderAndUuidRepeatsWithConsistentBatchCounts	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	rejectsCoercionsAndKeepsFieldAlignmentForBothDtoTypes	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	rejectsEachDuplicateKnownFieldAndAcceptsUnknownRepeats	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	rejectsLiteralControlsInNamesAndValuesEvenWhenDiscarded	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	rejectsMalformedDelimitersEscapesAndIncompleteDocuments	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	rejectsMalformedScalarsInKnownAndUnknownFields	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	rejectsMalformedUtf8AndPreservesUnicodeAndBomPolicy	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	retainsLargeCollectionsWithinTheStationByteCap	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	validatesMalformedOccurrencesBeforeAndAfterRecordRejection	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.remote.RadioBrowserParserCorpusTest	validatesTheCompleteDocumentAndDistinguishesRootAndSizeFailure	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserRepositoryMainThreadTest	repositoryCanBeCalledFromMainAndDecodesOffMain	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserRepositoryPipelineTest	cancelsASuspendedRequestWithoutPublishingAResultOrRetrying	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserRepositoryPipelineTest	combinesDecoderAndMapperRejectionsWithoutBackfillingOrChangingOrder	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserRepositoryPipelineTest	distinguishesRejectedDecodedAndMappedBatchesWithoutAdditionalRequests	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserRepositoryPipelineTest	mapsCompleteUnicodeStationAndRetainsNormalizedTags	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserRepositoryPipelineTest	mapsCountryCatalogInSourceOrderIgnoringCounts	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserRepositoryPipelineTest	preservesGenuinelyEmptyResultsForBothEndpoints	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.repository.RadioBrowserRepositoryPipelineTest	rejectsMalformedUnknownValuesEvenAfterAValidRecordAndDoesNotRetry	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorageAndroidTest	artworkUsesNativeBooleanAndPreservesEarlierValuesEvenAfterRepairingAWrongType	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorageAndroidTest	bothPreferencesPersistInOneFileWithoutChangingUnrelatedValues	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorageAndroidTest	malformedXmlUsesSafeFallbackWithoutRewritingItDuringStartup	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorageAndroidTest	platformStorageCreatesPrivateFileAndReopensEveryId	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorageAndroidTest	processBoundaryProbeRestoresBothConfirmedSelections	skipped	skipped	first-connected-events=skipped, first-connected-xml=skipped, connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorageAndroidTest	productionActivityRestoresAndSavesWithoutSettingsDiskIoOnMain	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.data.settings.SettingsStorageAndroidTest	unsupportedDataIsPreservedUntilExplicitRepairAndOtherKeysSurvive	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	artworkMaintenanceKeepsLiveAudioMetadataSavedStationAndCatalogOwners	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	catalogHttpFailuresAndExplicitRetryLeaveTheActiveAudioConnectionAlone	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	explicitPlaySharesServiceStateAcrossCatalogMiniPlayerAndSystemControls	pass	pass	first-connected-xml=failure, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	nowPlayingShowsControlledLiveMetadataAndReturnsToTheOriginAfterStop	pass	pass	connected-events=pass, connected-xml=pass, player-recreation=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	paginationKeepsPlaybackAndStopRetiresAPendingStationSwitch	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	playbackSurvivesScrollingPastTheStationWindowAndEvictingTheSelectedRow	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	repeatedNowPlayingNavigationAndRecreationKeepOnePlaybackOwner	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	repeatedStationFlingsKeepProgressiveAndHlsAudioOnOneOwner	pass	pass	first-connected-events=pass, first-connected-xml=pass, connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	rowAndArtworkPlayWhileNestedHeartAndButtonOnlyGesturesStayIndependent	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	waveformMovesDuringPlaybackAndSettlesWithReducedMotionAndPause	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest	waveformsResumeAfterUnlockDuringContinuousPlayback	pass	pass	connected-events=pass, connected-xml=pass, waveforms-locked=pass
+io.github.grzesiekkedzior.tunescape.playback.FavoritesDeviceProbe	isolatedDurabilityResourcesAndPublicLifecycle	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.playback.FavoritesPlaybackAndroidTest	heartsShareCommittedStateAndSavedPlaybackSurvivesCatalogFailuresAndFavoriteRemoval	pass	pass	connected-events=pass, connected-xml=pass, favorites-active=pass
+io.github.grzesiekkedzior.tunescape.playback.FavoritesPlaybackAndroidTest	unavailableStorageShowsRetryAndKeepsTheCorruptFile	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	audioTsRenders	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	fragmentedMp4WithInitializationRenders	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	hlsChildRejectsPrivateDnsAnswerAndRedirectLoops	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	invalidManifestsAndUnsafeReferencesAreRejectedBeforeChildRequests	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	liveHlsUsesFinalBaseThenRefreshesAndResumes	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	masterSelectsDefaultAlternateAudioAndPlaysAcrossDiscontinuity	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	oversizedSegmentIsTerminal	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	rangedAudioChecksStatusAndContentRange	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	switchingToProgressiveCancelsPendingHlsSegment	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	traditionalNestedPlaylistsRejectCycleAndExcessDepth	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	traditionalPlaylistsChooseOneCandidateAndKeepSelectedStation	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.GuardedPlaylistAndroidTest	traditionalToHlsSharesTheExistingRetryAllowance	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	activityRecreationDuringBufferingKeepsTheInFlightStream	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	backgroundOwnershipAndPlatformTransportPreservePauseResumeStop	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	closingOneControllerRetainsItsLastSnapshotWhileAnotherReceivesStop	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	fiftyConnectionsAndFiftyCancellationsLeaveOneOwnerAndReleaseIt	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	incompleteSnapshotCannotBeInterpretedAsAuthoritativeIdle	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	pauseNotificationExpiresWhileAControllerRemainsBound	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	removingTaskAndTurningOffScreenKeepTheActiveService	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	repeatedBindAndCanceledConnectionLeaveNoPlaybackOwner	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	selectingWithMissingOrOversizedFieldsProducesNoFixtureCalls	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	serviceAllowlistAndPrivateDestinationPolicyHoldForMediaController	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	systemPlayPauseToggleWorksWithoutAnActivityController	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	systemStopDuringBufferingClosesTheStartedCall	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionAndroidTest	systemStopDuringConnectingCancelsThePendingResponse	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	contentRecognizesHlsWithoutFollowingIt	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	flacRendersOverChunkedHttp	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	flacRendersOverChunkedHttps	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	heAacV1RendersWithImplicitSbr	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	heAacV2RendersWithImplicitSbrAndPs	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	icyIntervalVariantsKeepAudioAndBoundMetadata	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	leadingAdtsSkipsLegacyMp3SearchOnTheSameHeAacPayload	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	malformedAndTruncatedHeadersAreTerminal	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	newFormatsReconnectAndRetireWhenPausedResumedOrSwitched	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	oggFlacRendersOverChunkedHttps	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	opusRendersOverChunkedHttp	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	opusRendersOverChunkedHttps	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	slowAdtsWithId3AndZeroIcyIntervalReachesAudioBeforePreparationDeadline	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	vorbisRendersOverChunkedHttp	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ProgressiveFormatsAndroidTest	vorbisRendersOverChunkedHttps	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.PublicCatalogPlaybackProbe	observesBoundedProductionPlaybackFromCurrentPublicCatalog	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	actualPlatformCleartextKeepsTheProductionCatalogHttpsOnlyAfterPlaybackRelease	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	actualPreparationDeadlineAndReadInactivityCancelTheirOperation	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	boundedConnectionFailureFromAControlledUnreachablePort	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	pauseClosesBodyAndResumeMakesANewGenerationAndRequest	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	realMedia3SwitchAToBToAKeepsOnlyNewMetadataAndRenderEvents	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	rejectsHttpsDowngradeWithoutContactingTheHttpTarget	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	rejectsTlsHostnameAndUnknownAuthoritySeparately	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	releaseClosesTheStreamAndRejectsFuturePlay	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	rendersAacOverHttp	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	rendersAacOverHttps	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	rendersMp3AndIcyOverHttpOnNonstandardPort	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	rendersMp3AndIcyOverHttpsOnNonstandardPort	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	reportsUnsupportedMediaWithoutRetry	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	stopClosesTheSocketDuringTlsNegotiation	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	stopDuringDnsInvalidatesThePendingAnswerBeforeDialing	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	stopDuringPreparationCancelsHeadersAndClearsSelection	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.SecurePlaybackAndroidTest	upgradesHttpToHttpsAndReachesAudioRenderer	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest	allThemeChoicesAreAccessibleAndSystemTracksTheAndroidConfiguration	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest	continuousPlaybackAcrossTwentyFourThemeSelectionsAndNativeCaptures	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest	durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest	failedThemeSaveRestoresTheConfirmedPaletteAndShowsAccessibleFeedback	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest	isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest	lightThemeStylesSearchLoadingEmptyAndErrorStates	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest	themeSwitchesDuringConnectingPausedAndReconnectKeepThePlaybackOwner	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.ArtworkLiveProbe	observesRealLogosThroughDiscover	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.ui.ArtworkSettingsAndroidTest	activityRecreationKeepsMaintenanceInProgressAndTheLatestPreference	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.ArtworkSettingsAndroidTest	processBoundaryRestoresArtworkDisabledBeforeVisibleRowsCanStartWork	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.ui.ArtworkSettingsAndroidTest	settingsToggleDiskUsageConfirmationAndPartialFailureUseTheProductionActivity	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.CatalogPaginationAndroidTest	browseWindowsKeepCountryGenreSubgenreAndExactTagCriteria	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.CatalogPaginationAndroidTest	popularAppendsKeepsRowsOnFailureAndRetainsPositionAfterRecreation	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.CatalogPaginationAndroidTest	searchAppendsAndReplacingTheQueryCancelsItsNextWindow	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.CatalogPaginationLiveProbe	observesPublicContinuationsThroughTheProductionActivity	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.ui.CountryIndexAndroidTest	rotatingTheProductionDirectoryCancelsAnInProgressIndexTouch	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.CountryIndexAndroidTest	touchHoldReverseReleaseAndCancellationKeepTheIndexStable	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverArtworkAndroidTest	rendersInitialsThenFitsBothAspectRatiosWithoutMovingTheRow	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverArtworkAndroidTest	visibleRowsShareWorkAndReleaseObsoleteWorkOnScrollNavigationAndBackground	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverBrowseAndroidTest	countriesExposeAnErrorAndRetryTheSameDirectory	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverBrowseAndroidTest	countriesLoadOnDemandAndGlobalSearchRestoresACachedNestedPage	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverBrowseAndroidTest	curatedGridRequestsEachExactFilterAndRetainsTheAllPage	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverBrowseAndroidTest	tagDirectoryRemainsBoundedAndExactTagsHandleEmptyErrorAndRetention	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverBrowseLiveProbe	observesBoundedProductionBrowseOperationsAndNestedSearch	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.ui.DiscoverLiveProbe	observeOnePublicPopularPage	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.ui.DiscoverPopularAndroidTest	loadsControlledHttpsPageAndRetainsItAcrossRecreationAndTabs	pass	pass	connected-events=pass, connected-xml=pass, discover-active=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverPopularAndroidTest	navigationCancelsPendingHttpsCallAndReturnStartsOneNewRequest	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverPopularAndroidTest	retriesAfterControlledDiscoveryFailureAndRendersRecoveredPage	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverPopularAndroidTest	showsSuccessfulEmptyPageSeparatelyFromAnError	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverSearchAndroidTest	cancelsReplacedAndBackgroundWorkAndRestoresTheSelectedCategory	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverSearchAndroidTest	rendersSearchWithKeyboardAndSharedArtworkThenRestoresPopularOnClear	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.DiscoverSearchAndroidTest	separatesEmptyFromFailureAndRetryRecoversTheCurrentQuery	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest	customVisualRolesReachSharedComponentsWithoutChangingTransportOrExpansion	new	pass	connected-events=pass, connected-xml=pass, focused=pass
+io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest	panelExpandsFromEachRegionAndTransportActionsStayIndependent	pass	pass	connected-events=pass, connected-xml=pass, focused=pass
+io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest	themesUseTheirAccentAndExpandedFontKeepsStatusAndControlsReadable	pass	pass	connected-events=pass, connected-xml=pass, focused=pass
+io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest	waveformFollowsPlaybackReducedMotionAndPanelVisibility	pass	pass	connected-events=pass, connected-xml=pass, focused=pass
+io.github.grzesiekkedzior.tunescape.ui.StationRowGestureAndroidTest	cancelAndMovementBeyondSlopCannotClickOnSingleRow	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.StationRowGestureAndroidTest	diagonalDragCanTurnIntoVerticalScrollingWithoutPlayback	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.StationRowGestureAndroidTest	quickSwipesStartingOverArtworkTextAndActionsScrollWithoutPlayback	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.StationRowGestureAndroidTest	tapsAndAccessibilityKeepRowPlayAndFavoritesIndependent	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.StationSearchLiveProbe	observesOneProductionSearchOnAndroid	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.ui.UiFoundationTest	captureReferenceCases	skipped	skipped	connected-events=skipped, connected-xml=skipped
+io.github.grzesiekkedzior.tunescape.ui.UiFoundationTest	countrySelectionAndLocalSearchDisplayMatchingFixtureRows	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.UiFoundationTest	genresAndTagsUseNestedAndroidBackAndAccessibleSelection	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.UiFoundationTest	miniPlayerExposesIndependentActionsAndNowPlayingTags	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.UiFoundationTest	nowPlayingUsesSurplusSpaceAndKeepsControlsVisibleWhenDetailsScroll	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.UiFoundationTest	realActivityRendersEmptyDiscoverAndRetainsDestinationOnRecreation	pass	pass	connected-events=pass, connected-xml=pass
+io.github.grzesiekkedzior.tunescape.ui.UiFoundationTest	selectedAndLongIncompleteRowsKeepAccessibleActions	pass	pass	connected-events=pass, connected-xml=pass

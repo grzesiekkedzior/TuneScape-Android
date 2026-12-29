@@ -1,0 +1,13 @@
+2026-12-26T11:16:30.0800111+01:00 phone-landscape-dark True
+2026-12-26T11:16:40.5777001+01:00 phone-landscape-last_signal True
+2026-12-26T11:16:50.1767014+01:00 phone-landscape-odyssey True
+2026-12-26T11:16:58.1251494+01:00 phone-landscape-phosphor True
+2026-12-26T11:17:06.1556090+01:00 phone-landscape-amber True
+2026-12-26T11:17:13.6121900+01:00 phone-landscape-system-light True
+2026-12-26T11:17:20.8055105+01:00 phone-landscape-system-dark True
+2026-12-26T11:17:28.4519647+01:00 phone-landscape-classic True
+2026-12-26T11:17:35.7397278+01:00 phone-landscape-cyberpunk True
+2026-12-26T11:17:43.1780452+01:00 phone-landscape-nordic True
+2026-12-26T11:17:50.5364886+01:00 phone-landscape-graphite True
+2026-12-26T11:17:58.9199290+01:00 phone-landscape-ivory True
+2026-12-26T11:18:06.9682046+01:00 phone-landscape-obsidian True

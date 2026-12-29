@@ -1,0 +1,7 @@
+Mode	Artifact	DEX entries	Compiler shaded Guava	Test probes or server	Test tones
+online	app-debug.apk	15	Absent	Absent	Absent
+online	app-release-unsigned.apk	1	Absent	Absent	Absent
+online	app-release.aab	1	Absent	Absent	Absent
+offline	app-debug.apk	15	Absent	Absent	Absent
+offline	app-release-unsigned.apk	1	Absent	Absent	Absent
+offline	app-release.aab	1	Absent	Absent	Absent

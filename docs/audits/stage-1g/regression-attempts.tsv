@@ -1,0 +1,3 @@
+Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases
+connected-1	FAILED	5m 25s	99	1	0	9	visibleRowsShareWorkAndReleaseObsoleteWorkOnScrollNavigationAndBackground
+connected-2	SUCCESSFUL	5m 28s	100	0	0	9	

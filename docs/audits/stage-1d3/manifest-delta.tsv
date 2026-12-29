@@ -1,0 +1,9 @@
+Variant	Element	Android name	Stage 1D.2B	Stage 1D.3
+debug	activity	androidx.media3.session.BluetoothValidationActivity	absent	name=androidx.media3.session.BluetoothValidationActivity, excludeFromRecents=true, exported=true, noHistory=true, permission=android.permission.BLUETOOTH_PRIVILEGED, theme=@android:style/Theme.NoDisplay
+debug	service	io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionService	absent	name=io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionService, exported=false, foregroundServiceType=mediaPlayback
+debug	uses-permission	android.permission.FOREGROUND_SERVICE	absent	name=android.permission.FOREGROUND_SERVICE
+debug	uses-permission	android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK	absent	name=android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+release	activity	androidx.media3.session.BluetoothValidationActivity	absent	name=androidx.media3.session.BluetoothValidationActivity, excludeFromRecents=true, exported=true, noHistory=true, permission=android.permission.BLUETOOTH_PRIVILEGED, theme=@android:style/Theme.NoDisplay
+release	service	io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionService	absent	name=io.github.grzesiekkedzior.tunescape.playback.PlaybackSessionService, exported=false, foregroundServiceType=mediaPlayback
+release	uses-permission	android.permission.FOREGROUND_SERVICE	absent	name=android.permission.FOREGROUND_SERVICE
+release	uses-permission	android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK	absent	name=android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK

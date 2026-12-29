@@ -1,0 +1,55 @@
+Status	File	Screenshot SHA-256
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/CatalogPlaybackAndroidTest.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/playback/PublicCatalogPlaybackProbe.kt	
+Modified	app/src/androidTest/java/io/github/grzesiekkedzior/tunescape/ui/DiscoverArtworkAndroidTest.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/MainActivity.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/ExoPlayerPlaybackEngine.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/IcyRenderersFactory.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackMetadataPolicy.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackOperations.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackSessionProtocol.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackState.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/SessionPlayer.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/playback/stream/StreamHttpClient.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/DiscoveryComponents.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/components/StationLogo.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/TuneScapeAppShell.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/navigation/UiState.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/nowplaying/PlayerScreens.kt	
+Modified	app/src/main/java/io/github/grzesiekkedzior/tunescape/ui/playback/PlaybackViewModel.kt	
+Modified	app/src/main/res/values/ui_strings.xml	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/playback/PlaybackOperationsTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/playback/StreamBoundaryTest.kt	
+Modified	app/src/test/java/io/github/grzesiekkedzior/tunescape/ui/playback/PlaybackViewModelTest.kt	
+Modified	docs/ARCHITECTURE.md	
+Added	docs/audits/stage-1g/README.md	
+Added	docs/audits/stage-1g/android-tests.tsv	
+Added	docs/audits/stage-1g/build.tsv	
+Added	docs/audits/stage-1g/controlled-attempts.tsv	
+Added	docs/audits/stage-1g/dependency-graphs.tsv	
+Added	docs/audits/stage-1g/earlier-build-attempts.tsv	
+Added	docs/audits/stage-1g/files.tsv	
+Added	docs/audits/stage-1g/lint.tsv	
+Added	docs/audits/stage-1g/merged-manifests.tsv	
+Added	docs/audits/stage-1g/package-sizes.tsv	
+Added	docs/audits/stage-1g/public-attempts.tsv	
+Added	docs/audits/stage-1g/public-playback.tsv	
+Added	docs/audits/stage-1g/regression-attempts.tsv	
+Added	docs/audits/stage-1g/resources.tsv	
+Added	docs/audits/stage-1g/screenshots/01-mini-playing.png	33e8a66e2943f319a6f1f247dcf2b0adce32aceb4e9b5aba11fa5f9d1f04fec3
+Added	docs/audits/stage-1g/screenshots/02-mini-with-metadata.png	9c561c0901116ebdbcc966d2cbb1e3f5215c6743a89b26d234de081ad88b1d31
+Added	docs/audits/stage-1g/screenshots/03-now-playing-artwork.png	e9bbff7fd1bd3abe1704a90390f3d3e7f331f181804fe837f636633cb559c99a
+Added	docs/audits/stage-1g/screenshots/04-now-playing-initials.png	30055da938dd92b10594a9e41140c71bbb0816a23b8fe7bf0ef5cfafa87868b4
+Added	docs/audits/stage-1g/screenshots/05-now-playing-with-metadata.png	e9bbff7fd1bd3abe1704a90390f3d3e7f331f181804fe837f636633cb559c99a
+Added	docs/audits/stage-1g/screenshots/06-now-playing-without-metadata.png	30055da938dd92b10594a9e41140c71bbb0816a23b8fe7bf0ef5cfafa87868b4
+Added	docs/audits/stage-1g/screenshots/07-connecting.png	31ccdae7cd42bfc3a129e1b7d389bdfae332ecade1b4d638d54aba5fe76d6ad4
+Added	docs/audits/stage-1g/screenshots/08-paused.png	4c8716c5e59f200932fb12c79426be341a3a33caaf7ea1914c7fdfa074a2dec7
+Added	docs/audits/stage-1g/screenshots/09-playback-failure.png	c398fe02ca1122ff7330d34a9971aa96589251d17584a64c6a12377cb22e22f5
+Added	docs/audits/stage-1g/screenshots/10-long-metadata.png	8a6c9fa93bbbe610e366b2c9d2003d5f614df699cd02ac8b13201d833bb6640b
+Added	docs/audits/stage-1g/screenshots/11-landscape.png	ee2b3fe34f0876a27803cde7de8c90fc8e0054d3ad047efa65ab01d806c4db58
+Added	docs/audits/stage-1g/screenshots/12-returned-origin.png	79b0a57806fd6d96db16a7a7ecc4a2da0690f10f43ff3dbbc9b8ae1cd2f79411
+Added	docs/audits/stage-1g/screenshots/13-stopped.png	d1896ecb131a0e413514c98cab3cba040f34f30a0fcf2149d1e668b363c7803d
+Added	docs/audits/stage-1g/screenshots/14-large-text.png	e0baffcc967aa19c3fe1f8e27675e2131f00f7bfe7cdd1b44024e60adf5de50d
+Added	docs/audits/stage-1g/test-counts.tsv	
+Modified	docs/design/UI-DESIGN-SPECIFICATION.md	
+Added	docs/stages/STAGE-1G.md	

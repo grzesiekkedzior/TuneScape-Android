@@ -1,0 +1,2 @@
+outcome	discovery	mirrors	attempts	tls	status	body_bytes	mapped	request_ms	visible	visible_ms
+success	pass	de1.api.radio-browser.info	1	TLSv1.3	200	60541	50	6715	content	7393

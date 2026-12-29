@@ -1,0 +1,4 @@
+Mode	Suite	Total	Pass	Failures	Errors	Skipped
+online	JVM	190	190	0	0	0
+online	Android API 37	80	78	0	0	2
+offline	JVM	190	190	0	0	0

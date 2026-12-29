@@ -1,0 +1,23 @@
+Source	Attempt	Scope	Result	Tests	Seconds	Observation
+Stage 1I.1A	1	Full API 37 regression	Fail	123	440	111 passed, 1 failed, 11 opt-ins skipped. Favorites output-buffer assertion failed after playback stopped.
+Stage 1I.1A	2	Targeted Favorites replay	Pass	1	10.061	Rebuilt the starting SHA in an isolated checkout. The unchanged audio case passed.
+Stage 1I.2	1	Real platform storage	Fail	4	3.746	Three tests passed. The private-path check compared a canonical path to Android's alias for the same app directory.
+Stage 1I.2	2	Real platform storage	Pass	4	3.583	Canonicalized both paths. All IDs, malformed data, unrelated keys, recreation and cold main-looper StrictMode passed.
+Stage 1I.2	2	Failed commit and UI rollback	Pass	1	3.691	Controlled false result restored Dark and displayed the error. Native screenshot recorded.
+Stage 1I.2	2	Playback and settings stress	Pass	1	22.075	32 selections, 10 commits, one stream. Nordic confirmed. Native screenshots and resource samples recorded.
+Stage 1I.2	1	Durability opt-in seed	Fail	1	14.097	Test attempted to click Nordic after the stress run had already confirmed it. The selected radio row correctly had no click action.
+Stage 1I.2	1	Opt-in APK build with redirected output	Fail	0	61	AGP could not read the generated resources directory. Subsequent probe APKs built from isolated source checkouts passed.
+Stage 1I.2	2	Durability opt-in seed Nordic	Pass	1	4.723	Verified the already selected Nordic row and seeded the dedicated Favorites fixture.
+Stage 1I.2	2	Durability opt-in restore Nordic	Pass	1	19.353	Fresh process restored Nordic and preserved the fixture favorite. Captured Settings and Now Playing.
+Stage 1I.2	2	Durability opt-in seed Ivory	Pass	1	7.283	Committed Ivory with Android in light mode.
+Stage 1I.2	2	Durability opt-in restore Ivory	Pass	1	6.497	Fresh process kept Ivory after Android switched to dark mode.
+Stage 1I.2	2	Durability opt-in seed System	Pass	1	6.219	Committed System with Android in dark mode.
+Stage 1I.2	2	Durability opt-in restore System light	Pass	1	5.795	Fresh process restored System against Android light mode.
+Stage 1I.2	2	Durability opt-in reboot System dark	Pass	1	15.647	Observed a new kernel boot ID. System and the saved favorite survived ordinary reboot.
+Stage 1I.2	1	Compatible update probe	Unexecuted	0		An intermediate APK was unavailable after clean. No update was installed in this attempt.
+Stage 1I.2	2	Compatible update probe	Pass	1	2.971	Same-package and same-signature update from versionCode 1 to 2 retained System and the saved favorite.
+Stage 1I.2	1	Full API 37 regression	Fail	130	417	117 passed, 1 failed, 12 opt-ins skipped. The traversal back from the Android launcher raced the Home transition in the existing catalog playback test.
+Stage 1I.2	2	Targeted launcher transition replay	Pass	1	13.985	The existing catalog playback test waited for Activity stop, for launch completion and for the app window. Audio assertions remained in place.
+Stage 1I.2	2	Full API 37 regression	Fail	130	420	117 passed, 1 failed, 12 opt-ins skipped. The baseline Favorites output-buffer race recurred.
+Stage 1I.2	3	Targeted Favorites rendering replay	Pass	1	6.711	The existing test waited for rendered audio before Stop and for the final counter after cleanup.
+Stage 1I.2	3	Full API 37 regression	Pass	130	392	118 regular cases passed, 12 opt-ins skipped, zero failures or errors.

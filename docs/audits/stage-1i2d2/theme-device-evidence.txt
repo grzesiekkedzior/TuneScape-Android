@@ -1,0 +1,228 @@
+--- pre-scanline-simplification/focused-events.log ---
+12-20 20:12:48.860  4163  4176 I TestRunner: started: phosphorNativeEvidenceShowsCatalogTransportAndBothArtworkPaths(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:12:53.982  4163  4176 I TuneScapeThemeProbe: phosphor_capture=11-settings
+12-20 20:12:55.074  4163  4176 I TuneScapeThemeProbe: phosphor_capture=12-theme-chooser
+12-20 20:12:56.798  4163  4176 I TuneScapeThemeProbe: phosphor_capture=01-popular
+12-20 20:12:57.710  4163  4176 I TuneScapeThemeProbe: phosphor_capture=02-countries
+12-20 20:12:58.519  4163  4176 I TuneScapeThemeProbe: phosphor_capture=03-country-results
+12-20 20:12:59.443  4163  4176 I TuneScapeThemeProbe: phosphor_capture=04-genres
+12-20 20:13:00.312  4163  4176 I TuneScapeThemeProbe: phosphor_capture=04b-subgenres
+12-20 20:13:01.343  4163  4176 I TuneScapeThemeProbe: phosphor_capture=04c-all-tags
+12-20 20:13:02.174  4163  4176 I TuneScapeThemeProbe: phosphor_capture=04d-tag-results
+12-20 20:13:03.757  4163  4176 I TuneScapeThemeProbe: phosphor_capture=05-search
+12-20 20:13:04.865  4163  4176 I TuneScapeThemeProbe: phosphor_capture=13-error
+12-20 20:13:05.731  4163  4176 I TuneScapeThemeProbe: phosphor_capture=06-favorites
+12-20 20:13:07.439  4163  4176 I TuneScapeThemeProbe: phosphor_capture=07-mini-playing
+12-20 20:13:08.223  4163  4176 I TuneScapeThemeProbe: phosphor_capture=08-mini-paused
+12-20 20:13:09.739  4163  4176 I TuneScapeThemeProbe: phosphor_capture=09-now-playing-fixture
+12-20 20:13:11.810  4163  4176 I TuneScapeThemeProbe: phosphor_capture=10-now-playing-fallback
+12-20 20:13:13.576  4163  4176 I TuneScapeThemeProbe: phosphor_capture=10b-artwork-disabled
+12-20 20:13:15.065  4163  4176 I TuneScapeThemeProbe: phosphor_capture=14-large-font
+12-20 20:13:16.829  4163  4176 I TuneScapeThemeProbe: phosphor_capture=15-landscape
+12-20 20:13:18.701  4163  4176 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:13:20.645  4413  4426 I TestRunner: started: amberNativeEvidenceShowsCatalogTransportAndBothArtworkPaths(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:13:24.712  4413  4426 I TuneScapeThemeProbe: amber_capture=11-settings
+12-20 20:13:25.563  4413  4426 I TuneScapeThemeProbe: amber_capture=12-theme-chooser
+12-20 20:13:26.846  4413  4426 I TuneScapeThemeProbe: amber_capture=01-popular
+12-20 20:13:27.831  4413  4426 I TuneScapeThemeProbe: amber_capture=02-countries
+12-20 20:13:28.583  4413  4426 I TuneScapeThemeProbe: amber_capture=03-country-results
+12-20 20:13:29.551  4413  4426 I TuneScapeThemeProbe: amber_capture=04-genres
+12-20 20:13:30.425  4413  4426 I TuneScapeThemeProbe: amber_capture=04b-subgenres
+12-20 20:13:31.392  4413  4426 I TuneScapeThemeProbe: amber_capture=04c-all-tags
+12-20 20:13:32.129  4413  4426 I TuneScapeThemeProbe: amber_capture=04d-tag-results
+12-20 20:13:33.791  4413  4426 I TuneScapeThemeProbe: amber_capture=05-search
+12-20 20:13:34.910  4413  4426 I TuneScapeThemeProbe: amber_capture=13-error
+12-20 20:13:35.728  4413  4426 I TuneScapeThemeProbe: amber_capture=06-favorites
+12-20 20:13:37.352  4413  4426 I TuneScapeThemeProbe: amber_capture=07-mini-playing
+12-20 20:13:38.058  4413  4426 I TuneScapeThemeProbe: amber_capture=08-mini-paused
+12-20 20:13:39.506  4413  4426 I TuneScapeThemeProbe: amber_capture=09-now-playing-fixture
+12-20 20:13:41.556  4413  4426 I TuneScapeThemeProbe: amber_capture=10-now-playing-fallback
+12-20 20:13:43.201  4413  4426 I TuneScapeThemeProbe: amber_capture=10b-artwork-disabled
+12-20 20:13:44.527  4413  4426 I TuneScapeThemeProbe: amber_capture=14-large-font
+12-20 20:13:46.148  4413  4426 I TuneScapeThemeProbe: amber_capture=15-landscape
+12-20 20:13:47.558  4413  4426 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:13:49.497  4613  4626 I TestRunner: started: phosphorWaveformsResumeAfterUnlockDuringContinuousPlayback(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:13:54.921  4613  4626 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:13:56.276  4613  4626 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:13:58.494  4613  4626 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:13:59.433  4613  4626 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:14:01.654  4613  4626 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:14:02.488  4613  4626 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:14:05.937  4613  4626 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:14:06.767  4613  4626 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:14:09.633  4613  4626 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-20 20:14:10.524  4613  4626 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-20 20:14:19.013  4613  4626 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:14:20.729  5184  5197 I TestRunner: started: phosphorSwitchesKeepProgressiveAndHlsAudioOnOneOwner(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:14:42.459  5184  5197 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:14:44.165  5411  5424 I TestRunner: started: phosphorPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:14:56.153  5411  5424 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:14:57.924  5575  5588 I TestRunner: started: phosphorRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest)
+12-20 20:15:02.373  5575  5588 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:15:04.148  5637  5650 I TestRunner: started: amberWaveformsResumeAfterUnlockDuringContinuousPlayback(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:15:09.408  5637  5650 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:15:10.385  5637  5650 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:15:12.659  5637  5650 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:15:13.603  5637  5650 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:15:15.748  5637  5650 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:15:16.660  5637  5650 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:15:19.992  5637  5650 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:15:20.771  5637  5650 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:15:24.042  5637  5650 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-20 20:15:24.827  5637  5650 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-20 20:15:32.183  5637  5650 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:15:33.753  6085  6098 I TestRunner: started: amberSwitchesKeepProgressiveAndHlsAudioOnOneOwner(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:15:55.389  6085  6098 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:15:57.017  6313  6326 I TestRunner: started: amberPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:16:08.038  6313  6326 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:16:09.768  6471  6484 I TestRunner: started: amberRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest)
+12-20 20:16:14.343  6471  6484 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:16:16.244  6532  6545 I TestRunner: started: durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:16:29.207  6532  6545 I TuneScapeThemeProbe: phase=settings-before selections=0 engines=1 active_streams=1 connections=1 rendered=403 catalog=1 artwork=2 storage_handles=1 pss_kib=164730 fds=205 threads=51
+12-20 20:16:50.010  6532  6545 I TuneScapeSettingsProbe: selections=36 settings_owners=1 active_peak=1 queued_peak=1 writes=14 commit_us=5920,2999,2984,2744,13545,2160,4491,13164,3383,4236,12974,14982,4191,3087 read_us=3180 saved=nordic pid=6532
+12-20 20:16:50.022  6532  6545 I TuneScapeThemeProbe: phase=settings-after selections=36 engines=1 active_streams=1 connections=1 rendered=1200 catalog=1 artwork=2 storage_handles=1 pss_kib=165072 fds=202 threads=52
+12-20 20:16:50.780  6532  6545 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:16:52.592  6660  6674 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:16:56.528  6660  6674 I TuneScapeSettingsProbe: action=seed theme=phosphor system_dark=false pid=6660 uptime_ms=914097 favorites=1
+12-20 20:16:56.581  6660  6674 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:16:58.139  6729  6742 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:17:01.346  6729  6742 I TuneScapeSettingsProbe: action=restore theme=phosphor system_dark=false pid=6729 uptime_ms=918915 favorites=1
+12-20 20:17:01.381  6729  6742 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:17:03.162  6798  6811 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:17:07.245  6798  6811 I TuneScapeSettingsProbe: action=seed theme=amber system_dark=false pid=6798 uptime_ms=924814 favorites=1
+12-20 20:17:07.276  6798  6811 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:17:09.137  6867  6880 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:17:12.542  6867  6880 I TuneScapeSettingsProbe: action=restore theme=amber system_dark=false pid=6867 uptime_ms=930112 favorites=1
+12-20 20:17:12.616  6867  6880 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+--- pre-scanline-simplification/visual-events.log ---
+12-20 20:21:22.267  7025  7038 I TestRunner: started: continuousPlaybackAcrossTwentyFourThemeSelectionsAndNativeCaptures(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:21:34.374  7025  7038 I TuneScapeThemeProbe: phase=before selections=0 engines=1 active_streams=1 connections=1 rendered=376 catalog=2 artwork=2 storage_handles=1 pss_kib=160926 fds=206 threads=50
+12-20 20:22:06.874  7025  7038 I TuneScapeThemeProbe: phase=cycle-1 selections=12 engines=1 active_streams=1 connections=1 rendered=1620 catalog=2 artwork=2 storage_handles=1 pss_kib=172132 fds=208 threads=50
+12-20 20:22:16.387  7025  7038 I TuneScapeThemeProbe: phase=cycle-2 selections=24 engines=1 active_streams=1 connections=1 rendered=1984 catalog=2 artwork=2 storage_handles=1 pss_kib=173446 fds=206 threads=52
+12-20 20:22:24.960  7025  7038 I TuneScapeThemeProbe: phase=cycle-3 selections=36 engines=1 active_streams=1 connections=1 rendered=2312 catalog=2 artwork=2 storage_handles=1 pss_kib=183406 fds=206 threads=51
+12-20 20:22:29.062  7025  7038 I TuneScapeThemeProbe: phase=after selections=36 engines=1 active_streams=1 connections=1 rendered=2470 catalog=2 artwork=2 storage_handles=1 pss_kib=178987 fds=190 threads=50
+12-20 20:22:29.800  7025  7038 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+--- focused-events.log ---
+12-20 20:47:12.030  8428  8441 I TestRunner: started: phosphorNativeEvidenceShowsCatalogTransportAndBothArtworkPaths(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:47:18.564  8428  8441 I TuneScapeThemeProbe: phosphor_capture=11-settings
+12-20 20:47:19.578  8428  8441 I TuneScapeThemeProbe: phosphor_capture=12-theme-chooser
+12-20 20:47:21.152  8428  8441 I TuneScapeThemeProbe: phosphor_capture=01-popular
+12-20 20:47:22.223  8428  8441 I TuneScapeThemeProbe: phosphor_capture=02-countries
+12-20 20:47:23.141  8428  8441 I TuneScapeThemeProbe: phosphor_capture=03-country-results
+12-20 20:47:24.016  8428  8441 I TuneScapeThemeProbe: phosphor_capture=04-genres
+12-20 20:47:24.900  8428  8441 I TuneScapeThemeProbe: phosphor_capture=04b-subgenres
+12-20 20:47:26.493  8428  8441 I TuneScapeThemeProbe: phosphor_capture=04c-all-tags
+12-20 20:47:27.256  8428  8441 I TuneScapeThemeProbe: phosphor_capture=04d-tag-results
+12-20 20:47:28.772  8428  8441 I TuneScapeThemeProbe: phosphor_capture=05-search
+12-20 20:47:29.900  8428  8441 I TuneScapeThemeProbe: phosphor_capture=13-error
+12-20 20:47:30.748  8428  8441 I TuneScapeThemeProbe: phosphor_capture=06-favorites
+12-20 20:47:32.423  8428  8441 I TuneScapeThemeProbe: phosphor_capture=07-mini-playing
+12-20 20:47:33.173  8428  8441 I TuneScapeThemeProbe: phosphor_capture=08-mini-paused
+12-20 20:47:34.504  8428  8441 I TuneScapeThemeProbe: phosphor_capture=09-now-playing-fixture
+12-20 20:47:47.130  8428  8441 E TestRunner: failed: phosphorNativeEvidenceShowsCatalogTransportAndBothArtworkPaths(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:47:47.138  8428  8441 E TestRunner: java.lang.IllegalStateException: Timed out waiting for the search UI
+12-20 20:47:47.280  8428  8441 I TestRunner: run finished: 1 tests, 1 failed, 0 ignored
+12-20 20:47:49.167  8639  8652 I TestRunner: started: amberNativeEvidenceShowsCatalogTransportAndBothArtworkPaths(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:47:53.642  8639  8652 I TuneScapeThemeProbe: amber_capture=11-settings
+12-20 20:47:54.514  8639  8652 I TuneScapeThemeProbe: amber_capture=12-theme-chooser
+12-20 20:47:55.976  8639  8652 I TuneScapeThemeProbe: amber_capture=01-popular
+12-20 20:47:56.876  8639  8652 I TuneScapeThemeProbe: amber_capture=02-countries
+12-20 20:47:57.758  8639  8652 I TuneScapeThemeProbe: amber_capture=03-country-results
+12-20 20:47:58.580  8639  8652 I TuneScapeThemeProbe: amber_capture=04-genres
+12-20 20:47:59.464  8639  8652 I TuneScapeThemeProbe: amber_capture=04b-subgenres
+12-20 20:48:00.364  8639  8652 I TuneScapeThemeProbe: amber_capture=04c-all-tags
+12-20 20:48:01.198  8639  8652 I TuneScapeThemeProbe: amber_capture=04d-tag-results
+12-20 20:48:02.676  8639  8652 I TuneScapeThemeProbe: amber_capture=05-search
+12-20 20:48:03.810  8639  8652 I TuneScapeThemeProbe: amber_capture=13-error
+12-20 20:48:04.638  8639  8652 I TuneScapeThemeProbe: amber_capture=06-favorites
+12-20 20:48:06.310  8639  8652 I TuneScapeThemeProbe: amber_capture=07-mini-playing
+12-20 20:48:07.016  8639  8652 I TuneScapeThemeProbe: amber_capture=08-mini-paused
+12-20 20:48:08.477  8639  8652 I TuneScapeThemeProbe: amber_capture=09-now-playing-fixture
+12-20 20:48:10.503  8639  8652 I TuneScapeThemeProbe: amber_capture=10-now-playing-fallback
+12-20 20:48:12.061  8639  8652 I TuneScapeThemeProbe: amber_capture=10b-artwork-disabled
+12-20 20:48:13.325  8639  8652 I TuneScapeThemeProbe: amber_capture=14-large-font
+12-20 20:48:15.056  8639  8652 I TuneScapeThemeProbe: amber_capture=15-landscape
+12-20 20:48:16.819  8639  8652 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:48:18.720  8847  8860 I TestRunner: started: phosphorWaveformsResumeAfterUnlockDuringContinuousPlayback(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:48:24.240  8847  8860 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:48:25.300  8847  8860 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:48:27.688  8847  8860 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:48:28.480  8847  8860 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:48:31.000  8847  8860 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:48:31.866  8847  8860 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:48:34.756  8847  8860 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:48:35.485  8847  8860 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:48:38.291  8847  8860 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-20 20:48:39.189  8847  8860 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-20 20:48:45.386  8847  8860 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:48:46.935  9282  9295 I TestRunner: started: phosphorSwitchesKeepProgressiveAndHlsAudioOnOneOwner(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:49:06.520  9282  9295 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:49:08.061  9531  9544 I TestRunner: started: phosphorPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:49:20.747  9531  9544 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:49:22.553  9707  9721 I TestRunner: started: phosphorRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest)
+12-20 20:49:26.754  9707  9721 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:49:28.257  9767  9780 I TestRunner: started: amberWaveformsResumeAfterUnlockDuringContinuousPlayback(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:49:33.421  9767  9780 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:49:34.297  9767  9780 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:49:36.459  9767  9780 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:49:37.301  9767  9780 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:49:39.455  9767  9780 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:49:40.248  9767  9780 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:49:43.421  9767  9780 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=true
+12-20 20:49:44.103  9767  9780 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=true
+12-20 20:49:46.836  9767  9780 I TuneScapeUxProbe: waveform_wake_keyguard_locked=true playing=false
+12-20 20:49:47.727  9767  9780 I TuneScapeUxProbe: waveform_unlocked_foreground=true playing=false
+12-20 20:49:53.686  9767  9780 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:49:55.277 10210 10223 I TestRunner: started: amberSwitchesKeepProgressiveAndHlsAudioOnOneOwner(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:50:15.824 10210 10223 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:50:17.529 10436 10449 I TestRunner: started: amberPaginationKeepsPlaybackAndStopRetiresAPendingStationSwitch(io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest)
+12-20 20:50:30.313 10436 10449 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:50:32.031 10613 10626 I TestRunner: started: amberRetainsInternationalLabelsAndFullTouchTargetsAtLargeFontScale(io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest)
+12-20 20:50:36.042 10613 10626 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:50:37.613 10674 10687 I TestRunner: started: durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:50:50.866 10674 10687 I TuneScapeThemeProbe: phase=settings-before selections=0 engines=1 active_streams=1 connections=1 rendered=403 catalog=1 artwork=2 storage_handles=1 pss_kib=165865 fds=204 threads=51
+12-20 20:51:10.483 10674 10687 I TuneScapeSettingsProbe: selections=36 settings_owners=1 active_peak=1 queued_peak=1 writes=14 commit_us=5818,10914,2250,2292,2425,3063,14874,3098,3756,20204,6985,2794,4273,3950 read_us=7767 saved=nordic pid=10674
+12-20 20:51:10.498 10674 10687 I TuneScapeThemeProbe: phase=settings-after selections=36 engines=1 active_streams=1 connections=1 rendered=1155 catalog=1 artwork=2 storage_handles=1 pss_kib=165442 fds=205 threads=53
+12-20 20:51:11.287 10674 10687 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:51:13.214 10801 10814 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:51:17.765 10801 10814 I TuneScapeSettingsProbe: action=seed theme=phosphor system_dark=false pid=10801 uptime_ms=2975334 favorites=1
+12-20 20:51:17.803 10801 10814 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:51:19.815 10868 10881 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:51:23.301 10868 10881 I TuneScapeSettingsProbe: action=restore theme=phosphor system_dark=false pid=10868 uptime_ms=2980871 favorites=1
+12-20 20:51:23.345 10868 10881 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:51:24.815 10938 10951 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:51:28.513 10938 10951 I TuneScapeSettingsProbe: action=seed theme=amber system_dark=false pid=10938 uptime_ms=2986083 favorites=1
+12-20 20:51:28.557 10938 10951 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-20 20:51:30.472 11007 11020 I TestRunner: started: isolatedThemeAndFavoritesSurviveHostControlledProcessBoundaries(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-20 20:51:33.434 11007 11020 I TuneScapeSettingsProbe: action=restore theme=amber system_dark=false pid=11007 uptime_ms=2991003 favorites=1
+12-20 20:51:33.525 11007 11020 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+--- native-retry-events.log ---
+12-21 08:23:09.936  4042  4136 I TestRunner: started: phosphorNativeEvidenceShowsCatalogTransportAndBothArtworkPaths(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-21 08:23:15.824  4042  4136 I TuneScapeThemeProbe: phosphor_capture=11-settings
+12-21 08:23:16.662  4042  4136 I TuneScapeThemeProbe: phosphor_capture=12-theme-chooser
+12-21 08:23:17.974  4042  4136 I TuneScapeThemeProbe: phosphor_capture=01-popular
+12-21 08:23:19.035  4042  4136 I TuneScapeThemeProbe: phosphor_capture=02-countries
+12-21 08:23:19.869  4042  4136 I TuneScapeThemeProbe: phosphor_capture=03-country-results
+12-21 08:23:20.666  4042  4136 I TuneScapeThemeProbe: phosphor_capture=04-genres
+12-21 08:23:21.510  4042  4136 I TuneScapeThemeProbe: phosphor_capture=04b-subgenres
+12-21 08:23:23.057  4042  4136 I TuneScapeThemeProbe: phosphor_capture=04c-all-tags
+12-21 08:23:23.820  4042  4136 I TuneScapeThemeProbe: phosphor_capture=04d-tag-results
+12-21 08:23:25.290  4042  4136 I TuneScapeThemeProbe: phosphor_capture=05-search
+12-21 08:23:26.371  4042  4136 I TuneScapeThemeProbe: phosphor_capture=13-error
+12-21 08:23:27.177  4042  4136 I TuneScapeThemeProbe: phosphor_capture=06-favorites
+12-21 08:23:29.298  4042  4136 I TuneScapeThemeProbe: phosphor_capture=07-mini-playing
+12-21 08:23:30.134  4042  4136 I TuneScapeThemeProbe: phosphor_capture=08-mini-paused
+12-21 08:23:31.617  4042  4136 I TuneScapeThemeProbe: phosphor_capture=09-now-playing-fixture
+12-21 08:23:33.463  4042  4136 I TuneScapeThemeProbe: phosphor_capture=10-now-playing-fallback
+12-21 08:23:35.021  4042  4136 I TuneScapeThemeProbe: phosphor_capture=10b-artwork-disabled
+12-21 08:23:36.331  4042  4136 I TuneScapeThemeProbe: phosphor_capture=14-large-font
+12-21 08:23:37.977  4042  4136 I TuneScapeThemeProbe: phosphor_capture=15-landscape
+12-21 08:23:39.801  4042  4136 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+--- visual-events.log ---
+12-21 08:24:31.303  4603  4616 I TestRunner: started: continuousPlaybackAcrossTwentyFourThemeSelectionsAndNativeCaptures(io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest)
+12-21 08:24:43.061  4603  4616 I TuneScapeThemeProbe: phase=before selections=0 engines=1 active_streams=1 connections=1 rendered=377 catalog=2 artwork=2 storage_handles=1 pss_kib=162131 fds=204 threads=51
+12-21 08:25:13.543  4603  4616 I TuneScapeThemeProbe: phase=cycle-1 selections=12 engines=1 active_streams=1 connections=1 rendered=1544 catalog=2 artwork=2 storage_handles=1 pss_kib=173875 fds=208 threads=50
+12-21 08:25:21.525  4603  4616 I TuneScapeThemeProbe: phase=cycle-2 selections=24 engines=1 active_streams=1 connections=1 rendered=1849 catalog=2 artwork=2 storage_handles=1 pss_kib=174121 fds=205 threads=51
+12-21 08:25:29.496  4603  4616 I TuneScapeThemeProbe: phase=cycle-3 selections=36 engines=1 active_streams=1 connections=1 rendered=2154 catalog=2 artwork=2 storage_handles=1 pss_kib=185527 fds=204 threads=56
+12-21 08:25:33.356  4603  4616 I TuneScapeThemeProbe: phase=after selections=36 engines=1 active_streams=1 connections=1 rendered=2302 catalog=2 artwork=2 storage_handles=1 pss_kib=180033 fds=189 threads=55
+12-21 08:25:34.088  4603  4616 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored

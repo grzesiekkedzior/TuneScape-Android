@@ -1,0 +1,6 @@
+Run	Suite	Tests	Failures	Errors	Skipped
+Isolated F	JVM	170	0	0	0
+Isolated F	Android	57	0	0	0
+Final online	JVM	170	0	0	0
+Final online	Android	56	0	0	0
+Final offline	JVM	170	0	0	0

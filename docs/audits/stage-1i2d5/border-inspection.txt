@@ -1,0 +1,17 @@
+Resolved artifact: androidx.compose.foundation:foundation-android:1.10.4
+AAR SHA-256: 184c45ff50559af0b00abfd5b5c0224fd0cf25b55c6098a8874bf4b1fb5f9c33
+Inspection: javap -c -p androidx.compose.foundation.BorderModifierNode using classes.jar from the resolved AAR.
+Generic border path has a per-node BorderCache. Actual method references:
+private final androidx.compose.ui.draw.DrawResult drawGenericBorder(androidx.compose.ui.draw.CacheDrawScope, androidx.compose.ui.graphics.Brush, androidx.compose.ui.graphics.Outline$Generic, boolean, float);
+94: getfield      #183                // Field borderCache:Landroidx/compose/foundation/BorderCache;
+101: new           #185                // class androidx/compose/foundation/BorderCache
+115: putfield      #183                // Field borderCache:Landroidx/compose/foundation/BorderCache;
+119: getfield      #183                // Field borderCache:Landroidx/compose/foundation/BorderCache;
+275: getfield      #183                // Field borderCache:Landroidx/compose/foundation/BorderCache;
+566: invokestatic  #295                // Method androidx/compose/ui/graphics/ImageBitmapKt."ImageBitmap-x__-hDU$default":(IIIZLandroidx/compose/ui/graphics/colorspace/ColorSpace;ILjava/lang/Object;)Landroidx/compose/ui/graphics/ImageBitmap;
+592: invokestatic  #305                // Method androidx/compose/ui/graphics/CanvasKt.Canvas:(Landroidx/compose/ui/graphics/ImageBitmap;)Landroidx/compose/ui/graphics/Canvas;
+1346: invokeinterface #442,  1          // InterfaceMethod androidx/compose/ui/graphics/ImageBitmap.prepareToDraw:()V
+72: getfield      #183                // Field borderCache:Landroidx/compose/foundation/BorderCache;
+79: new           #185                // class androidx/compose/foundation/BorderCache
+93: putfield      #183                // Field borderCache:Landroidx/compose/foundation/BorderCache;
+97: getfield      #183                // Field borderCache:Landroidx/compose/foundation/BorderCache;

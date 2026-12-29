@@ -1,0 +1,52 @@
+black_ops_one.ttf
+0 Copyright (c) 2011-2012, Sorkin Type Co (www.sorkintype.com)with Reserved Font Names "Black Ops" and "Black Ops One".
+1 Black Ops One
+2 Regular
+5 Version 1.003
+7 Black Ops is a trademark of Sorkin Type Co.
+8 James Grieshaber
+9 James Grieshaber
+13 This Font Software is licensed under the SIL Open Font License, Version 1.1.
+14 http://scripts.sil.org/OFL
+ASCII display coverage True
+Polish available: ĄĆĘŁŃÓŚŹŻąćęłńóśźż
+Fallback needed: 
+Count 410
+orbitron_bold.ttf
+0 Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: "Orbitron".
+1 Orbitron
+2 Bold
+5 Version 2.001; ttfautohint (v1.8.3)
+8 The League of Moveable Type
+9 Matt McInerney
+13 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14 http://scripts.sil.org/OFL
+ASCII display coverage True
+Polish available: Óó
+Fallback needed: ĄĆĘŁŃŚŹŻąćęłńśźż
+Count 207
+orbitron_medium.ttf
+0 Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: "Orbitron".
+1 Orbitron Medium
+2 Regular
+5 Version 2.001; ttfautohint (v1.8.3)
+8 The League of Moveable Type
+9 Matt McInerney
+13 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14 http://scripts.sil.org/OFL
+ASCII display coverage True
+Polish available: Óó
+Fallback needed: ĄĆĘŁŃŚŹŻąćęłńśźż
+Count 207
+vt323_regular.ttf
+0 Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+1 VT323
+2 Regular
+5 Version 2.000
+9 Peter Hull
+13 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+14 http://scripts.sil.org/OFL
+ASCII display coverage True
+Polish available: ĄĆĘŁŃÓŚŹŻąćęłńóśźż
+Fallback needed: 
+Count 568

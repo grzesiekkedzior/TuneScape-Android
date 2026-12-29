@@ -1,0 +1,101 @@
+revision	scenario	path	runs	moved	frames	jank	jank_pct	p50_us	p95_us	p99_us	input_us_per_frame	main_ui_us_per_frame	row_commits	dropped
+baseline	countries-120	turn	3	3	160	8	5.0	30125	48837	50883	336	5165	0	0
+baseline	countries-120	vertical	3	3	155	9	5.81	20455	50709	99348	208	5176	0	0
+baseline	stations-200-whole-false-art-false-playing-false	turn	3	3	100	39	39.0	50487	68068	68994	514	4897	52	0
+baseline	stations-200-whole-false-art-false-playing-false	vertical	3	3	103	32	31.07	49795	67787	68021	489	5034	52	0
+baseline	stations-200-whole-false-art-false-playing-true	turn	3	3	119	37	31.09	34664	68086	69017	312	3251	55	0
+baseline	stations-200-whole-false-art-false-playing-true	vertical	3	3	106	33	31.13	34764	66302	67696	347	3793	57	0
+baseline	stations-200-whole-false-art-true-playing-false	turn	3	3	78	37	47.44	50516	69042	84758	626	5870	64	0
+baseline	stations-200-whole-false-art-true-playing-false	vertical	3	3	71	34	47.89	50442	58270	67637	701	5338	60	0
+baseline	stations-200-whole-false-art-true-playing-true	turn	3	3	104	36	34.62	35088	67870	68509	381	4118	76	0
+baseline	stations-200-whole-false-art-true-playing-true	vertical	3	3	109	38	34.86	35015	67184	68049	373	3926	76	0
+baseline	stations-200-whole-true-art-false-playing-false	turn	3	0	0	0							0	0
+baseline	stations-200-whole-true-art-false-playing-false	vertical	3	3	114	52	45.61	47128	68293	84535	679	5370	44	0
+baseline	stations-200-whole-true-art-false-playing-true	turn	3	0	0	0							0	0
+baseline	stations-200-whole-true-art-false-playing-true	vertical	3	3	132	35	26.52	34650	51388	52201	356	5477	45	0
+baseline	stations-200-whole-true-art-true-playing-false	turn	3	0	0	0							0	0
+baseline	stations-200-whole-true-art-true-playing-false	vertical	3	3	114	57	50.0	50870	83937	85503	528	6699	60	0
+baseline	stations-200-whole-true-art-true-playing-true	turn	3	0	0	0							0	0
+baseline	stations-200-whole-true-art-true-playing-true	vertical	3	3	124	50	40.32	49791	67629	69017	395	5431	60	0
+baseline	stations-50-whole-false-art-false-playing-false	turn	3	3	83	33	39.76	35527	67538	69307	634	6967	51	0
+baseline	stations-50-whole-false-art-false-playing-false	vertical	3	3	79	33	41.77	50325	67779	84051	648	9848	51	0
+baseline	stations-50-whole-false-art-false-playing-true	turn	3	3	106	40	37.74	34832	57591	67875	367	3494	55	0
+baseline	stations-50-whole-false-art-false-playing-true	vertical	3	3	80	33	41.25	34155	51424	67591	531	3356	49	0
+baseline	stations-50-whole-false-art-true-playing-false	turn	3	3	67	28	41.79	44873	67654	84139	782	6261	60	0
+baseline	stations-50-whole-false-art-true-playing-false	vertical	3	3	104	35	33.65	50756	68043	68273	468	7348	72	0
+baseline	stations-50-whole-false-art-true-playing-true	turn	3	3	112	42	37.5	46805	67819	67999	361	4069	76	0
+baseline	stations-50-whole-false-art-true-playing-true	vertical	3	3	118	38	32.2	35511	67198	68257	326	3792	77	0
+baseline	stations-50-whole-true-art-false-playing-false	turn	3	0	0	0							0	0
+baseline	stations-50-whole-true-art-false-playing-false	vertical	3	3	121	46	38.02	37169	75627	101415	545	7078	44	0
+baseline	stations-50-whole-true-art-false-playing-true	turn	3	0	0	0							0	0
+baseline	stations-50-whole-true-art-false-playing-true	vertical	3	3	132	38	28.79	34685	52110	67968	379	5257	44	0
+baseline	stations-50-whole-true-art-true-playing-false	turn	3	0	0	0							0	0
+baseline	stations-50-whole-true-art-true-playing-false	vertical	3	3	106	57	53.77	51102	84406	85566	660	7774	59	0
+baseline	stations-50-whole-true-art-true-playing-true	turn	3	0	0	0							0	0
+baseline	stations-50-whole-true-art-true-playing-true	vertical	3	3	125	51	40.8	42694	67485	68085	452	5514	59	0
+baseline	stations-600-whole-false-art-false-playing-false	turn	3	3	104	38	36.54	50358	67836	69068	454	4101	53	0
+baseline	stations-600-whole-false-art-false-playing-false	vertical	3	3	81	36	44.44	35875	67128	68310	613	4005	48	0
+baseline	stations-600-whole-false-art-false-playing-true	turn	3	3	104	34	32.69	34762	67652	67893	503	3432	54	0
+baseline	stations-600-whole-false-art-false-playing-true	vertical	3	3	78	34	43.59	35061	63570	68130	614	3280	48	0
+baseline	stations-600-whole-false-art-true-playing-false	turn	3	3	126	38	30.16	50649	67796	69027	353	4263	78	0
+baseline	stations-600-whole-false-art-true-playing-false	vertical	3	3	91	29	31.87	45004	66575	67657	481	4305	68	0
+baseline	stations-600-whole-false-art-true-playing-true	turn	3	3	102	34	33.33	35296	67469	67859	395	3633	70	0
+baseline	stations-600-whole-false-art-true-playing-true	vertical	3	3	136	44	32.35	50222	68024	68599	343	4150	88	0
+baseline	stations-600-whole-true-art-false-playing-false	turn	3	0	0	0							0	0
+baseline	stations-600-whole-true-art-false-playing-false	vertical	3	3	121	54	44.63	50605	68891	83998	549	5527	44	0
+baseline	stations-600-whole-true-art-false-playing-true	turn	3	0	0	0							0	0
+baseline	stations-600-whole-true-art-false-playing-true	vertical	3	3	130	37	28.46	34364	51357	52104	434	4791	45	0
+baseline	stations-600-whole-true-art-true-playing-false	turn	3	0	0	0							0	0
+baseline	stations-600-whole-true-art-true-playing-false	vertical	3	3	123	46	37.4	50157	67789	68801	400	5723	60	0
+baseline	stations-600-whole-true-art-true-playing-true	turn	3	0	0	0							0	0
+baseline	stations-600-whole-true-art-true-playing-true	vertical	3	3	124	43	34.68	43468	68300	85007	414	5477	60	0
+corrected	countries-120	turn	3	3	156	10	6.41	23596	49603	51245	243	5320	0	0
+corrected	countries-120	vertical	3	3	157	13	8.28	17980	50948	99066	228	5407	0	0
+corrected	stations-200-whole-false-art-false-playing-false	turn	3	3	132	39	29.55	48083	68018	69003	416	4463	63	0
+corrected	stations-200-whole-false-art-false-playing-false	vertical	3	3	133	41	30.83	50366	68079	68585	390	4520	60	0
+corrected	stations-200-whole-false-art-false-playing-true	turn	3	3	127	40	31.5	46536	67744	68112	348	3293	61	0
+corrected	stations-200-whole-false-art-false-playing-true	vertical	3	3	103	39	37.86	34633	67984	68358	342	2988	54	0
+corrected	stations-200-whole-false-art-true-playing-false	turn	3	3	67	31	46.27	34803	51508	52309	829	4514	60	0
+corrected	stations-200-whole-false-art-true-playing-false	vertical	3	3	104	34	32.69	50448	67870	68187	510	4289	65	0
+corrected	stations-200-whole-false-art-true-playing-true	turn	3	3	111	40	36.04	35352	67512	68182	329	3415	74	0
+corrected	stations-200-whole-false-art-true-playing-true	vertical	3	3	111	40	36.04	35161	67522	68136	380	3763	71	0
+corrected	stations-200-whole-true-art-false-playing-false	turn	3	3	123	46	37.4	36314	67848	68365	588	5239	45	0
+corrected	stations-200-whole-true-art-false-playing-false	vertical	3	3	129	45	34.88	50576	68325	84179	459	5477	50	0
+corrected	stations-200-whole-true-art-false-playing-true	turn	3	3	131	40	30.53	48017	67385	68521	456	4385	49	0
+corrected	stations-200-whole-true-art-false-playing-true	vertical	3	3	126	46	36.51	36044	59718	67684	409	4839	45	0
+corrected	stations-200-whole-true-art-true-playing-false	turn	3	3	120	50	41.67	45897	67780	84744	415	5469	60	0
+corrected	stations-200-whole-true-art-true-playing-false	vertical	3	3	126	49	38.89	54734	68439	84099	567	5125	72	0
+corrected	stations-200-whole-true-art-true-playing-true	turn	3	3	131	48	36.64	50521	68847	70137	373	4974	75	0
+corrected	stations-200-whole-true-art-true-playing-true	vertical	3	3	123	49	39.84	44276	67913	69856	406	5277	60	0
+corrected	stations-50-whole-false-art-false-playing-false	turn	3	3	105	39	37.14	50283	67514	68188	522	6999	54	0
+corrected	stations-50-whole-false-art-false-playing-false	vertical	3	3	90	37	41.11	50294	68169	70679	643	9525	51	0
+corrected	stations-50-whole-false-art-false-playing-true	turn	3	3	104	40	38.46	35128	68590	76993	448	3739	58	0
+corrected	stations-50-whole-false-art-false-playing-true	vertical	3	3	113	40	35.4	47343	68130	69354	465	3719	61	0
+corrected	stations-50-whole-false-art-true-playing-false	turn	3	3	69	31	44.93	45082	67609	68324	832	5948	60	0
+corrected	stations-50-whole-false-art-true-playing-false	vertical	3	3	90	33	36.67	49698	67891	68391	544	6571	67	0
+corrected	stations-50-whole-false-art-true-playing-true	turn	3	3	87	39	44.83	34600	67948	81896	572	3834	67	0
+corrected	stations-50-whole-false-art-true-playing-true	vertical	3	3	72	33	45.83	34536	51825	68413	608	3828	59	0
+corrected	stations-50-whole-true-art-false-playing-false	turn	3	3	123	44	35.77	36700	68084	69794	548	6189	45	0
+corrected	stations-50-whole-true-art-false-playing-false	vertical	3	3	124	45	36.29	50041	68848	100494	569	6680	50	0
+corrected	stations-50-whole-true-art-false-playing-true	turn	3	3	128	46	35.94	41016	68181	68641	396	4972	45	0
+corrected	stations-50-whole-true-art-false-playing-true	vertical	3	3	127	47	37.01	35742	67086	67968	449	5048	45	0
+corrected	stations-50-whole-true-art-true-playing-false	turn	3	3	121	51	42.15	54719	70235	84102	573	6660	72	0
+corrected	stations-50-whole-true-art-true-playing-false	vertical	3	3	114	62	54.39	55494	84159	84759	611	7041	67	0
+corrected	stations-50-whole-true-art-true-playing-true	turn	3	3	123	51	41.46	44362	67661	68313	399	5221	60	0
+corrected	stations-50-whole-true-art-true-playing-true	vertical	3	3	122	44	36.07	49277	67985	82689	540	5330	59	0
+corrected	stations-600-whole-false-art-false-playing-false	turn	3	3	94	39	41.49	50887	90628	134360	710	4182	52	0
+corrected	stations-600-whole-false-art-false-playing-false	vertical	3	3	83	33	39.76	44625	67802	70677	789	3773	50	0
+corrected	stations-600-whole-false-art-false-playing-true	turn	3	3	108	44	40.74	35634	67653	68334	329	2882	58	0
+corrected	stations-600-whole-false-art-false-playing-true	vertical	3	3	110	35	31.82	35203	67818	68637	325	3191	58	0
+corrected	stations-600-whole-false-art-true-playing-false	turn	3	3	105	41	39.05	50658	68907	69234	432	4299	73	0
+corrected	stations-600-whole-false-art-true-playing-false	vertical	3	3	67	28	41.79	46998	67532	69027	653	4669	59	0
+corrected	stations-600-whole-false-art-true-playing-true	turn	3	3	89	35	39.33	34929	67734	68280	420	3364	68	0
+corrected	stations-600-whole-false-art-true-playing-true	vertical	3	3	87	37	42.53	50076	68706	84016	697	4364	66	0
+corrected	stations-600-whole-true-art-false-playing-false	turn	3	3	124	42	33.87	50121	69306	83961	444	5208	50	0
+corrected	stations-600-whole-true-art-false-playing-false	vertical	3	3	120	52	43.33	43071	67806	81830	491	5029	45	0
+corrected	stations-600-whole-true-art-false-playing-true	turn	3	3	130	42	32.31	41425	67899	73512	402	4039	48	0
+corrected	stations-600-whole-true-art-false-playing-true	vertical	3	3	130	46	35.38	34912	52408	63843	440	4581	45	0
+corrected	stations-600-whole-true-art-true-playing-false	turn	3	3	120	50	41.67	50731	68121	68737	431	5013	60	0
+corrected	stations-600-whole-true-art-true-playing-false	vertical	3	3	120	50	41.67	50528	68660	82298	424	5332	59	0
+corrected	stations-600-whole-true-art-true-playing-true	turn	3	3	123	52	42.28	50539	68334	83930	496	5231	67	0
+corrected	stations-600-whole-true-art-true-playing-true	vertical	3	3	122	50	40.98	50249	69731	85863	503	5061	60	0

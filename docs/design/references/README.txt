@@ -1,0 +1,2 @@
+TuneScape-Android — approved visual reference, Stage 1F.1
+Re-rendered from the approved interactive HTML/CSS prototype in ChatGPT, not screenshots of native Android Compose. Fixture data and playback are illustrative. 365 x 730 CSS pixels, rendered at 3x (1095 x 2190 PNG). The genre grid is scrollable; 02b shows the lower section. System bars and phone frame are illustrative only; native implementation must use real Android insets. Preserve the approved design, with accessibility and responsive adaptations as specified in the task.

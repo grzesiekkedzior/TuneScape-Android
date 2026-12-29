@@ -1,0 +1,255 @@
+Run	Severity	Issue ID	Occurrences	Message
+Stage 1D.2A online	Warning	CheckResult	1	The result of `nextBoolean` is not used
+Stage 1D.2A online	Warning	CheckResult	1	The result of `nextName` is not used
+Stage 1D.2A online	Warning	CheckResult	1	The result of `nextString` is not used
+Stage 1D.2A online	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.13.0
+Stage 1D.2A online	Warning	GradleDependency	1	A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.12.00
+Stage 1D.2A online	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.19.1
+Stage 1D.2A online	Warning	GradleDependency	1	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.6.1 is available: 2.11.1
+Stage 1D.2A online	Warning	GradleDependency	1	A newer version of androidx.test.espresso:espresso-core than 3.5.1 is available: 3.7.0
+Stage 1D.2A online	Warning	GradleDependency	1	A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.3.0
+Stage 1D.2A online	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+Stage 1D.2A online	Warning	NewerVersionAvailable	1	A newer version of com.google.guava:guava than 33.7.2-android is available: 33.8.0-android
+Stage 1D.2A online	Warning	NewerVersionAvailable	1	A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.21 is available: 2.5.0
+Stage 1D.2A online	Warning	NewerVersionAvailable	1	A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0
+Stage 1D.2A online	Warning	ObsoleteLintCustomCheck	1	"Library lint checks reference invalid APIs; these checks **will be skipped**!
+
+Lint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`)
+which contains some references to invalid API:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is **not** included
+in analysis. This affects the following lint checks:
+`UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`
+
+To use this lint check, upgrade to a more recent version
+of the library."
+Stage 1D.2A online	Warning	RedundantLabel	1	Redundant label can be removed
+Stage 1D.2A online	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+Stage 1D.2A online	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+Stage 1D.2A online	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+Stage 1D.2A online	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+Stage 1D.2A online	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+Stage 1D.2A online	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+Stage 1D.2A online	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+A	Warning	CheckResult	1	The result of `nextBoolean` is not used
+A	Warning	CheckResult	1	The result of `nextName` is not used
+A	Warning	CheckResult	1	The result of `nextString` is not used
+A	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.8.2
+A	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.16.0
+A	Warning	GradleDependency	1	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.6.1 is available: 2.10.0
+A	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+A	Warning	ObsoleteLintCustomCheck	1	"Library lint checks reference invalid APIs; these checks **will be skipped**!
+
+Lint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`)
+which contains some references to invalid API:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is **not** included
+in analysis. This affects the following lint checks:
+`UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`
+
+To use this lint check, upgrade to a more recent version
+of the library."
+A	Warning	RedundantLabel	1	Redundant label can be removed
+A	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+A	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+A	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+A	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+A	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+A	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+A	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+B	Warning	CheckResult	1	The result of `nextBoolean` is not used
+B	Warning	CheckResult	1	The result of `nextName` is not used
+B	Warning	CheckResult	1	The result of `nextString` is not used
+B	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.8.2
+B	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.16.0
+B	Warning	GradleDependency	1	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.6.1 is available: 2.10.0
+B	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+B	Warning	ObsoleteLintCustomCheck	1	"Library lint checks reference invalid APIs; these checks **will be skipped**!
+
+Lint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`)
+which contains some references to invalid API:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is **not** included
+in analysis. This affects the following lint checks:
+`UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`
+
+To use this lint check, upgrade to a more recent version
+of the library."
+B	Warning	RedundantLabel	1	Redundant label can be removed
+B	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+B	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+B	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+B	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+B	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+B	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+B	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+C	Warning	CheckResult	1	The result of `nextBoolean` is not used
+C	Warning	CheckResult	1	The result of `nextName` is not used
+C	Warning	CheckResult	1	The result of `nextString` is not used
+C	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.8.2
+C	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.16.0
+C	Warning	GradleDependency	1	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.6.1 is available: 2.10.0
+C	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+C	Warning	ObsoleteLintCustomCheck	1	"Library lint checks reference invalid APIs; these checks **will be skipped**!
+
+Lint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`)
+which contains some references to invalid API:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is **not** included
+in analysis. This affects the following lint checks:
+`UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`
+
+To use this lint check, upgrade to a more recent version
+of the library."
+C	Warning	RedundantLabel	1	Redundant label can be removed
+C	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+C	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+C	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+C	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+C	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+C	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+C	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+D	Warning	CheckResult	1	The result of `nextBoolean` is not used
+D	Warning	CheckResult	1	The result of `nextName` is not used
+D	Warning	CheckResult	1	The result of `nextString` is not used
+D	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.8.2
+D	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.16.0
+D	Warning	GradleDependency	1	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.6.1 is available: 2.10.0
+D	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+D	Warning	ObsoleteLintCustomCheck	1	"Library lint checks reference invalid APIs; these checks **will be skipped**!
+
+Lint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`)
+which contains some references to invalid API:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is **not** included
+in analysis. This affects the following lint checks:
+`UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`
+
+To use this lint check, upgrade to a more recent version
+of the library."
+D	Warning	RedundantLabel	1	Redundant label can be removed
+D	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+D	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+D	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+D	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+D	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+D	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+D	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+E	Warning	CheckResult	1	The result of `nextBoolean` is not used
+E	Warning	CheckResult	1	The result of `nextName` is not used
+E	Warning	CheckResult	1	The result of `nextString` is not used
+E	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.8.2
+E	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.16.0
+E	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+E	Warning	RedundantLabel	1	Redundant label can be removed
+E	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+E	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+E	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+E	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+E	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+E	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+E	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+F	Warning	CheckResult	1	The result of `nextBoolean` is not used
+F	Warning	CheckResult	1	The result of `nextName` is not used
+F	Warning	CheckResult	1	The result of `nextString` is not used
+F	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.13.0
+F	Warning	GradleDependency	1	A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.12.00
+F	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.19.1
+F	Warning	GradleDependency	1	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.10.0 is available: 2.11.1
+F	Warning	GradleDependency	1	A newer version of androidx.test.espresso:espresso-core than 3.5.1 is available: 3.7.0
+F	Warning	GradleDependency	1	A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.3.0
+F	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+F	Warning	NewerVersionAvailable	1	A newer version of com.google.guava:guava than 33.7.2-android is available: 33.8.0-android
+F	Warning	NewerVersionAvailable	1	A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.21 is available: 2.5.0
+F	Warning	NewerVersionAvailable	1	A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0
+F	Warning	RedundantLabel	1	Redundant label can be removed
+F	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+F	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+F	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+F	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+F	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+F	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+F	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+F fixtures	Error	RepeatOnLifecycleWrongUsage	1	Wrong usage of repeatOnLifecycle from NegativeLifecycleFixture.onStart.
+F fixtures	Error	UnsafeLifecycleWhenUsage	1	Unsafe View access from finally/catch block inside of `Lifecycle.whenStarted` scope
+F fixtures	Warning	CheckResult	1	The result of `nextBoolean` is not used
+F fixtures	Warning	CheckResult	1	The result of `nextName` is not used
+F fixtures	Warning	CheckResult	1	The result of `nextString` is not used
+F fixtures	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.8.2
+F fixtures	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.16.0
+F fixtures	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+F fixtures	Warning	RedundantLabel	1	Redundant label can be removed
+F fixtures	Warning	SetTextI18n	2	String literal in `setText` can not be translated. Use Android resources instead.
+F fixtures	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+F fixtures	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+F fixtures	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+F fixtures	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+F fixtures	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+F fixtures	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+F fixtures	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+Final online	Warning	CheckResult	1	The result of `nextBoolean` is not used
+Final online	Warning	CheckResult	1	The result of `nextName` is not used
+Final online	Warning	CheckResult	1	The result of `nextString` is not used
+Final online	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.13.0
+Final online	Warning	GradleDependency	1	A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.12.00
+Final online	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.19.1
+Final online	Warning	GradleDependency	1	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.10.0 is available: 2.11.1
+Final online	Warning	GradleDependency	1	A newer version of androidx.test.espresso:espresso-core than 3.5.1 is available: 3.7.0
+Final online	Warning	GradleDependency	1	A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.3.0
+Final online	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+Final online	Warning	NewerVersionAvailable	1	A newer version of com.google.guava:guava than 33.7.2-android is available: 33.8.0-android
+Final online	Warning	NewerVersionAvailable	1	A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.21 is available: 2.5.0
+Final online	Warning	NewerVersionAvailable	1	A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0
+Final online	Warning	RedundantLabel	1	Redundant label can be removed
+Final online	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+Final online	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+Final online	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+Final online	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+Final online	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+Final online	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+Final online	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+Final offline	Warning	CheckResult	1	The result of `nextBoolean` is not used
+Final offline	Warning	CheckResult	1	The result of `nextName` is not used
+Final offline	Warning	CheckResult	1	The result of `nextString` is not used
+Final offline	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.8.2
+Final offline	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.16.0
+Final offline	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+Final offline	Warning	RedundantLabel	1	Redundant label can be removed
+Final offline	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+Final offline	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+Final offline	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+Final offline	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+Final offline	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+Final offline	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+Final offline	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused
+Final repeat	Warning	CheckResult	1	The result of `nextBoolean` is not used
+Final repeat	Warning	CheckResult	1	The result of `nextName` is not used
+Final repeat	Warning	CheckResult	1	The result of `nextString` is not used
+Final repeat	Warning	GradleDependency	1	A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.13.0
+Final repeat	Warning	GradleDependency	1	A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.12.00
+Final repeat	Warning	GradleDependency	1	A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.19.1
+Final repeat	Warning	GradleDependency	1	A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.10.0 is available: 2.11.1
+Final repeat	Warning	GradleDependency	1	A newer version of androidx.test.espresso:espresso-core than 3.5.1 is available: 3.7.0
+Final repeat	Warning	GradleDependency	1	A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.3.0
+Final repeat	Warning	InsecureBaseConfiguration	1	Insecure Base Configuration
+Final repeat	Warning	NewerVersionAvailable	1	A newer version of com.google.guava:guava than 33.7.2-android is available: 33.8.0-android
+Final repeat	Warning	NewerVersionAvailable	1	A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.21 is available: 2.5.0
+Final repeat	Warning	NewerVersionAvailable	1	A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0
+Final repeat	Warning	RedundantLabel	1	Redundant label can be removed
+Final repeat	Warning	UnusedResources	1	The resource `R.color.black` appears to be unused
+Final repeat	Warning	UnusedResources	1	The resource `R.color.purple_200` appears to be unused
+Final repeat	Warning	UnusedResources	1	The resource `R.color.purple_500` appears to be unused
+Final repeat	Warning	UnusedResources	1	The resource `R.color.purple_700` appears to be unused
+Final repeat	Warning	UnusedResources	1	The resource `R.color.teal_200` appears to be unused
+Final repeat	Warning	UnusedResources	1	The resource `R.color.teal_700` appears to be unused
+Final repeat	Warning	UnusedResources	1	The resource `R.color.white` appears to be unused

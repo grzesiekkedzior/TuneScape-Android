@@ -1,0 +1,20 @@
+Tagged license references and Google Maven POM verification.
+okhttp-5.1.0-LICENSE.txt | https://raw.githubusercontent.com/square/okhttp/parent-5.1.0/LICENSE.txt | cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+okio-3.15.0-LICENSE.txt | https://raw.githubusercontent.com/square/okio/parent-3.15.0/LICENSE.txt | cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+kotlinx-serialization-1.7.3-LICENSE.txt | https://raw.githubusercontent.com/Kotlin/kotlinx.serialization/v1.7.3/LICENSE.txt | c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851
+kotlinx-coroutines-1.9.0-LICENSE.txt | https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.9.0/LICENSE.txt | b1febe6399dffb10d19d35e7663ab16300c93cb0476a94115df1cc0097a8ffd8
+kotlin-2.2.10-LICENSE.txt | https://raw.githubusercontent.com/JetBrains/kotlin/v2.2.10/license/LICENSE.txt | cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+
+https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.pom
+androidx.annotation:annotation-jvm:1.9.1 | POM license=The Apache Software License, Version 2.0 | SCM=https://cs.android.com/androidx/platform/frameworks/support
+POM dependency: org.jetbrains.kotlin:kotlin-stdlib:1.9.24 [compile]
+
+https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1.pom
+androidx.startup:startup-runtime:1.1.1 | POM license=The Apache Software License, Version 2.0 | SCM=https://cs.android.com/androidx/platform/frameworks/support
+POM dependency: androidx.annotation:annotation:1.1.0 [runtime]
+POM dependency: androidx.tracing:tracing:1.0.0 [runtime]
+
+https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0.pom
+androidx.startup:startup-runtime:1.2.0 | POM license=The Apache Software License, Version 2.0 | SCM=https://cs.android.com/androidx/platform/frameworks/support
+POM dependency: androidx.annotation:annotation:1.8.1 [runtime]
+POM dependency: androidx.tracing:tracing:1.0.0 [runtime]

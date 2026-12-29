@@ -1,0 +1,5 @@
+Run	Layer	Result	Remote pages	Gestures	Observed invariant
+Repeated windows	JVM	PASS	48 successful, one failed request retried	—	Four 600-record windows; raw offsets, duplicate identity across replaced windows, rejected automatic continuation and retry at the same failing offset
+Initial eviction probe	Android API 37	FAIL	—	—	Accessibility scroll action was accepted without observable advancement
+Eviction repeat	Android API 37	FAIL	—	—	Individual swipe did not advance the observed rows; test waited on one input action
+Eviction probe with progress checks	Android API 37	PASS	13	101	Explicit Continue replaced the 600-row window; authoritative playback retained the evicted selection on its original call and Stop cleared the selection and notification

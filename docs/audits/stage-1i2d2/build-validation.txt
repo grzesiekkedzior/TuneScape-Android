@@ -1,0 +1,44 @@
+Baseline JVM {'tests': 296, 'errors': 0, 'failures': 0, 'skipped': 0}
+offline clean=0 validation=0
+JVM {'tests': 297, 'errors': 0, 'failures': 0, 'skipped': 0} baseline missing 0 added 1
+Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'GradleDependency'): 2, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+debug-manifest.xml identical True
+release-manifest.xml identical True
+R8 mapping 44343382 TerminalTheme present True
+app-debug.apk bytes 17403778 baseline 17356393 delta 47385 sha256 50c6f1b09204b007dc464270b889a9e014a831f6fbb981aaed2b78e8b40600f2
+  original native/license entries missing [] changed [] added ['assets/licenses/vt323/AUTHOR.txt', 'assets/licenses/vt323/CONTRIBUTORS.txt', 'assets/licenses/vt323/OFL.txt']
+  exact asset hashes {"AUTHORS": ["assets/licenses/vt323/AUTHOR.txt"], "CONTRIBUTORS": ["assets/licenses/vt323/CONTRIBUTORS.txt"], "OFL": ["assets/licenses/vt323/OFL.txt"], "VT323": ["res/font/vt323_regular.ttf"]}
+  ZIP integrity PASS
+app-release-unsigned.apk bytes 4696980 baseline 4633371 delta 63609 sha256 8462a4b754536340e3bca43e7432792f5d9627d77681578b18189e3878b4aa48
+  original native/license entries missing [] changed [] added ['assets/licenses/vt323/AUTHOR.txt', 'assets/licenses/vt323/CONTRIBUTORS.txt', 'assets/licenses/vt323/OFL.txt']
+  exact asset hashes {"AUTHORS": ["assets/licenses/vt323/AUTHOR.txt"], "CONTRIBUTORS": ["assets/licenses/vt323/CONTRIBUTORS.txt"], "OFL": ["assets/licenses/vt323/OFL.txt"], "VT323": ["res/Ch.ttf"]}
+  ZIP integrity PASS
+app-release.aab bytes 7809874 baseline 7754800 delta 55074 sha256 ec06cbeb7fffa5d274150771b18ea6e36b3d968e36e0ef8200b0441ea19a380d
+  original native/license entries missing [] changed [] added ['base/assets/licenses/vt323/AUTHOR.txt', 'base/assets/licenses/vt323/CONTRIBUTORS.txt', 'base/assets/licenses/vt323/OFL.txt']
+  exact asset hashes {"AUTHORS": ["base/assets/licenses/vt323/AUTHOR.txt"], "CONTRIBUTORS": ["base/assets/licenses/vt323/CONTRIBUTORS.txt"], "OFL": ["base/assets/licenses/vt323/OFL.txt"], "VT323": ["base/res/font/vt323_regular.ttf"]}
+  ZIP integrity PASS
+online clean=0 validation=0 auditResolved=0
+JVM {'tests': 297, 'errors': 0, 'failures': 0, 'skipped': 0} baseline missing 0 added 1
+Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'AndroidGradlePluginVersion'): 1, ('Warning', 'GradleDependency'): 6, ('Warning', 'NewerVersionAvailable'): 3, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+debug-manifest.xml identical True
+release-manifest.xml identical True
+R8 mapping 44343382 TerminalTheme present True
+app-debug.apk bytes 17403778 baseline 17356393 delta 47385 sha256 50c6f1b09204b007dc464270b889a9e014a831f6fbb981aaed2b78e8b40600f2
+  original native/license entries missing [] changed [] added ['assets/licenses/vt323/AUTHOR.txt', 'assets/licenses/vt323/CONTRIBUTORS.txt', 'assets/licenses/vt323/OFL.txt']
+  exact asset hashes {"AUTHORS": ["assets/licenses/vt323/AUTHOR.txt"], "CONTRIBUTORS": ["assets/licenses/vt323/CONTRIBUTORS.txt"], "OFL": ["assets/licenses/vt323/OFL.txt"], "VT323": ["res/font/vt323_regular.ttf"]}
+  ZIP integrity PASS
+app-release-unsigned.apk bytes 4696980 baseline 4633371 delta 63609 sha256 8462a4b754536340e3bca43e7432792f5d9627d77681578b18189e3878b4aa48
+  original native/license entries missing [] changed [] added ['assets/licenses/vt323/AUTHOR.txt', 'assets/licenses/vt323/CONTRIBUTORS.txt', 'assets/licenses/vt323/OFL.txt']
+  exact asset hashes {"AUTHORS": ["assets/licenses/vt323/AUTHOR.txt"], "CONTRIBUTORS": ["assets/licenses/vt323/CONTRIBUTORS.txt"], "OFL": ["assets/licenses/vt323/OFL.txt"], "VT323": ["res/Ch.ttf"]}
+  ZIP integrity PASS
+app-release.aab bytes 7809874 baseline 7754800 delta 55074 sha256 ec06cbeb7fffa5d274150771b18ea6e36b3d968e36e0ef8200b0441ea19a380d
+  original native/license entries missing [] changed [] added ['base/assets/licenses/vt323/AUTHOR.txt', 'base/assets/licenses/vt323/CONTRIBUTORS.txt', 'base/assets/licenses/vt323/OFL.txt']
+  exact asset hashes {"AUTHORS": ["base/assets/licenses/vt323/AUTHOR.txt"], "CONTRIBUTORS": ["base/assets/licenses/vt323/CONTRIBUTORS.txt"], "OFL": ["base/assets/licenses/vt323/OFL.txt"], "VT323": ["base/res/font/vt323_regular.ttf"]}
+  ZIP integrity PASS
+Dependency graphs 21 missing [] extra [] changed []
+Source asset VT323 app/src/main/res/font/vt323_regular.ttf 153116 cf4de751ada78ceac033dbe16a687742939995b77bc2a052ae17a4957958594d
+Source asset OFL app/src/main/assets/licenses/vt323/OFL.txt 4367 27d9af34210253e7ca1251fbace86c6f65b40031d6ce1a75493a1b2093631298
+Source asset AUTHORS app/src/main/assets/licenses/vt323/AUTHOR.txt 340 63f1c23dbaef99fb6bf9b604f2ca18fd72be3eb6f61c78bc88b9bbf6accc99c7
+Source asset CONTRIBUTORS app/src/main/assets/licenses/vt323/CONTRIBUTORS.txt 635 e40720099af56ac23ee022c95b5568c955bd25c69f317596526e696a0f53e126
+Final offline and online Android test APK SHA-256: d49ea213c81ab5cee6a6b4e29b547c41b0ebb87704d38a5caaf6966ad4c8cfae
+Final Gradle validation durations: offline 1m 54s, online 2m 53s; both exit 0; auditResolved=0.

@@ -1,0 +1,35 @@
+I/TuneScapePlaybackTest(17318): http_to_https rendered=true
+I/TuneScapePlaybackTest(17318): scheme=https port=nonstandard decoder=c2.android.mp3.decoder startup_ms=301 position_ms=126 output_buffers=28 icy=true
+I/TuneScapePlaybackTest(17318): scheme=http port=nonstandard decoder=c2.android.aac.decoder startup_ms=456 position_ms=121 output_buffers=30 icy=false
+I/TuneScapePlaybackTest(17318): scheme=http port=nonstandard decoder=c2.android.mp3.decoder startup_ms=232 position_ms=124 output_buffers=27 icy=true
+I/TuneScapePlaybackTest(17318): scheme=https port=nonstandard decoder=c2.android.aac.decoder startup_ms=336 position_ms=143 output_buffers=31 icy=false
+I/TuneScapePlaybackTest(17318): pause_closed=true resume_new_generation=true stop_body_closed=true
+I/TuneScapePlaybackTest(17318): preparation_watchdog_ms=904
+I/TuneScapeFormatAudit(18619): case=hls elapsed_ms=736 state=Error failure=UnsupportedMedia last=null http=null player_errors=[] load_cause=[UnrecognizedInputFormatException] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(18619): case=m3u elapsed_ms=208 state=Error failure=UnsupportedMedia last=null http=null player_errors=[] load_cause=[UnrecognizedInputFormatException] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(18619): case=pls elapsed_ms=209 state=Error failure=UnsupportedMedia last=null http=null player_errors=[] load_cause=[UnrecognizedInputFormatException] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(18619): case=dns-fixture elapsed_ms=7235 state=Error failure=RetryExhausted last=DnsFailure http=null player_errors=[] load_cause=[HttpDataSourceException>IOException>ExecutionException>StreamDnsException] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(18619): decoder=c2.android.aac.decoder mime=audio/mp4a-latm profiles=[2, 5, 20, 23, 29, 39, 42]
+I/TuneScapeFormatAudit(18619): decoder=OMX.google.aac.decoder mime=audio/mp4a-latm profiles=[2, 5, 20, 23, 29, 39, 42]
+I/TuneScapeFormatAudit(18619): decoder=c2.android.flac.decoder mime=audio/flac profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=OMX.google.flac.decoder mime=audio/flac profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=c2.android.mp3.decoder mime=audio/mpeg profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=OMX.google.mp3.decoder mime=audio/mpeg profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=c2.android.opus.decoder mime=audio/opus profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=OMX.google.opus.decoder mime=audio/opus profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=c2.android.raw.decoder mime=audio/raw profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=OMX.google.raw.decoder mime=audio/raw profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=c2.android.vorbis.decoder mime=audio/vorbis profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=OMX.google.vorbis.decoder mime=audio/vorbis profiles=[]
+I/TuneScapeFormatAudit(18619): decoder=c2.android.inproc.aac.decoder mime=audio/mp4a-latm profiles=[2, 5, 20, 23, 29, 39, 42]
+I/TuneScapeFormatAudit(18691): case=onda-madrid elapsed_ms=4241 state=Error failure=UnsupportedMedia last=null http=null player_errors=[] load_cause=[UnrecognizedInputFormatException] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(18751): case=esradio-mp3 elapsed_ms=8359 state=Error failure=RetryExhausted last=DnsFailure http=null player_errors=[] load_cause=[HttpDataSourceException>IOException>ExecutionException>StreamDnsException] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(18808): case=esradio-aac elapsed_ms=7820 state=Error failure=RetryExhausted last=DnsFailure http=null player_errors=[] load_cause=[HttpDataSourceException>IOException>ExecutionException>StreamDnsException] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(18906): media3_fixture=hls errors=[ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED/3003/ExoPlaybackException>UnrecognizedInputFormatException] load=[UnrecognizedInputFormatException]
+I/TuneScapeFormatAudit(18906): media3_fixture=dns errors=[ERROR_CODE_IO_NETWORK_CONNECTION_FAILED/2001/ExoPlaybackException>HttpDataSourceException>IOException>ExecutionException>StreamDnsException] load=[HttpDataSourceException>IOException>ExecutionException>StreamDnsException, HttpDataSourceException>IOException>ExecutionException>StreamDnsException]
+I/TuneScapeFormatAudit(18972): case=esradio-mp3-address elapsed_ms=42318 state=Playing failure=null last=null http=null player_errors=[] load_cause=[] audio=audio/mpeg/null/44100/2 decoder=c2.android.mp3.decoder advancing=1 position_ms=13 rendered_buffers=0
+I/TuneScapeFormatAudit(19032): case=esradio-aac-address elapsed_ms=42292 state=Connecting failure=PreparationTimeout last=null http=null player_errors=[] load_cause=[] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(19128): case=esradio-mp3-pcm elapsed_ms=2449 state=Playing failure=null last=null http=null player_errors=[] load_cause=[] audio=audio/mpeg/null/44100/2 decoder=c2.android.mp3.decoder advancing=1 position_ms=850 rendered_buffers=56
+I/TuneScapeFormatAudit(19128): comparative=esradio-mp3-pcm transport=[HTTP-200, body-start, SocketException]
+I/TuneScapeFormatAudit(19202): case=esradio-aac-pcm elapsed_ms=12805 state=Connecting failure=PreparationTimeout last=null http=null player_errors=[] load_cause=[] audio=- decoder=- advancing=0 position_ms=0 rendered_buffers=0
+I/TuneScapeFormatAudit(19202): comparative=esradio-aac-pcm transport=[HTTP-200, body-start, SocketException]

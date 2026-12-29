@@ -1,0 +1,31 @@
+Run	Gradle invocation	Outcome	Duration
+Isolated F	assembleDebug	SUCCESSFUL	51s
+Isolated F	assembleRelease	SUCCESSFUL	1m 16s
+Isolated F	bundleRelease	SUCCESSFUL	6s
+Isolated F	clean	SUCCESSFUL	17s
+Isolated F	connectedDebugAndroidTest	SUCCESSFUL	1m 58s
+Isolated F	lintDebug	SUCCESSFUL	44s
+Isolated F	testDebugUnitTest	SUCCESSFUL	34s
+Final online	assembleDebug	SUCCESSFUL	19s
+Final online	assembleRelease	SUCCESSFUL	2m 57s
+Final online	bundleRelease	SUCCESSFUL	9s
+Final online	clean	SUCCESSFUL	6s
+Final online	connectedDebugAndroidTest	SUCCESSFUL	1m 55s
+Final online	lintDebug	SUCCESSFUL	1m 37s
+Final online	testDebugUnitTest	SUCCESSFUL	48s
+Final offline	assembleDebug	SUCCESSFUL	17s
+Final offline	assembleRelease	SUCCESSFUL	3m 4s
+Final offline	bundleRelease	SUCCESSFUL	20s
+Final offline	clean	SUCCESSFUL	25s
+Final offline	lintDebug	SUCCESSFUL	1m 5s
+Final offline	testDebugUnitTest	SUCCESSFUL	35s
+Matrix	F-detectors	FAILED	1m 1s
+Matrix	final-graphs	SUCCESSFUL	46s
+Matrix	final-kgp-dex	SUCCESSFUL	3s
+Matrix	final-lint-rerun	SUCCESSFUL	39s
+Matrix	matrix-A	SUCCESSFUL	1m 30s
+Matrix	matrix-B	SUCCESSFUL	59s
+Matrix	matrix-C	SUCCESSFUL	57s
+Matrix	matrix-D	SUCCESSFUL	1m 46s
+Matrix	matrix-E	SUCCESSFUL	1m 20s
+Matrix	matrix-F	SUCCESSFUL	55s

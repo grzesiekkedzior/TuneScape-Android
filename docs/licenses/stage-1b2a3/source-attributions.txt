@@ -1,0 +1,158 @@
+Copyright lines in the exact published source JARs
+The upstream file headers and repository history provide per-file context.
+
+annotation-1.10.0-sources.jar
+  Copyright (C) 2014 The Android Open Source Project
+  Copyright (C) 2015 The Android Open Source Project
+  Copyright (C) 2016 The Android Open Source Project
+  Copyright (C) 2017 The Android Open Source Project
+  Copyright (C) 2021 The Android Open Source Project
+  Copyright (C) 2022 The Android Open Source Project
+  Copyright 2018 The Android Open Source Project
+  Copyright 2023 The Android Open Source Project
+  Embedded legal entries: META-INF/androidx/annotation/annotation/LICENSE.txt
+
+annotation-jvm-1.10.0-sources.jar
+  Copyright (C) 2013 The Android Open Source Project
+  Copyright (C) 2014 The Android Open Source Project
+  Copyright (C) 2015 The Android Open Source Project
+  Copyright (C) 2016 The Android Open Source Project
+  Copyright (C) 2017 The Android Open Source Project
+  Copyright (C) 2020 The Android Open Source Project
+  Copyright (C) 2021 The Android Open Source Project
+  Copyright (C) 2022 The Android Open Source Project
+  Copyright 2018 The Android Open Source Project
+  Copyright 2019 The Android Open Source Project
+  Copyright 2021 The Android Open Source Project
+  Copyright 2023 The Android Open Source Project
+  Copyright 2024 The Android Open Source Project
+  Copyright 2025 The Android Open Source Project
+  Embedded legal entries: META-INF/androidx/annotation/annotation/LICENSE.txt
+
+kotlinx-coroutines-android-1.9.0-sources.jar
+
+kotlinx-coroutines-core-jvm-1.9.0-sources.jar
+
+kotlinx-serialization-core-1.13.0-sources.jar
+  Copyright 2017-2019 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2020 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2021 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2022 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2023 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2024 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2025-2025 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+
+kotlinx-serialization-core-jvm-1.13.0-sources.jar
+  Copyright 2017-2019 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2020 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2021 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2022 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2023 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2024 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2025-2025 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+
+kotlinx-serialization-json-1.13.0-sources.jar
+  Copyright 2017-2019 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2020 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2021 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2022 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2023 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2024 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2026 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+
+kotlinx-serialization-json-jvm-1.13.0-sources.jar
+  Copyright 2017-2019 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2020 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2021 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2022 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2023 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2024 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+  Copyright 2017-2026 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license.
+
+okhttp-5.5.1-sources.jar
+  Copyright (C) 2010 The Android Open Source Project
+  Copyright (C) 2011 The Android Open Source Project
+  Copyright (C) 2012 Square, Inc.
+  Copyright (C) 2012 The Android Open Source Project
+  Copyright (C) 2013 Square, Inc.
+  Copyright (C) 2014 Square, Inc.
+  Copyright (C) 2015 Square, Inc.
+  Copyright (C) 2016 Square, Inc.
+  Copyright (C) 2017 Square, Inc.
+  Copyright (C) 2018 Square, Inc.
+  Copyright (C) 2019 Square, Inc.
+  Copyright (C) 2020 Square, Inc.
+  Copyright (C) 2021 Square, Inc.
+  Copyright (C) 2022 Block, Inc.
+  Copyright (C) 2022 Square, Inc.
+  Copyright (C) 2023 Block, Inc.
+  Copyright (C) 2023 Square, Inc.
+  Copyright (C) 2024 Block, Inc.
+  Copyright (C) 2024 Square, Inc.
+  Copyright (C) 2025 Block, Inc.
+  Copyright (C) 2025 Square, Inc.
+  Copyright (c) 2022 Square, Inc.
+  Copyright (c) 2025 Block, Inc.
+  Copyright (c) 2026 OkHttp Authors
+  Copyright 2013 Twitter, Inc.
+
+okhttp-android-5.5.1-sources.jar
+  Copyright (C) 2010 The Android Open Source Project
+  Copyright (C) 2011 The Android Open Source Project
+  Copyright (C) 2012 Square, Inc.
+  Copyright (C) 2012 The Android Open Source Project
+  Copyright (C) 2013 Square, Inc.
+  Copyright (C) 2014 Square, Inc.
+  Copyright (C) 2015 Square, Inc.
+  Copyright (C) 2016 Square, Inc.
+  Copyright (C) 2017 Square, Inc.
+  Copyright (C) 2018 Square, Inc.
+  Copyright (C) 2019 Square, Inc.
+  Copyright (C) 2020 Square, Inc.
+  Copyright (C) 2021 Square, Inc.
+  Copyright (C) 2022 Block, Inc.
+  Copyright (C) 2022 Square, Inc.
+  Copyright (C) 2023 Block, Inc.
+  Copyright (C) 2023 Square, Inc.
+  Copyright (C) 2024 Block, Inc.
+  Copyright (C) 2024 Square, Inc.
+  Copyright (C) 2025 Block, Inc.
+  Copyright (C) 2025 Square, Inc.
+  Copyright (c) 2022 Square, Inc.
+  Copyright (c) 2025 Block, Inc.
+  Copyright (c) 2026 OkHttp Authors
+  Copyright 2013 Twitter, Inc.
+
+okio-3.18.1-sources.jar
+  Copyright (C) 2014 Square, Inc.
+  Copyright (C) 2015 Square, Inc.
+  Copyright (C) 2016 Square, Inc.
+  Copyright (C) 2017 Square, Inc.
+  Copyright (C) 2018 Square, Inc.
+  Copyright (C) 2019 Square, Inc.
+  Copyright (C) 2020 Square, Inc.
+  Copyright (C) 2020 Square, Inc. and others.
+  Copyright (C) 2021 Square, Inc.
+  Copyright (C) 2024 Square, Inc.
+  Copyright (C) 2025 Square, Inc.
+  Copyright (c) 2026 Okio Authors
+
+okio-jvm-3.18.1-sources.jar
+  Copyright (C) 2014 Square, Inc.
+  Copyright (C) 2015 Square, Inc.
+  Copyright (C) 2016 Square, Inc.
+  Copyright (C) 2017 Square, Inc.
+  Copyright (C) 2018 Square, Inc.
+  Copyright (C) 2019 Square, Inc.
+  Copyright (C) 2020 Square, Inc.
+  Copyright (C) 2020 Square, Inc. and others.
+  Copyright (C) 2021 Square, Inc.
+  Copyright (C) 2023 Square, Inc.
+  Copyright (C) 2024 Square, Inc.
+  Copyright (C) 2025 Square, Inc.
+  Copyright (c) 2026 Okio Authors
+  Copyright 2014 Square Inc.
+
+startup-runtime-1.2.0-sources.jar
+  Copyright 2020 The Android Open Source Project
+  Embedded legal entries: META-INF/androidx/startup/startup-runtime/LICENSE.txt

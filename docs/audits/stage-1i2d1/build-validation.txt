@@ -1,0 +1,47 @@
+offline clean=0 validation=0
+offline JVM {'tests': 294, 'errors': 0, 'failures': 0, 'skipped': 0} baseline 293 missing 0 added 1
+offline Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'GradleDependency'): 2, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+offline debug-manifest.xml same True
+offline release-manifest.xml same True
+offline app-debug.apk bytes 17138280 baseline 17089128 delta 49152 sha256 7da877d6ee681bdb06293a5a9ee07350f3554219aba522c373697a2547901806 native and licenses identical True
+ added [] removed [] changed ['classes10.dex', 'classes11.dex', 'classes12.dex', 'classes13.dex', 'classes5.dex', 'classes7.dex']
+offline app-release-unsigned.apk bytes 4414957 baseline 4398565 delta 16392 sha256 3291341bc6dcb9fd3baa34072de14638d2520a591aa86061051f06c9ebea8022 native and licenses identical True
+ added ['META-INF/services/kw', 'META-INF/services/p6'] removed ['META-INF/services/ow', 'META-INF/services/q6'] changed ['META-INF/app.kotlin_module', 'META-INF/version-control-info.textproto', 'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm', 'classes.dex']
+offline app-release.aab bytes 7513841 baseline 7489974 delta 23867 sha256 7dc99e579eab1b2acb279e12e4d01c75186ab7e1f2aa6a235c3adec30d8e3b37 native and licenses identical True
+ added ['base/root/META-INF/services/kw', 'base/root/META-INF/services/p6'] removed ['base/root/META-INF/services/ow', 'base/root/META-INF/services/q6'] changed ['BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm', 'BUNDLE-METADATA/com.android.tools/r8.json', 'base/dex/classes.dex', 'base/root/META-INF/app.kotlin_module', 'base/root/META-INF/version-control-info.textproto']
+online clean=0 validation=1 auditResolved=0
+online JVM {'tests': 294, 'errors': 0, 'failures': 1, 'skipped': 0} baseline 293 missing 0 added 1
+online Lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'AndroidGradlePluginVersion'): 1, ('Warning', 'GradleDependency'): 6, ('Warning', 'NewerVersionAvailable'): 3, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+online debug-manifest.xml same True
+online release-manifest.xml same True
+online app-debug.apk bytes 17138280 baseline 17089128 delta 49152 sha256 7da877d6ee681bdb06293a5a9ee07350f3554219aba522c373697a2547901806 native and licenses identical True
+ added [] removed [] changed ['classes10.dex', 'classes11.dex', 'classes12.dex', 'classes13.dex', 'classes5.dex', 'classes7.dex']
+online app-release-unsigned.apk bytes 4414957 baseline 4398565 delta 16392 sha256 3291341bc6dcb9fd3baa34072de14638d2520a591aa86061051f06c9ebea8022 native and licenses identical True
+ added ['META-INF/services/kw', 'META-INF/services/p6'] removed ['META-INF/services/ow', 'META-INF/services/q6'] changed ['META-INF/app.kotlin_module', 'META-INF/version-control-info.textproto', 'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm', 'classes.dex']
+online app-release.aab bytes 7513841 baseline 7489974 delta 23867 sha256 7dc99e579eab1b2acb279e12e4d01c75186ab7e1f2aa6a235c3adec30d8e3b37 native and licenses identical True
+ added ['base/root/META-INF/services/kw', 'base/root/META-INF/services/p6'] removed ['base/root/META-INF/services/ow', 'base/root/META-INF/services/q6'] changed ['BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm', 'BUNDLE-METADATA/com.android.tools/r8.json', 'base/dex/classes.dex', 'base/root/META-INF/app.kotlin_module', 'base/root/META-INF/version-control-info.textproto']
+graphs 21 changed []
+stage-1i2c-lifecycle
+Service ow ['kotlinx.coroutines.CoroutineExceptionHandler'] [('y6', ['kotlinx.coroutines.android.AndroidExceptionPreHandler'])]
+Service q6 ['kotlinx.coroutines.android.AndroidDispatcherFactory'] [('q6', ['kotlinx.coroutines.android.AndroidDispatcherFactory'])]
+Packaged font and texture candidates: []
+stage-1i2d1
+Service kw ['kotlinx.coroutines.CoroutineExceptionHandler'] [('x6', ['kotlinx.coroutines.android.AndroidExceptionPreHandler'])]
+Service p6 ['kotlinx.coroutines.android.AndroidDispatcherFactory'] [('p6', ['kotlinx.coroutines.android.AndroidDispatcherFactory'])]
+Packaged font and texture candidates: []
+online JVM repeat {'tests': 294, 'errors': 0, 'failures': 0, 'skipped': 0}
+online-jvm-repeat=0
+
+Connected attempt 1: exit 1; process crash ForegroundServiceDidNotStartInTimeException; 69 XML entries including synthetic runner failure.
+Connected attempt 2: exit 0; 185 discovered, 171 passed, 14 expected opt-ins skipped, 0 failures, 0 errors.
+Favorites and Discover Popular legacy tests temporarily completed after disabling motion during diagnostics; original setting restored.
+Final rebuilt test APK and lintDebug: exit 0.
+Favorites normal-motion repeat on final test APK: pass (11.146 s).
+Discover Popular normal-motion repeat: pass (8.674 s).
+Now Playing recreation repeat: pass (25.394 s).
+Strict waveform actual lock/unlock repeat: pass (31.929 s), five locked then unlocked foreground transitions.
+Original emulator lockscreen and animator duration settings restored.
+aapt2 Debug and Release permission comparisons identical.
+Measured, clean offline, clean online, and connected Debug APK digests match.
+Visual comparison: 38 of 38 final app-content crops pixel-identical.
+All baseline and added case IDs represented. No unresolved regular tests.

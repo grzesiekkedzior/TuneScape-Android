@@ -1,0 +1,6 @@
+Trial	Window seconds	Cold launch	Greeting	App crash	App RX delta	App TX delta	App tag RX delta	App tag TX delta	Wi-Fi IPv4 TCP/UDP packets	App trace session markers	FontProvider query	App-to-GMS Binder transactions	APK SHA-256	Radio Browser DNS/SNI matches	Font-related device TLS candidates	Play Services tag RX/TX delta
+A1	30.002	True	verified	False	0	0	0	0	19487	37	False	0	1f5e05ca82a36761db7c0e401428cef3b623209b321edd61a7b18b6a5bf849a0	0	0	0/0
+A2	30.035	True	verified	False	0	0	0	0	21893	40	False	0	05e3dc8b21f4671e864bb7ceeeedd76748428e77ca406957ed1a49397b9951ba	0	0	0/0
+A3	30.696	True	not verified	False	0	0	0	0	3725	38	False	0	9d2b3df7af06f6138fb85a163e56af476e065f7b561f6162075d11240e76e06a	0	0	0/0
+A4	30.027	True	verified	False	0	0	0	0	15814	43	False	0	9d2b3df7af06f6138fb85a163e56af476e065f7b561f6162075d11240e76e06a	0	0	0/0
+I1	30.024	n/a	n/a	n/a	n/a	n/a	n/a	n/a	21453	n/a	n/a	n/a	n/a	0	0	0/0

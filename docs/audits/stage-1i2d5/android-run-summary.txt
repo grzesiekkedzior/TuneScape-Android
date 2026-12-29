@@ -1,0 +1,5 @@
+Baseline Counter({'pass': 187, 'skipped': 18})
+Full connected Counter({'pass': 189, 'skipped': 20})
+Missing []
+New [(('io.github.grzesiekkedzior.tunescape.playback.CatalogPlaybackAndroidTest', 'inventoryStressKeepsProgressiveAndHlsOwnersAcrossThreeCompleteCycles'), 'skipped'), (('io.github.grzesiekkedzior.tunescape.playback.ThemeAndroidTest', 'inventoryNativeEvidenceAndExpandedFrameMeasurements'), 'skipped'), (('io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest', 'everyPaletteShowsFocusAndPressedFeedbackWithoutActivatingTransport'), 'pass'), (('io.github.grzesiekkedzior.tunescape.ui.MiniPlayerAndroidTest', 'standardPalettesRetainInternationalLabelsAndTouchTargetsAtLargeFontScale'), 'pass')]
+Full connected SHA-256 b6edbb7d9b36c60cebe65e5f760ccc3b30532ffd2728e72624a22e6b54570eb3

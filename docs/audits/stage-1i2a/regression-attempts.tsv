@@ -1,0 +1,7 @@
+Source	Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases
+Stage 1I.2	connected-1	FAILED	6m 57s	117	1	0	12	explicitPlaySharesServiceStateAcrossCatalogMiniPlayerAndSystemControls
+Stage 1I.2	connected-2	FAILED	7m	117	1	0	12	heartsShareCommittedStateAndSavedPlaybackSurvivesCatalogFailuresAndFavoriteRemoval
+Stage 1I.2	connected-3	SUCCESSFUL	6m 32s	118	0	0	12	
+Stage 1I.2A	connected-1	FAILED	8m 52s	118	5	0	13	waveformMovesDuringPlaybackAndSettlesWithReducedMotionAndPause, lightThemeStylesSearchLoadingEmptyAndErrorStates, allThemeChoicesAreAccessibleAndSystemTracksTheAndroidConfiguration, durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners, nowPlayingUsesSurplusSpaceAndKeepsControlsVisibleWhenDetailsScroll
+Stage 1I.2A	connected-2	INTERRUPTED	5m 28s	61	2	0	3	waveformMovesDuringPlaybackAndSettlesWithReducedMotionAndPause, testRunFailed
+Stage 1I.2A	connected-3	SUCCESSFUL	10m 43s	123	0	0	13	

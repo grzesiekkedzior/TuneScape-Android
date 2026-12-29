@@ -1,0 +1,22 @@
+Attempt	Scope	Result	Tests	Seconds	Observation
+Initial	Existing catalog and Favorites playback cases	Pass	2	19.193	Both cases passed with the default row interaction enabled.
+Initial	JVM fixture	Fail	272		The new failed-stream case initially expected the session to remain open. The fixture assertion now reflects the existing release on failure.
+1	Focused UI and persistence	Fail	9	37.479	Two failures and one skipped process opt-in. The heading matcher compared a CharSequence directly. The waveform matcher expected a decorative Canvas accessibility node.
+2	Focused UI and persistence	Fail	9	31.888	One failure and one skipped process opt-in. The waveform fixture exhausted the spare viewport with artwork, metadata and tags.
+3	Focused country, row and waveform	Fail	3	33.922	Country and row cases passed again. The dense waveform fixture stayed static because it had insufficient surplus.
+4	Focused UI and persistence	Fail	9	42.865	One failure and one skipped process opt-in. The shorter fixture produced visible motion on direct display capture. UiAutomation returned stale samples during the waveform test.
+Diagnostic	Direct frames while the old test was running	Interrupted			The old focus case stalled during evidence capture and was stopped on the isolated device. Direct screen frames confirmed waveform motion.
+5a	Direct display sampling and waveform stress	Pass	1	60.609	Active motion, pause, reduced motion, two screen sleep/wake cycles, background, adaptive captures and 20 Now Playing entries passed.
+Process seed	Two confirmed settings	Pass	1	0.432	Seeded Nordic and Play button only in the dedicated test preference file.
+Process restore	Fresh process	Pass	1	0.221	Confirmed both previously saved IDs after force-stop.
+5	Combined focused checks	Fail	5	38.053	Row and Favorites stress, production rotation and long layout passed. Initial pixel motion timed out and the first synthetic pointer in the standalone rail case was rejected.
+6	Focused waveform, country and adaptive layout	Pass	4	59.95	Waited for an active window and cleared rapid orientation transitions. Both country tests and the long-details regression passed. Wave playback, reduced motion, three resume cycles, background and screen-off samples, rotation, fonts and 20 Now Playing entries passed.
+Process seed replay	Two confirmed settings	Pass	1	0.136	Confirmed both IDs again in the dedicated test preference file.
+Process restore replay	Fresh process	Pass	1	0.139	Confirmed both IDs in a new app process.
+Connected 1	First full API 37 regression	Fail	136	532	118 passed, five failed and 13 opt-ins skipped. The waveform sample timed out. Three earlier theme cases needed bidirectional settings scrolling and the geometry case needed a settled layout frame.
+7	Final targeted API 37 run	Pass	5	73.119	Final row and settings stress, waveform and lifecycle stress, both Country gesture cases and the settled geometry regression passed.
+Theme replay	Three previously failing Theme cases	Pass	3	33.809	Theme accessibility and System mode, light Search states, and existing playback, catalog, artwork and Favorites ownership checks passed.
+Final process seed	Two confirmed settings	Pass	1	0.141	Confirmed Nordic and Play button only in the dedicated test preference file.
+Final process restore	Fresh process	Pass	1	0.124	Confirmed both IDs after force-stop in a new app process.
+Connected 2	Second full API 37 regression	Interrupted		328	Stopped on the isolated emulator after the instrumented thread dump located the hang in ActivityScenario.onActivity waiting for an idle main queue while the waveform was drawing. All executed cases before the interruption passed or skipped as expected.
+Connected 3	Final full API 37 regression	Pass	136	643	123 passed and 13 opt-ins skipped. The waveform and Theme cases passed before temporarily setting animator duration to zero to let the loading Popular scenario's ActivityScenario.recreate complete. The original scale was restored at the end.

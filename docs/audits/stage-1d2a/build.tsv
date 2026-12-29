@@ -1,0 +1,20 @@
+Mode	Task	Result	Duration
+online	assembleDebug	PASS	21s
+online	assembleRelease	PASS	3m 11s
+online	bundleRelease	PASS	12s
+online	clean	PASS	13s
+online	connectedDebugAndroidTest	PASS	3m 57s
+online	lint-repeat	PASS	2s
+online	lintDebug	PASS	1m
+online	testDebugUnitTest	PASS	29s
+offline	assembleDebug	PASS	58s
+offline	assembleRelease	PASS	1m 9s
+offline	bundleRelease	PASS	6s
+offline	clean	PASS	1m 36s
+offline	lintDebug	PASS	1m 29s
+offline	testDebugUnitTest	PASS	1m 33s
+isolated	candidate-load	PASS	5m 55s
+isolated	lint-probe-load	PASS	3m 30s
+isolated	lint-fixtures	PASS	2m 42s
+isolated	lint-tool-candidate	PASS	1m 30s
+isolated	lint-upgraded-fixtures	FAIL	13s

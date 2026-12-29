@@ -1,0 +1,10 @@
+Archive	SHA-256	Collection family	Class count	Class references to ObjectInputStream	Classes referencing a serialization proxy
+guava-33.3.1-jre.jar	4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90	CompactHashMap	9	CompactHashMap.class	none
+guava-33.3.1-jre.jar	4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90	CompactHashSet	2	CompactHashSet.class	none
+guava-33.3.1-jre.jar	4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90	MapMakerInternalMap	50	MapMakerInternalMap$AbstractSerializationProxy.class | MapMakerInternalMap$SerializationProxy.class | MapMakerInternalMap.class	MapMakerInternalMap$AbstractSerializationProxy.class | MapMakerInternalMap$SerializationProxy.class | MapMakerInternalMap.class
+guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c	CompactHashMap	9	CompactHashMap.class	none
+guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c	CompactHashSet	2	CompactHashSet.class	none
+guava-33.7.2-jre.jar	b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c	MapMakerInternalMap	50	MapMakerInternalMap$AbstractSerializationProxy.class | MapMakerInternalMap$SerializationProxy.class | MapMakerInternalMap.class	MapMakerInternalMap$AbstractSerializationProxy.class | MapMakerInternalMap$SerializationProxy.class | MapMakerInternalMap.class
+kotlin-compiler-embeddable-2.4.21.jar	ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02	CompactHashMap	0	none	none
+kotlin-compiler-embeddable-2.4.21.jar	ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02	CompactHashSet	2	CompactHashSet.class	none
+kotlin-compiler-embeddable-2.4.21.jar	ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02	MapMakerInternalMap	49	MapMakerInternalMap$AbstractSerializationProxy.class | MapMakerInternalMap$SerializationProxy.class | MapMakerInternalMap.class	MapMakerInternalMap$AbstractSerializationProxy.class | MapMakerInternalMap$SerializationProxy.class | MapMakerInternalMap.class

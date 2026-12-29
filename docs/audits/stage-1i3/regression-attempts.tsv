@@ -1,0 +1,7 @@
+Source	Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases
+Stage 1I.2A	connected-1	FAILED	8m 52s	118	5	0	13	waveformMovesDuringPlaybackAndSettlesWithReducedMotionAndPause, lightThemeStylesSearchLoadingEmptyAndErrorStates, allThemeChoicesAreAccessibleAndSystemTracksTheAndroidConfiguration, durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners, nowPlayingUsesSurplusSpaceAndKeepsControlsVisibleWhenDetailsScroll
+Stage 1I.2A	connected-2	INTERRUPTED	5m 28s	61	2	0	3	waveformMovesDuringPlaybackAndSettlesWithReducedMotionAndPause, testRunFailed
+Stage 1I.2A	connected-3	SUCCESSFUL	10m 43s	123	0	0	13	
+Stage 1I.3	connected-1	FAILED	10m 35s	132	2	0	14	nowPlayingShowsControlledLiveMetadataAndReturnsToTheOriginAfterStop, navigationCancelsPendingHttpsCallAndReturnStartsOneNewRequest
+Stage 1I.3	connected-2	FAILED	9m 16s	133	1	0	14	durableRapidChangesKeepPlaybackCatalogArtworkAndFavoritesOnTheirOriginalOwners
+Stage 1I.3	connected-3	SUCCESSFUL	10m 26s	134	0	0	14	

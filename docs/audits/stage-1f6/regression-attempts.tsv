@@ -1,0 +1,6 @@
+Attempt	Result	Elapsed	Pass	Failure	Error	Skipped	Failed cases	Emulator configuration
+1	SUCCESSFUL	5m 12s	99	0	0	8	none	Rebooted TuneScape_Stage1F4 API 37 x86_64 | 1095x2190, 480 dpi, 4 cores, 2048 MiB RAM, animation scales zero | Opt-in probes excluded. No parallel builds.
+2	INTERRUPTED						No test XML	Rebooted TuneScape_Stage1F4 API 37 x86_64 | 1095x2190, 480 dpi, 4 cores, 2048 MiB RAM, animation scales zero | Opt-in probes excluded. No parallel builds.
+3	SUCCESSFUL	5m 50s	99	0	0	8	none	Rebooted TuneScape_Stage1F4 API 37 x86_64 | 1095x2190, 480 dpi, 4 cores, 2048 MiB RAM, animation scales zero | Opt-in probes excluded. No parallel builds.
+4	SUCCESSFUL	5m 38s	99	0	0	8	none	Rebooted TuneScape_Stage1F4 API 37 x86_64 | 1095x2190, 480 dpi, 4 cores, 2048 MiB RAM, animation scales zero | Opt-in probes excluded. No parallel builds.
+5	SUCCESSFUL	5m 5s	99	0	0	8	none	Rebooted TuneScape_Stage1F4 API 37 x86_64 | 1095x2190, 480 dpi, 4 cores, 2048 MiB RAM, animation scales zero | Opt-in probes excluded. No parallel builds.

@@ -1,0 +1,13 @@
+12-21 21:34:06.280 10220 10262 I TuneScapeThemeFeedback: theme=system system_dark=false focus=true press=true actions=0
+12-21 21:34:07.812 10220 10262 I TuneScapeThemeFeedback: theme=dark system_dark=false focus=true press=true actions=0
+12-21 21:34:09.323 10220 10262 I TuneScapeThemeFeedback: theme=classic system_dark=false focus=true press=true actions=0
+12-21 21:34:10.817 10220 10262 I TuneScapeThemeFeedback: theme=cyberpunk system_dark=false focus=true press=true actions=0
+12-21 21:34:12.347 10220 10262 I TuneScapeThemeFeedback: theme=nordic system_dark=false focus=true press=true actions=0
+12-21 21:34:13.858 10220 10262 I TuneScapeThemeFeedback: theme=graphite system_dark=false focus=true press=true actions=0
+12-21 21:34:15.333 10220 10262 I TuneScapeThemeFeedback: theme=ivory system_dark=false focus=true press=true actions=0
+12-21 21:34:16.819 10220 10262 I TuneScapeThemeFeedback: theme=obsidian system_dark=false focus=true press=true actions=0
+12-21 21:34:18.535 10220 10262 I TuneScapeThemeFeedback: theme=last_signal system_dark=false focus=true press=true actions=0
+12-21 21:34:19.934 10220 10262 I TuneScapeThemeFeedback: theme=odyssey system_dark=false focus=true press=true actions=0
+12-21 21:34:21.339 10220 10262 I TuneScapeThemeFeedback: theme=phosphor system_dark=false focus=true press=true actions=0
+12-21 21:34:22.731 10220 10262 I TuneScapeThemeFeedback: theme=amber system_dark=false focus=true press=true actions=0
+12-21 21:34:24.112 10220 10262 I TuneScapeThemeFeedback: theme=system system_dark=true focus=true press=true actions=0

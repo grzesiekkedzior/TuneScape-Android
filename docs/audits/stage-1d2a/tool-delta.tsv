@@ -1,0 +1,14 @@
+Classpath	Coordinate	Accepted	Two-constraint trial
+root-buildscript	com.google.errorprone:error_prone_annotations	2.36.0	2.50.0
+root-buildscript	com.google.guava:failureaccess	1.0.2	1.0.3
+root-buildscript	com.google.guava:guava	33.4.0-jre	33.7.2-jre
+root-buildscript	com.google.j2objc:j2objc-annotations	3.0.0	3.1
+root-buildscript	org.checkerframework:checker-qual	3.43.0	2.5.8
+root-buildscript	org.jspecify:jspecify	absent	1.0.1
+androidLintTool	com.google.code.findbugs:jsr305	3.0.2	absent
+androidLintTool	com.google.errorprone:error_prone_annotations	2.36.0	2.50.0
+androidLintTool	com.google.guava:failureaccess	1.0.2	1.0.3
+androidLintTool	com.google.guava:guava	33.4.0-jre	33.7.2-jre
+androidLintTool	com.google.j2objc:j2objc-annotations	3.0.0	3.1
+androidLintTool	org.checkerframework:checker-qual	3.43.0	absent
+androidLintTool	org.jspecify:jspecify	absent	1.0.1

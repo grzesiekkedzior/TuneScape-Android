@@ -1,0 +1,10 @@
+Attempt	phase	pss_kib	fds	threads	stream_requests	stream_finished	advancing	rendered	artwork_requests	artwork_cancelled
+2	before	194908	204	49	1	0	1	44	2	0
+2	after-navigation	201630	204	51	1	0	1	536	2	0
+2	after-replacements-and-recreation	208594	273	55	21	20	21	1039	12	10
+2	stopped	213309	231	46	23	23	23	1085	12	10
+3	before	194860	206	49	1	0	1	41	2	0
+3	after-navigation	201242	202	50	1	0	1	492	2	0
+3	after-replacements-and-recreation	207872	274	54	21	20	21	988	12	10
+3	stopped	212436	231	46	23	23	23	1040	12	10
+3	fixture-closed	149475	171	43						

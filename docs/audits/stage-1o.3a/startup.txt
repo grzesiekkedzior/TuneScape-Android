@@ -1,0 +1,50 @@
+Status: ok
+LaunchState: COLD
+TotalTime: 1616
+WaitTime: 1623
+10710
+Status: ok
+LaunchState: WARM
+TotalTime: 278
+WaitTime: 282
+10710
+Status: ok
+LaunchState: COLD
+TotalTime: 1633
+WaitTime: 1636
+10840
+Status: ok
+LaunchState: WARM
+TotalTime: 231
+WaitTime: 233
+10840
+Status: ok
+LaunchState: COLD
+TotalTime: 1700
+WaitTime: 1706
+10931
+Status: ok
+LaunchState: WARM
+TotalTime: 539
+WaitTime: 541
+10931
+Status: ok
+LaunchState: COLD
+TotalTime: 754
+WaitTime: 763
+11023
+Status: ok
+LaunchState: WARM
+TotalTime: 356
+WaitTime: 359
+11023
+Status: ok
+LaunchState: COLD
+TotalTime: 1599
+WaitTime: 1602
+11111
+Status: ok
+LaunchState: WARM
+TotalTime: 345
+WaitTime: 348
+11111

@@ -1,0 +1,4 @@
+Publisher artifact	SHA-256	Evidence
+kotlin-compiler-embeddable-2.4.21.jar	ef19419c765e7ac8404465fa026ca8fc4dbb8a822de0fc79aa53c8dce29f1d02	Resolved compiler binary matches Maven Central SHA-1 3cd9c37c505fb9879e03ebeaf91d9c9500ab6eca
+kotlin-compiler-embeddable-2.4.21-sources.jar	c7d2fe069589de7cefdc9aaea962b12ee0b61022749dee15e64ff809f2cd6c0e	Maven Central source archive, 7253 entries, no Guava collection source paths
+kotlin-compiler-embeddable-2.4.21.pom	e1620d2b18319cf7495dc67697ab03ba23a7d6d9da685285884a7a8aa08ae891	Maven Central POM has no external Guava dependency

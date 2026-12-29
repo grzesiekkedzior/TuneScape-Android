@@ -1,0 +1,6 @@
+Attempt	Tasks	Result	Elapsed
+initial-build	assembleDebug, testDebugUnitTest	PASS	1m 11s
+first-validation	assembleDebug, assembleDebugAndroidTest, testDebugUnitTest	PASS	34s
+second-validation	assembleDebug, assembleDebugAndroidTest, testDebugUnitTest, lintDebug	PASS	1m 18s
+test-driver-offline	assembleDebugAndroidTest, lintDebug	PASS	59s
+test-driver-online	lintDebug	PASS	31s

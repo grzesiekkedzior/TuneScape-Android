@@ -1,0 +1,2 @@
+Outcome	DNS discovery	Mirror	Attempts	TLS	HTTP	Body B	Mapped	Repository ms	UI content ms	Retry
+Success	Pass	de1.api.radio-browser.info	1	TLSv1.3	200	60144	50	1285	1644	Not needed

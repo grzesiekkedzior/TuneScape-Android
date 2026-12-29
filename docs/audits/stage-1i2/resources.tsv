@@ -1,0 +1,3 @@
+Phase	Selections	Settings owners	Engines	Active streams	Stream requests	Rendered buffers	Catalog calls	Artwork requests	Favorites database handles	PSS KiB	FDs	Threads
+Before	0	1	1	1	1	396	1	2	1	159075	204	50
+After	32	1	1	1	1	681	1	2	1	154330	196	50

@@ -1,0 +1,80 @@
+Stage 1I.4A.3 build and dependency evidence, 2026-12-16.
+online jvm {'tests': 289, 'failures': 0, 'errors': 0, 'skipped': 0} baseline 283 missing (0, [])
+Task	Exit	Seconds
+clean	0	79
+assembleDebug	0	98
+assembleDebugAndroidTest	0	90
+testDebugUnitTest	0	102
+lintDebug	1	105
+assembleRelease	0	162
+bundleRelease	0	183
+auditResolved	0	43
+online debug-manifest.xml identical True
+online release-manifest.xml identical True
+online apk/debug/app-debug.apk bytes 17089128 delta offline versus A2 164708 same native/notices True sha256 683fd1c76be1f67e61c4d5ca7bb2330c7f36b35db44c60280e6b7a31bb43de12
+online apk/release/app-release-unsigned.apk bytes 4382181 delta offline versus A2 82844 same native/notices True sha256 dd0727594fb5108c99f7dc84b3cc61fbcf99d750275a10f562415d6eeea79836
+online bundle/release/app-release.aab bytes 7478957 delta offline versus A2 196831 same native/notices True sha256 240384bd982522dc765f70ec6eead513abc90cb4a474ca033a373c0cc78a9fbd
+offline jvm {'tests': 290, 'failures': 0, 'errors': 0, 'skipped': 0} baseline 283 missing (0, [])
+offline lint {('Warning', 'CheckResult'): 3, ('Warning', 'RedundantLabel'): 1, ('Warning', 'GradleDependency'): 2, ('Warning', 'InsecureBaseConfiguration'): 1, ('Warning', 'UnusedResources'): 7, ('Warning', 'UseKtx'): 2}
+Task	Exit	Seconds
+clean	0	59
+assembleDebug	0	125
+assembleDebugAndroidTest	0	115
+testDebugUnitTest	0	149
+lintDebug	0	118
+assembleRelease	0	225
+bundleRelease	0	32
+offline debug-manifest.xml identical True
+offline release-manifest.xml identical True
+offline apk/debug/app-debug.apk bytes 17089128 delta offline versus A2 164708 same native/notices True sha256 e24f424e7e8737a245e2bd509feef427f28e43b48241a98317f5e1cc48589a41
+offline apk/release/app-release-unsigned.apk bytes 4382181 delta offline versus A2 82844 same native/notices True sha256 835c7c836c4c0cb5958dc84c65af5428f3d998fb079ef33bc7ce915a3ee380b3
+offline bundle/release/app-release.aab bytes 7478957 delta offline versus A2 196831 same native/notices True sha256 240384bd982522dc765f70ec6eead513abc90cb4a474ca033a373c0cc78a9fbd
+appBuildscript.txt new 0 removed 0 unrelated additions [] removed entries []
+debugAndroidTestCompileClasspath.artifacts.tsv new 1 removed 0 unrelated additions [] removed entries []
+debugAndroidTestCompileClasspath.txt new 3 removed 0 unrelated additions [] removed entries []
+debugAndroidTestRuntimeClasspath.artifacts.tsv new 0 removed 0 unrelated additions [] removed entries []
+debugAndroidTestRuntimeClasspath.txt new 0 removed 0 unrelated additions [] removed entries []
+debugCompileClasspath.artifacts.tsv new 1 removed 0 unrelated additions [] removed entries []
+debugCompileClasspath.txt new 3 removed 0 unrelated additions [] removed entries []
+debugRuntimeClasspath.artifacts.tsv new 1 removed 0 unrelated additions [] removed entries []
+debugRuntimeClasspath.txt new 6 removed 0 unrelated additions [] removed entries []
+debugUnitTestCompileClasspath.artifacts.tsv new 1 removed 0 unrelated additions [] removed entries []
+debugUnitTestCompileClasspath.txt new 3 removed 0 unrelated additions [] removed entries []
+debugUnitTestRuntimeClasspath.artifacts.tsv new 1 removed 0 unrelated additions [] removed entries []
+debugUnitTestRuntimeClasspath.txt new 6 removed 0 unrelated additions [] removed entries []
+kotlinCompilerClasspath.txt new 0 removed 0 unrelated additions [] removed entries []
+kotlinCompilerPluginClasspathDebug.txt new 0 removed 0 unrelated additions [] removed entries []
+kotlinCompilerPluginClasspathRelease.txt new 0 removed 0 unrelated additions [] removed entries []
+releaseCompileClasspath.artifacts.tsv new 1 removed 0 unrelated additions [] removed entries []
+releaseCompileClasspath.txt new 3 removed 0 unrelated additions [] removed entries []
+releaseRuntimeClasspath.artifacts.tsv new 1 removed 0 unrelated additions [] removed entries []
+androidx.media3:media3-exoplayer-hls:1.11.1	androidx.media3:media3-exoplayer-hls:1.11.1 variant releaseVariantReleaseRuntimePublication	media3-exoplayer-hls-1.11.1.aar	bd7aeac8dc60b3ee926eddbe05e29f27dc53c81514cae3271b2edab693f34262
+releaseRuntimeClasspath.txt new 6 removed 0 unrelated additions [] removed entries []
+rootBuildscript.txt new 0 removed 0 unrelated additions [] removed entries []
+
+Archive entry changes against the accepted offline archives
+app-debug.apk new entries [] removed entries []
+6 changed: ['classes13.dex', 'classes15.dex', 'classes2.dex', 'classes6.dex', 'classes7.dex', 'resources.arsc']
+app-release-unsigned.apk new entries ['META-INF/services/kw', 'META-INF/services/q6'] removed entries ['META-INF/services/gw', 'META-INF/services/p6']
+6 changed: ['META-INF/app.kotlin_module', 'META-INF/version-control-info.textproto', 'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm', 'classes.dex', 'resources.arsc']
+app-release.aab new entries ['base/root/META-INF/services/kw', 'base/root/META-INF/services/q6'] removed entries ['base/root/META-INF/services/gw', 'base/root/META-INF/services/p6']
+9 changed: ['BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb', 'BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.prof', 'BUNDLE-METADATA/com.android.tools.build.profiles/baseline.profm', 'BUNDLE-METADATA/com.android.tools/r8.json', 'base/dex/classes.dex', 'base/resources.pb', 'base/root/META-INF/app.kotlin_module', 'base/root/META-INF/version-control-info.textproto']
+
+Obfuscated service descriptors resolved through the R8 mapping
+stage-1i4a2 gw ['kotlinx.coroutines.CoroutineExceptionHandler'] [('x6', ['kotlinx.coroutines.android.AndroidExceptionPreHandler'])]
+stage-1i4a2 p6 ['kotlinx.coroutines.android.AndroidDispatcherFactory'] [('p6', ['kotlinx.coroutines.android.AndroidDispatcherFactory'])]
+stage-1i4a3 kw ['kotlinx.coroutines.CoroutineExceptionHandler'] [('y6', ['kotlinx.coroutines.android.AndroidExceptionPreHandler'])]
+stage-1i4a3 q6 ['kotlinx.coroutines.android.AndroidDispatcherFactory'] [('q6', ['kotlinx.coroutines.android.AndroidDispatcherFactory'])]
+
+apk/debug/app-debug.apk HLS fixture entries 0
+apk/release/app-release-unsigned.apk HLS fixture entries 0
+bundle/release/app-release.aab HLS fixture entries 0
+apk/androidTest/debug/app-debug-androidTest.apk HLS fixture entries 9
+Release APK permissions compared with aapt2: identical.
+
+final-online-check=0
+Final online Lint Warning: 24
+connectedDebugAndroidTest=0
+Combined Android JUnit reports 175 cases, 0 failures, 0 errors, 14 opt-in skips.
+Online and offline R8 mapping SHA-256 match: True.
+Debug APK and Android test APK deployed in the final device repeat match the corresponding clean offline artifacts byte for byte.

@@ -1,0 +1,6 @@
+AGP tool scope loaded com.android.tools.r8.D8 and com.android.tools.r8.R8 from builder-9.5.3.jar.
+Code-source SHA-256: 840fdabd493f6245253ac9aa4f9470df2959f5d2335568b52ba41904c69e25e7
+D8/R8 tool version: 9.5.29
+Clean online and offline debug builds executed mergeExtDexDebug, dexBuilderDebug and mergeProjectDexDebug.
+Clean online and offline release builds executed minifyReleaseWithR8.
+Both release mappings identify R8 9.5.29 and min_api 24. DEX output is present in all packages.

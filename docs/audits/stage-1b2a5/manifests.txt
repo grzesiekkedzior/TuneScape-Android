@@ -1,0 +1,23 @@
+Merged main manifests. Comparison against current baseline and D-visibility.
+
+[debug] Byte-identical to D-visibility. SHA-256 eee2bc996873dae8557fbaf581230acd13f8c9a5577fb3b40efad9584b412201
+Added permission: android.permission.INTERNET
+Removed metadata: androidx.emoji2.text.EmojiCompatInitializer
+Provider retained: androidx.startup.InitializationProvider
+Authority: io.github.grzesiekkedzior.tunescape.androidx-startup
+Exported: false
+Initializers: androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer, okhttp3.internal.platform.PlatformInitializer
+Exported components match baseline: [('activity', 'androidx.activity.ComponentActivity'), ('activity', 'androidx.compose.ui.tooling.PreviewActivity'), ('activity', 'io.github.grzesiekkedzior.tunescape.MainActivity'), ('receiver', 'androidx.profileinstaller.ProfileInstallReceiver')]
+Cleartext and network security overrides absent.
+Packaged APK XML checked with aapt2: same initializers, INTERNET and default security. SDK min/target 24/37.
+
+[release] Byte-identical to D-visibility. SHA-256 e84cb9a183e3d1e522151c54bff67941e6719c21dada5be2e6d7175861892792
+Added permission: android.permission.INTERNET
+Removed metadata: androidx.emoji2.text.EmojiCompatInitializer
+Provider retained: androidx.startup.InitializationProvider
+Authority: io.github.grzesiekkedzior.tunescape.androidx-startup
+Exported: false
+Initializers: androidx.lifecycle.ProcessLifecycleInitializer, androidx.profileinstaller.ProfileInstallerInitializer, okhttp3.internal.platform.PlatformInitializer
+Exported components match baseline: [('activity', 'io.github.grzesiekkedzior.tunescape.MainActivity'), ('receiver', 'androidx.profileinstaller.ProfileInstallReceiver')]
+Cleartext and network security overrides absent.
+Packaged APK XML checked with aapt2: same initializers, INTERNET and default security. SDK min/target 24/37.

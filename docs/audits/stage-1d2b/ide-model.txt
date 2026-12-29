@@ -1,0 +1,9 @@
+Gradle Tooling API via installed distribution
+Gradle=9.9.3
+AGP=9.5.3
+Project=:app
+Namespace=io.github.grzesiekkedzior.tunescape
+Variants=[debug, release]
+Returned models: Versions, BasicAndroidProject, AndroidProject
+Model request: offline, build cache disabled, configuration cache disabled
+Actual Android Studio UI synchronization and Kotlin-specific IDE model import: NOT VERIFIED

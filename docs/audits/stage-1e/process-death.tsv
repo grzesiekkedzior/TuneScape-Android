@@ -1,0 +1,5 @@
+Phase	Termination	Absent before relaunch	New process	Playback service absent after relaunch	Relaunch RX delta	Relaunch TX delta	Result
+Connecting	SIGKILL via same-UID run-as	True	True	True	0	0	PASS
+Buffering	SIGKILL via same-UID run-as	True	True	True	0	0	PASS
+Playing	SIGKILL via same-UID run-as	True	True	True	0	0	PASS
+Paused	SIGKILL via same-UID run-as	True	True	True	0	0	PASS
